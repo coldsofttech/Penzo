@@ -1500,7 +1500,7 @@ wheels = [
 ]
 
 [[package]]
-name = "python-cornea-ui-public-repo-template"
+name = "Penzo"
 source = { editable = "." }
 dependencies = [
     { name = "rich" },

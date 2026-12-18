@@ -29,11 +29,11 @@ flowchart LR
 ## Source layout
 
 ```text
-src/example_package/   typed library: all the logic, never prints or exits
-src/example_cli/       Typer + Rich command line over the library
-src/example_api/       FastAPI app over the library: routers, schemas, errors, settings
-src/example_ui/        Cornea Shell wiring and the `example-ui` command
-src/example_ui/ui/     React + Vite frontend (JavaScript); `dist/` is built, not committed
+src/penzo_package/   typed library: all the logic, never prints or exits
+src/penzo_cli/       Typer + Rich command line over the library
+src/penzo_api/       FastAPI app over the library: routers, schemas, errors, settings
+src/penzo_ui/        Cornea Shell wiring and the `penzo-ui` command
+src/penzo_ui/ui/     React + Vite frontend (JavaScript); `dist/` is built, not committed
 installer/               PyInstaller specs, NSIS scripts, nfpm config and pinned tool versions
 scripts/                 repository settings, OpenAPI export, installer build and manifest generation
 tests/<component>/     pytest unit tests with coverage (80% minimum), one folder each for core, cli, api and ui
@@ -48,30 +48,30 @@ The version lives in one place, `__version__` in the package, and Hatchling read
 
 ```mermaid
 flowchart LR
-    U[User] --> C[example_cli]
-    C -->|calls| L[example_package]
+    U[User] --> C[penzo_cli]
+    C -->|calls| L[penzo_package]
     C --> O[Rich consoles]
 ```
 
-- `example_cli` parses arguments with Typer, calls `example_package`, and writes all output through the shared Rich consoles: data to stdout, messages and errors to stderr.
-- `example_package` holds the logic. It raises exceptions instead of printing or exiting, so other front ends can reuse it.
-- The console script `example-cli` and `python -m example_cli` both enter through `example_cli.cli:app`. Both packages ship in one wheel and share the version in `example_package.__version__`.
+- `penzo_cli` parses arguments with Typer, calls `penzo_package`, and writes all output through the shared Rich consoles: data to stdout, messages and errors to stderr.
+- `penzo_package` holds the logic. It raises exceptions instead of printing or exiting, so other front ends can reuse it.
+- The console script `penzo-cli` and `python -m penzo_cli` both enter through `penzo_cli.cli:app`. Both packages ship in one wheel and share the version in `penzo_package.__version__`.
 
 ## UI and API layers
 
 ```mermaid
 flowchart LR
     W[Window: React] -->|fetch| S[Cornea Shell]
-    S -->|mounts| A[example_api]
-    S -->|actions| U[example_ui]
+    S -->|mounts| A[penzo_api]
+    S -->|actions| U[penzo_ui]
     B[Browser, other client] -->|HTTP| A
-    A -->|calls| L[example_package]
+    A -->|calls| L[penzo_package]
     U -->|calls| L
 ```
 
-- `example_api` validates input, calls `example_package` and shapes responses. It runs on its own on any system, or is mounted inside Cornea.
-- `example_ui` only wires Cornea to the API and the library, and holds the `example-ui` entry point. It is the one place there that shows output and sets exit codes.
-- `example_package` and `example_api` never import `example_ui`, and `example_package` never imports `example_api`. The Windows-only dependency (`cornea-shell`) is imported lazily.
+- `penzo_api` validates input, calls `penzo_package` and shapes responses. It runs on its own on any system, or is mounted inside Cornea.
+- `penzo_ui` only wires Cornea to the API and the library, and holds the `penzo-ui` entry point. It is the one place there that shows output and sets exit codes.
+- `penzo_package` and `penzo_api` never import `penzo_ui`, and `penzo_package` never imports `penzo_api`. The Windows-only dependency (`cornea-shell`) is imported lazily.
 
 ## Workflows
 

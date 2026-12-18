@@ -1,13 +1,13 @@
-; NSIS installer for the desktop app (example-ui). Windows only; see common.nsh for the options.
+; NSIS installer for the desktop app (penzo-ui). Windows only; see common.nsh for the options.
 ;
-;   makensis /DAPP_NAME="Example App" /DAPP_VERSION=0.1.0 /DSOURCE_DIR=..\..\build\installer\example-ui \
-;            /DOUT_FILE=..\..\dist\example-0.1.0.setup.exe installer\nsis\ui.nsi
+;   makensis /DAPP_NAME="Penzo" /DAPP_VERSION=0.1.0 /DSOURCE_DIR=..\..\build\installer\penzo-ui \
+;            /DOUT_FILE=..\..\dist\penzo-0.1.0.setup.exe installer\nsis\ui.nsi
 ; scripts/build_installer.py does this from the project's own metadata.
 
 ; Stable id of this product: keep it for the life of the project, so a newer setup replaces an
 ; older install. Generate a new one for your project (python -c "import uuid; print(uuid.uuid4())").
-!define GUID "{B84C2A90-5D13-47E6-A0F2-93C1E6D84B57}"
-!define MAIN_EXE "example-ui.exe"
+!define GUID "{42B2BABD-1CBB-442D-BAB7-FC8508F66712}"
+!define MAIN_EXE "penzo-ui.exe"
 !define INSTALL_SUBDIR "UI"
 !define HAS_DESKTOP
 
