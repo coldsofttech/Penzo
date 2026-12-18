@@ -178,7 +178,7 @@ def _version_info() -> Any:
         "FileVersion": __version__,
         "ProductName": TITLE,
         "ProductVersion": __version__,
-        "LegalCopyright": f"MIT License. {publisher}".strip(),
+        "LegalCopyright": f"Apache License 2.0. {publisher}".strip(),
     }
     return VSVersionInfo(
         ffi=FixedFileInfo(
