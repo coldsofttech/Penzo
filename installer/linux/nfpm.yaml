@@ -13,7 +13,7 @@
 #   PKG_DESCRIPTION   [project] description
 #   PKG_MAINTAINER    "Name <email>", from [project] authors
 #   PKG_HOMEPAGE      [project.urls] Homepage
-#   PKG_LICENSE       [project] license (an SPDX id, MIT)
+#   PKG_LICENSE       [project] license (an SPDX id, Apache-2.0)
 #   PKG_SOURCE_DIR    the PyInstaller output folder (build/installer/penzo-cli)
 #   PKG_LICENSE_FILE  the LICENSE file
 #
