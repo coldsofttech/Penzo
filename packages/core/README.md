@@ -1,0 +1,77 @@
+# penzo-core
+
+The core of Penzo: the building blocks for handling money, in one library that never prints or
+exits, so any front end can reuse it.
+
+## What it does
+
+- **Money**: hold an amount in a currency exactly, without the rounding surprises of floating
+  point numbers.
+- **One sign convention**: money out is negative and money in is positive. `direction_of`, `outflow`,
+  `inflow` and `to_account_sign` (from `penzo.money`) tell you which way money moves and convert
+  bank-style amounts, such as a credit-card purchase shown as positive.
+- **Plain errors**: a bad amount or an unknown currency is reported as a `MoneyError`, never as a
+  raw exception.
+- **Ids and dates**: new ids are UUIDs, timestamps are always UTC, and a date read from a statement
+  is kept exactly as it was written. Problems are reported as a `DataError`.
+- **Families**: create a family with a name and a password. The data is kept in a local file, and
+  the password is never stored as written.
+
+## Install
+
+```bash
+pip install penzo-core
+```
+
+It needs Python 3.11 or newer.
+
+## Use it
+
+```python
+from penzo import Money
+
+price = Money.from_string("19.99", "GBP")
+print(price.to_string())
+```
+
+```python
+from penzo.data import new_id, parse_statement_date, utc_now
+
+row_id = new_id()
+created_at = utc_now()
+statement_date = parse_statement_date("2026-01-05")
+```
+
+Records are never removed outright; mark them deleted and restore them later:
+
+```python
+from penzo.data import active, delete_cascade, mark_deleted, restore
+
+deleted = mark_deleted(row)  # sets deleted_at (UTC)
+visible = active([deleted, other])  # deleted records are hidden by default
+back = restore(deleted)
+batch, statements = delete_cascade(batch, statements)  # one shared timestamp
+```
+
+Create a family (the database path is optional and defaults to your user data folder):
+
+```python
+import penzo
+
+with penzo.client() as client:
+    family = client.family.create("Smith", "a-long-password")  # at least 12 characters
+    same = client.family.get(family.id)
+    ok = client.family.verify("smith", "a-long-password")  # True
+```
+
+## Families on one computer
+
+Free allows one family on a computer. Pro allows more, each with its own data. If Pro ends, nothing is deleted: you choose one family to keep editing and the others become read-only until Pro returns.
+
+## Learn more
+
+The [Python guide](docs/guides/python.md) covers everything you can do with the library.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

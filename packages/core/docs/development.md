@@ -1,0 +1,74 @@
+# Development
+
+How to work on the `penzo` package (`packages/core`). For how it is built, see
+[architecture](architecture.md); for running tests, see [testing](testing.md).
+
+## Layout
+
+```text
+src/penzo/      the library (typed)
+tests/unit/     unit tests, one folder per area
+docs/           package documentation
+pyproject.toml  package metadata and tool configuration
+setup.py        compiles the package with Nuitka when PYD_BUILD=1
+uv.lock         locked dependencies (commit this file)
+CHANGELOG.md    what changed in each release
+```
+
+The package has its own `uv.lock` and environment, separate from the repository root's.
+
+## Tooling
+
+| Purpose | Tool |
+| --- | --- |
+| Environment, dependencies, build | [uv](https://docs.astral.sh/uv/) with setuptools |
+| Lint and format | Ruff (line length 100) |
+| Type checking | mypy (strict) |
+| Tests and coverage | pytest with pytest-cov (80% minimum), Hypothesis |
+| Database | SQLAlchemy with Alembic migrations |
+| Compiled wheels | Nuitka, through cibuildwheel |
+
+## Set up and run
+
+```bash
+cd packages/core
+uv sync --locked    # create .venv and install everything
+uv run python -c "from penzo import __version__; print(__version__)"
+```
+
+## Checks
+
+Run from `packages/core`:
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+```
+
+## Changing the database
+
+1. Change the table class, for example `family/_table.py`.
+2. Add a numbered migration in `_db/_migrations/versions/`. Don't edit a released one.
+3. For a new table, import its class in `_db/_migrations/env.py`.
+4. Test the change under `tests/unit/db/`.
+
+## Adding a public name
+
+1. Add it to its area (`money/`, `data/`, `family/` or `addons/`) and that folder's `__all__`.
+2. Export it from `penzo/__init__.py` only if it belongs at the top level.
+3. Add tests, and update the [README](../README.md) and the `[Unreleased]` section of the
+   [changelog](../CHANGELOG.md).
+
+## Rules to keep
+
+- The library never prints or exits the process. Report through return values, exceptions and
+  `logging`.
+- Everything but the public names starts with `_`.
+- Import heavy modules inside the function that uses them, or under `TYPE_CHECKING` for
+  annotations, so `import penzo` stays cheap. Never use a lazy import to hide a circular import.
+- Keep source and test files to 200 lines or fewer (300 is the hard limit).
+
+## Building
+
+See [packaging](packaging.md).
