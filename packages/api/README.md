@@ -1,0 +1,41 @@
+# penzo-api
+
+The HTTP API of Penzo. It runs on your own computer and, by default, only that computer can reach
+it.
+
+## Requirements
+
+It needs Python 3.11 or newer.
+
+## Start it
+
+Set an API key, then start the server:
+
+```bash
+export PENZO_API_API_KEYS='["choose-a-long-secret"]'
+python -m penzo_api
+```
+
+On Windows PowerShell, set the key with `$env:PENZO_API_API_KEYS='["choose-a-long-secret"]'`.
+
+The server listens on `http://127.0.0.1:8000`. Send your key in the `X-API-Key` header on
+protected requests. `/health` and `/ready` tell you whether the server is running.
+
+## Settings
+
+Set these as environment variables, or in a `.env` file in the folder you start the server from.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `PENZO_API_API_KEYS` | none | The accepted API keys, as a list. Required unless sign-in is off. |
+| `PENZO_API_AUTH_MODE` | `api_key` | `none` turns sign-in off. Use it for local development only. |
+| `PENZO_API_HOST` | `127.0.0.1` | The address to listen on. |
+| `PENZO_API_PORT` | `8000` | The port to listen on. |
+| `PENZO_API_LOG_LEVEL` | `info` | How much is logged. |
+| `PENZO_API_DOCS_ENABLED` | `false` | `true` serves the interactive docs at `/docs`. |
+| `PENZO_API_CORS_ORIGINS` | empty | Web pages allowed to call the API, as a list. |
+| `PENZO_API_MAX_BODY_BYTES` | `1048576` | The largest request accepted. |
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

@@ -78,6 +78,14 @@ $ penzo-ui
 
 `penzo-ui` opens the app window. `penzo-ui --no-window` prints an address you can open in a browser instead. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
 
+### Using Penzo as a library
+
+Money amounts are available straight from the package:
+
+```python
+from penzo import Money, MoneyError
+```
+
 See the [CLI reference](docs/cli.md) for every command, option and exit code, and the [API guide](docs/api.md) to run the API on its own.
 
 > After renaming the commands, update the examples above. Once you have written your tool's real behavior, replace this example with a short walkthrough.

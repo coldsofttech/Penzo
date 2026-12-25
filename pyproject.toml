@@ -1,128 +1,89 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
-[project]
-name = "Penzo"
-dynamic = ["version"]
-description = "Python tool with a command line, an HTTP API and a native Windows UI."
-keywords = ["cli", "api", "ui"]
-readme = "README.md"
-requires-python = ">=3.11"
-license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
-authors = [{ name = "coldsofttech" }]
-classifiers = [
-  "Environment :: Console",
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: 3.14",
-  "Programming Language :: Python :: 3.15",
-  "Topic :: Utilities",
-  "Typing :: Typed",
-]
-# What the published package (core library and command line) needs. The API and the window are not
-# published to PyPI (the installers and the source tree carry them), so their libraries are
-# dependency groups below.
-dependencies = [
-  "rich>=13.9",
-  "typer>=0.15",
+# Workspace root: not published itself. The distributions live in packages/ (core -> penzo,
+# cli -> penzo-cli, api -> penzo-api, desktop -> penzo-desktop, addon-api -> penzo-addon-api).
+[tool.uv.workspace]
+members = [
+  "packages/addon-api",
+  "packages/api",
+  "packages/cli",
+  "packages/core",
+  "packages/desktop",
 ]
 
-[project.scripts]
-penzo-cli = "penzo_cli.cli:run"
-
-[project.urls]
-Homepage = "https://github.com/coldsofttech/Penzo"
-Issues = "https://github.com/coldsofttech/Penzo/issues"
-Changelog = "https://github.com/coldsofttech/Penzo/blob/main/CHANGELOG.md"
+[tool.uv.sources]
+penzo = { workspace = true }
+penzo-addon-api = { workspace = true }
+penzo-api = { workspace = true }
+penzo-cli = { workspace = true }
+penzo-desktop = { workspace = true }
 
 [dependency-groups]
-# The HTTP API (src/penzo_api): run on its own with `python -m penzo_api`, and mounted by the window.
-api = [
-  "fastapi>=0.162.0",
-  "pydantic-settings>=2.16.2",
-  "uvicorn>=0.54.0",
-]
-# The Windows window (src/penzo_ui).
-ui = [
-  "cornea-shell>=0.1.1 ; sys_platform == 'win32'",
-]
 dev = [
-  { include-group = "api" },
-  { include-group = "ui" },
+  "penzo",
+  "penzo-addon-api",
+  "penzo-api",
+  "penzo-cli",
+  "penzo-desktop",
   "cornea-shell[proxy]>=0.1.1",
   "httpx>=0.28.1",
+  "hypothesis>=6.177.1",
   "mypy>=1.13",
   "pre-commit>=4.0",
   "pytest>=8.3",
   "pytest-cov>=6.0",
+  "pytest-html>=4.1",
+  "pytest-split>=0.10",
   "pytest-xdist>=3.6",
-  "ruff>=0.8",
+  "ruff>=0.17.4",
   "schemathesis>=4.32.7",
 ]
 installer = [
-    "hatchling>=1.33.0",
-    "pyinstaller>=6.22.3",
+  "hatchling>=1.33.0",
+  "pyinstaller>=6.22.3",
 ]
 
 # Read by installer/projectinfo.py, so the installer scripts and the workflows need no names of
 # their own. cli is the [project.scripts] key of the command line. The window is not published, so
 # it has no script: ui is its executable name and ui-target the function it runs. api is the API
-# package. publisher is optional (the first author when omitted): the name shown in Add/Remove
-# Programs and the file properties.
+# package. publisher is optional: the name shown in Add/Remove Programs and the file properties.
 [tool.installer]
 publisher = "Penzo"
 cli = "penzo-cli"
 ui = "penzo-ui"
-ui-target = "penzo_ui.__main__:main"
+ui-target = "penzo_desktop.__main__:main"
 api = "penzo_api"
-
-[tool.hatch.version]
-path = "src/penzo_package/__init__.py"
-
-# `uv build` publishes the core library and the command line only. The API and the window ship in
-# the Windows installers instead. The wheel is built from the sdist, so both
-# list the same two packages.
-[tool.hatch.build.targets.sdist]
-include = [
-  "src/penzo_package",
-  "src/penzo_cli",
-  "/README.md",
-  "/LICENSE",
-  "/NOTICE",
-  "/CHANGELOG.md",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = [
-  "src/penzo_package",
-  "src/penzo_cli",
-]
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests"]
+src = [
+  "packages/addon-api/src",
+  "packages/addon-api/tests",
+  "packages/api/src",
+  "packages/api/tests",
+  "packages/cli/src",
+  "packages/cli/tests",
+  "packages/core/src",
+  "packages/core/tests",
+  "packages/desktop/src",
+  "packages/desktop/tests",
+]
 target-version = "py311"
 
 [tool.ruff.lint]
 select = ["B", "C4", "E", "F", "I", "PT", "RUF", "S", "SIM", "T20", "UP", "W"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S603"]  # assert and subprocess are fine in tests
-"scripts/**" = ["S603", "S607", "T201"]  # scripts call the trusted gh CLI and print progress
+"packages/*/tests/**" = ["S101", "S603"]  # assert and subprocess are fine in tests
+"scripts/**" = ["S603", "S607", "T201"]  # scripts call trusted tools and print progress
 
 [tool.mypy]
 strict = true
 explicit_package_bases = true
-mypy_path = "src"
-files = ["src", "tests"]
+mypy_path = "packages/addon-api/src:packages/api/src:packages/cli/src:packages/core/src:packages/desktop/src"
+files = ["packages/core/src", "packages/core/tests"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-m 'not integration' --strict-markers --cov=penzo_package --cov=penzo_cli --cov=penzo_api --cov=penzo_ui --cov-report=term-missing --cov-fail-under=80"
+testpaths = ["packages/core/tests"]
+addopts = "-m 'not integration' --import-mode=importlib --strict-markers --cov=penzo --cov-report=term-missing --cov-fail-under=80 --html=test-report/core.html --self-contained-html --durations=25"
 markers = ["integration: slower end-to-end tests, run in CI but not by default or in pre-commit"]
 
 [tool.coverage.run]
