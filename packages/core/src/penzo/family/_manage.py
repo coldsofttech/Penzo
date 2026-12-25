@@ -1,0 +1,134 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from builtins import list as list_type
+
+    from sqlalchemy.orm import Session, sessionmaker
+
+    from penzo.addons._contract import Addon
+
+    from ._model import Family
+    from ._table import _FamilyRow
+
+
+__all__: list[str] = []
+
+
+class _FamilyManagement:
+    """Mixin for family management operations."""
+
+    _sessions: sessionmaker[Session]
+    _host: object | None
+    _addons: list_type[Addon] | None
+
+    def _limit(self) -> int | None:
+        """Return the plan's family limit, loading the add-ons on first use."""
+        from penzo.addons._discover import _load_addons
+        from penzo.addons._limits import _family_limit
+
+        if self._addons is None:
+            self._addons = _load_addons(self._host)
+        return _family_limit(self._host, self._addons)
+
+    @staticmethod
+    def _to_family(row: _FamilyRow) -> Family:
+        """Convert a database row to a family model."""
+        from ._model import Family
+
+        return Family(
+            id=row.id,
+            name=row.name,
+            created_at=row.created_at,
+            deleted_at=row.deleted_at,
+            is_primary=row.is_primary,
+        )
+
+    def list(self) -> list_type[Family]:
+        """List all active families ordered by creation date.
+
+        Returns:
+            A list of active family entities ordered by creation date.
+        """
+        from sqlalchemy import select
+
+        from ._table import _FamilyRow
+
+        with self._sessions() as session:
+            rows = session.scalars(
+                select(_FamilyRow)
+                .where(_FamilyRow.deleted_at.is_(None))
+                .order_by(_FamilyRow.created_at.asc())
+            )
+
+            return [self._to_family(row) for row in rows]
+
+    def set_primary(self, family_id: str) -> None:
+        """Set the given family as primary.
+
+        Args:
+            family_id: The ID of the family to set as primary.
+
+        Raises:
+            FamilyError: If the family does not exist.
+            DataError: If the ID is not a valid UUID.
+        """
+        from sqlalchemy import select
+
+        from penzo.data import parse_id
+
+        from ._errors import FamilyError
+        from ._table import _FamilyRow
+
+        parsed = parse_id(family_id)
+
+        with self._sessions.begin() as session:
+            row = session.scalar(
+                select(_FamilyRow).where(_FamilyRow.id == parsed, _FamilyRow.deleted_at.is_(None))
+            )
+
+            if row is None:
+                raise FamilyError("Family not found.")
+
+            for other in session.scalars(
+                select(_FamilyRow).where(_FamilyRow.deleted_at.is_(None), _FamilyRow.id != parsed)
+            ):
+                other.is_primary = False
+            row.is_primary = True
+
+    def is_read_only(self, family_id: str) -> bool:
+        """Check if a family is read-only based on the current plan limit.
+
+        Args:
+            family_id: The ID of the family to check.
+
+        Returns:
+            True if the family is read-only, False otherwise.
+
+        Raises:
+            FamilyError: If the family does not exist.
+            DataError: If the ID is not a valid UUID.
+        """
+        from sqlalchemy import select
+
+        from penzo.data import parse_id
+
+        from ._errors import FamilyError
+        from ._policy import _writable_ids
+        from ._table import _FamilyRow
+
+        parsed = parse_id(family_id)
+        limit = self._limit()
+
+        with self._sessions() as session:
+            row = session.scalar(
+                select(_FamilyRow.id).where(
+                    _FamilyRow.id == parsed, _FamilyRow.deleted_at.is_(None)
+                )
+            )
+
+            if row is None:
+                raise FamilyError("Family not found.")
+
+            return parsed not in _writable_ids(session, limit)
