@@ -1,0 +1,100 @@
+name: CI desktop
+
+# Lint, tests and build of the desktop app (packages/desktop): its React front end and the window.
+# Called by ci.yml.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  UI_DIR: packages/desktop/src/penzo_desktop/ui
+
+jobs:
+  lint:
+    name: desktop lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up uv
+        uses: ./.github/actions/setup-uv
+      - name: Lint
+        uses: ./.github/actions/lint-python
+        with:
+          path: packages/desktop
+
+  ui:
+    name: desktop ui (node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["22", "24"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: ${{ env.UI_DIR }}/package-lock.json
+      - name: Lint, test and build
+        working-directory: ${{ env.UI_DIR }}
+        run: |
+          npm ci
+          npm run lint
+          npm run format:check
+          npm test
+          npm run build
+      - name: Upload the built front end
+        if: matrix.node-version == '24'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-dist
+          path: ${{ env.UI_DIR }}/dist/
+          if-no-files-found: error
+
+  test:
+    name: desktop test (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Run tests
+        uses: ./.github/actions/run-pytest
+        with:
+          package: desktop
+          python-version: ${{ matrix.python-version }}
+          upload-report: ${{ matrix.python-version == '3.14' }}
+          coverage: ${{ matrix.python-version == '3.14' }}
+
+  # The window needs the built front end and Windows, where Cornea Shell runs.
+  window:
+    name: desktop window (windows)
+    needs: ui
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Download the built front end
+        uses: actions/download-artifact@v8
+        with:
+          name: ui-dist
+          path: ${{ env.UI_DIR }}/dist/
+      - name: Run the integration tests
+        uses: ./.github/actions/run-pytest
+        with:
+          package: desktop
+          python-version: "3.11"
+          integration: "true"

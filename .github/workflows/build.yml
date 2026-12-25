@@ -8,7 +8,7 @@ on:
     paths:
       - installer/**
       - scripts/build_installer.py
-      - src/**
+      - packages/**
       - pyproject.toml
       - uv.lock
       - .github/workflows/build.yml
@@ -36,9 +36,9 @@ jobs:
           python-version: "3.13"
       - uses: actions/setup-node@v7
         with:
-          node-version-file: ${{ env.UI_DIR }}/.nvmrc
+          node-version-file: packages/desktop/src/penzo_desktop/ui/.nvmrc
           cache: npm
-          cache-dependency-path: ${{ env.UI_DIR }}/package-lock.json
+          cache-dependency-path: packages/desktop/src/penzo_desktop/ui/package-lock.json
       - name: Read tool versions
         id: tools
         shell: bash

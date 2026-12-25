@@ -1,0 +1,7 @@
+[
+  {
+    "name": "run-all-ci",
+    "color": "1d76db",
+    "description": "Run every CI and security job on a pull request"
+  }
+]
