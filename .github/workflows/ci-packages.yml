@@ -1,0 +1,128 @@
+name: CI packages
+
+# Lint, tests, integration tests and builds, once per package under packages/ except the desktop app.
+# Called by ci.yml, which works out the packages that changed.
+on:
+  workflow_call:
+    inputs:
+      packages:
+        description: JSON list of the package folders to check.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: ${{ matrix.package }} lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages) }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up uv
+        uses: ./.github/actions/setup-uv
+      - name: Lint
+        uses: ./.github/actions/lint-python
+        with:
+          path: packages/${{ matrix.package }}
+      - name: Check dependency licenses
+        if: matrix.package == 'core'
+        run: uv run --with pip-licenses pip-licenses --from=mixed --partial-match --fail-on="GPL" --format=plain
+
+  # Every Python version on Linux; the oldest one on Windows and macOS.
+  test:
+    name: ${{ matrix.package }} test (${{ matrix.os }}, ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages) }}
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          - { os: windows-latest, python-version: "3.11" }
+          - { os: macos-latest, python-version: "3.11" }
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Run tests
+        uses: ./.github/actions/run-pytest
+        with:
+          package: ${{ matrix.package }}
+          python-version: ${{ matrix.python-version }}
+          upload-report: ${{ matrix.python-version == '3.14' }}
+          # Coverage slows the tests down, so one job per package measures it.
+          coverage: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' }}
+
+  # The core package has no integration tests.
+  int-test:
+    name: ${{ matrix.package }} int-test (${{ matrix.os }}, ${{ matrix.python-version }})
+    if: inputs.packages != '["core"]'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages) }}
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          - { os: windows-latest, python-version: "3.11" }
+          - { os: macos-latest, python-version: "3.11" }
+        exclude:
+          - { package: core }
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Run integration tests
+        uses: ./.github/actions/run-pytest
+        with:
+          package: ${{ matrix.package }}
+          python-version: ${{ matrix.python-version }}
+          integration: "true"
+          upload-report: ${{ matrix.python-version == '3.14' }}
+
+  build:
+    name: ${{ matrix.package }} build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages) }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up uv
+        uses: ./.github/actions/setup-uv
+        with:
+          sync: "false"
+      - name: Build the package
+        run: uv build --package ${{ matrix.package == 'core' && 'penzo' || format('penzo-{0}', matrix.package) }}
+      - name: Check the package metadata
+        run: uvx twine check --strict dist/*
+
+  # The compiled (.pyd/.so) wheel, smoke tested as configured in the package's pyproject.toml.
+  build-compiled:
+    name: ${{ matrix.package }} build (compiled)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages) }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Build the compiled wheel
+        uses: pypa/cibuildwheel@v4.3.5
+        with:
+          package-dir: packages/${{ matrix.package }}
+          output-dir: dist

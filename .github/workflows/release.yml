@@ -2,8 +2,10 @@ name: Release
 
 # Runs when a GitHub release is published:
 #
-#   build / publish        the wheel and sdist (core library and command line), then PyPI (trusted
+#   check-tag              the tag is v<version> of the packages released together
+#   build / publish        compiled wheels (core library and command line), then PyPI (trusted
 #                          publishing, no stored tokens)
+#   addon-api-build        the add-on API wheel, for the release only
 #   installers-*           setup.exe (Windows), deb and rpm (Linux), optionally signed
 #   github-release         SHA-256 checksums and the installers on the release, notes from CHANGELOG.md
 #   homebrew, scoop, winget  package-manager updates, each opened as a pull request
@@ -28,23 +30,49 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  # The tag must be v<version> of every package released together. penzo-addon-api is versioned on
+  # its own.
+  check-tag:
+    name: ${{ matrix.package }} check tag
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [penzo, penzo-cli, penzo-api, penzo-desktop]
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.2
-      - name: Check tag matches package version
-        env:
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          version="$(uv version --short)"
-          [ "$TAG" = "v$version" ] || { echo "Tag $TAG does not match version $version"; exit 1; }
-      - run: uv build
-      - uses: actions/upload-artifact@v7
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Check the tag
+        uses: ./.github/actions/check-release-tag
         with:
-          name: dist
-          path: dist/
+          package: ${{ matrix.package }}
+          prefix: v
+
+  # Compiled wheels of the core library and the command line: no sdist, so no .py sources.
+  build:
+    name: ${{ matrix.package }} build (${{ matrix.os }})
+    needs: check-tag
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, cli]
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-15-intel, macos-latest]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Build the compiled wheels
+        uses: pypa/cibuildwheel@v4.3.5
+        with:
+          package-dir: packages/${{ matrix.package }}
+          output-dir: dist
+      - name: Upload the distribution files
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-${{ matrix.package }}-${{ matrix.os }}
+          path: dist/*.whl
 
   publish:
     needs: build
@@ -52,16 +80,40 @@ jobs:
     timeout-minutes: 10
     environment: pypi
     permissions:
-      id-token: write
+      id-token: write # PyPI trusted publishing
     steps:
-      - uses: actions/download-artifact@v8
+      - name: Download the distribution files
+        uses: actions/download-artifact@v8
         with:
-          name: dist
+          pattern: dist-*
+          merge-multiple: true
           path: dist/
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  # A pure Python wheel for add-on builds, attached to the release and not published to PyPI.
+  addon-api-build:
+    name: addon-api build
+    needs: check-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up uv
+        uses: ./.github/actions/setup-uv
+        with:
+          sync: "false"
+      - name: Build the package
+        run: uv build --package penzo-addon-api --wheel
+      - name: Upload the distribution file
+        uses: actions/upload-artifact@v7
+        with:
+          name: addon-api
+          path: dist/*.whl
 
   installers-windows:
-    needs: build
+    needs: check-tag
     runs-on: windows-latest
     timeout-minutes: 30 # target: under 10 minutes
     steps:
@@ -74,9 +126,9 @@ jobs:
           python-version: "3.13"
       - uses: actions/setup-node@v7
         with:
-          node-version-file: ${{ env.UI_DIR }}/.nvmrc
+          node-version-file: packages/desktop/src/penzo_desktop/ui/.nvmrc
           cache: npm
-          cache-dependency-path: ${{ env.UI_DIR }}/package-lock.json
+          cache-dependency-path: packages/desktop/src/penzo_desktop/ui/package-lock.json
       - name: Read tool versions
         id: tools
         shell: bash
@@ -97,7 +149,7 @@ jobs:
             dist/installer/*.zip
 
   installers-linux:
-    needs: build
+    needs: check-tag
     runs-on: ubuntu-latest
     timeout-minutes: 15 # target: under 5 minutes
     steps:
@@ -130,7 +182,7 @@ jobs:
             dist/installer/*.rpm
 
   github-release:
-    needs: [build, installers-windows, installers-linux]
+    needs: [build, addon-api-build, installers-windows, installers-linux]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -139,20 +191,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ github.event.release.tag_name }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.2
-      - run: uv sync --locked
-      - uses: actions/download-artifact@v8
-        with:
-          path: release/
-          merge-multiple: true
-      - name: Write SHA-256 checksums
-        working-directory: release
-        run: |
-          sha256sum -- * > SHA256SUMS.txt
-          cat SHA256SUMS.txt
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up uv
+        uses: ./.github/actions/setup-uv
       - name: Attach the files to the release
-        run: gh release upload "$TAG" release/* --clobber --repo "$GITHUB_REPOSITORY"
+        uses: ./.github/actions/attach-release-files
       - name: Fill in the release notes from CHANGELOG.md (only if the release has none)
         run: |
           if [ -z "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)" ]; then
@@ -175,7 +219,8 @@ jobs:
       - run: uv sync --locked
       - uses: actions/download-artifact@v8
         with:
-          name: dist
+          pattern: dist-*
+          merge-multiple: true
           path: dist/
       - name: Generate the formula from the PyPI release
         run: |

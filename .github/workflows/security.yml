@@ -1,11 +1,15 @@
 name: Security
 
 # Static analysis (Semgrep). Findings are uploaded as SARIF, so they show up in the
-# repository's Security tab (Code scanning) next to CodeQL, and the job fails when it finds a problem.
-# This job is not part of the required `ci` check, so a new rule does not block unrelated pull
+# repository's Security tab (Code scanning), and the jobs fail when they find a problem.
+# These jobs are not part of the required `ci` check, so a new rule does not block unrelated pull
 # requests. The weekly run catches vulnerabilities published after a merge.
+# On pull requests each scan runs only when files it covers (or the scan setup) changed; pushes to
+# main, the weekly run and manual runs scan everything, and so does a pull request with the
+# `run-all-ci` label.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main]
   schedule:
@@ -20,7 +24,72 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  semgrep:
+  changes:
+    name: changed paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      packages: ${{ steps.filter.outputs.packages }}
+      repo: ${{ steps.filter.outputs.repo }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Work out which scans are needed
+        id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          RUN_ALL: ${{ contains(github.event.pull_request.labels.*.name, 'run-all-ci') }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ] || [ "$RUN_ALL" = true ]; then
+            { echo 'packages=["core","cli","api","addon-api","desktop"]'; echo "repo=true"; } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          has() { echo "$files" | grep -Eq "$1"; }
+          shared='^(\.github/actions/semgrep/|\.github/workflows/security\.yml$|uv\.lock$|pyproject\.toml$)'
+          packages=()
+          for name in core cli api addon-api desktop; do
+            if has "^packages/$name/|$shared"; then packages+=("\"$name\""); fi
+          done
+          echo "packages=[$(IFS=,; echo "${packages[*]}")]" >> "$GITHUB_OUTPUT"
+          repo=false
+          if has '^(\.github/|[^/]+$|(docs|installer|scripts)/)'; then repo=true; fi
+          echo "repo=$repo" >> "$GITHUB_OUTPUT"
+
+  package-semgrep:
+    name: ${{ matrix.package }} semgrep
+    needs: changes
+    if: needs.changes.outputs.packages != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.changes.outputs.packages) }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Semgrep
+        uses: ./.github/actions/semgrep
+        with:
+          path: packages/${{ matrix.package }}
+          configs: ${{ matrix.package == 'desktop' && 'p/python p/javascript p/react p/owasp-top-ten' || 'p/python p/owasp-top-ten' }}
+          category: semgrep-${{ matrix.package }}
+
+  # The subprocess rule is left out: the only hit is SIGN_COMMAND, trusted build configuration that
+  # whoever runs the build sets on purpose (scripts/build_installer.py).
+  repo-semgrep:
+    name: repo semgrep
+    needs: changes
+    if: needs.changes.outputs.repo == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -28,30 +97,12 @@ jobs:
       security-events: write
       actions: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.2
-      # Actions are pinned to version tags on purpose (Dependabot keeps them current), so the
-      # rule that asks for commit SHAs is excluded. The rule about environment values reaching
-      # subprocess is excluded too: the only hit is SIGN_COMMAND, trusted build configuration that
-      # whoever runs the build sets on purpose (scripts/build_installer.py).
-      - name: Run Semgrep
-        run: >
-          uvx semgrep scan
-          --config p/python
-          --config p/javascript
-          --config p/react
-          --config p/owasp-top-ten
-          --config p/github-actions
-          --exclude tests
-          --exclude node_modules
-          --exclude-rule yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-          --exclude-rule python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
-          --error
-          --sarif --output semgrep.sarif
-          .
-      - name: Upload results
-        if: always() && hashFiles('semgrep.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        uses: github/codeql-action/upload-sarif@v4
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Semgrep
+        uses: ./.github/actions/semgrep
         with:
-          sarif_file: semgrep.sarif
-          category: semgrep
+          configs: p/python p/owasp-top-ten p/github-actions
+          exclude: packages
+          exclude-rules: python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
+          category: semgrep-repo

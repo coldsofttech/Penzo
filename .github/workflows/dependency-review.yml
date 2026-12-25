@@ -2,6 +2,12 @@ name: Dependency review
 
 on:
   pull_request:
+    paths:
+      - uv.lock
+      - pyproject.toml
+      - packages/*/pyproject.toml
+      - packages/desktop/src/penzo_desktop/ui/package.json
+      - packages/desktop/src/penzo_desktop/ui/package-lock.json
 
 permissions:
   contents: read

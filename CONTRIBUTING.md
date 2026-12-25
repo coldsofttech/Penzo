@@ -6,26 +6,44 @@ Thanks for taking the time to contribute! By participating you agree to follow t
 
 Open an issue using one of the provided forms. Search existing issues first. For security problems, do **not** open an issue; follow [SECURITY.md](SECURITY.md).
 
+## Repository layout
+
+One uv workspace holds the packages under `packages/`, each with its own `src/`, `tests/` and `CHANGELOG.md`:
+
+| Package | What it is |
+| --- | --- |
+| `core` | The `penzo` library |
+| `cli` | The `penzo-cli` command line |
+| `api` | The `penzo-api` HTTP API |
+| `addon-api` | The `penzo-addon-api` package that licensed add-ons are built against |
+| `desktop` | The `penzo-desktop` Windows app: window and React front end |
+
+The installers are built from `installer/` and `scripts/`, repository docs are in `docs/`, and the changelog is the root `CHANGELOG.md`.
+
 ## Submitting changes
 
 1. Fork the repository and create a branch from `main`.
 2. Make your change, keeping it focused on one thing.
 3. Set up with [uv](https://docs.astral.sh/uv/): `uv sync`, then `uv run pre-commit install --hook-type pre-commit --hook-type post-commit`.
 4. Run the checks for what you changed (below) before you push.
-5. Add an entry under `[Unreleased]` in `CHANGELOG.md` (one or two lines, written from a reader's point of view).
+5. Add an entry under `[Unreleased]` in `CHANGELOG.md` (one or two lines, written from a reader's point of view). Changes to a package go in that package's `packages/<name>/CHANGELOG.md` too.
 6. Open a pull request and fill in the template.
 
 ## Checks by area
 
+Run these from the repository root, only for what you changed.
+
 | You changed | Run |
 | --- | --- |
-| Any Python | `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy` |
-| The command line | `uv run pytest tests/cli`; if commands or options changed, regenerate `docs/cli-reference.md` (the command is in `docs/cli.md`) |
-| The API | `uv run pytest tests/api`, then `uv run python scripts/export_openapi.py` and commit `docs/openapi.json` |
-| The frontend (`src/<ui package>/ui`) | `npm ci`, `npm run lint`, `npm test` and `npm run build` in that folder |
+| Any Python | `uv run ruff check packages/<package>`, `uv run ruff format --check packages/<package>`, `uv run mypy` from `packages/<package>` and `uv run pytest packages/<package>/tests --no-cov` |
+| The command line (`packages/cli`) | The Python checks above; if commands or options changed, regenerate `docs/cli-reference.md` (the command is in `docs/cli.md`) |
+| The API (`packages/api`) | The Python checks above, then `uv run python scripts/export_openapi.py` and commit `docs/openapi.json` |
+| The front end (`packages/desktop/src/penzo_desktop/ui`) | `npm ci`, `npm run lint`, `npm run format:check`, `npm test` and `npm run build` in that folder |
 | The installers (`installer/`) | `uv sync --group installer`, then `uv run python scripts/build_installer.py --smoke` |
+| A workflow | `actionlint` passes (it runs in pre-commit) |
+| Docs or the repository files | `uv run pre-commit run --files <files>` |
 
-You need Node for frontend work and Windows only to open the real window. The UI's Python tests use a stand-in for the window and run anywhere. See `docs/development.md` for the details.
+You need Node for front end work and Windows only to open the real window. The window's Python tests use a stand-in for it and run anywhere. See [development](docs/development.md) and each package's `README.md` for the details.
 
 ## Pull request rules
 

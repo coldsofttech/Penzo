@@ -6,7 +6,9 @@ Only the latest release receives security fixes.
 
 ## What is covered
 
-Anything this project ships: the command line, the HTTP API (run on its own), the local server behind the Windows window, and the installers and packages published with each release. Please report problems in the packaged software here, not in the dependencies of it; those go to their own projects. How the API and the window protect requests is described in [docs/security.md](docs/security.md).
+Anything this repository ships: the `penzo` library and `penzo-cli` command line on PyPI, the HTTP API (run on its own), the local server behind the Windows window, and the installers and packages published with each release. Please report problems in the packaged software here, not in the dependencies of it; those go to their own projects.
+
+How the API and the window protect requests is described in [docs/security.md](docs/security.md), and how passwords and local data are protected in the [core security guide](packages/core/docs/security.md).
 
 ## Reporting a vulnerability
 
