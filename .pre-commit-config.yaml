@@ -52,16 +52,16 @@ repos:
         pass_filenames: false
       - id: eslint
         name: eslint (ui)
-        entry: npm --prefix src/penzo_ui/ui run lint
+        entry: npm --prefix packages/desktop/src/penzo_desktop/ui run lint
         language: system
-        files: ^src/penzo_ui/ui/.*\.(js|jsx)$
+        files: ^packages/desktop/src/penzo_desktop/ui/.*\.(js|jsx)$
         pass_filenames: false
       - id: prettier
         name: prettier (ui)
-        entry: npm --prefix src/penzo_ui/ui run format:check
+        entry: npm --prefix packages/desktop/src/penzo_desktop/ui run format:check
         language: system
-        files: ^src/penzo_ui/ui/
-        exclude: ^src/penzo_ui/ui/package-lock\.json$
+        files: ^packages/desktop/src/penzo_desktop/ui/
+        exclude: ^packages/desktop/src/penzo_desktop/ui/package-lock\.json$
         pass_filenames: false
       - id: pytest
         name: pytest

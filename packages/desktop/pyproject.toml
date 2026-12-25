@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=77", "nuitka>=4.3", "mypy>=1.13"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "penzo-desktop"
+dynamic = ["version"]
+description = "The Windows desktop app of Penzo."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "coldsofttech" }]
+classifiers = [
+  "Environment :: Win32 (MS Windows)",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Typing :: Typed",
+]
+dependencies = ["penzo-api", "cornea-shell>=0.1.1 ; sys_platform == 'win32'"]
+
+[project.gui-scripts]
+penzo-ui = "penzo_desktop.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/coldsofttech/Penzo"
+Issues = "https://github.com/coldsofttech/Penzo/issues"
+Changelog = "https://github.com/coldsofttech/Penzo/blob/main/packages/desktop/CHANGELOG.md"
+
+[tool.uv.sources]
+penzo-api = { workspace = true }
+
+[tool.setuptools.dynamic]
+version = { attr = "penzo_desktop.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+# The interface's folder holds Node files, not Python packages.
+namespaces = false
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+# The built interface; run `npm run build` in ui/ before building a wheel.
+"penzo_desktop" = ["ui/dist/**/*"]
+
+# Compiled (.pyd) wheels for a release. PYD_BUILD=1 makes setup.py compile penzo_desktop with
+# Nuitka. The window needs Windows.
+[tool.cibuildwheel]
+build = "cp311-* cp312-* cp313-* cp314-*"
+environment = { PYD_BUILD = "1" }
+
+[tool.cibuildwheel.windows]
+archs = ["AMD64"]
+
+[dependency-groups]
+dev = [
+  "cornea-shell[proxy]>=0.1.1",
+  "httpx>=0.28.1",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "pytest-html>=4.1",
+  "pytest-xdist>=3.6",
+  "pytest-split>=0.10",
+  "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PT", "RUF", "S", "SIM", "T20", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603"] # assert and subprocess are fine in tests
+
+[tool.mypy]
+strict = true
+explicit_package_bases = true
+mypy_path = "src"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration' --import-mode=importlib --strict-markers --cov=penzo_desktop --cov-report=term-missing --cov-fail-under=80 --html=test-report/desktop.html --self-contained-html --durations=25"
+markers = [
+  "integration: slower end-to-end tests, run in CI but not by default or in pre-commit",
+]
+
+[tool.coverage.run]
+branch = true

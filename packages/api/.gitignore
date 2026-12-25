@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+wheelhouse/
+*.egg-info/
+
+# Tool caches and reports
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+test-report/
+
+# Compiled release build (Nuitka and cibuildwheel; see setup.py)
+*.build/
+*.dist/
+*.onefile-build/
+*.pyd
+*.so
+
+# Local settings, which hold API keys
+.env
+.env.*
+!.env.example

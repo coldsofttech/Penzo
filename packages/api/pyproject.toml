@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=77", "nuitka>=4.3", "mypy>=1.13"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "penzo-api"
+dynamic = ["version"]
+description = "The HTTP API of Penzo, built with FastAPI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "coldsofttech" }]
+classifiers = [
+  "Framework :: FastAPI",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Typing :: Typed",
+]
+dependencies = ["fastapi>=0.162.0", "pydantic-settings>=2.16.2", "uvicorn>=0.54.0"]
+
+[project.urls]
+Homepage = "https://github.com/coldsofttech/Penzo"
+Issues = "https://github.com/coldsofttech/Penzo/issues"
+Changelog = "https://github.com/coldsofttech/Penzo/blob/main/packages/api/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "penzo_api.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+# Compiled (.pyd/.so) wheels for a release. PYD_BUILD=1 makes setup.py compile penzo_api with
+# Nuitka.
+[tool.cibuildwheel]
+build = "cp311-* cp312-* cp313-* cp314-*"
+environment = { PYD_BUILD = "1" }
+test-command = "python -c \"import penzo_api\""
+
+[tool.cibuildwheel.windows]
+archs = ["AMD64"]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28.1",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "pytest-html>=4.1",
+  "pytest-xdist>=3.6",
+  "pytest-split>=0.10",
+  "ruff>=0.17.4",
+  "schemathesis>=4.32.7",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PT", "RUF", "S", "SIM", "T20", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603"] # assert and subprocess are fine in tests
+
+[tool.mypy]
+strict = true
+explicit_package_bases = true
+mypy_path = "src"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration' --import-mode=importlib --strict-markers --cov=penzo_api --cov-report=term-missing --cov-fail-under=80 --html=test-report/api.html --self-contained-html --durations=25"
+markers = [
+  "integration: slower end-to-end tests, run in CI but not by default or in pre-commit",
+]
+
+[tool.coverage.run]
+branch = true

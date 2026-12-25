@@ -53,3 +53,11 @@ CLAUDE.local.md
 
 # Local Claude setup
 .claude/
+
+# dev-agenthub: local settings and personal Claude notes
+.dev_agenthub.json
+
+# dev-agenthub: local settings and personal Claude notes
+opencode.json
+AGENTS.local.md
+test-report/
