@@ -24,7 +24,7 @@ def test_page_api_and_native_action_work_through_cornea() -> None:
         assert '<div id="root">' in page.text
 
         answer = client.get(f"{shell.base_url}/api/v1/avatars")
-        assert "fox" in answer.json()
+        assert "bird" in answer.json()
 
         info = client.post(
             f"{shell.base_url}/api/bridge/app_info",

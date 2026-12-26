@@ -7,11 +7,11 @@ from ._errors import (
     ProfileNotFoundError,
     ReadOnlyProfileError,
 )
-from ._model import AVATARS, Profile, ProfileType, TaxRegion
+from ._model import Avatar, Profile, ProfileType, TaxRegion
 from ._repo import Profiles
 
 __all__ = [
-    "AVATARS",
+    "Avatar",
     "DuplicateProfileError",
     "Profile",
     "ProfileError",

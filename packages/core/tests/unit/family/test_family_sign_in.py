@@ -71,7 +71,7 @@ def test_a_member_manages_only_themselves(c: penzo.Client, session: FamilySessio
 
     with c.family.login("Smith", temporary, member) as theirs:
         theirs.change_password(temporary, OWN)
-        theirs.profiles.update(member, name="Ravi K", avatar="owl")
+        theirs.profiles.update(member, name="Ravi K", avatar="bird")
         for attempt in (
             lambda: theirs.profiles.create("X", "adult", date_of_birth=date(1990, 1, 1)),
             lambda: theirs.profiles.rename(admin, "Me"),

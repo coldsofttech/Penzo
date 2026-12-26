@@ -57,7 +57,7 @@ def test_serves_the_page_the_api_and_the_native_action(address: str) -> None:
         assert '<div id="root">' in page.text
 
         answer = client.get(f"{base}/api/v1/avatars")
-        assert "fox" in answer.json()
+        assert "bird" in answer.json()
 
         info = client.post(f"{base}/api/bridge/app_info", json={}, headers={"Origin": base})
         assert info.json()["result"]["version"] == penzo_desktop.__version__

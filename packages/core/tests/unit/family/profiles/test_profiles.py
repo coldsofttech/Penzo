@@ -26,12 +26,12 @@ def years_ago(years: int) -> date:
 
 def test_create_and_read_back_a_profile(session: FamilySession) -> None:
     born = date(1990, 5, 17)
-    created = session.profiles.create("  Asha ", "adult", date_of_birth=born, avatar="owl")
+    created = session.profiles.create("  Asha ", "adult", date_of_birth=born, avatar="bird")
 
     assert created.name == "Asha"
     assert created.type is ProfileType.ADULT
     assert created.tax_region is TaxRegion.UK
-    assert created.avatar == "owl"
+    assert created.avatar == "bird"
     assert session.profiles.get(created.id) == created
     assert session.profiles.list()[1:] == [created]
     assert "date_of_birth" not in repr(created)
@@ -98,11 +98,11 @@ def test_names_are_unique_and_can_be_reused_after_removal(
 
 def test_details_can_be_changed(session: FamilySession) -> None:
     profile = session.profiles.create("Asha", "adult", date_of_birth=date(1990, 1, 1))
-    session.profiles.set_avatar(profile.id, "bear")
+    session.profiles.set_avatar(profile.id, "car")
     session.profiles.set_tax_region(profile.id, TaxRegion.US)
     changed = session.profiles.set_date_of_birth(profile.id, date(1990, 1, 1))
 
-    assert (changed.avatar, changed.tax_region) == ("bear", TaxRegion.US)
+    assert (changed.avatar, changed.tax_region) == ("car", TaxRegion.US)
     with pytest.raises(ProfileError, match="date of birth is needed"):
         session.profiles.set_date_of_birth(profile.id, None)  # type: ignore[arg-type]
 
@@ -116,7 +116,7 @@ def test_age_is_worked_out_for_a_stated_date(on: date, age: int) -> None:
         id="x",
         name="Leap",
         type=ProfileType.ADULT,
-        avatar="fox",
+        avatar="star",
         tax_region=TaxRegion.UK,
         created_at=None,  # type: ignore[arg-type]
         date_of_birth=date(2008, 2, 29),

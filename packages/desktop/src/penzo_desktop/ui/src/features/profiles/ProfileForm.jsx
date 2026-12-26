@@ -4,7 +4,7 @@ import { TAX_REGIONS } from '../../shared/regions.js';
 import Field from '../../shared/components/Field/Field.jsx';
 import Form from '../../shared/components/Form/Form.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
-import AvatarChoice from './AvatarChoice.jsx';
+import AvatarChoice from '../../shared/components/Avatar/AvatarChoice.jsx';
 
 const TYPES = [
   { value: 'adult', label: 'Adult (18 or over)' },

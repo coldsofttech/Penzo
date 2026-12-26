@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session, sessionmaker
 
+    from penzo.family.profiles import Avatar
     from penzo.family.profiles._table import _ProfileRow
 
     from ._model import Family, NewFamily
@@ -45,7 +46,7 @@ class Families(_FamilyManagement, _FamilyAccess):
         admin_name: str,
         date_of_birth: date,
         *,
-        avatar: str = "fox",
+        avatar: Avatar | str = "star",
     ) -> NewFamily:
         """Create a new family with its own encrypted database.
 
@@ -54,7 +55,7 @@ class Families(_FamilyManagement, _FamilyAccess):
             password: The family password, which is also the admin's.
             admin_name: The name of the first profile, the family's admin.
             date_of_birth: The admin's, who must be 18 or over.
-            avatar: The admin's avatar, one of ``AVATARS``.
+            avatar: The admin's avatar, one of the ``Avatar`` values.
 
         Returns:
             The new family and its recovery key. Show the key once; it cannot be read again.

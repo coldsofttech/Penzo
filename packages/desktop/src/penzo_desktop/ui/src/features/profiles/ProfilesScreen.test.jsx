@@ -37,7 +37,7 @@ describe('ProfilesScreen', () => {
       'POST /api/v1/profiles',
       {
         name: 'Kid',
-        avatar: 'fox',
+        avatar: 'star',
         tax_region: 'UK',
         date_of_birth: '2018-05-17',
         type: 'junior',
@@ -89,6 +89,6 @@ describe('ProfilesScreen', () => {
 
     expect(await screen.findByText('Saved.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add a profile' })).not.toBeInTheDocument();
-    expect(calls).toContainEqual(['PATCH /api/v1/profiles/p1', { name: 'Asha', avatar: 'owl' }]);
+    expect(calls).toContainEqual(['PATCH /api/v1/profiles/p1', { name: 'Asha', avatar: 'bird' }]);
   });
 });
