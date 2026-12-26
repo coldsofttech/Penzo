@@ -1,48 +1,43 @@
-"""The unlocked family of the request's token."""
+"""The logged in family of the request's token."""
 
 from fastapi import APIRouter, status
 
 from penzo_api._deps import _ClientDep, _RegistryDep, _SignedInDep
 from penzo_api._routing import _CoreRoute
 from penzo_api._schemas import (
-    _Family,
     _Password,
     _PasswordChange,
     _RecoveryKey,
     _Region,
     _Session,
 )
+from penzo_api._session_answer import _describe
 
 router = APIRouter(prefix="/session", route_class=_CoreRoute, tags=["session"])
 _NO_CONTENT = status.HTTP_204_NO_CONTENT
 
 
-@router.get("", summary="Show the unlocked family")
+@router.get("", summary="Show the logged in family")
 def show_session(signed_in: _SignedInDep, client: _ClientDep) -> _Session:
-    """Return the family this token unlocks."""
+    """Return the family and profile this token is logged in as."""
     session = signed_in.session
-    family = client.family.get(session.family.id) or session.family
-    return _Session(
-        family=_Family.model_validate(family),
-        read_only=session.read_only,
-        tax_region=session.tax_region,
-    )
+    return _describe(session, client.family.get(session.family.id))
 
 
-@router.delete("", summary="Lock the family", status_code=_NO_CONTENT)
-def lock(signed_in: _SignedInDep, registry: _RegistryDep) -> None:
-    """Lock the family and forget the token."""
+@router.delete("", summary="Log out of the family", status_code=_NO_CONTENT)
+def logout(signed_in: _SignedInDep, registry: _RegistryDep) -> None:
+    """Log out of the family and forget the token."""
     registry._close(signed_in.token)
 
 
 @router.post("/password", summary="Change the password", status_code=_NO_CONTENT)
 def change_password(body: _PasswordChange, signed_in: _SignedInDep, registry: _RegistryDep) -> None:
-    """Change the family password and lock its other sessions."""
+    """Change the signed-in profile's password and log out its other sessions."""
     session = signed_in.session
     session.change_password(
         body.current_password.get_secret_value(), body.new_password.get_secret_value()
     )
-    registry._close_family(session.family.id, keep=signed_in.token)
+    registry._close_profile(session.family.id, session.profile_id, keep=signed_in.token)
 
 
 @router.post("/recovery-key", summary="Replace the recovery key")
@@ -61,4 +56,5 @@ def set_tax_region(body: _Region, signed_in: _SignedInDep) -> None:
 @router.post("/primary", summary="Make this the primary family", status_code=_NO_CONTENT)
 def set_primary(signed_in: _SignedInDep, client: _ClientDep) -> None:
     """The primary family stays editable when the plan allows fewer families."""
+    signed_in.session.require_admin()
     client.family.set_primary(signed_in.session.family.id)

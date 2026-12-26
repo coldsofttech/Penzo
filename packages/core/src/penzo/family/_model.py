@@ -26,4 +26,14 @@ class NewFamily:
     recovery_key: str = field(repr=False)
 
 
-__all__ = ["Family", "NewFamily"]
+@dataclass(frozen=True)
+class SignInProfile:
+    """A profile as shown before logging in to the family."""
+
+    id: str
+    name: str
+    avatar: str
+    is_admin: bool
+
+
+__all__ = ["Family", "NewFamily", "SignInProfile"]

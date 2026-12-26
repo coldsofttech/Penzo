@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { checkRecoveryKey, newRecoveryKey } from '../../api/families.js';
-import { useAction } from '../../shared/useAction.js';
-import Field from '../../shared/components/Field.jsx';
-import Form from '../../shared/components/Form.jsx';
-import RecoveryKey from '../auth/RecoveryKey.jsx';
+import { checkRecoveryKey, newRecoveryKey } from '../../api/families/index.js';
+import { useAction } from '../../hooks/useAction.js';
+import Field from '../../shared/components/Field/Field.jsx';
+import Form from '../../shared/components/Form/Form.jsx';
+import RecoveryKey from '../../shared/components/RecoveryKey/RecoveryKey.jsx';
 
 /** Check the saved recovery key, or replace it. */
 export default function RecoverySettings({ familyName }) {

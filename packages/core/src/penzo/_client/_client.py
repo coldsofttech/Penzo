@@ -45,8 +45,8 @@ class Client:
         return self._family
 
     def close(self) -> None:
-        """Lock every unlocked family and close the database connections."""
-        self._family._lock_all()
+        """Log out every family and close the database connections."""
+        self._family._logout_all()
         self._engine.dispose()
 
     def __enter__(self) -> Client:

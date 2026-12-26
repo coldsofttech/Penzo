@@ -72,5 +72,5 @@ def _check_password(password: object) -> None:
     if len(password) < 12:
         raise FamilyError("Password is too short.")
 
-    if len(password) > 1024:
+    if len(password) > 60:
         raise FamilyError("Password is too long.")

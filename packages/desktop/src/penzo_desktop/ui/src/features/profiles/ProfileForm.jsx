@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useAction } from '../../shared/useAction.js';
+import { useAction } from '../../hooks/useAction.js';
 import { TAX_REGIONS } from '../../shared/regions.js';
-import Field from '../../shared/components/Field.jsx';
-import Form from '../../shared/components/Form.jsx';
-import SelectField from '../../shared/components/SelectField.jsx';
+import Field from '../../shared/components/Field/Field.jsx';
+import Form from '../../shared/components/Form/Form.jsx';
+import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import AvatarChoice from './AvatarChoice.jsx';
 
 const TYPES = [
@@ -11,8 +11,11 @@ const TYPES = [
   { value: 'junior', label: 'Junior (under 18)' },
 ];
 
-/** Add a profile, or edit one when `profile` is given. The type of a profile cannot be edited. */
-export default function ProfileForm({ profile, avatars, taxRegion, onSave }) {
+/**
+ * Add a profile, or edit one when `profile` is given. The type of a profile cannot be edited.
+ * With `own`, a member changes only their name and avatar.
+ */
+export default function ProfileForm({ profile, avatars, taxRegion, onSave, own }) {
   const [name, setName] = useState(profile?.name ?? '');
   const [type, setType] = useState(profile?.type ?? 'adult');
   const [born, setBorn] = useState(profile?.date_of_birth ?? '');
@@ -21,7 +24,8 @@ export default function ProfileForm({ profile, avatars, taxRegion, onSave }) {
   const action = useAction();
 
   const save = () => {
-    const details = { name, avatar, tax_region: region, date_of_birth: born || null };
+    if (own) return onSave({ name, avatar });
+    const details = { name, avatar, tax_region: region, date_of_birth: born };
     return onSave(profile ? details : { ...details, type });
   };
 
@@ -33,16 +37,25 @@ export default function ProfileForm({ profile, avatars, taxRegion, onSave }) {
       onSubmit={save}
     >
       <Field label="Name" value={name} onChange={setName} maxLength={60} required />
-      {!profile && <SelectField label="Type" value={type} onChange={setType} options={TYPES} />}
-      <Field
-        label="Date of birth"
-        hint="Used to apply age rules. Needed for a junior, optional for an adult. Stored encrypted."
-        type="date"
-        value={born}
-        onChange={setBorn}
-        required={type === 'junior'}
-      />
-      <SelectField label="Tax region" value={region} onChange={setRegion} options={TAX_REGIONS} />
+      {!own && (
+        <>
+          {!profile && <SelectField label="Type" value={type} onChange={setType} options={TYPES} />}
+          <Field
+            label="Date of birth"
+            hint="Used to apply age rules. Stored encrypted."
+            type="date"
+            value={born}
+            onChange={setBorn}
+            required
+          />
+          <SelectField
+            label="Tax region"
+            value={region}
+            onChange={setRegion}
+            options={TAX_REGIONS}
+          />
+        </>
+      )}
       <AvatarChoice avatars={avatars} value={avatar} onChange={setAvatar} />
     </Form>
   );

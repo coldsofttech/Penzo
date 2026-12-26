@@ -46,7 +46,7 @@ namespaces = false
 [tool.setuptools.package-data]
 "*" = ["py.typed"]
 # The built interface; run `npm run build` in ui/ before building a wheel.
-"penzo_desktop" = ["ui/dist/**/*"]
+"penzo_desktop" = ["_config/*.toml", "ui/dist/**/*"]
 
 # Compiled (.pyd) wheels for a release. PYD_BUILD=1 makes setup.py compile penzo_desktop with
 # Nuitka. The window needs Windows.
@@ -60,7 +60,7 @@ archs = ["AMD64"]
 [dependency-groups]
 dev = [
   "cornea-shell[proxy]>=0.1.1",
-  "httpx>=0.28.1",
+  "httpx2>=2.0",
   "mypy>=1.13",
   "pytest>=8.3",
   "pytest-cov>=6.0",

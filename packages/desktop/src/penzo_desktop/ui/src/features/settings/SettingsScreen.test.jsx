@@ -6,7 +6,7 @@ import { FAMILY, mockApi } from '../../test/mockApi.js';
 
 afterEach(() => vi.unstubAllGlobals());
 
-const session = { family: FAMILY, tax_region: 'UK', read_only: false };
+const session = { family: FAMILY, tax_region: 'UK', read_only: false, is_admin: true };
 const form = (name) => within(screen.getByRole('form', { name }));
 const show = () => render(<SettingsScreen session={session} onSession={() => {}} />);
 

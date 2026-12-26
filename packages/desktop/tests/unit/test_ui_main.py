@@ -1,7 +1,7 @@
 import pytest
 
 from penzo_desktop import __main__ as ui_main
-from penzo_desktop.app import UiUnavailableError
+from penzo_desktop._errors import _UiUnavailableError
 
 
 class Recorder:
@@ -17,7 +17,7 @@ class Recorder:
 
 def test_defaults_open_a_window(monkeypatch: pytest.MonkeyPatch) -> None:
     recorder = Recorder()
-    monkeypatch.setattr(ui_main, "run_ui", recorder)
+    monkeypatch.setattr(ui_main, "_run_ui", recorder)
 
     assert ui_main.main([]) == 0
     assert recorder.calls == [{"dev": False, "window": True, "on_ready": None}]
@@ -25,7 +25,7 @@ def test_defaults_open_a_window(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_options_are_passed_on(monkeypatch: pytest.MonkeyPatch) -> None:
     recorder = Recorder()
-    monkeypatch.setattr(ui_main, "run_ui", recorder)
+    monkeypatch.setattr(ui_main, "_run_ui", recorder)
 
     ui_main.main(["--dev", "--no-window"])
 
@@ -41,7 +41,7 @@ def test_ready_line_goes_to_stdout(capsys: pytest.CaptureFixture[str]) -> None:
 def test_unavailable_ui_is_a_short_error(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setattr(ui_main, "run_ui", Recorder(UiUnavailableError("needs Windows")))
+    monkeypatch.setattr(ui_main, "_run_ui", Recorder(_UiUnavailableError("needs Windows")))
 
     assert ui_main.main([]) == 1
     assert capsys.readouterr().err == "Error: needs Windows\n"

@@ -7,20 +7,24 @@ import { mockApi, PROFILE, signedInRoutes } from '../../test/mockApi.js';
 
 afterEach(() => vi.unstubAllGlobals());
 
+const ADDED = { ...PROFILE, name: 'Kid', temporary_password: 'abcd-efgh' };
+
 const click = async (name) => userEvent.click(await screen.findByRole('button', { name }));
-const show = () => render(<ProfilesScreen taxRegion="UK" onChoose={() => {}} />);
+const show = (admin = true) => {
+  const session = { profile_id: admin ? 'p0' : 'p1', is_admin: admin, tax_region: 'UK' };
+  return render(<ProfilesScreen session={session} />);
+};
 
 describe('ProfilesScreen', () => {
-  it('states that profiles are not a security boundary', async () => {
+  it('states what profile passwords protect', async () => {
     mockApi(signedInRoutes());
     show();
-    expect(await screen.findByText(/not a security boundary/)).toBeInTheDocument();
+    expect(await screen.findByText(/opens the same family data/)).toBeInTheDocument();
   });
 
   it('adds a junior with a date of birth', async () => {
-    const calls = mockApi({ ...signedInRoutes([]), 'POST /api/v1/profiles': PROFILE });
+    const calls = mockApi({ ...signedInRoutes([]), 'POST /api/v1/profiles': ADDED });
     const { container } = show();
-    await click('Add the first profile');
     await click('Add a profile');
     await userEvent.type(screen.getByLabelText('Name'), 'Kid');
     await userEvent.selectOptions(screen.getByLabelText('Type'), 'junior');
@@ -28,7 +32,7 @@ describe('ProfilesScreen', () => {
     expect(await axe(container)).toHaveNoViolations();
     await click('Save');
 
-    expect(await screen.findByRole('heading', { name: 'Manage profiles' })).toBeInTheDocument();
+    expect(await screen.findByText('abcd-efgh')).toBeInTheDocument();
     expect(calls).toContainEqual([
       'POST /api/v1/profiles',
       {
@@ -49,7 +53,6 @@ describe('ProfilesScreen', () => {
       'DELETE /api/v1/profiles/p1': null,
     });
     show();
-    await click('Manage profiles');
     await click('Edit Asha');
     await click('Save');
     await click('Archive Asha');
@@ -77,5 +80,15 @@ describe('ProfilesScreen', () => {
     await click('Make Kid an adult');
 
     expect(calls.map(([key]) => key)).toContain('POST /api/v1/profiles/p2/convert-to-adult');
+  });
+
+  it('lets a member change only their own name and avatar', async () => {
+    const calls = mockApi({ ...signedInRoutes(), 'PATCH /api/v1/profiles/p1': PROFILE });
+    show(false);
+    await click('Save');
+
+    expect(await screen.findByText('Saved.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add a profile' })).not.toBeInTheDocument();
+    expect(calls).toContainEqual(['PATCH /api/v1/profiles/p1', { name: 'Asha', avatar: 'owl' }]);
   });
 });

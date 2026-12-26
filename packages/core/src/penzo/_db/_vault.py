@@ -39,7 +39,7 @@ def _open_vault(path: Path, data_key: bytearray, *, create: bool = False) -> Eng
 
     def _connect() -> Any:
         if len(data_key) != 32:
-            raise RuntimeError("The family is locked.")
+            raise RuntimeError("The family is logged out.")
         connection = sqlcipher3.connect(str(path), timeout=30, check_same_thread=False)
         try:
             connection.execute("PRAGMA cipher_log_level = NONE")

@@ -2,6 +2,7 @@
 
 from alembic import context
 
+import penzo.family._sign_in_table
 import penzo.family._table  # noqa: F401
 from penzo._db._base import _Base
 

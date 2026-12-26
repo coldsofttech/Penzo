@@ -44,7 +44,7 @@ packages/core/src/penzo/
   money/            Money, currencies and the sign convention
   data/             ids, UTC timestamps, statement dates and soft deletes
   family/           families: validation, sign-in, sessions, plan limit and storage
-  profiles/         profiles: types, ages, slots, archiving and storage
+    profiles/       profiles: types, ages, slots, archiving and storage
   addons/           the add-on contract, discovery and limits
 ```
 
@@ -57,7 +57,7 @@ packages/core/src/penzo/
 - **Soft deletes**: helpers that work on any dataclass with a `deleted_at` field. They return copies
   and never touch the database. A parent and the children deleted with it share one timestamp, so
   they can be restored together.
-- **Families**: `Client.family` creates, unlocks and recovers families. `Family` records are
+- **Families**: `Client.family` creates, logs in to and recovers families. `Family` records are
   immutable and never carry keys.
 
 ## The data folder
@@ -81,7 +81,7 @@ Each family has a random 256-bit data key. It is stored twice, each time encrypt
 under an Argon2id key from the password, and under a key from the recovery key. Changing the
 password rewrites only the first.
 
-Opening a client upgrades the index, and unlocking a family upgrades its database:
+Opening a client upgrades the index, and logging in to a family upgrades its database:
 
 - Each upgrade runs in one `BEGIN IMMEDIATE` transaction, so processes opening the same file take
   turns and a failed migration leaves it unchanged.

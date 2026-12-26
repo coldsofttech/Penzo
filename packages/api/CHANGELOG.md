@@ -11,7 +11,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ### Added
 
-- Create, unlock, lock and recover families, change the password, and manage profiles.
+- Create, log in to, log out of and recover families, change the password, and manage profiles.
 - A setting for the data folder, `PENZO_API_DATA_DIR`.
 
 ### Security

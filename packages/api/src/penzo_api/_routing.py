@@ -13,12 +13,13 @@ from penzo.family import (
     DuplicateFamilyError,
     FamilyError,
     FamilyLimitError,
-    FamilyLockedError,
+    FamilyLoggedOutError,
     InvalidCredentialsError,
+    NotAllowedError,
     ReadOnlyFamilyError,
     TooManyAttemptsError,
 )
-from penzo.profiles import (
+from penzo.family.profiles import (
     DuplicateProfileError,
     ProfileError,
     ProfileLimitError,
@@ -33,7 +34,8 @@ from penzo_api.errors import problem, validation_problem
 # The first match wins, so a subclass comes before its base.
 _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (InvalidCredentialsError, 401),
-    (FamilyLockedError, 401),
+    (FamilyLoggedOutError, 401),
+    (NotAllowedError, 403),
     (ReadOnlyFamilyError, 403),
     (ReadOnlyProfileError, 403),
     (FamilyLimitError, 403),

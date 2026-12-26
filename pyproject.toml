@@ -24,7 +24,7 @@ dev = [
   "penzo-cli",
   "penzo-desktop",
   "cornea-shell[proxy]>=0.1.1",
-  "httpx>=0.28.1",
+  "httpx2>=2.0",
   "hypothesis>=6.177.1",
   "mypy>=1.13",
   "pre-commit>=4.0",

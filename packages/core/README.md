@@ -56,30 +56,38 @@ batch, statements = delete_cascade(batch, statements)  # one shared timestamp
 Create a family (the data folder is optional and defaults to your user data folder):
 
 ```python
+from datetime import date
+
 import penzo
 
 with penzo.client() as client:
-    created = client.family.create("Smith", "a-long-password")  # at least 12 characters
+    # Asha is the admin and must be 18 or over.
+    created = client.family.create("Smith", "a-long-password", "Asha", date(1990, 5, 17))
     print(created.recovery_key)  # save it: it is shown only once
 
-    with client.family.unlock("smith", "a-long-password") as session:
+    with client.family.login("smith", "a-long-password") as session:
         print(session.family.name)
 ```
 
 ## Profiles
 
-Each person in a family has a profile: an adult, or a junior (under 18, who needs a date of birth).
+Each person in a family has a profile: an adult, or a junior (under 18). Each needs a date of birth.
 
 ```python
 with penzo.client() as client:
-    with client.family.unlock("Smith", "a-long-password") as session:
-        session.profiles.create("Asha", "adult", avatar="owl")
+    with client.family.login("Smith", "a-long-password") as session:
+        ravi = session.profiles.create("Ravi", "adult", date_of_birth=date(1992, 3, 1))
+        temporary = session.profiles.reset_password(ravi.id)  # show it to Ravi once
+
+    with client.family.login("Smith", temporary, ravi.id) as session:
+        session.change_password(temporary, "ravis-own-password")
 ```
 
 Free allows 2 adults and 1 junior; Pro has no limit. Archived profiles do not count.
 
-**Profiles are not a security boundary.** Anyone who knows the family password can read all of the
-family's data, whichever profile they use.
+The first profile is the admin, and the family password is theirs. Each other profile has its own
+password, and only the admin can manage profiles, family settings and the recovery key. These rules
+are enforced by Penzo: every profile's password opens the same encrypted data.
 
 ## Signing in and recovery
 
@@ -93,7 +101,7 @@ Free allows one family on a computer. Pro allows more, each with its own data. I
 
 ## Learn more
 
-The [Python guide](docs/guides/python.md) covers everything you can do with the library.
+The [Python guide](docs/guides/python.md) shows how to open a client, and links to families and profiles.
 
 ## License
 

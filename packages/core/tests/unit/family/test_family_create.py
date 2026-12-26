@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import TYPE_CHECKING
 
 import pytest
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 def test_create_returns_family_with_uuid_id_stripped_name_and_created_at(c: penzo.Client) -> None:
-    family = c.family.create("  Smith  ", "password123456").family
+    family = c.family.create("  Smith  ", "password123456", "Admin", date(1990, 1, 1)).family
     assert isinstance(family.id, str)
     assert len(family.id) == 36  # UUID length
     assert family.name == "Smith"
@@ -23,41 +23,41 @@ def test_create_returns_family_with_uuid_id_stripped_name_and_created_at(c: penz
 
 
 def test_create_duplicate_name_raises_duplicate_family_error(c: penzo.Client) -> None:
-    c.family.create("Smith", "password123456")
+    c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1))
     with pytest.raises(DuplicateFamilyError):
-        c.family.create("SMITH", "password123456")
+        c.family.create("SMITH", "password123456", "Admin", date(1990, 1, 1))
 
 
 def test_create_invalid_name_raises_family_error(c: penzo.Client) -> None:
     with pytest.raises(FamilyError):
-        c.family.create("", "password123456")
+        c.family.create("", "password123456", "Admin", date(1990, 1, 1))
 
     with pytest.raises(FamilyError):
-        c.family.create("   ", "password123456")
+        c.family.create("   ", "password123456", "Admin", date(1990, 1, 1))
 
     with pytest.raises(FamilyError):
-        c.family.create("a" * 61, "password123456")
+        c.family.create("a" * 61, "password123456", "Admin", date(1990, 1, 1))
 
     with pytest.raises(FamilyError):
-        c.family.create(123, "password123456")  # type: ignore[arg-type]
+        c.family.create(123, "password123456", "Admin", date(1990, 1, 1))  # type: ignore[arg-type]
 
 
 def test_create_invalid_password_raises_family_error(c: penzo.Client) -> None:
     with pytest.raises(FamilyError):
-        c.family.create("Smith", "")
+        c.family.create("Smith", "", "Admin", date(1990, 1, 1))
 
     with pytest.raises(FamilyError):
-        c.family.create("Smith", "short")
+        c.family.create("Smith", "short", "Admin", date(1990, 1, 1))
 
     with pytest.raises(FamilyError):
-        c.family.create("Smith", "a" * 1025)
+        c.family.create("Smith", "a" * 61, "Admin", date(1990, 1, 1))
 
     with pytest.raises(FamilyError):
-        c.family.create("Smith", 123)  # type: ignore[arg-type]
+        c.family.create("Smith", 123, "Admin", date(1990, 1, 1))  # type: ignore[arg-type]
 
 
 def test_get_returns_family_by_id(c: penzo.Client) -> None:
-    family = c.family.create("Smith", "password123456").family
+    family = c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1)).family
     retrieved = c.family.get(family.id)
     assert retrieved is not None
     assert retrieved.id == family.id
@@ -74,7 +74,7 @@ def test_get_invalid_id_raises_data_error(c: penzo.Client) -> None:
 def test_database_persists_across_clients(tmp_path: Path) -> None:
     path = tmp_path / "data"
     client1 = penzo.client(path)
-    family = client1.family.create("Smith", "password123456").family
+    family = client1.family.create("Smith", "password123456", "Admin", date(1990, 1, 1)).family
     client1.close()
 
     client2 = penzo.client(path)
@@ -100,3 +100,9 @@ def test_client_context_manager_closes(c: penzo.Client) -> None:
 def test_penzo_exports_client_and_client_class() -> None:
     assert hasattr(penzo, "client")
     assert hasattr(penzo, "Client")
+
+
+@pytest.mark.parametrize("length", [12, 60])
+def test_create_accepts_the_password_length_limits(c: penzo.Client, length: int) -> None:
+    c.family.create("Smith", "a" * length, "Admin", date(1990, 1, 1))
+    c.family.login("Smith", "a" * length).logout()

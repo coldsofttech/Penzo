@@ -1,38 +1,33 @@
-import { useState } from 'react';
-import { convertToAdult } from '../../api/profiles.js';
-import SecurityNotice from '../../shared/components/SecurityNotice.jsx';
+import { convertToAdult } from '../../api/profiles/index.js';
+import SecurityNotice from '../../shared/components/SecurityNotice/SecurityNotice.jsx';
 import AdulthoodOffer from './AdulthoodOffer.jsx';
 import ManageProfiles from './ManageProfiles.jsx';
-import ProfilePicker from './ProfilePicker.jsx';
+import MyProfile from './MyProfile.jsx';
 import { useProfiles } from './useProfiles.js';
 
-export default function ProfilesScreen({ taxRegion, onChoose }) {
+/** The admin manages every profile; a member sees only their own. */
+export default function ProfilesScreen({ session }) {
   const { data, change, load, error } = useProfiles();
-  const [managing, setManaging] = useState(false);
 
   if (!data) return error ? <p role="alert">{error}</p> : <p>Loading…</p>;
 
-  const active = data.profiles.filter((profile) => !profile.archived_at);
+  const own = data.profiles.find((profile) => profile.id === session.profile_id);
   return (
     <>
       {error && <p role="alert">{error}</p>}
-      {managing ? (
-        <ManageProfiles
-          data={data}
-          change={change}
-          load={load}
-          taxRegion={taxRegion}
-          onDone={() => setManaging(false)}
-        />
-      ) : (
+      {session.is_admin ? (
         <>
-          <h2>Who is using Penzo?</h2>
           <AdulthoodOffer due={data.due} onConvert={(id) => change(() => convertToAdult(id))} />
-          <ProfilePicker profiles={active} onChoose={onChoose} />
-          <button type="button" onClick={() => setManaging(true)}>
-            {active.length ? 'Manage profiles' : 'Add the first profile'}
-          </button>
+          <ManageProfiles
+            data={data}
+            change={change}
+            load={load}
+            taxRegion={session.tax_region}
+            adminId={session.profile_id}
+          />
         </>
+      ) : (
+        own && <MyProfile profile={own} avatars={data.avatars} load={load} />
       )}
       <SecurityNotice />
     </>

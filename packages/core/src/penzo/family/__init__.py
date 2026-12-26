@@ -4,12 +4,14 @@ from ._errors import (
     DuplicateFamilyError,
     FamilyError,
     FamilyLimitError,
-    FamilyLockedError,
+    FamilyLoggedOutError,
     InvalidCredentialsError,
+    NotAllowedError,
+    PasswordChangeRequiredError,
     ReadOnlyFamilyError,
     TooManyAttemptsError,
 )
-from ._model import Family, NewFamily
+from ._model import Family, NewFamily, SignInProfile
 from ._repo import Families
 from ._session import FamilySession
 
@@ -19,10 +21,13 @@ __all__ = [
     "Family",
     "FamilyError",
     "FamilyLimitError",
-    "FamilyLockedError",
+    "FamilyLoggedOutError",
     "FamilySession",
     "InvalidCredentialsError",
     "NewFamily",
+    "NotAllowedError",
+    "PasswordChangeRequiredError",
     "ReadOnlyFamilyError",
+    "SignInProfile",
     "TooManyAttemptsError",
 ]

@@ -70,13 +70,14 @@ The window needs Windows 10 or 11 with the Microsoft Edge WebView2 runtime, whic
 
 ## Usage
 
-```console
-$ penzo-cli hello Ada
-Hello, Ada!
-$ penzo-desktop
+```bash
+penzo-cli info
+penzo-desktop
 ```
 
-`penzo-desktop` opens the app window. `penzo-desktop --no-window` prints an address you can open in a browser instead. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
+`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Profiles and Settings, and logs you out; hover over an icon to see its name. The sun or moon button switches between light and dark, and your choice is remembered. Home will show balances and spending once money data can be added.
+
+`penzo-desktop --no-window` prints an address you can open in a browser instead. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
 
 ### Using Penzo as a library
 
@@ -89,6 +90,16 @@ from penzo import Money, MoneyError
 See the [CLI reference](docs/cli.md) for every command, option and exit code, and the [API guide](docs/api.md) to run the API on its own.
 
 > After renaming the commands, update the examples above. Once you have written your tool's real behavior, replace this example with a short walkthrough.
+
+## Family profiles and sign-in
+
+When you create a family you also give your own name and date of birth (you must be 18 or over). That is the first profile and the family's **admin**, and your password is the family password.
+
+To sign in, choose your family, choose your profile and enter your password. Names and pictures of profiles are visible on this computer before signing in; everything else is encrypted.
+
+The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Members can change their own name, picture and password; only the admin manages profiles, family settings and the recovery key.
+
+Profile passwords control who can do what in Penzo. They do not encrypt each person's data separately.
 
 ## Development
 

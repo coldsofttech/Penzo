@@ -1,4 +1,3 @@
-from collections.abc import Iterator
 from typing import Any
 
 import pytest
@@ -8,36 +7,10 @@ from fastapi.testclient import TestClient
 from penzo_api.main import create_app
 from penzo_api.routers import v1
 
-PASSWORD = "password123456"  # noqa: S105 - test value
-CREDENTIALS = {"name": "Smith", "password": PASSWORD}
+from .conftest import CREDENTIALS, bearer
 
 
-@pytest.fixture
-def client() -> Iterator[TestClient]:
-    with TestClient(create_app()) as test_client:
-        yield test_client
-
-
-def bearer(token: str) -> dict[str, str]:
-    return {"Authorization": f"Bearer {token}"}
-
-
-@pytest.fixture
-def created(client: TestClient) -> dict[str, Any]:
-    response = client.post("/api/v1/families", json=CREDENTIALS)
-    assert response.status_code == 201
-    body: dict[str, Any] = response.json()
-    return body
-
-
-@pytest.fixture
-def auth(client: TestClient, created: dict[str, Any]) -> dict[str, str]:
-    response = client.post("/api/v1/families/unlock", json=CREDENTIALS)
-    assert response.status_code == 200
-    return bearer(response.json()["token"])
-
-
-def test_create_list_unlock_and_lock(client: TestClient, auth: dict[str, str]) -> None:
+def test_create_list_login_and_logout(client: TestClient, auth: dict[str, str]) -> None:
     assert [f["name"] for f in client.get("/api/v1/families").json()] == ["Smith"]
     session = client.get("/api/v1/session", headers=auth).json()
     assert (session["read_only"], session["tax_region"]) == (False, "UK")
@@ -50,12 +23,12 @@ def test_create_list_unlock_and_lock(client: TestClient, auth: dict[str, str]) -
 def test_family_errors(client: TestClient, created: dict[str, Any]) -> None:
     again = client.post("/api/v1/families", json=CREDENTIALS)
     second = client.post("/api/v1/families", json={**CREDENTIALS, "name": "Jones"})
-    wrong = client.post("/api/v1/families/unlock", json={**CREDENTIALS, "password": "no"})
+    wrong = client.post("/api/v1/families/login", json={**CREDENTIALS, "password": "no"})
 
     assert (again.status_code, second.status_code, wrong.status_code) == (409, 403, 401)
     for _ in range(4):
-        client.post("/api/v1/families/unlock", json={**CREDENTIALS, "password": "no"})
-    locked = client.post("/api/v1/families/unlock", json=CREDENTIALS)
+        client.post("/api/v1/families/login", json={**CREDENTIALS, "password": "no"})
+    locked = client.post("/api/v1/families/login", json=CREDENTIALS)
     assert locked.status_code == 429
     assert int(locked.headers["Retry-After"]) > 0
 
@@ -70,7 +43,7 @@ def test_recovery_and_password_change(
     assert reset.status_code == 204
     assert client.get("/api/v1/session", headers=auth).status_code == 401
 
-    login = client.post("/api/v1/families/unlock", json={**CREDENTIALS, "password": "b" * 12})
+    login = client.post("/api/v1/families/login", json={**CREDENTIALS, "password": "b" * 12})
     auth = bearer(login.json()["token"])
     changed = client.post(
         "/api/v1/session/password",
@@ -96,11 +69,12 @@ def test_profile_lifecycle(client: TestClient, auth: dict[str, str]) -> None:
     assert made.status_code == 201
     one = f"{url}/{made.json()['id']}"
 
-    patched = client.patch(one, headers=auth, json={"avatar": "owl", "date_of_birth": None})
-    assert (patched.json()["avatar"], patched.json()["date_of_birth"]) == ("owl", None)
-    assert client.get(f"{one}/age?on=2030-01-01", headers=auth).json() == {"age": None}
+    patched = client.patch(one, headers=auth, json={"avatar": "owl"})
+    assert patched.json()["avatar"] == "owl"
+    assert client.patch(one, headers=auth, json={"date_of_birth": None}).status_code == 422
+    assert client.get(f"{one}/age?on=2030-05-17", headers=auth).json() == {"age": 40}
     assert client.post(f"{one}/archive", headers=auth).json()["archived_at"]
-    assert client.get(url, headers=auth).json() == []
+    assert [p["name"] for p in client.get(url, headers=auth).json()] == ["Admin"]
     assert client.post(f"{one}/unarchive", headers=auth).json()["archived_at"] is None
     assert client.get(f"{url}/due-for-adulthood", headers=auth).json() == []
     assert client.post(f"{one}/convert-to-adult", headers=auth).status_code == 422
@@ -110,10 +84,15 @@ def test_profile_lifecycle(client: TestClient, auth: dict[str, str]) -> None:
 
 def test_profile_errors(client: TestClient, auth: dict[str, str]) -> None:
     url = "/api/v1/profiles"
-    client.post(url, headers=auth, json={"name": "A", "type": "adult"})
-    duplicate = client.post(url, headers=auth, json={"name": "a", "type": "adult"})
-    client.post(url, headers=auth, json={"name": "B", "type": "adult"})
-    third = client.post(url, headers=auth, json={"name": "C", "type": "adult"})
+    client.post(
+        url, headers=auth, json={"name": "A", "type": "adult", "date_of_birth": "1990-01-01"}
+    )
+    duplicate = client.post(
+        url, headers=auth, json={"name": "a", "type": "adult", "date_of_birth": "1990-01-01"}
+    )
+    third = client.post(
+        url, headers=auth, json={"name": "C", "type": "adult", "date_of_birth": "1990-01-01"}
+    )
 
     assert (duplicate.status_code, third.status_code) == (409, 403)
     assert client.get(f"{url}/not-a-uuid", headers=auth).status_code == 422

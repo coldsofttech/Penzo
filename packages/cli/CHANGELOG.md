@@ -4,6 +4,10 @@ All notable changes to `penzo-cli` are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Removed
+
+- The example `hello` command.
+
 ### Changed
 
 - The command line is now its own package, `penzo-cli`, with its own version.

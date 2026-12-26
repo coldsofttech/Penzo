@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING
 
 import pytest
@@ -37,9 +38,9 @@ def c(folder: Path) -> Iterator[penzo.Client]:
 
 @pytest.fixture
 def session(c: penzo.Client) -> Iterator[FamilySession]:
-    c.family.create("Smith", "password123456")
-    with c.family.unlock("Smith", "password123456") as unlocked:
-        yield unlocked
+    c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1))
+    with c.family.login("Smith", "password123456") as logged_in:
+        yield logged_in
 
 
 @pytest.fixture

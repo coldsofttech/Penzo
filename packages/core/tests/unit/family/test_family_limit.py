@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import date
 
 import pytest
 
@@ -24,36 +25,36 @@ def pro(monkeypatch: pytest.MonkeyPatch) -> list[int | None]:
 
 
 def test_first_family_is_primary(c: penzo.Client) -> None:
-    family = c.family.create("Smith", "password123456").family
+    family = c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1)).family
     assert family.is_primary is True
 
 
 def test_second_family_raises_family_limit_error(c: penzo.Client) -> None:
-    c.family.create("Smith", "password123456")
+    c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1))
     with pytest.raises(FamilyLimitError):
-        c.family.create("Jones", "password123456")
+        c.family.create("Jones", "password123456", "Admin", date(1990, 1, 1))
     assert len(c.family.list()) == 1
 
 
 def test_duplicate_name_raises_duplicate_family_error_not_limit(c: penzo.Client) -> None:
-    c.family.create("Smith", "password123456")
+    c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1))
     with pytest.raises(DuplicateFamilyError):
-        c.family.create("SMITH", "password123456")
+        c.family.create("SMITH", "password123456", "Admin", date(1990, 1, 1))
 
 
 def test_pro_limit_3_creates_three_families_then_raises_limit_error(
     pro: list[int | None], c: penzo.Client
 ) -> None:
     pro[0] = 3
-    f1 = c.family.create("Smith", "password123456").family
-    f2 = c.family.create("Jones", "password123456").family
-    f3 = c.family.create("Williams", "password123456").family
+    f1 = c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1)).family
+    f2 = c.family.create("Jones", "password123456", "Admin", date(1990, 1, 1)).family
+    f3 = c.family.create("Williams", "password123456", "Admin", date(1990, 1, 1)).family
     assert f1.is_primary is True
     assert f2.is_primary is False
     assert f3.is_primary is False
 
     with pytest.raises(FamilyLimitError):
-        c.family.create("Brown", "password123456")
+        c.family.create("Brown", "password123456", "Admin", date(1990, 1, 1))
 
     families = c.family.list()
     assert len(families) == 3
@@ -64,9 +65,9 @@ def test_pro_limit_3_creates_three_families_then_raises_limit_error(
 
 def test_list_returns_families_oldest_first(pro: list[int | None], c: penzo.Client) -> None:
     pro[0] = 3
-    c.family.create("Smith", "password123456")
-    c.family.create("Jones", "password123456")
-    c.family.create("Williams", "password123456")
+    c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1))
+    c.family.create("Jones", "password123456", "Admin", date(1990, 1, 1))
+    c.family.create("Williams", "password123456", "Admin", date(1990, 1, 1))
 
     families = c.family.list()
     assert [f.name for f in families] == ["Smith", "Jones", "Williams"]
@@ -76,8 +77,8 @@ def test_set_primary_makes_second_primary_and_first_not(
     pro: list[int | None], c: penzo.Client
 ) -> None:
     pro[0] = 3
-    c.family.create("Smith", "password123456")
-    f2 = c.family.create("Jones", "password123456").family
+    c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1))
+    f2 = c.family.create("Jones", "password123456", "Admin", date(1990, 1, 1)).family
 
     c.family.set_primary(f2.id)
     primary = {f.name: f.is_primary for f in c.family.list()}
@@ -91,9 +92,9 @@ def test_set_primary_with_unknown_uuid_raises_family_error(c: penzo.Client) -> N
 
 def test_downgrade_limit(pro: list[int | None], c: penzo.Client) -> None:
     pro[0] = 3
-    f1 = c.family.create("Smith", "password123456").family
-    f2 = c.family.create("Jones", "password123456").family
-    f3 = c.family.create("Williams", "password123456").family
+    f1 = c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1)).family
+    f2 = c.family.create("Jones", "password123456", "Admin", date(1990, 1, 1)).family
+    f3 = c.family.create("Williams", "password123456", "Admin", date(1990, 1, 1)).family
 
     pro[0] = 1
     assert c.family.is_read_only(f1.id) is False
@@ -107,8 +108,8 @@ def test_downgrade_limit(pro: list[int | None], c: penzo.Client) -> None:
 
 def test_limit_none_all_families_writable(pro: list[int | None], c: penzo.Client) -> None:
     pro[0] = None
-    f1 = c.family.create("Smith", "password123456").family
-    f2 = c.family.create("Jones", "password123456").family
+    f1 = c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1)).family
+    f2 = c.family.create("Jones", "password123456", "Admin", date(1990, 1, 1)).family
     assert c.family.is_read_only(f1.id) is False
     assert c.family.is_read_only(f2.id) is False
 

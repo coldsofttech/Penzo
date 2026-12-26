@@ -3,7 +3,7 @@ import { axe } from 'vitest-axe';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import AuthScreen from './AuthScreen.jsx';
-import { FAMILY, mockApi } from '../../test/mockApi.js';
+import { ADMIN, FAMILY, mockApi } from '../../test/mockApi.js';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -13,6 +13,8 @@ const click = (name) => userEvent.click(screen.getByRole('button', { name }));
 async function fillNewFamily(repeat = 'password123456') {
   await screen.findByRole('heading', { name: 'Create a family' });
   await type('Family name', 'Smith');
+  await type('Your name', 'Asha');
+  await type('Your date of birth', '1990-05-17');
   await type('New password', 'password123456');
   await type('Repeat the new password', repeat);
   await click('Create');
@@ -54,11 +56,12 @@ describe('AuthScreen', () => {
   it('shows why sign in failed', async () => {
     mockApi({
       'GET /api/v1/families': [FAMILY],
-      'POST /api/v1/families/unlock': { status: 401, detail: 'Wrong family name or password.' },
+      'GET /api/v1/families/f1/profiles': [ADMIN],
+      'POST /api/v1/families/login': { status: 401, detail: 'Wrong family name or password.' },
     });
     render(<AuthScreen onSignedIn={() => {}} />);
     await userEvent.type(await screen.findByLabelText('Password'), 'nope');
-    await click('Unlock');
+    await click('Log in');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Wrong family name or password');
   });

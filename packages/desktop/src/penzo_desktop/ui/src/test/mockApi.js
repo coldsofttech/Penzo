@@ -32,19 +32,25 @@ export const PROFILE = {
   type: 'adult',
   avatar: 'owl',
   tax_region: 'UK',
-  date_of_birth: null,
+  date_of_birth: '1990-05-17',
   archived_at: null,
   read_only: false,
 };
 
-/** The answers needed to sign in and see the profile picker. */
+export const ADMIN = { id: 'p1', name: 'Asha', avatar: 'owl', is_admin: true };
+
+/** The answers needed to sign in as the admin and use the app. */
 export const signedInRoutes = (profiles = [PROFILE]) => ({
   'GET /api/v1/families': [FAMILY],
-  'POST /api/v1/families/unlock': {
+  'GET /api/v1/families/f1/profiles': [ADMIN],
+  'POST /api/v1/families/login': {
     token: 't',
     family: FAMILY,
     read_only: false,
     tax_region: 'UK',
+    profile_id: 'p1',
+    is_admin: true,
+    must_change_password: false,
   },
   'DELETE /api/v1/session': null,
   'GET /api/v1/profiles?include_archived=true': profiles,
