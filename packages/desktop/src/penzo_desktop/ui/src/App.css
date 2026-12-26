@@ -10,9 +10,63 @@ main {
 }
 
 input,
-button {
+button,
+select {
   font: inherit;
   margin: 0 0.25rem 0.5rem 0;
+}
+
+.field label {
+  display: block;
+}
+
+.field small {
+  display: block;
+}
+
+.notice {
+  border-left: 0.25rem solid #7a5200;
+  padding-left: 0.75rem;
+}
+
+.recovery-key {
+  font-size: 1.1rem;
+  user-select: all;
+  word-break: break-all;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 7rem;
+  padding: 1rem;
+}
+
+.picker .avatar {
+  font-size: 3rem;
+}
+
+.choice {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 [role='alert'] {

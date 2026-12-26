@@ -1,97 +1,74 @@
 import { useCallback, useEffect, useState } from 'react';
-import { appInfo, createGreeting, deleteGreeting, hello, listGreetings } from './api.js';
+import { setLockedListener, setToken } from './api/core.js';
+import { lockFamily } from './api/families.js';
+import { useAction } from './shared/useAction.js';
+import Avatar from './shared/components/Avatar.jsx';
+import AuthScreen from './features/auth/AuthScreen.jsx';
+import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
+import SettingsScreen from './features/settings/SettingsScreen.jsx';
 
 export default function App() {
-  const [name, setName] = useState('');
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
-  const [greetings, setGreetings] = useState([]);
-  const [info, setInfo] = useState(null);
+  const [session, setSession] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [settings, setSettings] = useState(false);
+  const { run, error } = useAction();
 
-  const run = useCallback(async (action) => {
-    setError('');
-    try {
-      await action();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-    }
+  const signedOut = useCallback(() => {
+    setToken(null);
+    setSession(null);
+    setProfile(null);
+    setSettings(false);
   }, []);
 
-  const refresh = useCallback(() => run(async () => setGreetings(await listGreetings())), [run]);
+  useEffect(() => setLockedListener(signedOut), [signedOut]);
 
-  useEffect(() => {
-    let active = true;
-    listGreetings()
-      .then((items) => active && setGreetings(items))
-      .catch((err) => active && setError(err.message));
-    return () => {
-      active = false;
-    };
-  }, []);
+  const lock = () =>
+    run(async () => {
+      try {
+        await lockFamily();
+      } finally {
+        signedOut();
+      }
+    });
+
+  let screen;
+  if (!session) screen = <AuthScreen onSignedIn={setSession} />;
+  else if (settings) {
+    screen = <SettingsScreen session={session} onSession={setSession} />;
+  } else if (!profile) {
+    screen = <ProfilesScreen taxRegion={session.tax_region} onChoose={setProfile} />;
+  } else {
+    screen = (
+      <p>
+        <Avatar name={profile.avatar} /> Hello, {profile.name}.
+      </p>
+    );
+  }
 
   return (
     <main>
       <h1>Penzo</h1>
-
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          run(async () => setMessage((await hello(name)).message));
-        }}
-      >
-        <label htmlFor="name">Name</label>
-        <input id="name" value={name} onChange={(event) => setName(event.target.value)} />
-        <button type="submit">Greet</button>
-        <button
-          type="button"
-          onClick={() =>
-            run(async () => {
-              await createGreeting(name);
-              await refresh();
-            })
-          }
-        >
-          Save
-        </button>
-      </form>
-
-      {message && <p role="status">{message}</p>}
+      {session && (
+        <nav aria-label="Family">
+          <span>{session.family.name}</span>
+          {profile && (
+            <button type="button" onClick={() => setProfile(null)}>
+              Switch profile
+            </button>
+          )}
+          <button type="button" onClick={() => setSettings(!settings)}>
+            {settings ? 'Back' : 'Settings'}
+          </button>
+          <button type="button" onClick={lock}>
+            Lock
+          </button>
+        </nav>
+      )}
+      {session?.read_only && (
+        <p className="notice">This family is read-only on the current plan.</p>
+      )}
       {error && <p role="alert">{error}</p>}
-
-      <h2>Saved greetings</h2>
-      {greetings.length === 0 ? (
-        <p>Nothing saved yet.</p>
-      ) : (
-        <ul>
-          {greetings.map((item) => (
-            <li key={item.id}>
-              {item.message}{' '}
-              <button
-                type="button"
-                aria-label={`Delete ${item.name}`}
-                onClick={() =>
-                  run(async () => {
-                    await deleteGreeting(item.id);
-                    await refresh();
-                  })
-                }
-              >
-                Delete
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <h2>Native action</h2>
-      <button type="button" onClick={() => run(async () => setInfo(await appInfo()))}>
-        About this app
-      </button>
-      {info && (
-        <p role="status">
-          {info.name} {info.version}
-        </p>
-      )}
+      {screen}
     </main>
   );
 }

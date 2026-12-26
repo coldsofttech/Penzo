@@ -25,7 +25,7 @@ classifiers = [
 dependencies = ["penzo-api", "cornea-shell>=0.1.1 ; sys_platform == 'win32'"]
 
 [project.gui-scripts]
-penzo-ui = "penzo_desktop.__main__:main"
+penzo-desktop = "penzo_desktop.__main__:main"
 
 [project.urls]
 Homepage = "https://github.com/coldsofttech/Penzo"

@@ -153,3 +153,23 @@ def test_run_passes_the_ready_line_to_the_callback(shell_on_windows: type[FakeSh
 
     on_ready = shell_on_windows.instances[0].run_kwargs["on_ready"]  # type: ignore[index]
     assert callable(on_ready)
+
+
+@pytest.mark.parametrize("failing", [False, True])
+def test_families_are_locked_when_the_window_closes(
+    shell_on_windows: type[FakeShell], monkeypatch: pytest.MonkeyPatch, failing: bool
+) -> None:
+    locked: list[bool] = []
+    monkeypatch.setattr(ui_app, "lock_all", lambda: locked.append(True))
+    if failing:
+
+        def _crash(self: FakeShell, **_kwargs: Any) -> None:
+            raise RuntimeError("boom")
+
+        monkeypatch.setattr(shell_on_windows, "run", _crash)
+        with pytest.raises(RuntimeError):
+            ui_app.run_ui()
+    else:
+        ui_app.run_ui()
+
+    assert locked == [True]

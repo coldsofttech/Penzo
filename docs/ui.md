@@ -15,7 +15,7 @@ Cornea hosts the page and the API on one address, behind a start-up token that b
 ## Layout
 
 ```text
-src/penzo_ui/__main__.py   the `penzo-ui` command: options, output, exit code
+src/penzo_ui/__main__.py   the `penzo-desktop` command: options, output, exit code
 src/penzo_ui/app.py        builds the Cornea shell: serves dist, mounts the API, registers actions
 src/penzo_ui/ui/           React + Vite (JavaScript): src/, index.html, package.json, tests
 src/penzo_ui/ui/dist/      build output, not committed; frozen into the Windows build
@@ -45,10 +45,10 @@ uv run python -m penzo_ui --dev           # Vite with hot reload (needs Node)
 
 ## Packaging
 
-The window is not part of the Python package: `uv build` publishes only the core library and the command line. Users get the window from the Windows installer, which freezes `ui/dist` into the build (`installer/pyinstaller/ui.spec`) and needs no Node. The `penzo-ui` command exists in that build; from the source tree you start it with `python -m penzo_ui`.
+The window is not part of the Python package: `uv build` publishes only the core library and the command line. Users get the window from the Windows installer, which freezes `ui/dist` into the build (`installer/pyinstaller/ui.spec`) and needs no Node. The `penzo-desktop` command exists in that build; from the source tree you start it with `python -m penzo_ui`.
 
 The window and taskbar icon is `src/penzo_ui/ui/public/icon.png` (copied into `dist` by the build), and the app id, title and version are constants at the top of `penzo_ui/app.py`. The Windows setup and the standalone executables are described in [packaging](packaging.md).
 
 ## Tests
 
-The Python tests in `tests/ui/` replace Cornea's `Shell`, so no window opens. In `tests/ui/integration/`, a Windows-only test starts the real server without a window and needs a built `dist`, and another starts the built `penzo-ui.exe` (see [packaging](packaging.md)).
+The Python tests in `tests/ui/` replace Cornea's `Shell`, so no window opens. In `tests/ui/integration/`, a Windows-only test starts the real server without a window and needs a built `dist`, and another starts the built `penzo-desktop.exe` (see [packaging](packaging.md)).

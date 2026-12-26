@@ -32,7 +32,7 @@ flowchart LR
 src/penzo_package/   typed library: all the logic, never prints or exits
 src/penzo_cli/       Typer + Rich command line over the library
 src/penzo_api/       FastAPI app over the library: routers, schemas, errors, settings
-src/penzo_ui/        Cornea Shell wiring and the `penzo-ui` command
+src/penzo_ui/        Cornea Shell wiring and the `penzo-desktop` command
 src/penzo_ui/ui/     React + Vite frontend (JavaScript); `dist/` is built, not committed
 installer/               PyInstaller specs, NSIS scripts, nfpm config and pinned tool versions
 scripts/                 repository settings, OpenAPI export, installer build and manifest generation
@@ -70,7 +70,7 @@ flowchart LR
 ```
 
 - `penzo_api` validates input, calls `penzo_package` and shapes responses. It runs on its own on any system, or is mounted inside Cornea.
-- `penzo_ui` only wires Cornea to the API and the library, and holds the `penzo-ui` entry point. It is the one place there that shows output and sets exit codes.
+- `penzo_ui` only wires Cornea to the API and the library, and holds the `penzo-desktop` entry point. It is the one place there that shows output and sets exit codes.
 - `penzo_package` and `penzo_api` never import `penzo_ui`, and `penzo_package` never imports `penzo_api`. The Windows-only dependency (`cornea-shell`) is imported lazily.
 
 ## Workflows

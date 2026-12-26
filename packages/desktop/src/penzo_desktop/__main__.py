@@ -1,4 +1,4 @@
-"""Start the UI with ``penzo-ui`` or ``python -m penzo_desktop``.
+"""Start the UI with ``penzo-desktop`` or ``python -m penzo_desktop``.
 
 This is the one place in ``penzo_desktop`` that shows output and sets the exit code, so the rest of
 the package stays free of both and the UI executable can be built from ``main``.
@@ -19,8 +19,8 @@ def _show_ready(line: str) -> None:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the UI and return the exit code."""
-    parser = argparse.ArgumentParser(prog="penzo-ui", description="Open the app.")
-    parser.add_argument("--version", action="version", version=f"penzo-ui {__version__}")
+    parser = argparse.ArgumentParser(prog="penzo-desktop", description="Open the app.")
+    parser.add_argument("--version", action="version", version=f"penzo-desktop {__version__}")
     parser.add_argument(
         "--dev", action="store_true", help="run the Vite dev server for hot reload (needs Node)"
     )

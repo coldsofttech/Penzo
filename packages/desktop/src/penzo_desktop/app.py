@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from fastapi import APIRouter
+from penzo_api import lock_all
 from penzo_api.config import AuthMode, get_settings
 from penzo_api.routers import v1
 
@@ -96,6 +97,8 @@ def run_ui(
 ) -> None:
     """Build the shell and run it until the window closes (or, without a window, until stopped).
 
+    Every unlocked family is locked when it ends.
+
     Args:
         dev: See ``build_shell``.
         window: See ``build_shell``.
@@ -106,9 +109,12 @@ def run_ui(
         UiUnavailableError: If the UI needs Windows, or Cornea is not installed.
     """
     shell = build_shell(dev=dev, window=window)
-    if on_ready is None:
-        shell.run()
-        return
-    from cornea import ready_line
+    try:
+        if on_ready is None:
+            shell.run()
+            return
+        from cornea import ready_line
 
-    shell.run(on_ready=lambda ready: on_ready(ready_line(ready)))
+        shell.run(on_ready=lambda ready: on_ready(ready_line(ready)))
+    finally:
+        lock_all()
