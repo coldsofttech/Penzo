@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from penzo_api import __version__
+from penzo_api._state import lifespan
 from penzo_api.auth import authenticate, embedded_principal
 from penzo_api.config import get_settings
 from penzo_api.errors import register_error_handlers
@@ -27,7 +28,8 @@ def create_app(*, embedded: bool = False) -> FastAPI:
     app = FastAPI(
         title="penzo-api",
         version=__version__,
-        description="Example HTTP API built on **penzo_package**.",
+        description="The HTTP API of Penzo: families, sign-in and profiles.",
+        lifespan=lifespan,
         docs_url="/docs" if settings.docs_enabled else None,
         redoc_url="/redoc" if settings.docs_enabled else None,
         openapi_url="/openapi.json" if settings.docs_enabled else None,
@@ -44,7 +46,7 @@ def create_app(*, embedded: bool = False) -> FastAPI:
             CORSMiddleware,
             allow_origins=settings.cors_origins,
             allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-            allow_headers=["Content-Type", "X-API-Key"],
+            allow_headers=["Content-Type", "X-API-Key", "Authorization"],
         )
     register_error_handlers(app)
     app.include_router(health.router)

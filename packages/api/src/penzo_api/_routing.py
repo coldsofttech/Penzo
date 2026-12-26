@@ -1,0 +1,74 @@
+"""Turn errors from penzo into problem responses.
+
+It is done per route, not on the application, so it also applies when Cornea mounts the routes.
+"""
+
+from collections.abc import Callable, Coroutine
+from typing import Any
+
+from fastapi.exceptions import RequestValidationError
+from fastapi.routing import APIRoute
+from penzo.data import DataError
+from penzo.family import (
+    DuplicateFamilyError,
+    FamilyError,
+    FamilyLimitError,
+    FamilyLockedError,
+    InvalidCredentialsError,
+    ReadOnlyFamilyError,
+    TooManyAttemptsError,
+)
+from penzo.profiles import (
+    DuplicateProfileError,
+    ProfileError,
+    ProfileLimitError,
+    ProfileNotFoundError,
+    ReadOnlyProfileError,
+)
+from starlette.requests import Request
+from starlette.responses import Response
+
+from penzo_api.errors import problem, validation_problem
+
+# The first match wins, so a subclass comes before its base.
+_STATUS: tuple[tuple[type[Exception], int], ...] = (
+    (InvalidCredentialsError, 401),
+    (FamilyLockedError, 401),
+    (ReadOnlyFamilyError, 403),
+    (ReadOnlyProfileError, 403),
+    (FamilyLimitError, 403),
+    (ProfileLimitError, 403),
+    (ProfileNotFoundError, 404),
+    (DuplicateFamilyError, 409),
+    (DuplicateProfileError, 409),
+    (FamilyError, 422),
+    (ProfileError, 422),
+    (DataError, 422),
+    (UnicodeError, 422),
+)
+
+
+class _CoreRoute(APIRoute):
+    """A route that reports penzo's errors and never lets its responses be cached."""
+
+    def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
+        handle = super().get_route_handler()
+
+        async def _handle(request: Request) -> Response:
+            response: Response
+            try:
+                response = await handle(request)
+            except RequestValidationError as exc:
+                response = validation_problem(exc)
+            except TooManyAttemptsError as exc:
+                response = problem(429, str(exc), headers={"Retry-After": str(exc.retry_after)})
+            except Exception as exc:
+                status = next((code for kind, code in _STATUS if isinstance(exc, kind)), None)
+                if status is None:
+                    raise
+                detail = "Invalid text." if isinstance(exc, UnicodeError) else str(exc)
+                response = problem(status, detail)
+            response.headers["Cache-Control"] = "no-store"
+            return response
+
+        return _handle

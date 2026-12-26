@@ -19,7 +19,21 @@ python -m penzo_api
 On Windows PowerShell, set the key with `$env:PENZO_API_API_KEYS='["choose-a-long-secret"]'`.
 
 The server listens on `http://127.0.0.1:8000`. Send your key in the `X-API-Key` header on
-protected requests. `/health` and `/ready` tell you whether the server is running.
+every request under `/api/v1`. `/health` and `/ready` tell you whether the server is running.
+
+## Sign in
+
+1. `POST /api/v1/families` with a `name` and `password` creates a family. Save the recovery key in
+   the answer: it is shown only once.
+2. `POST /api/v1/families/unlock` returns a `token`.
+3. Send `Authorization: Bearer <token>` to work with that family, for example `/api/v1/profiles`.
+4. `DELETE /api/v1/session` locks it. Stopping the server locks everything.
+
+Forgot the password? `POST /api/v1/families/recover` with the recovery key sets a new one.
+
+Profiles are not a security boundary: a token for a family can read all of its data.
+
+Turn on `PENZO_API_DOCS_ENABLED` to see every route.
 
 ## Settings
 
@@ -32,6 +46,7 @@ Set these as environment variables, or in a `.env` file in the folder you start 
 | `PENZO_API_HOST` | `127.0.0.1` | The address to listen on. |
 | `PENZO_API_PORT` | `8000` | The port to listen on. |
 | `PENZO_API_LOG_LEVEL` | `info` | How much is logged. |
+| `PENZO_API_DATA_DIR` | your user data folder | Where families are stored. |
 | `PENZO_API_DOCS_ENABLED` | `false` | `true` serves the interactive docs at `/docs`. |
 | `PENZO_API_CORS_ORIGINS` | empty | Web pages allowed to call the API, as a list. |
 | `PENZO_API_MAX_BODY_BYTES` | `1048576` | The largest request accepted. |

@@ -152,7 +152,7 @@ with penzo.client() as client:
 | --- | --- |
 | `create(name, password)` | Adds a family. Returns a `NewFamily` with `family` and `recovery_key`. |
 | `unlock(name, password)` | Returns a `FamilySession`. |
-| `recover(name, recovery_key, new_password)` | Sets a new password with the recovery key. |
+| `recover(name, recovery_key, new_password)` | Sets a new password, and returns the family. |
 | `check_recovery_key(name, recovery_key)` | Returns `True` when the key works. Changes nothing. |
 | `get(family_id)` | Returns the family, or `None`. |
 | `list()` | Returns all families, oldest first. |
@@ -198,6 +198,7 @@ with penzo.client() as client:
 | `create(name, profile_type, *, date_of_birth, tax_region, avatar)` | Adds a profile. |
 | `get(id)`, `list(include_archived=False)` | Reads profiles. |
 | `rename`, `set_avatar`, `set_tax_region`, `set_date_of_birth` | Change one detail. |
+| `update(id, ...)` | Changes several details at once. |
 | `archive(id)`, `unarchive(id)` | An archived profile does not count against the limit. |
 | `remove(id)` | Removes a profile. |
 | `due_for_adulthood(on=None)` | Juniors who are 18 or over, to offer conversion. |
@@ -230,7 +231,8 @@ others, so check `is_read_only` first.
 | `DuplicateFamilyError` | a family with that name exists |
 | `FamilyLimitError` | the plan allows no more families |
 | `ReadOnlyFamilyError` | a read-only family is changed |
-| `ProfileError` | a profile detail is invalid, or the profile is not found |
+| `ProfileError` | a profile detail is invalid |
+| `ProfileNotFoundError` | there is no such profile |
 | `DuplicateProfileError` | the family has a profile with that name |
 | `ProfileLimitError` | the plan allows no more profiles of that type |
 | `ReadOnlyProfileError` | a profile beyond the limit is changed |

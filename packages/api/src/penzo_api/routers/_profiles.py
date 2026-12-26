@@ -1,0 +1,118 @@
+"""Profiles of the unlocked family. They are not a security boundary."""
+
+from datetime import date
+
+from fastapi import APIRouter, status
+from penzo.family import FamilySession
+from penzo.profiles import AVATARS, Profile, ProfileNotFoundError
+
+from penzo_api._deps import _SignedInDep
+from penzo_api._routing import _CoreRoute
+from penzo_api._schemas import _Age, _Profile, _ProfileCreate, _ProfileUpdate
+
+router = APIRouter(route_class=_CoreRoute, tags=["profiles"])
+
+
+def _answer(session: FamilySession, profile: Profile) -> _Profile:
+    return _Profile(
+        id=profile.id,
+        name=profile.name,
+        type=profile.type,
+        avatar=profile.avatar,
+        tax_region=profile.tax_region,
+        date_of_birth=profile.date_of_birth,
+        created_at=profile.created_at,
+        archived_at=profile.archived_at,
+        read_only=session.profiles.is_read_only(profile.id),
+    )
+
+
+def _find(session: FamilySession, profile_id: str) -> Profile:
+    profile = session.profiles.get(profile_id)
+    if profile is None:
+        raise ProfileNotFoundError("Profile not found.")
+    return profile
+
+
+@router.get("/avatars", summary="List the built-in avatars")
+def list_avatars() -> list[str]:
+    """Names of the avatars a profile can use."""
+    return list(AVATARS)
+
+
+@router.get("/profiles", summary="List profiles")
+def list_profiles(signed_in: _SignedInDep, include_archived: bool = False) -> list[_Profile]:
+    """Return the profiles, oldest first."""
+    session = signed_in.session
+    profiles = session.profiles.list(include_archived=include_archived)
+    return [_answer(session, profile) for profile in profiles]
+
+
+@router.post("/profiles", summary="Add a profile", status_code=status.HTTP_201_CREATED)
+def create_profile(body: _ProfileCreate, signed_in: _SignedInDep) -> _Profile:
+    """Add an adult or junior profile."""
+    session = signed_in.session
+    profile = session.profiles.create(
+        body.name,
+        body.type,
+        date_of_birth=body.date_of_birth,
+        tax_region=body.tax_region,
+        avatar=body.avatar,
+    )
+    return _answer(session, profile)
+
+
+@router.get("/profiles/due-for-adulthood", summary="Juniors who are now adults")
+def due_for_adulthood(signed_in: _SignedInDep, on: date | None = None) -> list[_Profile]:
+    """Juniors aged 18 or over on a date (today by default), to offer conversion."""
+    session = signed_in.session
+    return [_answer(session, profile) for profile in session.profiles.due_for_adulthood(on)]
+
+
+@router.get("/profiles/{profile_id}", summary="Get a profile")
+def get_profile(profile_id: str, signed_in: _SignedInDep) -> _Profile:
+    """Return one profile."""
+    return _answer(signed_in.session, _find(signed_in.session, profile_id))
+
+
+@router.patch("/profiles/{profile_id}", summary="Change a profile")
+def update_profile(profile_id: str, body: _ProfileUpdate, signed_in: _SignedInDep) -> _Profile:
+    """Change only the fields that are sent."""
+    session = signed_in.session
+    changes = body.model_dump(exclude_unset=True)
+    return _answer(session, session.profiles.update(profile_id, **changes))
+
+
+@router.delete(
+    "/profiles/{profile_id}", summary="Remove a profile", status_code=status.HTTP_204_NO_CONTENT
+)
+def remove_profile(profile_id: str, signed_in: _SignedInDep) -> None:
+    """Remove a profile."""
+    signed_in.session.profiles.remove(profile_id)
+
+
+@router.post("/profiles/{profile_id}/archive", summary="Archive a profile")
+def archive_profile(profile_id: str, signed_in: _SignedInDep) -> _Profile:
+    """An archived profile does not count against the limit."""
+    session = signed_in.session
+    return _answer(session, session.profiles.archive(profile_id))
+
+
+@router.post("/profiles/{profile_id}/unarchive", summary="Restore an archived profile")
+def unarchive_profile(profile_id: str, signed_in: _SignedInDep) -> _Profile:
+    """Bring a profile back, when there is a free slot."""
+    session = signed_in.session
+    return _answer(session, session.profiles.unarchive(profile_id))
+
+
+@router.post("/profiles/{profile_id}/convert-to-adult", summary="Make a junior an adult")
+def convert_to_adult(profile_id: str, signed_in: _SignedInDep) -> _Profile:
+    """Convert a junior who is 18 or over."""
+    session = signed_in.session
+    return _answer(session, session.profiles.convert_to_adult(profile_id))
+
+
+@router.get("/profiles/{profile_id}/age", summary="Age on a date")
+def age(profile_id: str, on: date, signed_in: _SignedInDep) -> _Age:
+    """Return the age on a stated date, or null without a date of birth."""
+    return _Age(age=_find(signed_in.session, profile_id).age_on(on))

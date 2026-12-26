@@ -5,6 +5,10 @@ class ProfileError(ValueError):
     """Raised when a profile detail is invalid or the profile is not found."""
 
 
+class ProfileNotFoundError(ProfileError):
+    """Raised when there is no such profile, or it was removed."""
+
+
 class DuplicateProfileError(ProfileError):
     """Raised when the family already has a profile with this name."""
 
@@ -17,4 +21,10 @@ class ReadOnlyProfileError(ProfileError):
     """Raised when a profile is beyond the plan limit and cannot be changed."""
 
 
-__all__ = ["DuplicateProfileError", "ProfileError", "ProfileLimitError", "ReadOnlyProfileError"]
+__all__ = [
+    "DuplicateProfileError",
+    "ProfileError",
+    "ProfileLimitError",
+    "ProfileNotFoundError",
+    "ReadOnlyProfileError",
+]

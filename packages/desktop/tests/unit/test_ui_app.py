@@ -123,9 +123,9 @@ def test_api_router_is_mounted_under_cornea_prefix() -> None:
     app = FastAPI()
     app.include_router(ui_app.api_router(), prefix="/api")
 
-    response = TestClient(app).get("/api/v1/hello/Ada")
+    response = TestClient(app).get("/api/v1/avatars")
 
-    assert response.json() == {"message": "Hello, Ada!"}
+    assert "fox" in response.json()
 
 
 def test_api_router_leaves_authentication_to_cornea(monkeypatch: pytest.MonkeyPatch) -> None:

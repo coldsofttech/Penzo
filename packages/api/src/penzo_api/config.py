@@ -2,6 +2,7 @@
 
 from enum import StrEnum
 from functools import lru_cache
+from pathlib import Path
 from typing import Self
 
 from pydantic import Field, SecretStr
@@ -24,6 +25,7 @@ class Settings(BaseSettings):
     port: int = 8000
     log_level: str = "info"
     docs_enabled: bool = False
+    data_dir: Path | None = None
     max_body_bytes: int = Field(default=1_048_576, ge=1)
     cors_origins: list[str] = []
 
