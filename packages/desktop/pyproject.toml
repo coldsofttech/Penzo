@@ -22,7 +22,12 @@ classifiers = [
   "Programming Language :: Python :: 3.15",
   "Typing :: Typed",
 ]
-dependencies = ["penzo-api", "cornea-shell>=0.1.1 ; sys_platform == 'win32'"]
+dependencies = [
+    "penzo-api",
+    "cornea-shell>=0.1.1 ; sys_platform == 'win32'",
+    "segno>=1.6",
+    "cryptography>=43",
+]
 
 [project.scripts]
 penzo-desktop = "penzo_desktop.__main__:main"

@@ -34,12 +34,31 @@ if you lose both, the data cannot be recovered.
 Profile passwords control who can do what in Penzo. They do not encrypt each person's data
 separately.
 
+## Using Penzo from your phone or another computer
+
+By default only this computer can reach Penzo. Choose a mode to open it from other devices, which only need a browser (except with Tailscale). Keep the computer and Penzo running while you use it.
+
+| Command | Who can reach it | You need |
+| --- | --- | --- |
+| `penzo-desktop --mode lan` | Devices on your Wi-Fi or network | Nothing else. Your browser warns about the certificate the first time: compare its fingerprint with the one Penzo shows. |
+| `penzo-desktop --mode tailscale` | Your own Tailscale devices | [Tailscale](https://tailscale.com/download), signed in on this computer and on each device, with HTTPS certificates switched on. |
+| `penzo-desktop --mode cloudflared` | **Anyone on the internet** with the address | [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) on this computer. The address changes on every run. |
+
+Each mode prints the address to open, and there is no app window. Press Ctrl+C to stop.
+
+Add `--qr` to show a QR code and pairing code that a device must use before it sees anything. Without it, anyone who can reach the address can create a family, see family and profile names, and try passwords, so use `--qr` with `cloudflared`.
+
+`--mode lan` uses port 8765; change it with `--port`. If Windows asks about the firewall, allow private networks only.
+
 ## Options
 
 | Option | What it does |
 | --- | --- |
 | `--version` | Show the version. |
 | `--no-window` | Print the address instead of opening a window, so you can use a browser. |
+| `--mode none\|lan\|tailscale\|cloudflared` | Who can reach Penzo. The default, `none`, is this computer only. |
+| `--qr` | With a network mode, make each device pair with a QR code or pairing code. |
+| `--port` | The network port of `--mode lan` (default 8765). |
 | `--dev` | Reload the interface as you edit it. Needs Node.js; for development only. |
 
 ## License

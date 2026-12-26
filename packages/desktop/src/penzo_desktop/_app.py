@@ -35,12 +35,14 @@ def _api_router() -> APIRouter:
     return router
 
 
-def _build_shell(*, dev: bool = False, window: bool = True) -> "Shell":
+def _build_shell(*, dev: bool = False, window: bool = True, shared: bool = False) -> "Shell":
     """Build the Cornea shell.
 
     Args:
         dev: Start Vite (``npm run dev``) and show it through Cornea for hot reload.
         window: Open a native window. ``False`` only serves, so a browser can be used.
+        shared: Let any number of browsers in, for the network modes. Cornea's one-browser
+            session is off, so the profile sign-in (and pairing) protect the data.
 
     Raises:
         _UiUnavailableError: If the UI needs Windows, or Cornea is not installed.
@@ -62,7 +64,7 @@ def _build_shell(*, dev: bool = False, window: bool = True) -> "Shell":
         raise _UiUnavailableError("The UI needs the 'cornea-shell' package.") from exc
 
     source: Any
-    security = Security()
+    security = Security(public_paths=("/",)) if shared else Security()
     if dev:
         source = Process(
             _settings._DEV_COMMAND, url=_settings._DEV_URL, cwd=_settings._UI_DIR, mode="proxy"

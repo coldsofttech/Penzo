@@ -81,6 +81,22 @@ To try the app without touching your own data, run `penzo-desktop --demo` for an
 
 `penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
 
+### Using Penzo from your phone or another computer
+
+By default only this computer can reach Penzo. Choose a mode to open it from other devices, which only need a browser (except with Tailscale). Keep the computer and Penzo running while you use it.
+
+| Command | Who can reach it | You need |
+| --- | --- | --- |
+| `penzo-desktop --mode lan` | Devices on your Wi-Fi or network | Nothing else. Your browser warns about the certificate the first time: compare its fingerprint with the one Penzo shows. |
+| `penzo-desktop --mode tailscale` | Your own Tailscale devices | [Tailscale](https://tailscale.com/download), signed in on this computer and on each device, with HTTPS certificates switched on. |
+| `penzo-desktop --mode cloudflared` | **Anyone on the internet** with the address | [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) on this computer. The address changes on every run. |
+
+Each mode prints the address to open, and there is no app window. Press Ctrl+C to stop.
+
+Add `--qr` to show a QR code and pairing code that a device must use before it sees anything. Without it, anyone who can reach the address can create a family, see family and profile names, and try passwords, so use `--qr` with `cloudflared`.
+
+`--mode lan` uses port 8765; change it with `--port`. If Windows asks about the firewall, allow private networks only.
+
 ### Using Penzo as a library
 
 Money amounts are available straight from the package:
@@ -97,7 +113,7 @@ See the [CLI reference](docs/cli.md) for every command, option and exit code, an
 
 When you create a family you also give your own name and date of birth (you must be 18 or over). That is the first profile and the family's **admin**, and your password is the family password.
 
-To sign in, choose your family, choose your profile and enter your password. Names and pictures of profiles are visible on this computer before signing in; everything else is encrypted.
+To sign in, choose your family, choose your profile and enter your password. Names and pictures of profiles are visible before signing in, to anyone who can reach Penzo; everything else is encrypted.
 
 The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Everyone can change their own avatar, chosen from 20 icons, in **Settings**. Members can also change their own name and password; only the admin manages profiles, family settings and the recovery key.
 

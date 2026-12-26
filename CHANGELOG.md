@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
 - `penzo-desktop --demo` tries the app with temporary data, `--demo data` adds a sample family, and `--browser` is another name for `--no-window`.
 - Profile avatars are now a set of 20 icons, and everyone can change their own from Settings.
 - `Money` and `MoneyError` can now be imported directly from `penzo`.

@@ -50,6 +50,9 @@ uv run python -m penzo_desktop --dev           # Vite with hot reload (needs Nod
 
 `--dev` starts `npm run dev` through Cornea and relaxes the content security policy for Vite. Use it only while developing.
 
+`--mode lan`, `tailscale` and `cloudflared` serve the same interface to other devices without a
+window. See [security](security.md#network-modes).
+
 ## Writing the frontend
 
 - Plain JavaScript with JSX. Call Python only through `src/api/`.
