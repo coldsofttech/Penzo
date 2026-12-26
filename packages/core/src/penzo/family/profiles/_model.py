@@ -8,21 +8,30 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import datetime
 
-# The built-in avatars. Front ends choose the picture for each name.
-AVATARS = (
-    "fox",
-    "owl",
-    "bear",
-    "cat",
-    "dog",
-    "panda",
-    "rabbit",
-    "turtle",
-    "penguin",
-    "lion",
-    "koala",
-    "whale",
-)
+
+class Avatar(StrEnum):
+    """A built-in profile avatar. Front ends choose the picture for each one."""
+
+    BUG = "bug"
+    BIRD = "bird"
+    PIGGY_BANK = "piggy_bank"
+    CAR = "car"
+    BICYCLE = "bicycle"
+    SCOOTER = "scooter"
+    TRAIN = "train"
+    AIRPLANE = "airplane"
+    ROCKET = "rocket"
+    TREE = "tree"
+    FLOWER = "flower"
+    SUN = "sun"
+    MOON = "moon"
+    SNOWFLAKE = "snowflake"
+    CONTROLLER = "controller"
+    MUSIC = "music"
+    PALETTE = "palette"
+    BOOK = "book"
+    TROPHY = "trophy"
+    STAR = "star"
 
 
 class ProfileType(StrEnum):
@@ -66,4 +75,4 @@ class Profile:
         return None if self.date_of_birth is None else _age(self.date_of_birth, on)
 
 
-__all__ = ["AVATARS", "Profile", "ProfileType", "TaxRegion"]
+__all__ = ["Avatar", "Profile", "ProfileType", "TaxRegion"]

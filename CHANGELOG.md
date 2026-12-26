@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Profile avatars are now a set of 20 icons, and everyone can change their own from Settings.
 - `Money` and `MoneyError` can now be imported directly from `penzo`.
 - New helpers for UUID ids, UTC timestamps and statement dates kept exactly as read.
 - Deleting transactions, statements and batches is now reversible: records are marked deleted instead of removed, hidden by default, and can be restored. Deleting a batch can include its statements and transactions.

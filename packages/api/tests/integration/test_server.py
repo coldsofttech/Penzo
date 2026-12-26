@@ -13,7 +13,7 @@ def test_ready_reports_version(base_url: str) -> None:
 
 def test_families_and_avatars(base_url: str) -> None:
     assert httpx2.get(f"{base_url}/api/v1/families").status_code == 200
-    assert "fox" in httpx2.get(f"{base_url}/api/v1/avatars").json()
+    assert "star" in httpx2.get(f"{base_url}/api/v1/avatars").json()
 
 
 def test_security_headers(base_url: str) -> None:

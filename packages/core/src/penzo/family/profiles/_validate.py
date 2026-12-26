@@ -53,11 +53,12 @@ def _check_choice(value: object, choices: type[ProfileType] | type[TaxRegion], l
 def _check_avatar(avatar: object) -> str:
     """Return the avatar when it is one of the built-in ones."""
     from ._errors import ProfileError
-    from ._model import AVATARS
+    from ._model import Avatar
 
-    if not isinstance(avatar, str) or avatar not in AVATARS:
-        raise ProfileError("Unknown avatar.")
-    return avatar
+    try:
+        return Avatar(str(avatar)).value
+    except ValueError:
+        raise ProfileError("Unknown avatar.") from None
 
 
 def _check_date_of_birth(born: object, profile_type: str) -> date:

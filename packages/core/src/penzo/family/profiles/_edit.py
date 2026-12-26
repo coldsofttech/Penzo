@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from datetime import date
     from types import EllipsisType
 
-    from ._model import Profile, TaxRegion
+    from ._model import Avatar, Profile, TaxRegion
 
 __all__: list[str] = []
 
@@ -73,8 +73,8 @@ class _ProfileEditing(_ProfileStore):
         """Rename a profile. See ``update``."""
         return self.update(profile_id, name=name)
 
-    def set_avatar(self, profile_id: str, avatar: str) -> Profile:
-        """Choose one of the built-in ``AVATARS``."""
+    def set_avatar(self, profile_id: str, avatar: Avatar | str) -> Profile:
+        """Choose one of the built-in ``Avatar`` values."""
         return self.update(profile_id, avatar=avatar)
 
     def set_tax_region(self, profile_id: str, tax_region: TaxRegion | str) -> Profile:

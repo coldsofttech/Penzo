@@ -10,7 +10,7 @@ from ._lifecycle import _ProfileLifecycle
 if TYPE_CHECKING:
     from datetime import date
 
-    from ._model import Profile, ProfileType, TaxRegion
+    from ._model import Avatar, Profile, ProfileType, TaxRegion
 
 __all__ = ["Profiles"]
 
@@ -29,7 +29,7 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
         *,
         date_of_birth: date,
         tax_region: TaxRegion | str | None = None,
-        avatar: str = "fox",
+        avatar: Avatar | str = "star",
     ) -> Profile:
         """Add a profile. Admin only.
 
@@ -38,7 +38,7 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
             profile_type: ``adult`` or ``junior``.
             date_of_birth: Used to apply age rules: a junior is under 18, an adult is not.
             tax_region: Defaults to the family's main region.
-            avatar: One of ``AVATARS``.
+            avatar: One of the ``Avatar`` values.
 
         Returns:
             The new profile.

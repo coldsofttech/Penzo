@@ -69,8 +69,8 @@ def test_profile_lifecycle(client: TestClient, auth: dict[str, str]) -> None:
     assert made.status_code == 201
     one = f"{url}/{made.json()['id']}"
 
-    patched = client.patch(one, headers=auth, json={"avatar": "owl"})
-    assert patched.json()["avatar"] == "owl"
+    patched = client.patch(one, headers=auth, json={"avatar": "bird"})
+    assert patched.json()["avatar"] == "bird"
     assert client.patch(one, headers=auth, json={"date_of_birth": None}).status_code == 422
     assert client.get(f"{one}/age?on=2030-05-17", headers=auth).json() == {"age": 40}
     assert client.post(f"{one}/archive", headers=auth).json()["archived_at"]

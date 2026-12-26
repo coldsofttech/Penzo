@@ -4,7 +4,7 @@ from datetime import date
 
 from fastapi import APIRouter, status
 from penzo.family import FamilySession
-from penzo.family.profiles import AVATARS, Profile, ProfileNotFoundError
+from penzo.family.profiles import Avatar, Profile, ProfileNotFoundError
 
 from penzo_api._deps import _RegistryDep, _SignedInDep
 from penzo_api._routing import _CoreRoute
@@ -44,7 +44,7 @@ def _find(session: FamilySession, profile_id: str) -> Profile:
 @router.get("/avatars", summary="List the built-in avatars")
 def list_avatars() -> list[str]:
     """Names of the avatars a profile can use."""
-    return list(AVATARS)
+    return list(Avatar)
 
 
 @router.get("/profiles", summary="List profiles")

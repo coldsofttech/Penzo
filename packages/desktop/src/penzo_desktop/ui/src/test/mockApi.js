@@ -30,14 +30,14 @@ export const PROFILE = {
   id: 'p1',
   name: 'Asha',
   type: 'adult',
-  avatar: 'owl',
+  avatar: 'bird',
   tax_region: 'UK',
   date_of_birth: '1990-05-17',
   archived_at: null,
   read_only: false,
 };
 
-export const ADMIN = { id: 'p1', name: 'Asha', avatar: 'owl', is_admin: true };
+export const ADMIN = { id: 'p1', name: 'Asha', avatar: 'bird', is_admin: true };
 
 /** The answers needed to sign in as the admin and use the app. */
 export const signedInRoutes = (profiles = [PROFILE]) => ({
@@ -55,5 +55,5 @@ export const signedInRoutes = (profiles = [PROFILE]) => ({
   'DELETE /api/v1/session': null,
   'GET /api/v1/profiles?include_archived=true': profiles,
   'GET /api/v1/profiles/due-for-adulthood': [],
-  'GET /api/v1/avatars': ['fox', 'owl'],
+  'GET /api/v1/avatars': ['star', 'bird'],
 });

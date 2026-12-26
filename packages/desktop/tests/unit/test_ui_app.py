@@ -128,7 +128,7 @@ def test_api_router_is_mounted_under_cornea_prefix() -> None:
 
     response = TestClient(app).get("/api/v1/avatars")
 
-    assert "fox" in response.json()
+    assert "bird" in response.json()
 
 
 def test_api_router_leaves_authentication_to_cornea(monkeypatch: pytest.MonkeyPatch) -> None:

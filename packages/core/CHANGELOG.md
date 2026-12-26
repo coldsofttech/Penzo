@@ -13,7 +13,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 - Compiled wheels can be built for a release.
 - You can create a family with a name and a password through `penzo.client()`. Names are unique regardless of capitals and passwords need 12 to 60 characters.
 - Each family's data is encrypted. Log in with the password, change the password, or reset it with a one-time recovery key. Repeated wrong attempts are slowed down.
-- Add adult and junior profiles to a family, with avatars, tax regions, ages, archiving and junior to adult conversion. Free allows 2 adults and 1 junior.
+- Add adult and junior profiles to a family, with 20 built-in avatars (`Avatar`), tax regions, ages, archiving and junior to adult conversion. Free allows 2 adults and 1 junior.
 - Free allows one family on a computer. Pro add-ons can allow more, and if Pro ends no family is deleted: one stays editable and the others become read-only.
 
 ### Changed

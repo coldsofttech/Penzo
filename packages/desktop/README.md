@@ -21,10 +21,10 @@ penzo-desktop
 
 The admin uses **Profiles** to add, edit, archive and remove profiles and to reset passwords. Penzo
 shows a temporary password once, and that person chooses their own when they first sign in. Free
-allows 2 adults (the admin is one) and 1 junior. In **Settings** the admin can change the password,
+allows 2 adults (the admin is one) and 1 junior. In **Settings** everyone can change their avatar and password, and the admin can also
 check or replace the recovery key, set the family's tax region and choose the primary family.
 
-Members can change their own name, picture and password.
+Members can change their own name, avatar and password.
 
 **Log out**, or closing the window, logs out of the family.
 

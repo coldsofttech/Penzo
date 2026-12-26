@@ -98,7 +98,7 @@ class _ProfileCreate(BaseModel):
     type: ProfileType
     date_of_birth: date
     tax_region: TaxRegion | None = None
-    avatar: str = Field(default="fox", max_length=20)
+    avatar: str = Field(default="star", max_length=20)
 
 
 class _ProfileUpdate(BaseModel):

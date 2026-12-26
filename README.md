@@ -97,7 +97,7 @@ When you create a family you also give your own name and date of birth (you must
 
 To sign in, choose your family, choose your profile and enter your password. Names and pictures of profiles are visible on this computer before signing in; everything else is encrypted.
 
-The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Members can change their own name, picture and password; only the admin manages profiles, family settings and the recovery key.
+The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Everyone can change their own avatar, chosen from 20 icons, in **Settings**. Members can also change their own name and password; only the admin manages profiles, family settings and the recovery key.
 
 Profile passwords control who can do what in Penzo. They do not encrypt each person's data separately.
 

@@ -25,6 +25,7 @@ admin's password.
 from datetime import date
 
 import penzo
+from penzo.family.profiles import Avatar
 
 with penzo.client() as client:
     created = client.family.create(
@@ -32,7 +33,7 @@ with penzo.client() as client:
         "correct-horse-battery",  # the family password, 12 to 60 characters
         "Asha",  # the admin's name
         date(1988, 3, 14),  # the admin's date of birth
-        avatar="owl",
+        avatar=Avatar.BIRD,
     )
     recovery_key = created.recovery_key
     print(created.family.name)  # Smith
@@ -66,7 +67,9 @@ needs a date of birth.
 with penzo.client() as client:
     with client.family.login("Smith", "correct-horse-battery") as session:
         profiles = session.profiles
-        ravi = profiles.create("Ravi", "adult", date_of_birth=date(1990, 7, 2), avatar="panda")
+        ravi = profiles.create(
+            "Ravi", "adult", date_of_birth=date(1990, 7, 2), avatar=Avatar.ROCKET
+        )
         mia = profiles.create("Mia", "junior", date_of_birth=date(2018, 5, 17), tax_region="IN")
 
         for profile in profiles.list():
@@ -75,8 +78,21 @@ with penzo.client() as client:
 
 - A tax region is `UK`, `IN` or `US`. If you leave it out, the family's region is used
   (`session.tax_region`, changed with `session.set_tax_region("IN")`).
-- An avatar is one of `penzo.family.profiles.AVATARS`.
+- An [avatar](#avatars) is a `penzo.family.profiles.Avatar`. If you leave it out, it is `Avatar.STAR`.
 - Free allows 2 adults, including the admin, and 1 junior.
+
+### Avatars
+
+Pass the enum member, such as `Avatar.MOON`, or its value, such as `"moon"`. `list(Avatar)` gives
+them all.
+
+| Group | Values |
+| --- | --- |
+| Animals | `bug`, `bird`, `piggy_bank` |
+| Vehicles | `car`, `bicycle`, `scooter`, `train`, `airplane`, `rocket` |
+| Nature | `tree`, `flower`, `sun`, `moon`, `snowflake` |
+| Hobbies | `controller`, `music`, `palette`, `book`, `trophy` |
+| Favourites | `star` |
 
 ## Sign in as a member
 
@@ -166,7 +182,8 @@ with penzo.client() as client:
         mia = next(p for p in profiles.list() if p.name == "Mia")
 
         profiles.rename(mia.id, "Mia Rose")
-        profiles.update(mia.id, avatar="cat", tax_region="UK")  # several changes at once
+        profiles.update(mia.id, avatar=Avatar.BICYCLE, tax_region="UK")  # several changes at once
+        profiles.set_avatar(mia.id, Avatar.MUSIC)  # or change only the avatar
         print(profiles.get(mia.id).age_on(date(2030, 4, 6)))  # 11
 
         profiles.archive(mia.id)  # frees her slot
