@@ -10,8 +10,8 @@ from penzo import Money
 
 price = Money.from_string("19.99", "GBP")
 
-with penzo.client("penzo.db") as client:
-    family = client.family.create("Smith", "a-long-password")
+with penzo.client("penzo-data") as client:
+    family = client.family.create("Smith", "a-long-password").family
     print(family.name, price.to_string())
 ```
 
@@ -22,7 +22,7 @@ with penzo.client("penzo.db") as client:
 | `penzo` | `client`, `Client`, `Money`, `MoneyError`, `__version__` |
 | `penzo.money` | `Money`, `MoneyError`, `Direction`, `direction_of`, `inflow`, `outflow`, `to_account_sign` |
 | `penzo.data` | ids, timestamps, statement dates, soft deletes and `DataError` |
-| `penzo.family` | `Families`, `Family` and the family errors |
+| `penzo.family` | `Families`, `FamilySession`, `Family` and the family errors |
 | `penzo.addons` | `Addon`, the contract a paid add-on follows |
 
 ## Installation
@@ -129,40 +129,87 @@ back, children = restore_cascade(gone, children)
 
 ## Families
 
-`penzo.client()` opens the database and brings it up to date. Without a path it uses your user data
-folder (see [architecture](../architecture.md#the-database)); `":memory:"` keeps nothing on disk.
-Use it as a context manager, or call `close()`.
+`penzo.client()` opens your data folder and brings it up to date. Without a path it uses your user
+data folder (see [architecture](../architecture.md#the-data-folder)). Use it as a context manager,
+or call `close()`, which also locks every unlocked family.
 
 ```python
 import penzo
 
-with penzo.client(":memory:") as client:
+with penzo.client() as client:
     families = client.family
-    smith = families.create("Smith", "a-long-password")
+    created = families.create("Smith", "a-long-password")
+    print(created.recovery_key)  # show this once; it cannot be read again
 
-    families.verify("smith", "a-long-password")  # True
-    families.get(smith.id)  # the Family, or None
-    families.list()  # oldest first
-    families.set_primary(smith.id)
-    families.is_read_only(smith.id)  # False
+    with families.unlock("smith", "a-long-password") as session:
+        session.family.name  # "Smith"
+        session.change_password("a-long-password", "a-newer-password")
+
+    families.recover("Smith", created.recovery_key, "a-third-password")
 ```
 
 | Method | What it does |
 | --- | --- |
-| `create(name, password)` | Adds a family and returns it. The first one is primary. |
+| `create(name, password)` | Adds a family. Returns a `NewFamily` with `family` and `recovery_key`. |
+| `unlock(name, password)` | Returns a `FamilySession`. |
+| `recover(name, recovery_key, new_password)` | Sets a new password with the recovery key. |
+| `check_recovery_key(name, recovery_key)` | Returns `True` when the key works. Changes nothing. |
 | `get(family_id)` | Returns the family, or `None`. |
 | `list()` | Returns all families, oldest first. |
-| `verify(name, password)` | Returns `True` when both match. |
 | `set_primary(family_id)` | Makes this the primary family. |
 | `is_read_only(family_id)` | Returns `True` when the plan does not allow changes to it. |
+
+| `FamilySession` | What it does |
+| --- | --- |
+| `family`, `locked`, `read_only` | The family and the session's state. |
+| `change_password(current_password, new_password)` | Changes the password. Data is not re-encrypted. |
+| `new_recovery_key(password)` | Returns a new recovery key; the old one stops working. |
+| `lock()` | Wipes the key and closes the family's data. Leaving a `with` block does this. |
 
 A `Family` has `id`, `name`, `created_at`, `deleted_at` and `is_primary`.
 
 - A name is 1 to 60 printable characters. Outer spaces are removed, and names are unique ignoring
   case.
 - A password is 12 to 1024 characters.
-- `verify` does not limit attempts, and the other methods do not ask for a password. Your
-  application decides who may call them; see [security](../security.md).
+- A recovery key is accepted with or without dashes and spaces, in any case.
+- After five wrong attempts the family is locked for 30 seconds, doubling up to 15 minutes.
+- Without both the password and the recovery key, the data cannot be read.
+
+A session also has `profiles`, `tax_region` and `set_tax_region(region)`.
+
+### Profiles
+
+Profiles are an access convention, **not a security boundary**: everyone who knows the family
+password can read all of its data.
+
+```python
+from datetime import date
+
+with penzo.client() as client:
+    with client.family.unlock("Smith", "a-long-password") as session:
+        profiles = session.profiles
+        asha = profiles.create("Asha", "adult")
+        kid = profiles.create("Kid", "junior", date_of_birth=date(2018, 5, 17))
+        kid.age_on(date(2030, 4, 6))  # 11
+```
+
+| Method | What it does |
+| --- | --- |
+| `create(name, profile_type, *, date_of_birth, tax_region, avatar)` | Adds a profile. |
+| `get(id)`, `list(include_archived=False)` | Reads profiles. |
+| `rename`, `set_avatar`, `set_tax_region`, `set_date_of_birth` | Change one detail. |
+| `archive(id)`, `unarchive(id)` | An archived profile does not count against the limit. |
+| `remove(id)` | Removes a profile. |
+| `due_for_adulthood(on=None)` | Juniors who are 18 or over, to offer conversion. |
+| `convert_to_adult(id)` | Makes one an adult. |
+| `is_read_only(id)` | Whether the plan stops changes to it. |
+
+- A type is `adult` or `junior`. A junior needs a date of birth; an adult need not give one.
+- A tax region is `UK`, `IN` or `US`, by default the family's. It is stored for later releases.
+- An avatar is one of `penzo.profiles.AVATARS`.
+- The date of birth is encrypted with the rest of the family's data and left out of `repr`.
+- Free allows 2 adults and 1 junior. Profiles beyond the limit, such as a converted junior with no
+  free adult slot, are read-only until a slot frees up. Nothing is deleted.
 
 ### Plan limit
 
@@ -177,18 +224,26 @@ others, so check `is_read_only` first.
 | `MoneyError` | an amount, currency or money operation is invalid |
 | `DataError` | an id, time, date or record is invalid |
 | `FamilyError` | a name or password is invalid, or the family is not found |
+| `InvalidCredentialsError` | a name, password or recovery key is wrong |
+| `TooManyAttemptsError` | the family is locked out; `retry_after` gives the seconds |
+| `FamilyLockedError` | a locked session is used |
 | `DuplicateFamilyError` | a family with that name exists |
 | `FamilyLimitError` | the plan allows no more families |
+| `ReadOnlyFamilyError` | a read-only family is changed |
+| `ProfileError` | a profile detail is invalid, or the profile is not found |
+| `DuplicateProfileError` | the family has a profile with that name |
+| `ProfileLimitError` | the plan allows no more profiles of that type |
+| `ReadOnlyProfileError` | a profile beyond the limit is changed |
 
-All of these are `ValueError`s, and the last two are also `FamilyError`s. `ReadOnlyFamilyError` is
-defined but not raised yet. A problem with the database file itself can raise SQLAlchemy or
-operating system errors.
+All of these are `ValueError`s, and every family error is a `FamilyError` and every profile error a
+`ProfileError`. A problem with a database file itself can raise SQLAlchemy or
+operating system errors, including `FileNotFoundError` when a family's data file is missing.
 
 ```python
 import penzo
 from penzo.family import DuplicateFamilyError, FamilyError
 
-with penzo.client(":memory:") as client:
+with penzo.client() as client:
     try:
         client.family.create("Smith", "short")
     except DuplicateFamilyError:
@@ -200,7 +255,7 @@ with penzo.client(":memory:") as client:
 ## Add-ons
 
 A paid package registers a class under the `penzo.addons` entry-point group. Penzo creates it with a
-host object, or `None` for an in-memory database, and asks it for `family_limit()`: a positive
+host object and asks it for `family_limit()`: a positive
 number, or `None` for no limit.
 
 ```python
@@ -212,4 +267,5 @@ class ProAddon:
         return 1 if self.host is None else 5
 ```
 
-A real add-on returns 1 when it is not licensed.
+An add-on may also have `profile_limit(profile_type)`. A real add-on returns the Free limits when it
+is not licensed.

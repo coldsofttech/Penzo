@@ -37,17 +37,6 @@ class _Host:
         return None
 
 
-def _host_for(database: str | None) -> _Host | None:
-    """Create a host for the given database path, or None if in-memory.
-
-    Args:
-        database: The path to the database file, or None for no host.
-
-    Returns:
-        A host object, or None if the database is in-memory.
-    """
-    if not database or database == ":memory:":
-        return None
-    from pathlib import Path
-
-    return _Host(Path(database).with_name("settings.json"))
+def _host_for(folder: Path) -> _Host:
+    """Create the host for a data folder, whose settings file sits inside it."""
+    return _Host(folder / "settings.json")

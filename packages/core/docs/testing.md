@@ -36,7 +36,7 @@ tests. A later run overwrites the report.
 
 ## Writing tests
 
-- Use `tmp_path` for database files, or `penzo.client(":memory:")`. Never use the real data folder.
+- Pass `tmp_path` to `penzo.client()` as the data folder. Never use the real data folder.
 - Tests can run in any order and in parallel, so they must not share state.
 - Mark a test `integration` if it needs the network or a built wheel.
 - Test through the public names where possible.

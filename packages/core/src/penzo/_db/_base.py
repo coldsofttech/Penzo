@@ -18,4 +18,10 @@ class _Base(DeclarativeBase):
     metadata = MetaData(naming_convention=_NAMING)
 
 
+class _VaultBase(DeclarativeBase):
+    """Declarative base for the tables inside a family's encrypted database."""
+
+    metadata = MetaData(naming_convention=_NAMING)
+
+
 __all__: list[str] = []

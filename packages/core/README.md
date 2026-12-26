@@ -14,8 +14,8 @@ exits, so any front end can reuse it.
   raw exception.
 - **Ids and dates**: new ids are UUIDs, timestamps are always UTC, and a date read from a statement
   is kept exactly as it was written. Problems are reported as a `DataError`.
-- **Families**: create a family with a name and a password. The data is kept in a local file, and
-  the password is never stored as written.
+- **Families**: create a family with a name and a password. Each family's data is encrypted on your
+  computer, and the password is never stored.
 
 ## Install
 
@@ -53,16 +53,39 @@ back = restore(deleted)
 batch, statements = delete_cascade(batch, statements)  # one shared timestamp
 ```
 
-Create a family (the database path is optional and defaults to your user data folder):
+Create a family (the data folder is optional and defaults to your user data folder):
 
 ```python
 import penzo
 
 with penzo.client() as client:
-    family = client.family.create("Smith", "a-long-password")  # at least 12 characters
-    same = client.family.get(family.id)
-    ok = client.family.verify("smith", "a-long-password")  # True
+    created = client.family.create("Smith", "a-long-password")  # at least 12 characters
+    print(created.recovery_key)  # save it: it is shown only once
+
+    with client.family.unlock("smith", "a-long-password") as session:
+        print(session.family.name)
 ```
+
+## Profiles
+
+Each person in a family has a profile: an adult, or a junior (under 18, who needs a date of birth).
+
+```python
+with penzo.client() as client:
+    with client.family.unlock("Smith", "a-long-password") as session:
+        session.profiles.create("Asha", "adult", avatar="owl")
+```
+
+Free allows 2 adults and 1 junior; Pro has no limit. Archived profiles do not count.
+
+**Profiles are not a security boundary.** Anyone who knows the family password can read all of the
+family's data, whichever profile they use.
+
+## Signing in and recovery
+
+There is no email reset. When a family is created you get a recovery key; keep it somewhere safe.
+If you forget the password, the key lets you set a new one. **If you lose both, the data cannot be
+read by anyone.**
 
 ## Families on one computer
 

@@ -46,10 +46,10 @@ def test_unusable_data_folder_variable_is_ignored(
 ) -> None:
     monkeypatch.setenv("LOCALAPPDATA", value)
     monkeypatch.setenv("XDG_DATA_HOME", value)
-    assert _paths._default_db_path().is_absolute()
+    assert _paths._default_data_dir().is_absolute()
 
 
-def test_names_and_passwords_match_however_accents_were_typed() -> None:
-    with penzo.client(":memory:") as client:
+def test_names_and_passwords_match_however_accents_were_typed(tmp_path: Path) -> None:
+    with penzo.client(tmp_path) as client:
         client.family.create("Jos\u00e9", "caf\u00e9-password")
-        assert client.family.verify("Jose\u0301", "cafe\u0301-password")
+        client.family.unlock("Jose\u0301", "cafe\u0301-password").lock()

@@ -17,4 +17,31 @@ class ReadOnlyFamilyError(FamilyError):
     """Raised when a family is read-only because the plan allows fewer families."""
 
 
-__all__ = ["DuplicateFamilyError", "FamilyError", "FamilyLimitError", "ReadOnlyFamilyError"]
+class InvalidCredentialsError(FamilyError):
+    """Raised when a family name, password or recovery key is wrong."""
+
+
+class TooManyAttemptsError(FamilyError):
+    """Raised when a family is locked out after too many wrong attempts."""
+
+    def __init__(self, retry_after: float) -> None:
+        """Record how many seconds to wait before trying again."""
+        import math
+
+        self.retry_after = max(1, math.ceil(retry_after))
+        super().__init__(f"Too many wrong attempts. Try again in {self.retry_after} seconds.")
+
+
+class FamilyLockedError(FamilyError):
+    """Raised when a locked session is used."""
+
+
+__all__ = [
+    "DuplicateFamilyError",
+    "FamilyError",
+    "FamilyLimitError",
+    "FamilyLockedError",
+    "InvalidCredentialsError",
+    "ReadOnlyFamilyError",
+    "TooManyAttemptsError",
+]

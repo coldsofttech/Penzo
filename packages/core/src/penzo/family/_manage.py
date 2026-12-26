@@ -24,13 +24,24 @@ class _FamilyManagement:
     _addons: list_type[Addon] | None
 
     def _limit(self) -> int | None:
-        """Return the plan's family limit, loading the add-ons on first use."""
-        from penzo.addons._discover import _load_addons
+        """Return the plan's family limit."""
         from penzo.addons._limits import _family_limit
+
+        return _family_limit(self._host, self._loaded_addons())
+
+    def _profile_limit(self, profile_type: str) -> int | None:
+        """Return the plan's limit on profiles of a type in one family."""
+        from penzo.addons._limits import _profile_limit
+
+        return _profile_limit(profile_type, self._loaded_addons())
+
+    def _loaded_addons(self) -> list_type[Addon]:
+        """Return the add-ons, loading them on first use."""
+        from penzo.addons._discover import _load_addons
 
         if self._addons is None:
             self._addons = _load_addons(self._host)
-        return _family_limit(self._host, self._addons)
+        return self._addons
 
     @staticmethod
     def _to_family(row: _FamilyRow) -> Family:

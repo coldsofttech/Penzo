@@ -9,7 +9,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - `Money` and `MoneyError` can now be imported directly from `penzo`.
 - New helpers for UUID ids, UTC timestamps and statement dates kept exactly as read.
 - Deleting transactions, statements and batches is now reversible: records are marked deleted instead of removed, hidden by default, and can be restored. Deleting a batch can include its statements and transactions.
-- You can create a family with a name and a password. Names are unique regardless of capitals, passwords need at least 12 characters, and the password is stored only in a protected form.
+- You can create a family with a name and a password. Names are unique regardless of capitals and passwords need at least 12 characters.
+- Each family's data is encrypted, with a one-time recovery key in case the password is forgotten.
+- Each family can have adult and junior profiles. Free allows 2 adults and 1 junior; Pro has no limit.
 - Free allows one family on a computer. Pro can keep several families, and if Pro ends no family is deleted: one stays editable and the others become read-only.
 - CI, security and release workflows now check and release each package separately.
 - New `penzo-addon-api` package: the contract Penzo's licensed add-ons build on, so Pro features can check a licence.

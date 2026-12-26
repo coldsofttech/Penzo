@@ -39,10 +39,12 @@ Runtime dependencies are SQLAlchemy and Alembic, which load when a client is cre
 packages/core/src/penzo/
   __init__.py       the top-level public names and the version
   _client/          Client, the entry point, and the host object passed to add-ons
-  _db/              the database path, engine, column types and Alembic migrations
+  _db/              data paths, engines, column types and Alembic migrations
+  _crypto/          password and recovery key derivation, and key wrapping
   money/            Money, currencies and the sign convention
   data/             ids, UTC timestamps, statement dates and soft deletes
-  family/           families: validation, password hashing, plan limit and storage
+  family/           families: validation, sign-in, sessions, plan limit and storage
+  profiles/         profiles: types, ages, slots, archiving and storage
   addons/           the add-on contract, discovery and limits
 ```
 
@@ -55,37 +57,46 @@ packages/core/src/penzo/
 - **Soft deletes**: helpers that work on any dataclass with a `deleted_at` field. They return copies
   and never touch the database. A parent and the children deleted with it share one timestamp, so
   they can be restored together.
-- **Families**: `Client.family` creates, lists and verifies families. `Family` records are
-  immutable and never carry the password hash.
+- **Families**: `Client.family` creates, unlocks and recovers families. `Family` records are
+  immutable and never carry keys.
 
-## The database
+## The data folder
 
-One SQLite file per computer user. Unless a path is given, it is:
+Unless a path is given, it is:
 
-| System  | Path                                                              |
-|---------|-------------------------------------------------------------------|
-| Windows | `%LOCALAPPDATA%\ColdSoft Technologies\Penzo\penzo.db`             |
-| macOS   | `~/Library/Application Support/ColdSoft Technologies/Penzo/penzo.db` |
-| Linux   | `$XDG_DATA_HOME/ColdSoft Technologies/Penzo/penzo.db`             |
+| System  | Path                                                           |
+|---------|----------------------------------------------------------------|
+| Windows | `%LOCALAPPDATA%\ColdSoft Technologies\Penzo\`                  |
+| macOS   | `~/Library/Application Support/ColdSoft Technologies/Penzo/`   |
+| Linux   | `$XDG_DATA_HOME/ColdSoft Technologies/Penzo/`                  |
 
 An empty or relative environment value is ignored, and the usual folder under the home directory is
-used. `":memory:"` gives a database that is never written to disk.
+used. It holds:
 
-Opening a client upgrades the database to the latest revision:
+- `penzo.db`: a plain SQLite index of family names and their wrapped keys.
+- `families/<id>.db`: one SQLCipher database per family.
+- `settings.json`: settings shared with add-ons.
 
-- The upgrade runs in one `BEGIN IMMEDIATE` transaction, so processes opening the same file take
+Each family has a random 256-bit data key. It is stored twice, each time encrypted with AES-256-GCM:
+under an Argon2id key from the password, and under a key from the recovery key. Changing the
+password rewrites only the first.
+
+Opening a client upgrades the index, and unlocking a family upgrades its database:
+
+- Each upgrade runs in one `BEGIN IMMEDIATE` transaction, so processes opening the same file take
   turns and a failed migration leaves it unchanged.
 - A connection waits up to 30 seconds for another writer.
-- New folders and the database file are created for their owner only (on Windows, the folder's
-  access rules apply instead).
+- New folders and database files are created for their owner only (on Windows, the folder's access
+  rules apply instead).
 
-Migrations live in `_db/_migrations/versions/`. A new table needs its row class imported in
-`_db/_migrations/env.py`.
+Index migrations live in `_db/_migrations/versions/`, family database migrations in
+`_db/_vault_migrations/versions/`. A new table needs its row class imported in the matching
+`env.py`.
 
 ## Add-ons and plan limits
 
 A paid package registers a class under the `penzo.addons` entry-point group. It is constructed with
-a host object (or `None` for an in-memory database) and answers `family_limit()`.
+a host object and answers `family_limit()`.
 
 - Free allows one active family. The highest limit from any add-on applies, and `None` means no
   limit.

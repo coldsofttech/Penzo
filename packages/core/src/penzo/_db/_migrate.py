@@ -6,7 +6,7 @@ if TYPE_CHECKING:
     from sqlalchemy.engine import Engine
 
 
-def _upgrade(engine: Engine) -> None:
+def _upgrade(engine: Engine, scripts: str = "_migrations") -> None:
     """Upgrade the database to the latest revision in one locked transaction.
 
     Python's sqlite3 does not open a transaction before schema changes, so it is
@@ -20,7 +20,7 @@ def _upgrade(engine: Engine) -> None:
     from alembic.config import Config
 
     cfg = Config()
-    cfg.set_main_option("script_location", str(Path(__file__).parent / "_migrations"))
+    cfg.set_main_option("script_location", str(Path(__file__).parent / scripts))
 
     with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as connection:
         cfg.attributes["connection"] = connection
