@@ -24,10 +24,18 @@ class _AccountRow(_Record, _VaultBase):
 
     profile_id: Mapped[str] = mapped_column(ForeignKey("profile.id"), index=True)
     name: Mapped[str] = mapped_column(String(60))
-    bank: Mapped[str | None] = mapped_column(String(60), default=None)
+    institution: Mapped[str | None] = mapped_column(String(60), default=None)
     type: Mapped[str] = mapped_column(String(11))
     currency: Mapped[str] = mapped_column(String(3))
+    country: Mapped[str] = mapped_column(String(2))
     closed_at: Mapped[datetime | None] = mapped_column(_UtcDateTime(), default=None)
+    held_since: Mapped[datetime | None] = mapped_column(_UtcDateTime(), default=None)
+    account_number: Mapped[str | None] = mapped_column(String(34), default=None)
+    sort_code: Mapped[str | None] = mapped_column(String(6), default=None)
+    ifsc: Mapped[str | None] = mapped_column(String(11), default=None)
+    routing_number: Mapped[str | None] = mapped_column(String(9), default=None)
+    card_ending: Mapped[str | None] = mapped_column(String(5), default=None)
+    email: Mapped[str | None] = mapped_column(String(254), default=None)
 
 
 class _ImportBatchRow(_Record, _VaultBase):

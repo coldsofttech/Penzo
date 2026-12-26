@@ -1,0 +1,54 @@
+# Accounts and profiles
+
+Who can see an account, and what happens to accounts when a [profile](../profile.md) is removed.
+
+## Privacy
+
+A profile sees only its own accounts. The admin can ask how many another profile has, and nothing
+more.
+
+```python
+with penzo.client() as client:
+    ravi = next(c for c in client.family.sign_ins(client.family.list()[0].id) if c.name == "Ravi")
+
+    with client.family.login("Smith", "ravis-own-password", ravi.id) as session:
+        session.accounts.create(
+            "Ravi's current",
+            AccountType.CURRENT,
+            Currency.GBP,
+            institution="Monzo",
+            country=Country.GB,
+        )
+        print([a.name for a in session.accounts.list()])  # ["Ravi's current"]
+
+    with client.family.login("Smith", "green-lantern-evening") as session:
+        print(session.accounts.count_for(ravi.id))  # 1
+```
+
+## Remove a profile that has accounts
+
+Either move the accounts to another active profile with `transfer_accounts_to`, or remove them with
+`delete_accounts=True`.
+
+```python
+from penzo.profiles import ProfileHasAccountsError
+
+with penzo.client() as client:
+    with client.family.login("Smith", "green-lantern-evening") as session:
+        profiles = session.profiles
+        asha, ravi = profiles.list()
+
+        try:
+            profiles.remove(ravi.id)
+        except ProfileHasAccountsError as error:
+            print(error)
+
+        profiles.remove(ravi.id, transfer_accounts_to=asha.id)
+        for account in session.accounts.list():
+            print(account.name, account.read_only)  # Ravi's current is read-only
+```
+
+A transfer always succeeds, and the accounts keep their [account numbers](numbers.md). Any
+account beyond the new owner's limit becomes read-only; it is still listed, and nothing is deleted.
+
+Back to [Accounts](README.md)

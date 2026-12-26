@@ -12,7 +12,7 @@ from penzo.family import (
     PasswordChangeRequiredError,
     TooManyAttemptsError,
 )
-from penzo.family.profiles import ProfileError
+from penzo.profiles import ProfileError
 
 if TYPE_CHECKING:
     import penzo

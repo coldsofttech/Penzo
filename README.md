@@ -75,9 +75,9 @@ penzo-cli info
 penzo-desktop
 ```
 
-`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Profiles and Settings, and logs you out; hover over an icon to see its name. The sun or moon button switches between light and dark, and your choice is remembered. Home will show balances and spending once money data can be added.
+`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Accounts, Banks & companies (admin only), Profiles and Settings, and logs you out; hover over an icon to see its name. The sun or moon button switches between light and dark, and your choice is remembered. Home will show balances and spending once statements can be imported.
 
-To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
+To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up, including a UK current account and an India savings account (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
 
 `penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
 
@@ -118,6 +118,22 @@ To sign in, choose your family, pick your profile on the "Who's using Penzo?" sc
 The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Everyone can change their own avatar, chosen from 20 icons, in **Settings**. Members can also change their own name and password; only the admin manages profiles, family settings and the recovery key.
 
 Profile passwords control who can do what in Penzo. They do not encrypt each person's data separately.
+
+## Accounts
+
+Each profile adds its own accounts on the **Accounts** screen: a type, a nickname, a country, a bank or company and a currency. Cash and other accounts can leave the country, bank and company out. An optional **Details** section holds numbers such as the account number and sort code, IFSC or routing number. The country starts as your tax region; choose another for an account held abroad. Numbers are checked as you type: UK, Indian and US account numbers follow their own rules, IBAN countries need a valid IBAN, and other countries accept 4 to 34 letters or digits. A preview of the account's card updates as you type, and an empty list offers quick starts for current, savings and cash accounts. In the account list, account and card numbers show only their ending while details are shown, and nothing while they are hidden. Accounts are private: no other profile sees them, including the admin.
+
+If your bank or company is not listed, you can still type its name. The admin can also add it on the **Banks & companies** screen, and later rename it, split it into two or delete it.
+
+Close an account to keep its history, or delete it to remove it with its statements and transactions. The free plan includes these open accounts per profile:
+
+| Type | Adult | Junior |
+|---|---|---|
+| Current | 1 | 0 |
+| Savings, cash, digital wallet and other (together) | 2 | 1 |
+| Credit card or finance | 1 | 0 |
+
+Accounts over the limit, for example after a Pro licence ends, are read-only but never hidden. When the admin removes a profile that has accounts, they choose to transfer them to another profile or delete them.
 
 ## Development
 

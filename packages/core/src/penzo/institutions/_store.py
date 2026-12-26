@@ -1,0 +1,90 @@
+"""Reading custom institutions and the rules every change shares."""
+
+from __future__ import annotations
+
+from contextlib import contextmanager
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
+    from sqlalchemy.orm import Session
+
+    from penzo.family._session import FamilySession
+
+    from ._model import InstitutionInfo
+    from ._table import _InstitutionRow
+
+__all__: list[str] = []
+
+
+class _InstitutionStore:
+    """Base of ``Institutions``: access to the family's database."""
+
+    def __init__(self, family: FamilySession) -> None:
+        self._family = family
+
+    @contextmanager
+    def _write(self) -> Iterator[Session]:
+        """Open a transaction for a change. Only the admin may make one."""
+        from penzo.family._errors import ReadOnlyFamilyError
+
+        self._family.require_admin()
+        if self._family.read_only:
+            raise ReadOnlyFamilyError("This family is read-only on the current plan.")
+        with self._family._sessions().begin() as session:
+            yield session
+
+    def _rows(self, session: Session) -> list[_InstitutionRow]:
+        """Return the custom institutions that have not been deleted."""
+        from sqlalchemy import select
+
+        from ._table import _InstitutionRow
+
+        return list(
+            session.scalars(select(_InstitutionRow).where(_InstitutionRow.deleted_at.is_(None)))
+        )
+
+    def _row(self, session: Session, institution_id: str) -> _InstitutionRow:
+        from penzo.data import parse_id
+
+        from ._errors import InstitutionNotFoundError
+        from ._table import _InstitutionRow
+
+        row = session.get(_InstitutionRow, parse_id(institution_id))
+        if row is None or row.deleted_at is not None:
+            raise InstitutionNotFoundError("Bank or company not found.")
+        return row
+
+    def _names(self, session: Session, excluding: str | None = None) -> dict[str, str]:
+        """Return every institution name in use, keyed without regard to case."""
+        from ._institution import Institution
+
+        names = [member.value for member in Institution]
+        names += [row.name for row in self._rows(session) if row.id != excluding]
+        return {name.casefold(): name for name in names}
+
+    def _move_accounts(self, session: Session, old: str, new: str) -> None:
+        """Give every profile's accounts at one institution its new name."""
+        from sqlalchemy import select
+
+        from penzo._db._ledger_tables import _AccountRow
+
+        query = select(_AccountRow).where(_AccountRow.institution.is_not(None))
+        for account in session.scalars(query):
+            if account.institution and account.institution.casefold() == old.casefold():
+                account.institution = new
+
+    @staticmethod
+    def _to_info(row: _InstitutionRow) -> InstitutionInfo:
+        from penzo.countries import Country
+
+        from ._institution import InstitutionKind
+        from ._model import InstitutionInfo
+
+        return InstitutionInfo(
+            name=row.name,
+            kind=InstitutionKind(row.kind),
+            country=None if row.country is None else Country(row.country),
+            id=row.id,
+        )

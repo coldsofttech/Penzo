@@ -45,6 +45,12 @@ class _FamilyManagement:
 
         return _profile_limit(profile_type, self._loaded_addons())
 
+    def _account_limit(self, group: str, profile_type: str) -> int | None:
+        """Return the plan's limit on a profile's accounts of a group."""
+        from penzo.addons._limits import _account_limit
+
+        return _account_limit(group, profile_type, self._loaded_addons())
+
     def _loaded_addons(self) -> list_type[Addon]:
         """Return the add-ons, loading them on first use."""
         from penzo.addons._discover import _load_addons

@@ -44,11 +44,18 @@ jobs:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(inputs.packages) }}
-        os: [ubuntu-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
-        include:
-          - { os: windows-latest, python-version: "3.11" }
-          - { os: macos-latest, python-version: "3.11" }
+        # Not `include`: it would add one job per extra system, with no package.
+        exclude:
+          - { os: windows-latest, python-version: "3.12" }
+          - { os: windows-latest, python-version: "3.13" }
+          - { os: windows-latest, python-version: "3.14" }
+          - { os: windows-latest, python-version: "3.15" }
+          - { os: macos-latest, python-version: "3.12" }
+          - { os: macos-latest, python-version: "3.13" }
+          - { os: macos-latest, python-version: "3.14" }
+          - { os: macos-latest, python-version: "3.15" }
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -71,12 +78,18 @@ jobs:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(inputs.packages) }}
-        os: [ubuntu-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
-        include:
-          - { os: windows-latest, python-version: "3.11" }
-          - { os: macos-latest, python-version: "3.11" }
+        # Not `include`: it would add one job per extra system, with no package.
         exclude:
+          - { os: windows-latest, python-version: "3.12" }
+          - { os: windows-latest, python-version: "3.13" }
+          - { os: windows-latest, python-version: "3.14" }
+          - { os: windows-latest, python-version: "3.15" }
+          - { os: macos-latest, python-version: "3.12" }
+          - { os: macos-latest, python-version: "3.13" }
+          - { os: macos-latest, python-version: "3.14" }
+          - { os: macos-latest, python-version: "3.15" }
           - { package: core }
     steps:
       - name: Check out the repository

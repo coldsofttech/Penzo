@@ -43,6 +43,10 @@ where = ["src"]
 build = "cp311-* cp312-* cp313-* cp314-*"
 environment = { PYD_BUILD = "1" }
 test-command = "python -c \"import penzo_api\""
+# The wheel needs the core package, which may not be on PyPI yet: install the one in this
+# repository first, as plain Python so it is not compiled a second time.
+before-test = "pip install {project}/packages/core"
+test-environment = { PYD_BUILD = "0" }
 
 [tool.cibuildwheel.windows]
 archs = ["AMD64"]

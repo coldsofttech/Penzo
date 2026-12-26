@@ -4,7 +4,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from penzo_desktop._preferences import _read_theme, _save_theme
+from penzo_desktop._preferences import (
+    _read_account_columns,
+    _read_accounts_view,
+    _read_rail_expanded,
+    _read_theme,
+    _save_account_columns,
+    _save_accounts_view,
+    _save_rail_expanded,
+    _save_theme,
+)
 from penzo_desktop._settings import _TITLE, _VERSION
 
 if TYPE_CHECKING:
@@ -19,12 +28,36 @@ def _app_info() -> dict[str, str]:
     return {"name": _TITLE, "version": _VERSION}
 
 
-def _get_theme() -> str:
-    return _read_theme()
+def _get_theme(profile: str | None = None) -> str:
+    return _read_theme(profile)
 
 
-def _set_theme(theme: str) -> None:
-    _save_theme(theme)
+def _set_theme(theme: str, profile: str | None = None) -> None:
+    _save_theme(theme, profile)
+
+
+def _get_rail_expanded(profile: str | None = None) -> bool:
+    return _read_rail_expanded(profile)
+
+
+def _set_rail_expanded(expanded: bool, profile: str | None = None) -> None:
+    _save_rail_expanded(expanded, profile)
+
+
+def _get_accounts_view(profile: str | None = None) -> str:
+    return _read_accounts_view(profile)
+
+
+def _set_accounts_view(view: str, profile: str | None = None) -> None:
+    _save_accounts_view(view, profile)
+
+
+def _get_account_columns(profile: str | None = None) -> list[str]:
+    return _read_account_columns(profile)
+
+
+def _set_account_columns(columns: list[str], profile: str | None = None) -> None:
+    _save_account_columns(columns, profile)
 
 
 def _log_ui_error(name: str, where: str) -> None:
@@ -40,5 +73,11 @@ _ACTIONS: dict[str, Callable[..., Any]] = {
     "app_info": _app_info,
     "get_theme": _get_theme,
     "set_theme": _set_theme,
+    "get_rail_expanded": _get_rail_expanded,
+    "set_rail_expanded": _set_rail_expanded,
+    "get_accounts_view": _get_accounts_view,
+    "set_accounts_view": _set_accounts_view,
+    "get_account_columns": _get_account_columns,
+    "set_account_columns": _set_account_columns,
     "log_ui_error": _log_ui_error,
 }

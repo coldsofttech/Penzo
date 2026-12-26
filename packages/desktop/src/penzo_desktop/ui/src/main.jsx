@@ -12,6 +12,11 @@ import './styles/picker.css';
 import './styles/intro.css';
 import './styles/calendar.css';
 import './styles/avatar.css';
+import './styles/crash.css';
+import './styles/accounts.css';
+import './styles/confirm.css';
+import './styles/accounts-table.css';
+import './styles/skeleton.css';
 
 const root = document.getElementById('root');
 if (root) {

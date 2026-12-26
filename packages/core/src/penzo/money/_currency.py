@@ -1,14 +1,7 @@
 from __future__ import annotations
 
-import json
-import pathlib
-from functools import cache
-from typing import TYPE_CHECKING
-
+from ._currency_data import _load
 from ._errors import MoneyError
-
-if TYPE_CHECKING:
-    from collections.abc import Mapping
 
 
 def _exponent(code: str) -> int:
@@ -23,18 +16,14 @@ def _exponent(code: str) -> int:
         raise MoneyError("Currency code must be uppercase ASCII letters", [code])
 
     try:
-        return _load()[code]
+        return int(_load()[code]["decimals"])
     except KeyError:
         raise MoneyError(f"Unknown currency code: {code!r}", [code]) from None
 
 
-@cache
-def _load() -> Mapping[str, int]:
-    """Load currency data once."""
-    path = pathlib.Path(__file__).parent / "_currencies.json"
-    with path.open(encoding="utf-8") as f:
-        data: dict[str, int] = json.load(f)
-    return data
+def currency_codes() -> list[str]:
+    """Return the known ISO currency codes, in order."""
+    return sorted(_load())
 
 
-__all__ = ["_exponent"]
+__all__ = ["_exponent", "currency_codes"]

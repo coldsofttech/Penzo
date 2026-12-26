@@ -1,4 +1,3 @@
-import Avatar from '../../shared/components/Avatar/Avatar.jsx';
 import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 
@@ -19,7 +18,6 @@ export default function Home({ profile, familyName, admin }) {
             The {familyName} family{admin && ' · Admin'}
           </p>
         </div>
-        <Avatar name={profile.avatar} />
       </header>
       <div className="grid grid-3">
         {FIGURES.map(([label, icon]) => (

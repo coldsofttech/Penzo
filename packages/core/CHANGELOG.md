@@ -6,6 +6,22 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- Per-country rules for account numbers and bank codes, checked on add and edit, and `identifier_rules()` to read them.
+- The family admin can add, change, split and delete custom institutions (`session.institutions`).
+- Profiles and accounts are imported from `penzo.profiles` and `penzo.accounts`.
+- `Currency` in `penzo.money` lists every supported currency, for use in place of code strings, with its short (`.code`) and full (`.full_name`) forms and default separators.
+- Each `Institution` has `.countries`, the countries it is offered in.
+- Each `InstitutionKind` has `.code` and `.full_name`.
+- Each `TaxRegion` has `.code`, `.full_name` and `.country`.
+- Each `Avatar` has a short (`.code`) and full (`.full_name`) form.
+- `Money.format()` shows an amount with its currency's separators, such as `1,250.00`.
+- `Institution` in `penzo.institutions` lists well known banks and companies, each with its kind. An account's `institution` can also be any other name.
+- Add accounts from `CurrentAccount`, `SavingsAccount`, `CreditAccount` and other classes, one per account type. The credit card or finance type is `credit`.
+- Current, savings, credit and wallet accounts now need an institution, both when added and when changed.
+- Accounts can hold an account number, sort code, IFSC, routing number, card ending or wallet email. Full card numbers are not stored.
+- Digital wallets such as PayPal and Wise have their own account type, `wallet`, in place of a PayPal type.
+- `Country` in `penzo.countries` lists every ISO country, with its short (`.code`) and full (`.full_name`) forms. Accounts have one, required for current, savings, credit and wallet accounts.
+- Private accounts per profile (`session.accounts`) with Free limits. Removing a profile that has accounts now needs `transfer_accounts_to` or `delete_accounts`. Add-ons can raise limits with `account_limit`, and `currency_codes()` lists currencies.
 - `Money` and `MoneyError` can be imported directly from `penzo`.
 - You can ask whether the plan has room for another family or profile before creating one.
 - Amounts follow one sign convention: money out is negative, money in is positive, with helpers to tell the direction and convert bank-style amounts.

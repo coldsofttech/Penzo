@@ -19,7 +19,7 @@ from sqlalchemy.exc import IntegrityError
 
 import penzo._db
 import penzo._db._ledger_tables
-import penzo.family.profiles._table
+import penzo.profiles._table
 from penzo._db._base import _VaultBase
 from penzo._db._migrate import _upgrade
 

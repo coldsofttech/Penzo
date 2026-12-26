@@ -3,8 +3,8 @@
 
 Everything comes from the project's own metadata (installer/projectinfo.py), so renaming the
 project needs no edit here: names from [project.scripts] and [tool.installer], version from
-``__version__``, title from ``TITLE`` in the window's app module, description, author, homepage and
-license from [project] in pyproject.toml, icon and setup art from brand/. Tool versions
+``__version__``, title from the window's app.desktop.toml, description, author, homepage and
+license from [project] of each package, icon and setup art from brand/. Tool versions
 are pinned in installer/tools.toml.
 
 Signing is off by default. Set SIGN_COMMAND to a command that signs one file, with {file} where
@@ -267,9 +267,9 @@ def sync(products: list[str]) -> None:
 # ---- smoke test --------------------------------------------------------------------------------
 def smoke(products: list[str]) -> None:
     """Start each built executable and check it answers (the test_frozen_*.py integration tests)."""
-    tests = ["tests/cli/integration/test_frozen_cli.py"]
+    tests = ["packages/cli/tests/integration/test_frozen_cli.py"]
     if "ui" in products:
-        tests.append("tests/ui/integration/test_frozen_ui.py")
+        tests.append("packages/desktop/tests/integration/test_frozen_ui.py")
     run([sys.executable, "-m", "pytest", "-m", "integration", "--no-cov", "-p", "no:cacheprovider",
          *tests])  # fmt: skip
 

@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from penzo.family.profiles._table import _ProfileRow
+    from penzo.profiles._table import _ProfileRow
 
 __all__: list[str] = []
 

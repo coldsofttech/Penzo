@@ -1,5 +1,18 @@
-/** A titled form that shows its error and stops a second submit while busy. */
-export default function Form({ title, action, submitLabel, onSubmit, children }) {
+/**
+ * A titled form that shows its error and stops a second submit while busy.
+ * `aside` is a control at the left end of the button row.
+ * A `footer` takes the place of the submit and cancel buttons; it may be null.
+ */
+export default function Form({
+  title,
+  action,
+  submitLabel,
+  onSubmit,
+  onCancel,
+  aside,
+  footer,
+  children,
+}) {
   return (
     <form
       aria-label={title}
@@ -10,10 +23,29 @@ export default function Form({ title, action, submitLabel, onSubmit, children })
     >
       <h2>{title}</h2>
       {children}
-      {action.error && <p role="alert">{action.error}</p>}
-      <button type="submit" disabled={action.busy}>
-        {submitLabel}
-      </button>
+      {action.error && (
+        <p className="form-error" role="alert">
+          <i className="bi bi-exclamation-triangle-fill" aria-hidden="true" />
+          {action.error}
+        </p>
+      )}
+      <div className="form-actions">
+        {aside}
+        {footer !== undefined ? (
+          footer
+        ) : (
+          <>
+            <button type="submit" disabled={action.busy}>
+              {submitLabel}
+            </button>
+            {onCancel && (
+              <button type="button" onClick={onCancel}>
+                Cancel
+              </button>
+            )}
+          </>
+        )}
+      </div>
     </form>
   );
 }

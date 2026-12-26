@@ -1,14 +1,18 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from ._contract import Addon
 
 __all__: list[str] = []
 
-_FREE_FAMILY_LIMIT = 1
-_FREE_PROFILE_LIMITS = {"adult": 2, "junior": 1}
+
+def _free_limits() -> dict[str, Any]:
+    """Return what the Free plan allows, from the data file."""
+    from penzo._config._loader import _load_table
+
+    return _load_table("limits.penzo.toml", "free")
 
 
 def _family_limit(host: object | None, addons: list[Addon] | None = None) -> int | None:
@@ -20,13 +24,19 @@ def _family_limit(host: object | None, addons: list[Addon] | None = None) -> int
 
     if addons is None:
         addons = _load_addons(host)
-    return _highest_limit(addons, "family_limit", _FREE_FAMILY_LIMIT)
+    return _highest_limit(addons, "family_limit", _free_limits()["families"])
 
 
 def _profile_limit(profile_type: str, addons: list[Addon]) -> int | None:
     """Calculate how many profiles of a type a family may have across all addons."""
-    free = _FREE_PROFILE_LIMITS[profile_type]
+    free = _free_limits()["profiles"][profile_type]
     return _highest_limit(addons, "profile_limit", free, profile_type)
+
+
+def _account_limit(group: str, profile_type: str, addons: list[Addon]) -> int | None:
+    """Calculate how many open accounts of a group a profile may have across all addons."""
+    free = _free_limits()["accounts"][profile_type][group]
+    return _highest_limit(addons, "account_limit", free, group, profile_type)
 
 
 def _highest_limit(addons: list[Addon], method: str, free: int, *args: str) -> int | None:
@@ -51,7 +61,7 @@ def _highest_limit(addons: list[Addon], method: str, free: int, *args: str) -> i
 
         if limit is None:
             return None
-        if isinstance(limit, int) and not isinstance(limit, bool) and limit > 0:
+        if isinstance(limit, int) and not isinstance(limit, bool) and limit >= min(free, 1):
             highest = max(highest, limit)
         else:
             logger.warning(

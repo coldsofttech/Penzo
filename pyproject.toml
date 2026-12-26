@@ -42,14 +42,16 @@ installer = [
 ]
 
 # Read by installer/projectinfo.py, so the installer scripts and the workflows need no names of
-# their own. cli is the [project.scripts] key of the command line. The window is not published, so
-# it has no script: ui is its executable name and ui-target the function it runs. api is the API
-# package. publisher is optional: the name shown in Add/Remove Programs and the file properties.
+# their own. cli is the command line's package and [project.scripts] key, ui the window's package
+# (and executable name), ui-target the function it runs, core the library whose version the
+# installers carry and api the API package. publisher is optional: the name shown in Add/Remove
+# Programs and the file properties.
 [tool.installer]
 publisher = "Penzo"
 cli = "penzo-cli"
 ui = "penzo-desktop"
 ui-target = "penzo_desktop.__main__:main"
+core = "penzo"
 api = "penzo_api"
 
 [tool.ruff]

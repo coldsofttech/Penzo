@@ -3,15 +3,14 @@
 Names, version and icon come from one place each (see installer/projectinfo.py), so renaming the
 project needs no edit here:
 
-- executable names: the ``[project.scripts]`` keys in ``pyproject.toml`` (the entry scripts are
+- executable names: the ``[tool.installer]`` in ``pyproject.toml`` (the entry scripts are
   generated from their targets)
-- version and title: ``__version__`` and ``TITLE`` in the code
+- version and title: the core's ``__version__`` and the window's ``app.desktop.toml``
 - icon: the ``.ico`` in ``brand/light``
-- description: ``[project]`` in ``pyproject.toml``; publisher: ``[tool.installer]`` (or the author)
+- description: ``[project]`` of each package; publisher: ``[tool.installer]`` (or the author)
 """
 
 import importlib.util
-import re
 import sys
 from collections.abc import Iterable, Sequence
 from pathlib import Path
@@ -27,7 +26,9 @@ from PyInstaller.utils.hooks import (
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import core_data
 import projectinfo
+import version_info
 
 INFO = projectinfo.load()
 REPO_ROOT = INFO.root
@@ -110,6 +111,7 @@ def cli_dependencies() -> Collected:
     collected = Collected()
     collected.hiddenimports.extend(collect_submodules(INFO.core_package))
     collected.hiddenimports.extend(collect_submodules(INFO.cli_package))
+    core_data.collect(collected, INFO.core_package)
     # rich lazily imports a Unicode-version-specific submodule that static analysis cannot see.
     collected.package("rich")
     collected.package("typer")
@@ -157,49 +159,9 @@ def _entry_script(script: str) -> str:
     return str(path)
 
 
-def _version_info() -> Any:
-    """Windows file properties (Explorer > Properties > Details) built from the project metadata."""
-    from PyInstaller.utils.win32.versioninfo import (
-        FixedFileInfo,
-        StringFileInfo,
-        StringStruct,
-        StringTable,
-        VarFileInfo,
-        VarStruct,
-        VSVersionInfo,
-    )
-
-    __version__, TITLE = INFO.version, INFO.title
-
-    numbers = [int(n) for n in re.findall(r"\d+", __version__)[:4]]
-    version = tuple(numbers + [0] * (4 - len(numbers)))
-    publisher = INFO.publisher
-    strings = {
-        "CompanyName": publisher,
-        "FileDescription": PROJECT.get("description", TITLE),
-        "FileVersion": __version__,
-        "ProductName": TITLE,
-        "ProductVersion": __version__,
-        "LegalCopyright": f"Apache License 2.0. {publisher}".strip(),
-    }
-    return VSVersionInfo(
-        ffi=FixedFileInfo(
-            filevers=version,
-            prodvers=version,
-            mask=0x3F,
-            flags=0x0,
-            OS=0x40004,
-            fileType=0x1,
-            subtype=0x0,
-            date=(0, 0),
-        ),
-        kids=[
-            StringFileInfo(
-                [StringTable("040904B0", [StringStruct(k, v) for k, v in strings.items()])]
-            ),
-            VarFileInfo([VarStruct("Translation", [1033, 1200])]),
-        ],
-    )
+def _description(script: str) -> str:
+    project = INFO.ui_project if script == UI_SCRIPT else PROJECT
+    return str(project.get("description", INFO.title))
 
 
 def executable(
@@ -218,7 +180,7 @@ def executable(
     parts = [collected, *shared]
     analysis = Analysis(
         [_entry_script(script)],
-        pathex=[str(REPO_ROOT / "src")],
+        pathex=[str(path) for path in INFO.source_dirs],
         binaries=[item for part in parts for item in part.binaries],
         datas=[item for part in parts for item in part.datas],
         hiddenimports=[item for part in parts for item in part.hiddenimports],
@@ -238,7 +200,7 @@ def executable(
         name=script,
         console=console,
         icon=str(ICON_SOURCE) if WINDOWS and ICON_SOURCE else None,
-        version=_version_info() if WINDOWS else None,
+        version=version_info.build(INFO, _description(script)) if WINDOWS else None,
         upx=False,
         # Everything but the executables goes in lib/ (COLLECT follows the EXE).
         contents_directory="lib",

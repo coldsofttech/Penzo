@@ -20,7 +20,7 @@ _SOURCE = Path(__file__).resolve().parent / "src" / _NAME
 _OUT = Path("build/nuitka")
 _STUBS = Path("build/stubs")
 # The files the compiled package still reads from disk.
-_DATA_PATTERNS = ("*.json",)
+_DATA_PATTERNS = ("*.toml",)
 # Folders copied whole: Alembic loads its scripts from disk, so they cannot be compiled in.
 _DATA_DIRS = ("_db/_migrations",)
 

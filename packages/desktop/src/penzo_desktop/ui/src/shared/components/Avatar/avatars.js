@@ -1,4 +1,4 @@
-// value: [Bootstrap icon, label]. The values are those of `penzo.family.profiles.Avatar`.
+// value: [Bootstrap icon, label]. The values are those of `penzo.profiles.Avatar`.
 export const AVATARS = new Map([
   ['bug', ['bug', 'Bug']],
   ['bird', ['feather', 'Bird']],

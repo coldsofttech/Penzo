@@ -1,0 +1,144 @@
+.page .confirm {
+  width: min(30rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 25%);
+}
+
+/* The form is only for Enter to confirm, so it drops the page's card look. */
+.page .confirm form {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.confirm::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.confirm-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.confirm-header > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.confirm-header h2,
+.confirm-header p {
+  margin: 0;
+}
+
+.confirm-header h2 {
+  font-size: 1.15rem;
+}
+
+.confirm-header p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.confirm-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  border-radius: 12px;
+}
+
+.confirm-icon--danger {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+.confirm-icon--accent {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.page .confirm button {
+  margin: 0;
+}
+
+.page .confirm button.confirm-dismiss {
+  padding: 0.3rem 0.5rem;
+  color: var(--muted);
+  background: none;
+  border-color: transparent;
+}
+
+.confirm-body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.confirm-body p {
+  margin: 0 0 0.6rem;
+}
+
+.confirm-body > :last-child {
+  margin-bottom: 0;
+}
+
+.confirm-body dl {
+  margin: 0 0 0.6rem;
+  border-block: 1px solid var(--border);
+}
+
+.confirm-details div {
+  padding-block: 0.35rem;
+}
+
+.confirm-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.confirm-details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.confirm-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.confirm-phrase {
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.confirm-phrase label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.confirm .confirm-phrase input {
+  max-width: none;
+}
+
+.confirm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.page .confirm button.confirm-extra {
+  margin-right: auto;
+}

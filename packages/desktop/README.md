@@ -26,6 +26,8 @@ check or replace the recovery key, set the family's tax region and choose the pr
 
 Members can change their own name, avatar and password.
 
+Account numbers and other account details start hidden. Use the eye button in the menu to show or hide them.
+
 **Log out**, or closing the window, logs out of the family.
 
 If you forget your password, use **Forgot password?** with the recovery key. There is no email reset:

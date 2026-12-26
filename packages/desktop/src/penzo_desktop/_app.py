@@ -109,6 +109,10 @@ def _run_ui(
         _UiUnavailableError: If the UI needs Windows, or Cornea is not installed.
     """
     shell = _build_shell(dev=dev, window=window)
+    if window:
+        from ._window import _use_per_monitor_dpi
+
+        _use_per_monitor_dpi()
     try:
         if on_ready is None:
             shell.run()

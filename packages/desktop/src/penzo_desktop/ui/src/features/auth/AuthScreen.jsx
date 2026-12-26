@@ -9,6 +9,7 @@ import PenzoIntro from './PenzoIntro.jsx';
 import Recover from './Recover.jsx';
 import RecoveryKey from '../../shared/components/RecoveryKey/RecoveryKey.jsx';
 import SignIn from './SignIn.jsx';
+import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** Everything before logging in to a family. */
 export default function AuthScreen({ onSignedIn }) {
@@ -40,7 +41,7 @@ export default function AuthScreen({ onSignedIn }) {
   };
 
   if (error) return <p role="alert">{error}</p>;
-  if (families === null) return <p>Loading…</p>;
+  if (families === null) return <Skeleton />;
   if (created) {
     return (
       <>

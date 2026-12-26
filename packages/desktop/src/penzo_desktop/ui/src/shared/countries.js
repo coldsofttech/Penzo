@@ -1,0 +1,16 @@
+const names = new Intl.DisplayNames(['en'], { type: 'region' });
+
+export const countryLabel = (code) => (code ? names.of(code) : null);
+
+/** Country codes as dropdown options, by name. */
+export const countryOptions = (codes) =>
+  codes
+    .map((code) => ({ value: code, label: countryLabel(code) }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+
+/** The country of each tax region, which calls Great Britain `UK`. */
+export const REGION_COUNTRY = new Map([
+  ['UK', 'GB'],
+  ['IN', 'IN'],
+  ['US', 'US'],
+]);

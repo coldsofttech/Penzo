@@ -7,6 +7,7 @@ Each family has its own encrypted database. Its schema is changed only by the Al
 
 | Table | Holds |
 |---|---|
+| `institution` | An institution the family's admin added to the shipped list |
 | `account` | A bank, card, cash or other account owned by a profile |
 | `import_batch` | One import, undone as a whole |
 | `statement` | An imported file for an account and period |
@@ -15,6 +16,10 @@ Each family has its own encrypted database. Its schema is changed only by the Al
 
 Money is stored as integer minor units with a currency code. Money out is negative.
 Accounts, batches, statements and transactions are soft deleted.
+
+An account belongs to one profile. Its `country` (an ISO 3166-1 code, such as `GB`) is where it is held,
+not where the owner pays tax. `held_since` is set when an account is transferred to another
+profile; plan limits use it, else `created_at`, to decide which accounts stay editable.
 
 ## Locked values
 

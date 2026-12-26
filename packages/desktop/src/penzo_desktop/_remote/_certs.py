@@ -43,7 +43,7 @@ def _certificate(folder: Path, address: str) -> tuple[Path, Path]:
     from cryptography.hazmat.primitives.asymmetric import ec
     from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
-    key = ec.generate_private_key(ec.SECP256R1())
+    key = ec.generate_private_key(ec.SECP384R1())
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Penzo on your network")])
     now = datetime.now(UTC)
     cert = (
@@ -60,7 +60,7 @@ def _certificate(folder: Path, address: str) -> tuple[Path, Path]:
         # Not an authority: trusting it must not let its key vouch for other sites.
         .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
         .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]), critical=False)
-        .sign(key, hashes.SHA256())
+        .sign(key, hashes.SHA384())
     )
     folder.mkdir(parents=True, exist_ok=True)
     key_file.touch(mode=0o600, exist_ok=True)

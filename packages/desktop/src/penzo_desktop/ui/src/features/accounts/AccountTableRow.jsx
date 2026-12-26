@@ -1,0 +1,53 @@
+import Icon from '../../shared/components/Icon/Icon.jsx';
+import accountActions from './accountActions.js';
+import AccountTags from './AccountTags.jsx';
+import ActionsMenu from './ActionsMenu.jsx';
+import { DETAIL_COLUMNS } from './columns.js';
+import { TYPE_ICONS } from './types.js';
+
+const details = (list) =>
+  list.map((detail) => (
+    <span key={detail.name} title={detail.label}>
+      {detail.text}
+    </span>
+  ));
+
+/** One account as a table row, with its actions. */
+export default function AccountTableRow({ row, columns, ...on }) {
+  const { account, values, shownNumbers } = row;
+  return (
+    // A mouse shortcut: the name is the button that keyboard and screen reader users press.
+    <tr
+      className={account.closed_at ? 'account--closed' : undefined}
+      onClick={(event) => {
+        if (!event.target.closest('button, .menu')) on.onView();
+      }}
+    >
+      <th scope="row">
+        <div className="accounts-table-name">
+          <span className="account-icon">
+            <Icon name={TYPE_ICONS.get(account.type) ?? 'folder'} />
+          </span>
+          <span className="account-text">
+            <button type="button" className="account-open" onClick={on.onView}>
+              <strong>{values.name}</strong>
+            </button>
+          </span>
+          <AccountTags account={account} />
+        </div>
+      </th>
+      {columns.map(([column]) =>
+        DETAIL_COLUMNS.has(column) ? (
+          <td key={column} className="accounts-table-details">
+            {details(Reflect.get(shownNumbers, column))}
+          </td>
+        ) : (
+          <td key={column}>{Reflect.get(values, column)}</td>
+        ),
+      )}
+      <td>
+        <ActionsMenu label={`Actions for ${account.name}`} actions={accountActions(account, on)} />
+      </td>
+    </tr>
+  );
+}

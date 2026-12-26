@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from sqlalchemy import ColumnElement
     from sqlalchemy.orm import Session, sessionmaker
 
-    from penzo.family.profiles._table import _ProfileRow
+    from penzo.profiles._table import _ProfileRow
 
     from ._table import _FamilyRow
 

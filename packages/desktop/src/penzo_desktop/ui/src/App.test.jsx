@@ -23,6 +23,28 @@ describe('App', () => {
     expect(calls.map(([key]) => key)).toContain('DELETE /api/v1/session');
   });
 
+  it('goes back to the list when the open page is chosen again', async () => {
+    mockApi({
+      ...signedInRoutes(),
+      'GET /api/v1/accounts?include_closed=true': [],
+      'GET /api/v1/accounts/availability': { current: true },
+      'GET /api/v1/accounts/identifier-rules': { identifiers: {}, countries: {} },
+      'GET /api/v1/currencies': ['GBP'],
+      'GET /api/v1/countries': ['GB'],
+      'GET /api/v1/institutions': [],
+    });
+    render(<App />);
+    await signIn();
+    await click('Accounts');
+    await userEvent.click(await screen.findByRole('button', { name: 'Add an account' }));
+    expect(screen.getByLabelText('Nickname')).toBeInTheDocument();
+
+    await click('Accounts');
+
+    expect(await screen.findByText('No accounts yet.')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Nickname')).not.toBeInTheDocument();
+  });
+
   it('returns to sign in when the server has logged out the family', async () => {
     mockApi({
       ...signedInRoutes(),

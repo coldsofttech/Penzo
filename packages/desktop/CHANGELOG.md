@@ -4,6 +4,10 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ## [Unreleased]
 
+### Fixed
+
+- A thin dark line no longer shows down the left edge of the window on a second screen with different scaling.
+
 ### Changed
 
 - The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
@@ -19,6 +23,8 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- A Banks & companies screen for the admin, and name suggestions that filter as you type when adding an account.
+- An Accounts screen, and a choice to transfer or delete accounts when removing a profile.
 - `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
 - Create a family, sign in, reset a forgotten password with a recovery key, and log out.
 - A "Who's using Penzo?" profile picker, profile management and settings. Closing the window logs out.

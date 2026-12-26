@@ -51,7 +51,7 @@ packages/core/src/penzo/
 ## Who owns what
 
 - **Money**: an amount is a whole number of minor units with a currency code. Exponents come from
-  `money/_currencies.json`. Arithmetic and comparisons require matching currencies. Money out is
+  `_config/currencies.penzo.toml`. Arithmetic and comparisons require matching currencies. Money out is
   negative and money in is positive.
 - **Data rules**: ids are UUID strings, timestamps are UTC, and a statement date stays a plain date.
 - **Soft deletes**: helpers that work on any dataclass with a `deleted_at` field. They return copies

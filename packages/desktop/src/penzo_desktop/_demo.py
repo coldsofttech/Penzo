@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from penzo import Client
+    from penzo.family import FamilySession
 
 _PREFIX = "penzo-demo-"
 _DATA_DIR_VARIABLE = "PENZO_API_DATA_DIR"
@@ -59,7 +60,7 @@ def _demo_data(*, seed: bool = False) -> Iterator[Path]:
 
 
 def _seed(folder: Path) -> None:
-    """Create the sample family in ``folder``. Every profile gets the same password."""
+    """Create the sample family and accounts in ``folder``. Profiles share one password."""
     import penzo
 
     with penzo.client(folder) as client:
@@ -69,13 +70,55 @@ def _seed(folder: Path) -> None:
 
 def _add_members(client: Client) -> None:
     session = client.family.login(_FAMILY, _PASSWORD)
+    _add_current_account(session)
     for name, profile_type, age, avatar in _MEMBERS:
         profile = session.profiles.create(
             name, profile_type, date_of_birth=_born(age), avatar=avatar
         )
         # A new profile starts with a temporary password, which it must replace.
         temporary = session.profiles.reset_password(profile.id)
-        client.family.login(_FAMILY, temporary, profile.id).change_password(temporary, _PASSWORD)
+        member = client.family.login(_FAMILY, temporary, profile.id)
+        member.change_password(temporary, _PASSWORD)
+        if profile_type == "adult":
+            _add_savings_account(member)
+
+
+def _add_current_account(session: FamilySession) -> None:
+    """Give the signed-in profile a sample UK current account."""
+    from penzo.accounts import CurrentAccount
+    from penzo.countries import Country
+    from penzo.institutions import Institution
+    from penzo.money import Currency
+
+    session.accounts.create(
+        CurrentAccount(
+            "Everyday",
+            Currency.GBP,
+            Institution.MONZO,
+            country=Country.GB,
+            sort_code="04-00-04",
+            account_number="12345678",
+        )
+    )
+
+
+def _add_savings_account(session: FamilySession) -> None:
+    """Give the signed-in profile a sample Indian savings account."""
+    from penzo.accounts import SavingsAccount
+    from penzo.countries import Country
+    from penzo.institutions import Institution
+    from penzo.money import Currency
+
+    session.accounts.create(
+        SavingsAccount(
+            "Rainy day",
+            Currency.INR,
+            Institution.HDFC,
+            country=Country.IN,
+            ifsc="HDFC0001234",
+            account_number="50100123456789",
+        )
+    )
 
 
 def _born(age: int) -> date:

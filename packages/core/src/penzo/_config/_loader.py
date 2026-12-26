@@ -1,0 +1,78 @@
+"""Loads a table of a data file, and builds an enum from it."""
+
+from __future__ import annotations
+
+from enum import StrEnum
+from functools import cache
+from typing import Any
+
+__all__: list[str] = []
+
+
+@cache
+def _load_table(filename: str, table: str) -> dict[str, Any]:
+    """Return one table of a data file beside this module, read once."""
+    import tomllib
+    from pathlib import Path
+
+    with (Path(__file__).parent / filename).open("rb") as f:
+        rows: dict[str, Any] = tomllib.load(f)[table]
+    return rows
+
+
+class _ConfigEnum(StrEnum):
+    """An enum of the codes in a table. It has no members, so other enums can extend it."""
+
+    @staticmethod
+    def _source() -> tuple[str, str]:
+        """Return the file and table of the enum. ``_config_enum`` provides it."""
+        raise NotImplementedError
+
+    def _row(self) -> dict[str, Any]:
+        row: dict[str, Any] = _load_table(*self._source())[self.value]
+        return row
+
+    @property
+    def code(self) -> str:
+        """The short form, which is the value itself."""
+        return self.value
+
+    @property
+    def full_name(self) -> str:
+        """The full form, such as ``Great British Pound``."""
+        name: str = self._row()["name"]
+        return name
+
+
+def _config_enum(
+    name: str,
+    filename: str,
+    table: str,
+    *,
+    module: str,
+    base: type[_ConfigEnum] = _ConfigEnum,
+    value: str | None = None,
+) -> Any:
+    """Return an enum with a member for each row of a table, in the order of the file.
+
+    A member is named after its code in capitals, unless the row has a ``member``.
+
+    Args:
+        name: The name of the enum.
+        filename: The data file.
+        table: The table of the file.
+        module: The module that holds the enum, so members can be pickled.
+        base: A subclass of ``_ConfigEnum`` with more properties.
+        value: The field of a row that is the member's value, in place of its code.
+    """
+
+    class _Bound(base):  # type: ignore[misc, valid-type]
+        @staticmethod
+        def _source() -> tuple[str, str]:
+            return filename, table
+
+    members = [
+        (row.get("member", code.upper()), row[value] if value else code)
+        for code, row in _load_table(filename, table).items()
+    ]
+    return _Bound(name, members, module=module, qualname=name)

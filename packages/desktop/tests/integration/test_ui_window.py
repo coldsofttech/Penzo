@@ -38,20 +38,22 @@ def test_page_api_and_native_action_work_through_cornea() -> None:
 def test_sign_in_and_profiles_work_through_cornea() -> None:
     """The family token and every method the page uses must pass Cornea's gate."""
     credentials = {"name": "Smith", "password": "password123456"}
+    family = {**credentials, "admin_name": "Asha", "date_of_birth": "1990-01-01"}
     with _build_shell(window=False) as shell, httpx2.Client(follow_redirects=True) as client:
         client.get(shell.url)
         client.headers["Origin"] = shell.base_url
         api = f"{shell.base_url}/api/v1"
 
-        assert client.post(f"{api}/families", json=credentials).status_code == 201
+        assert client.post(f"{api}/families", json=family).status_code == 201
         token = client.post(f"{api}/families/login", json=credentials).json()["token"]
         client.headers["Authorization"] = f"Bearer {token}"
         region = client.put(f"{api}/session/tax-region", json={"tax_region": "IN"})
-        made = client.post(f"{api}/profiles", json={"name": "Asha", "type": "adult"})
+        member = {"name": "Ravi", "type": "adult", "date_of_birth": "1992-02-02"}
+        made = client.post(f"{api}/profiles", json=member)
         one = f"{api}/profiles/{made.json()['id']}"
 
         assert region.status_code == 204
-        assert client.patch(one, json={"avatar": "owl"}).json()["avatar"] == "owl"
+        assert client.patch(one, json={"avatar": "bird"}).json()["avatar"] == "bird"
         assert client.delete(one).status_code == 204
         assert client.delete(f"{api}/session").status_code == 204
         signed_out = client.get(f"{api}/profiles")
