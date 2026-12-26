@@ -77,7 +77,9 @@ penzo-desktop
 
 `penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Profiles and Settings, and logs you out; hover over an icon to see its name. The sun or moon button switches between light and dark, and your choice is remembered. Home will show balances and spending once money data can be added.
 
-`penzo-desktop --no-window` prints an address you can open in a browser instead. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
+To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
+
+`penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
 
 ### Using Penzo as a library
 
