@@ -11,7 +11,7 @@ body:
         - Command line (penzo-cli)
         - API package (penzo-api)
         - Add-on API package (penzo-addon-api)
-        - Desktop app (penzo-ui)
+        - Desktop app (penzo-desktop)
         - Not sure
     validations:
       required: true

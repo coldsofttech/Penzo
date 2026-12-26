@@ -2,7 +2,7 @@
 #
 # One executable, with its dependencies in lib/ (the Python runtime and every dependency):
 #
-#   penzo-ui.exe    the desktop window (no console); the React frontend (penzo_ui/ui/dist)
+#   penzo-desktop.exe    the desktop window (no console); the React frontend (penzo_ui/ui/dist)
 #                     is frozen into lib/
 #
 # One-folder build on purpose (no one-file build). Names, version and icon: see common.py. Build the frontend first (npm ci && npm run build in src/penzo_ui/ui):

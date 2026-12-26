@@ -1,0 +1,35 @@
+import { useState } from 'react';
+import { recoverFamily } from '../../api/families.js';
+import { useAction } from '../../shared/useAction.js';
+import Field from '../../shared/components/Field.jsx';
+import Form from '../../shared/components/Form.jsx';
+import NewPasswordFields from './NewPasswordFields.jsx';
+import { checkMatch } from './passwords.js';
+
+export default function Recover({ onRecovered }) {
+  const [name, setName] = useState('');
+  const [key, setKey] = useState('');
+  const [password, setPassword] = useState('');
+  const [repeat, setRepeat] = useState('');
+  const action = useAction();
+
+  const recover = async () => {
+    checkMatch(password, repeat);
+    await recoverFamily(name, key, password);
+    onRecovered();
+  };
+
+  return (
+    <Form title="Reset your password" action={action} submitLabel="Reset" onSubmit={recover}>
+      <p>There is no email reset. You need the recovery key saved when the family was created.</p>
+      <Field label="Family name" value={name} onChange={setName} required />
+      <Field label="Recovery key" value={key} onChange={setKey} required />
+      <NewPasswordFields
+        password={password}
+        onPassword={setPassword}
+        repeat={repeat}
+        onRepeat={setRepeat}
+      />
+    </Form>
+  );
+}

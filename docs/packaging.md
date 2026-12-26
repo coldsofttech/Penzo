@@ -7,7 +7,7 @@ How the installers are built. For publishing them, see [releasing](releasing.md)
 | Product | Contents | Windows | Linux |
 | --- | --- | --- | --- |
 | CLI | `penzo-cli` | `penzo-cli-<version>.setup.exe`, and a portable `…-windows-x64.zip` | `.deb` and `.rpm` |
-| UI | `penzo-ui` (window) | `penzo-<version>.setup.exe` | none (the window needs Windows) |
+| UI | `penzo-desktop` (window) | `penzo-<version>.setup.exe` | none (the window needs Windows) |
 
 macOS gets no installer. Install the PyPI package, or use Homebrew once it is switched on.
 
@@ -51,7 +51,7 @@ Results are in `dist/installer/`; the PyInstaller folders are in `build/installe
 Both specs make one-folder builds (no one-file build), each with its own executable and `lib/`.
 
 - `cli.spec` builds `penzo-cli` alone, on any OS, with none of the window's libraries (about 37 MB).
-- `ui.spec` (Windows only) builds `penzo-cli` and `penzo-ui` side by side (about 69 MB). The window has no console, and the built frontend is frozen into `lib/`.
+- `ui.spec` (Windows only) builds `penzo-cli` and `penzo-desktop` side by side (about 69 MB). The window has no console, and the built frontend is frozen into `lib/`.
 - `common.py` holds what they share. The entry scripts are generated from the `[project.scripts]` targets.
 
 The Windows executables carry the icon and file properties (name, version, description), also taken from the project.

@@ -48,7 +48,7 @@ installer = [
 [tool.installer]
 publisher = "Penzo"
 cli = "penzo-cli"
-ui = "penzo-ui"
+ui = "penzo-desktop"
 ui-target = "penzo_desktop.__main__:main"
 api = "penzo_api"
 

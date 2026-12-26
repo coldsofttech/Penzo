@@ -21,8 +21,8 @@ STARTUP_SECONDS = 30
 
 @pytest.fixture
 def address(tmp_path: Path) -> Iterator[str]:
-    """Start ``penzo-ui --no-window`` and return its first URL; stop it afterwards."""
-    exe = locate("penzo-ui", "penzo-ui")
+    """Start ``penzo-desktop --no-window`` and return its first URL; stop it afterwards."""
+    exe = locate("penzo-desktop", "penzo-desktop")
     out = tmp_path / "out.txt"
     with out.open("w", encoding="utf-8") as stdout:
         try:
@@ -38,9 +38,9 @@ def address(tmp_path: Path) -> Iterator[str]:
                     yield str(json.loads(lines[0])["url"])
                     return
                 if process.poll() is not None:
-                    pytest.fail(f"penzo-ui exited early: {out.read_text(encoding='utf-8')}")
+                    pytest.fail(f"penzo-desktop exited early: {out.read_text(encoding='utf-8')}")
                 time.sleep(0.2)
-            pytest.fail("penzo-ui did not report an address in time")
+            pytest.fail("penzo-desktop did not report an address in time")
         finally:
             process.terminate()
             try:

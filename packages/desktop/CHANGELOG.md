@@ -7,3 +7,9 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 ### Changed
 
 - The desktop app is now its own package, `penzo-desktop`, with its own version.
+- The command that opens the desktop app is now `penzo-desktop`.
+
+### Added
+
+- Create a family, sign in, reset a forgotten password with a recovery key, and lock.
+- A profile picker, profile management and settings. Closing the window locks the family.

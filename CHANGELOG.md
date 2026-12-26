@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Each family's data is encrypted, with a one-time recovery key in case the password is forgotten.
 - Each family can have adult and junior profiles. Free allows 2 adults and 1 junior; Pro has no limit.
 - The HTTP API can create, unlock and recover families and manage profiles.
+- The desktop app has sign-in, a profile picker, profile management and settings, and locks when closed.
+- The command that opens the desktop app is now `penzo-desktop`.
 - Free allows one family on a computer. Pro can keep several families, and if Pro ends no family is deleted: one stays editable and the others become read-only.
 - CI, security and release workflows now check and release each package separately.
 - New `penzo-addon-api` package: the contract Penzo's licensed add-ons build on, so Pro features can check a licence.

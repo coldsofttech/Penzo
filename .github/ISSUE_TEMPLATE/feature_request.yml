@@ -9,7 +9,7 @@ body:
       options:
         - Command line (penzo-cli)
         - API
-        - UI window (penzo-ui)
+        - UI window (penzo-desktop)
         - Not sure
     validations:
       required: true

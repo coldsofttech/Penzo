@@ -1,58 +1,69 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App.jsx';
+import { FAMILY, mockApi, signedInRoutes } from './test/mockApi.js';
+import { signIn } from './test/signIn.js';
 
-/** Fake the Python side: each key is "METHOD path" and holds the JSON that is returned. */
-function mockApi(table) {
-  const routes = new Map(Object.entries(table));
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async (path, options = {}) => {
-      const key = `${options.method ?? 'GET'} ${path}`;
-      if (!routes.has(key)) return { ok: false, status: 404, json: async () => ({ detail: key }) };
-      return { ok: true, status: 200, json: async () => routes.get(key) };
-    }),
-  );
-}
+afterEach(() => vi.unstubAllGlobals());
+
+const click = (name) => userEvent.click(screen.getByRole('button', { name }));
 
 describe('App', () => {
-  beforeEach(() => {
+  it('signs in, chooses a profile and locks', async () => {
+    const calls = mockApi(signedInRoutes());
+    render(<App />);
+    await signIn();
+    await click('Asha');
+    expect(screen.getByText(/Hello, Asha/)).toBeInTheDocument();
+
+    await click('Lock');
+
+    expect(await screen.findByRole('button', { name: 'Unlock' })).toBeInTheDocument();
+    expect(calls.map(([key]) => key)).toContain('DELETE /api/v1/session');
+  });
+
+  it('returns to sign in when the server has locked the family', async () => {
     mockApi({
-      'GET /api/v1/greetings': [],
-      'GET /api/v1/hello/Ada': { message: 'Hello, Ada!' },
+      ...signedInRoutes(),
+      'GET /api/v1/avatars': { status: 401, detail: 'Unlock a family first.', challenge: 'Bearer' },
+    });
+    render(<App />);
+    await userEvent.type(await screen.findByLabelText('Password'), 'password123456');
+    await click('Unlock');
+
+    expect(await screen.findByRole('button', { name: 'Unlock' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Lock' })).not.toBeInTheDocument();
+  });
+
+  it('shows the app version and changes the family region from settings', async () => {
+    const calls = mockApi({
+      ...signedInRoutes(),
+      'PUT /api/v1/session/tax-region': null,
+      'GET /api/v1/session': { family: FAMILY, read_only: false, tax_region: 'IN' },
       'POST /api/bridge/app_info': {
         available: true,
         result: { name: 'Penzo', version: '1.2.3' },
       },
     });
-  });
-
-  afterEach(() => vi.unstubAllGlobals());
-
-  it('shows the greeting returned by the API', async () => {
     render(<App />);
-    await userEvent.type(screen.getByLabelText('Name'), 'Ada');
-    await userEvent.click(screen.getByRole('button', { name: 'Greet' }));
-    expect(await screen.findByText('Hello, Ada!')).toBeInTheDocument();
-  });
+    await signIn();
+    await click('Settings');
+    await userEvent.selectOptions(screen.getByLabelText('Main tax region'), 'IN');
+    expect(await screen.findByText('Saved.')).toBeInTheDocument();
+    await click('About this app');
 
-  it('shows the native action result', async () => {
-    render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: 'About this app' }));
     expect(await screen.findByText('Penzo 1.2.3')).toBeInTheDocument();
+    expect(calls).toContainEqual(['PUT /api/v1/session/tax-region', { tax_region: 'IN' }]);
   });
 
-  it('shows an error when a call fails', async () => {
-    render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: 'Greet' }));
-    expect(await screen.findByRole('alert')).toBeInTheDocument();
-  });
-
-  it('has no accessibility violations', async () => {
+  it('has no accessibility violations on the picker and settings', async () => {
+    mockApi(signedInRoutes());
     const { container } = render(<App />);
-    expect(await screen.findByText('Nothing saved yet.')).toBeInTheDocument();
+    await signIn();
+    expect(await axe(container)).toHaveNoViolations();
+    await click('Settings');
     expect(await axe(container)).toHaveNoViolations();
   });
 });

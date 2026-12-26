@@ -20,7 +20,7 @@ A ready-to-use starting point for public Python tools that come with a command l
 ## What you get
 
 - A command line with `--help`, `--version`, `--verbose`, `--quiet`, `--no-color` and shell completion
-- A desktop window (Windows) with an example React app that talks to Python, started with `penzo-ui`
+- A desktop window (Windows) with an example React app that talks to Python, started with `penzo-desktop`
 - An HTTP API you can also run on its own, on any system
 - A separate typed library, so your logic is reused by the command line, the API and the window
 - Fast, reproducible setup with [uv](https://docs.astral.sh/uv/)
@@ -73,10 +73,10 @@ The window needs Windows 10 or 11 with the Microsoft Edge WebView2 runtime, whic
 ```console
 $ penzo-cli hello Ada
 Hello, Ada!
-$ penzo-ui
+$ penzo-desktop
 ```
 
-`penzo-ui` opens the app window. `penzo-ui --no-window` prints an address you can open in a browser instead. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
+`penzo-desktop` opens the app window. `penzo-desktop --no-window` prints an address you can open in a browser instead. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
 
 ### Using Penzo as a library
 
