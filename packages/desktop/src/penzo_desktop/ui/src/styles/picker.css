@@ -1,0 +1,225 @@
+/* "Who's using Penzo?": introduction (intro.css) on the left half, sign-in on the right. */
+.who {
+  width: 100%;
+  text-align: center;
+}
+
+.who > .avatar {
+  font-size: 2.5rem;
+}
+
+.auth:has(.intro) form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.auth:has(.intro) form h2 {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.auth:has(.intro) form input,
+.auth:has(.intro) form button,
+.who > button {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.who > button {
+  margin: 0 0 0.75rem;
+}
+
+.auth:has(.intro) form label {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.auth:has(.intro) form button .bi,
+.who > button .bi {
+  margin-right: 0.4rem;
+}
+
+.auth:has(.intro) {
+  justify-content: safe center;
+  width: 50%;
+  /* Only this panel scrolls: a page scrollbar would move the split. */
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
+  margin: 0 0 0 50%;
+  padding: 2rem 1.5rem;
+}
+
+.auth:has(.intro) > :not(.intro) {
+  flex-shrink: 0;
+  max-width: 22rem;
+}
+
+/* The introduction carries the brand; the heading stays for screen readers. */
+.auth:has(.intro) > .rail-logo {
+  display: none;
+}
+
+.auth:has(.intro) > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.who h2,
+.auth:has(.intro) form h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.who .field {
+  margin: 0 0 1rem;
+}
+
+/* The dropdown says enough on screen; the label stays for screen readers. */
+.who .field:has(select) label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.who .field select {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.picker li {
+  display: flex;
+}
+
+.picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+  overflow-wrap: anywhere;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+
+.picker button:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 14%);
+  transform: translateY(-3px);
+}
+
+.picker .avatar {
+  font-size: 1.9rem;
+}
+
+.picker small {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.picker.rows {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.picker.rows button {
+  flex-direction: row;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+}
+
+.picker.rows .avatar {
+  flex: none;
+  font-size: 1.25rem;
+}
+
+.picker.rows small {
+  margin-left: auto;
+}
+
+.auth:has(.intro) nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.auth:has(.intro) nav button {
+  flex: 1 1 auto;
+  margin: 0;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.auth:has(.intro) form .field {
+  margin: 0 0 0.6rem;
+}
+
+.auth:has(.intro) form small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+.auth:has(.intro) form + nav {
+  margin-top: 0.75rem;
+}
+
+.auth nav .bi {
+  margin-right: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picker button {
+    transition: none;
+  }
+
+  .picker button:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .auth:has(.intro) {
+    width: 100%;
+    margin: 0;
+    height: auto;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+}

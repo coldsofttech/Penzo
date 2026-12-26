@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App.jsx';
 import { FAMILY, mockApi, signedInRoutes } from './test/mockApi.js';
-import { signIn } from './test/signIn.js';
+import { chooseProfile, signIn } from './test/signIn.js';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -19,7 +19,7 @@ describe('App', () => {
 
     await click('Log out');
 
-    expect(await screen.findByRole('button', { name: 'Log in' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: "Who's using Penzo?" })).toBeInTheDocument();
     expect(calls.map(([key]) => key)).toContain('DELETE /api/v1/session');
   });
 
@@ -33,10 +33,11 @@ describe('App', () => {
       },
     });
     render(<App />);
-    await userEvent.type(await screen.findByLabelText('Password'), 'password123456');
+    await chooseProfile();
+    await userEvent.type(screen.getByLabelText('Password'), 'password123456');
     await click('Log in');
 
-    expect(await screen.findByRole('button', { name: 'Log in' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: "Who's using Penzo?" })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Log out' })).not.toBeInTheDocument();
   });
 
@@ -77,7 +78,8 @@ describe('App', () => {
       'POST /api/v1/session/password': null,
     });
     render(<App />);
-    await userEvent.type(await screen.findByLabelText('Password'), 'temporary-pass-1');
+    await chooseProfile();
+    await userEvent.type(screen.getByLabelText('Password'), 'temporary-pass-1');
     await click('Log in');
     await userEvent.type(await screen.findByLabelText('Temporary password'), 'temporary-pass-1');
     await userEvent.type(screen.getByLabelText('New password'), 'new-password-12');

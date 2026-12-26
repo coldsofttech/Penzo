@@ -1,0 +1,62 @@
+import { StrictMode, useState } from 'react';
+import { describe, expect, it } from 'vitest';
+import { axe } from 'vitest-axe';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import DateField from './DateField.jsx';
+
+function Sample({ start = '' }) {
+  const [born, setBorn] = useState(start);
+  return (
+    <form aria-label="Sample">
+      <DateField label="Born" value={born} onChange={setBorn} required />
+      <output>{born}</output>
+      <button type="submit">Save</button>
+    </form>
+  );
+}
+
+const setup = (start) => render(<Sample start={start} />, { wrapper: StrictMode });
+const open = () => userEvent.click(screen.getByRole('button', { name: 'Open calendar' }));
+
+describe('DateField', () => {
+  it('takes a typed date and explains a wrong one', async () => {
+    const { container } = setup();
+    const input = screen.getByLabelText('Born');
+    await userEvent.type(input, '31/02/1990');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(input).toHaveAccessibleDescription(/dd\/mm\/yyyy/);
+
+    await userEvent.clear(input);
+    await userEvent.type(input, '17/5/1990');
+
+    expect(screen.getByRole('status')).toHaveTextContent('1990-05-17');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('picks a day with the calendar and the keyboard', async () => {
+    const { container } = setup('1990-05-17');
+    await open();
+
+    expect(screen.getByRole('button', { name: '17 May 1990' })).toHaveFocus();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+
+    expect(screen.getByLabelText('Born')).toHaveValue('18/05/1990');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('jumps to another year and closes on Escape', async () => {
+    setup('1990-05-17');
+    await open();
+    await userEvent.selectOptions(screen.getByLabelText('Year'), '1985');
+
+    expect(screen.getByRole('button', { name: '17 May 1985' })).toBeInTheDocument();
+
+    await userEvent.keyboard('{Escape}');
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});

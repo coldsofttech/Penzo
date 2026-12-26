@@ -126,6 +126,15 @@ class _TemporaryPassword(BaseModel):
     temporary_password: str = Field(description="Shown once. The member replaces it.")
 
 
+class _FamilyRoom(BaseModel):
+    can_add: bool
+
+
+class _ProfileRoom(BaseModel):
+    adult: bool
+    junior: bool
+
+
 class _ProfileAdded(_Profile, _TemporaryPassword):
     pass
 

@@ -90,22 +90,26 @@ class _ProfileStore:
         )
         return row.id in set(holders)
 
-    def _claim_slot(self, session: Session, profile_type: str, limit: int | None) -> None:
-        """Refuse a change that leaves more active profiles of a type than the plan allows."""
+    def _active_of_type(self, session: Session, profile_type: str) -> int:
+        """Return how many active profiles of a type the family has."""
         from sqlalchemy import func, select
 
-        from ._errors import ProfileLimitError
         from ._table import _ProfileRow
 
-        session.flush()
-        count = session.scalar(
+        return session.scalars(
             select(func.count(_ProfileRow.id)).where(
                 _ProfileRow.type == profile_type,
                 _ProfileRow.archived_at.is_(None),
                 _ProfileRow.deleted_at.is_(None),
             )
-        )
-        if limit is not None and count is not None and count > limit:
+        ).one()
+
+    def _claim_slot(self, session: Session, profile_type: str, limit: int | None) -> None:
+        """Refuse a change that leaves more active profiles of a type than the plan allows."""
+        from ._errors import ProfileLimitError
+
+        session.flush()
+        if limit is not None and self._active_of_type(session, profile_type) > limit:
             raise ProfileLimitError(
                 f"Free allows {limit} {profile_type} profiles; Pro allows more."
             )

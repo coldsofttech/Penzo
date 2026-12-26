@@ -17,7 +17,7 @@ penzo-desktop
 1. **Create a family** with a name, your own name, your date of birth and a password of at least 12
    characters. You are the family's admin, so you must be 18 or over.
 2. **Save the recovery key** and type it back. It is shown only once.
-3. **Sign in**: choose the family, then your profile, then enter your password.
+3. **Sign in**: choose the family, pick your profile on the "Who's using Penzo?" screen, then enter your password. **Switch profile** takes you back.
 
 The admin uses **Profiles** to add, edit, archive and remove profiles and to reset passwords. Penzo
 shows a temporary password once, and that person chooses their own when they first sign in. Free

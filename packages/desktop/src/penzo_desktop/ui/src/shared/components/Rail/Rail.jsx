@@ -1,5 +1,6 @@
 import Icon from '../Icon/Icon.jsx';
 import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx';
+import Logo from '../Logo/Logo.jsx';
 
 function RailButton({ label, icon, current, onClick }) {
   return (
@@ -23,9 +24,7 @@ export default function Rail({ view, admin, onView, onLogout, theme, onToggleThe
   );
   return (
     <nav className="rail" aria-label="Main">
-      <span className="rail-logo" aria-hidden="true">
-        P
-      </span>
+      <Logo />
       {page('home', 'Home', 'house-door')}
       {page('profiles', admin ? 'Profiles' : 'My profile', 'people')}
       <span className="rail-spacer" />

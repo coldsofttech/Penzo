@@ -7,6 +7,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 ### Added
 
 - `Money` and `MoneyError` can be imported directly from `penzo`.
+- You can ask whether the plan has room for another family or profile before creating one.
 - Amounts follow one sign convention: money out is negative, money in is positive, with helpers to tell the direction and convert bank-style amounts.
 - New helpers for UUID ids, UTC timestamps and statement dates kept exactly as read.
 - Deleting transactions, statements and batches is now reversible: records are marked deleted instead of removed, hidden by default, and can be restored. Deleting a batch can include its statements and transactions.

@@ -82,6 +82,16 @@ def test_profile_lifecycle(client: TestClient, auth: dict[str, str]) -> None:
     assert client.get(one, headers=auth).status_code == 404
 
 
+def test_availability_reports_plan_room(client: TestClient, auth: dict[str, str]) -> None:
+    assert client.get("/api/v1/families/availability").json() == {"can_add": False}
+    url = "/api/v1/profiles"
+    room = client.get(f"{url}/availability", headers=auth)
+    assert room.json() == {"adult": True, "junior": True}
+    body = {"name": "Asha", "type": "adult", "date_of_birth": "1990-05-17"}
+    assert client.post(url, headers=auth, json=body).status_code == 201
+    assert client.get(f"{url}/availability", headers=auth).json()["adult"] is False
+
+
 def test_profile_errors(client: TestClient, auth: dict[str, str]) -> None:
     url = "/api/v1/profiles"
     client.post(

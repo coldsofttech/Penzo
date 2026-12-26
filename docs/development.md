@@ -26,7 +26,7 @@ The rename is `scripts/init_template.py` (it replaces only those exact patterns,
 
 What is left for you:
 
-1. Replace the window icon (`src/<ui package>/ui/public/icon.png`).
+1. Replace the window icon (`src/<ui package>/ui/public/app.ico`).
 2. Set the description and URLs, and add an email to the author, in `pyproject.toml`.
 3. Review the pull request for lines that still say "example" (the script lists them).
 4. Replace the example React app, API routes and window action.
@@ -74,6 +74,28 @@ uv run python -m penzo_api              # run the API on its own (see api.md)
 uv run python scripts/export_openapi.py   # regenerate docs/openapi.json
 uv run python -m penzo_ui --no-window   # serve the UI for a browser
 ```
+
+## Running a second instance
+
+You may want to keep one `penzo-desktop` running (for example in Cloudflare mode) while you work on another. On Windows, `uv run` from the same folder then fails:
+
+```text
+error: failed to remove file `...\.venv\Scripts\penzo-desktop.exe`: The process cannot access the file
+because it is being used by another process. (os error 32)
+```
+
+`uv run` updates `.venv` before it starts the command, and the running instance has that file locked. Give the second instance its own environment, in a new PowerShell window:
+
+```powershell
+$env:UV_PROJECT_ENVIRONMENT = "$env:TEMP\penzo-dev-venv"
+uv run penzo-desktop --dev --demo data
+```
+
+The variable applies only to that window. The first run takes longer while the environment is created. `--demo data` keeps its data in a throwaway folder, so it does not touch the other instance's data. Both instances still run the same source code.
+
+### Repairing `.venv` after the error
+
+The failed run can leave `.venv` half-installed, with some Penzo packages removed. The instance already running may then fail with `ModuleNotFoundError`. Stop it, run `uv sync`, and start it again.
 
 ## Integration tests
 

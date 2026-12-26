@@ -7,6 +7,7 @@ from penzo_api._routing import _CoreRoute
 from penzo_api._schemas import (
     _Created,
     _Family,
+    _FamilyRoom,
     _LoggedIn,
     _NewFamily,
     _Recovery,
@@ -24,6 +25,12 @@ router = APIRouter(prefix="/families", route_class=_CoreRoute, tags=["families"]
 def list_families(client: _ClientDep) -> list[_Family]:
     """Names to choose from at sign-in."""
     return [_Family.model_validate(family) for family in client.family.list()]
+
+
+@router.get("/availability", summary="Whether another family can be created")
+def family_availability(client: _ClientDep) -> _FamilyRoom:
+    """Lets a screen show the plan limit before asking for any details."""
+    return _FamilyRoom(can_add=client.family.can_create())
 
 
 @router.get("/{family_id}/profiles", summary="List who can sign in")

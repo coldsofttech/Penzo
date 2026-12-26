@@ -58,7 +58,7 @@ The Windows executables carry the icon and file properties (name, version, descr
 
 ## Brand files
 
-The executables and the setup use the artwork in `brand/`. The files shipped are placeholders; replace them with your own, keeping the sizes.
+The executables and the setup use the artwork in `brand/`. They carry the Penzo logo: `logo.svg` is the full "PENZO" mark and `logo-short.svg` the "P" used for icons, in `brand/light` and `brand/dark`. If you replace them, keep the sizes.
 
 | File | Used for | Size |
 | --- | --- | --- |

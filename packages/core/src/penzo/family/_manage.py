@@ -29,6 +29,16 @@ class _FamilyManagement:
 
         return _family_limit(self._host, self._loaded_addons())
 
+    def can_create(self) -> bool:
+        """Return whether the plan allows another family."""
+        from ._policy import _active_count
+
+        limit = self._limit()
+        if limit is None:
+            return True
+        with self._sessions() as session:
+            return _active_count(session) < limit
+
     def _profile_limit(self, profile_type: str) -> int | None:
         """Return the plan's limit on profiles of a type in one family."""
         from penzo.addons._limits import _profile_limit

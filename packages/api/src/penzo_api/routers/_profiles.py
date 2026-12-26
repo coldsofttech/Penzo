@@ -13,6 +13,7 @@ from penzo_api._schemas import (
     _Profile,
     _ProfileAdded,
     _ProfileCreate,
+    _ProfileRoom,
     _ProfileUpdate,
     _TemporaryPassword,
 )
@@ -87,6 +88,15 @@ def due_for_adulthood(signed_in: _SignedInDep, on: date | None = None) -> list[_
     """Juniors aged 18 or over on a date (today by default), to offer conversion."""
     session = signed_in.session
     return [_answer(session, profile) for profile in session.profiles.due_for_adulthood(on)]
+
+
+@router.get("/profiles/availability", summary="Which profile types can be added")
+def profile_availability(signed_in: _SignedInDep) -> _ProfileRoom:
+    """Lets a screen show the plan limit before asking for any details."""
+    profiles = signed_in.session.profiles
+    return _ProfileRoom(
+        adult=profiles.has_free_slot("adult"), junior=profiles.has_free_slot("junior")
+    )
 
 
 @router.get("/profiles/{profile_id}", summary="Get a profile")

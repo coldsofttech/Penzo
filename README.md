@@ -34,7 +34,7 @@ A ready-to-use starting point for public Python tools that come with a command l
 
 1. Click **Use this template** on GitHub and create your new repository.
 2. Run the **Init** workflow from the Actions tab, giving it a short lowercase name (for example `acme`) and a display title, and merge the pull request it opens. This fills in your owner and repository name and renames the example packages and commands to yours. See the [development guide](docs/development.md).
-3. Set the publisher name shown in Add/Remove Programs and the file properties with `publisher` under `[tool.installer]` in `pyproject.toml` (the first author is used if you leave it out). Then replace the example React app, API routes, window action and icon with your own, and the placeholder installer icon and wizard images in `brand/`.
+3. Set the publisher name shown in Add/Remove Programs and the file properties with `publisher` under `[tool.installer]` in `pyproject.toml` (the first author is used if you leave it out). Then replace the example React app, API routes, window action and icon with your own, and the Penzo logo, installer icon and wizard images in `brand/`.
 4. Add your contact details in `CODE_OF_CONDUCT.md`, delete `.github/workflows/init.yml`, and replace this description.
 5. Apply the repository protections by following the [setup guide](docs/repo-setup.md). Before your first release, work through the checklist in the [releasing guide](docs/releasing.md).
 6. Install dependencies and commit checks:
@@ -113,7 +113,7 @@ See the [CLI reference](docs/cli.md) for every command, option and exit code, an
 
 When you create a family you also give your own name and date of birth (you must be 18 or over). That is the first profile and the family's **admin**, and your password is the family password.
 
-To sign in, choose your family, choose your profile and enter your password. Names and pictures of profiles are visible before signing in, to anyone who can reach Penzo; everything else is encrypted.
+To sign in, choose your family, pick your profile on the "Who's using Penzo?" screen and enter your password. Names and pictures of profiles are visible before signing in, to anyone who can reach Penzo; everything else is encrypted.
 
 The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Everyone can change their own avatar, chosen from 20 icons, in **Settings**. Members can also change their own name and password; only the admin manages profiles, family settings and the recovery key.
 
