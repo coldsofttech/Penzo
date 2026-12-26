@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Family databases can now hold accounts, statements and transactions, and imported values cannot be changed.
 - Penzo has its own logo, app icon, tray icon and installer artwork, in light and dark.
 - `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
 - `penzo-desktop --demo` tries the app with temporary data, `--demo data` adds a sample family, and `--browser` is another name for `--no-window`.
