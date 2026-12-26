@@ -5,7 +5,7 @@ import Form from '../../shared/components/Form/Form.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { ACCOUNT_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
-import { REGION_COUNTRY, countryOptions } from '../../shared/countries.js';
+import { REGION_COUNTRY, countryOptions, offeredIn } from '../../shared/countries.js';
 import AccountSummary from './AccountSummary.jsx';
 import DetailsFields from './DetailsFields.jsx';
 import InstitutionField from './InstitutionField.jsx';
@@ -55,9 +55,7 @@ export default function AccountForm(props) {
   const fields = detailFields(type, country || home);
 
   // An institution with no country of its own is suggested everywhere.
-  const local = institutions.filter(
-    (option) => !option.country || option.country === (country || home),
-  );
+  const local = institutions.filter((option) => offeredIn(option, country || home));
   // A new account follows its country's currency; an existing one keeps its own.
   const move = (next) => {
     setCountry(next);

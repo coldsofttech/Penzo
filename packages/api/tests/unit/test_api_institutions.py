@@ -27,7 +27,16 @@ def test_admin_manages_custom_institutions(client: TestClient, auth: dict[str, s
         "institution": "Lloyds/Halifax",
     }
     assert client.post("/api/v1/accounts", headers=auth, json=account).status_code == 201
-    split = {"into": ["Lloyds", "Halifax"], "default": "Halifax"}
-    assert client.post(f"{one}/split", headers=auth, json=split).status_code == 204
-    assert client.get("/api/v1/accounts", headers=auth).json()[0]["institution"] == "Halifax"
+    assert client.delete(one, headers=auth).status_code == 204
+    kept = client.get("/api/v1/accounts", headers=auth).json()[0]["institution"]
+    assert kept == "Lloyds/Halifax"
     assert client.delete(one, headers=auth).status_code == 404
+
+
+def test_shipped_institutions_report_their_countries(
+    client: TestClient, auth: dict[str, str]
+) -> None:
+    listed = {each["name"]: each for each in client.get(URL, headers=auth).json()}
+    assert listed["NatWest"]["countries"] == ["GB"]
+    assert listed["SBI"]["countries"] == ["IN"]
+    assert listed["PayPal"]["countries"] == []

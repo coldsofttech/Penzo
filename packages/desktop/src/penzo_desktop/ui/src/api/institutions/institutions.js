@@ -7,4 +7,11 @@ export const listInstitutions = () => request(INSTITUTIONS);
 export const createInstitution = (details) => request(INSTITUTIONS, 'POST', details);
 export const updateInstitution = (id, changes) => request(one(id), 'PATCH', changes);
 export const deleteInstitution = (id) => request(one(id), 'DELETE');
-export const splitInstitution = (id, choice) => request(`${one(id)}/split`, 'POST', choice);
+
+const PENDING = `${INSTITUTIONS}/pending`;
+
+export const listPending = () => request(PENDING);
+export const approvePending = (details) => request(`${PENDING}/approve`, 'POST', details);
+export const mergePending = (pending, into) =>
+  request(`${PENDING}/merge`, 'POST', { pending, into });
+export const dismissPending = (pending) => request(`${PENDING}/dismiss`, 'POST', { pending });

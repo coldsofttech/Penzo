@@ -5,8 +5,10 @@ export default function DeleteInstitution({ institution, onDelete, onCancel }) {
   return (
     <ConfirmDialog
       title={`Delete ${institution.name}`}
+      subtitle="This can't be undone."
       icon="trash"
       confirmLabel="Delete bank or company"
+      phrase={institution.name}
       onConfirm={onDelete}
       onCancel={onCancel}
     >

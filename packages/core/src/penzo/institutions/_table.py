@@ -15,3 +15,11 @@ class _InstitutionRow(_Record, _VaultBase):
     name: Mapped[str] = mapped_column(String(60))
     kind: Mapped[str] = mapped_column(String(20))
     country: Mapped[str | None] = mapped_column(String(2), default=None)
+
+
+class _DismissedNameRow(_VaultBase):
+    """A typed name the admin chose not to add, so it is not offered again."""
+
+    __tablename__ = "dismissed_institution"
+
+    name_key: Mapped[str] = mapped_column(String(240), primary_key=True)

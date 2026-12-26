@@ -1,4 +1,4 @@
-import Dropdown from './Dropdown.jsx';
+import Dropdown from '../Dropdown/Dropdown.jsx';
 
 /** A button that opens tick boxes for which columns to show. */
 export default function ColumnPicker({ columns, shown, onChange }) {

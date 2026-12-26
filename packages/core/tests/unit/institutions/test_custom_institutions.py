@@ -59,25 +59,6 @@ def test_names_and_details_are_checked(session: FamilySession) -> None:
             institutions.create(**{"name": "New", "kind": "bank"} | bad)
 
 
-def test_split_moves_accounts_to_the_default(session: FamilySession) -> None:
-    institutions = session.institutions
-    both = institutions.create("Lloyds/Halifax", "bank")
-    assert both.id is not None
-    session.accounts.create(CurrentAccount("Main", "GBP", both.name, country="GB"))
-    for into, default in (
-        (("Lloyds", "Lloyds"), "Lloyds"),
-        (("Lloyds", "Nowhere"), "Lloyds"),
-        (("Lloyds", "Halifax"), "HSBC"),
-        (("Lloyds", "Lloyds/Halifax"), "Lloyds"),
-    ):
-        with pytest.raises(InstitutionError):
-            institutions.split(both.id, into, default=default)
-
-    institutions.split(both.id, ("Lloyds", "Halifax"), default="halifax")
-    assert _account_institution(session) == "Halifax"
-    assert both.name not in [p.name for p in institutions.list()]
-
-
 def test_only_the_admin_can_change_institutions(c: penzo.Client, session: FamilySession) -> None:
     made = session.institutions.create("Union", "bank")
     made_id = made.id
@@ -94,3 +75,10 @@ def test_only_the_admin_can_change_institutions(c: penzo.Client, session: Family
         ):
             with pytest.raises(NotAllowedError):
                 change()
+
+
+def test_shipped_institutions_carry_their_countries(session: FamilySession) -> None:
+    listed = {each.name: each for each in session.institutions.list()}
+    assert listed["Monzo"].countries == (Country.GB,)
+    assert listed["Capital One"].countries == (Country.GB, Country.US)
+    assert listed["PayPal"].countries == ()

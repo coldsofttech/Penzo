@@ -5,7 +5,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, status
 
 from penzo_api.auth import Principal, authenticate
-from penzo_api.routers import _accounts, _families, _institutions, _profiles, _session
+from penzo_api.routers import (
+    _accounts,
+    _families,
+    _institutions,
+    _notifications,
+    _profiles,
+    _session,
+)
 from penzo_api.schemas import WhoAmIResponse
 
 # Every route needs the caller to be authenticated: by API key, or by Cornea when embedded.
@@ -18,6 +25,7 @@ router.include_router(_session.router)
 router.include_router(_profiles.router)
 router.include_router(_accounts.router)
 router.include_router(_institutions.router)
+router.include_router(_notifications.router)
 
 
 @router.get("/whoami", summary="Show the caller", tags=["v1"])

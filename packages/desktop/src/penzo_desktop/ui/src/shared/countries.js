@@ -14,3 +14,11 @@ export const REGION_COUNTRY = new Map([
   ['IN', 'IN'],
   ['US', 'US'],
 ]);
+
+/** Where an institution is offered; none means everywhere. */
+export const offeredCountries = ({ countries, country }) => countries ?? (country ? [country] : []);
+
+export const offeredIn = (institution, code) => {
+  const codes = offeredCountries(institution);
+  return !codes.length || codes.includes(code);
+};

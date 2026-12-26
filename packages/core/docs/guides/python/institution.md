@@ -104,9 +104,6 @@ with penzo.client() as client:
         )
         institutions.update(union.id, name="Our Credit Union")  # accounts using it follow
 
-        both = institutions.create("Lloyds/Halifax", InstitutionKind.BANK)
-        institutions.split(both.id, ("Lloyds", "Halifax"), default="Lloyds")
-
         institutions.delete(union.id)
         print([p.name for p in institutions.list() if p.custom])  # []
 ```
@@ -115,9 +112,22 @@ with penzo.client() as client:
 | --- | --- |
 | Rename | Every profile's accounts at it take the new name. |
 | Delete | They keep the name as typed text. |
-| Split | They all move to the default. Each owner can then change their own. |
 
 A name must differ from every shipped and custom institution, ignoring case.
+
+## Review names typed on accounts
+
+An account accepts any institution name. The admin can review the ones that are not listed. Each has
+its name, the countries of the accounts using it and the profiles' names.
+
+```python
+for waiting in institutions.pending():
+    print(waiting.name, waiting.countries, waiting.profiles)
+
+institutions.approve("pen", "Pen Bank", "bank", country="GB")  # add it; accounts follow
+institutions.merge("Monso", "Monzo")  # use a listed one on every account
+institutions.dismiss("Jar")  # keep it as typed text and stop offering it
+```
 
 ## Errors
 

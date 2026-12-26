@@ -81,8 +81,11 @@ accounts, send `transfer_accounts_to=<profile id>` or `delete_accounts=true`.
 
 `GET /api/v1/institutions` lists the shipped institutions and the family's own. The admin can also:
 
+- `GET /api/v1/institutions/pending`, and `POST` to `/pending/approve`, `/pending/merge` and `/pending/dismiss` (admin only)
 - `POST /api/v1/institutions` with `name`, `kind` (`bank`, `building_society` or `company`) and an
   optional `country` (`UK`, `IN` or `US`)
 - `PATCH /api/v1/institutions/{id}` to change one; accounts follow a new name
 - `DELETE /api/v1/institutions/{id}`; accounts keep the name
-- `POST /api/v1/institutions/{id}/split` with `into` (two institution names) and `default`
+
+`GET /api/v1/notifications` lists your notifications; `POST /api/v1/notifications/{id}/read` and
+`POST /api/v1/notifications/read` mark one or all of them as read.

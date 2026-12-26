@@ -76,15 +76,27 @@ class _InstitutionStore:
                 account.institution = new
 
     @staticmethod
+    def _new_row(name: str, kind: str, country: str | None) -> _InstitutionRow:
+        from penzo.data import new_id, utc_now
+
+        from ._table import _InstitutionRow
+
+        return _InstitutionRow(
+            id=new_id(), created_at=utc_now(), name=name, kind=kind, country=country
+        )
+
+    @staticmethod
     def _to_info(row: _InstitutionRow) -> InstitutionInfo:
         from penzo.countries import Country
 
         from ._institution import InstitutionKind
         from ._model import InstitutionInfo
 
+        country = None if row.country is None else Country(row.country)
         return InstitutionInfo(
             name=row.name,
             kind=InstitutionKind(row.kind),
-            country=None if row.country is None else Country(row.country),
+            country=country,
+            countries=() if country is None else (country,),
             id=row.id,
         )

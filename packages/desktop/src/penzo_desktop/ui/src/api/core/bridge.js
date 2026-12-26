@@ -24,3 +24,11 @@ export const setAccountsView = (view, profile) => call('set_accounts_view', { vi
 export const getAccountColumns = (profile) => call('get_account_columns', { profile });
 export const setAccountColumns = (columns, profile) =>
   call('set_account_columns', { columns, profile });
+export const getInstitutionColumns = (profile) => call('get_institution_columns', { profile });
+export const getNotificationColumns = (profile) => call('get_notification_columns', { profile });
+export const setNotificationColumns = (columns, profile) =>
+  call('set_notification_columns', { columns, profile });
+export const getPageSize = (profile) => call('get_page_size', { profile });
+export const setPageSize = (size, profile) => call('set_page_size', { size, profile });
+export const setInstitutionColumns = (columns, profile) =>
+  call('set_institution_columns', { columns, profile });

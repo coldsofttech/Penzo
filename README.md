@@ -75,7 +75,7 @@ penzo-cli info
 penzo-desktop
 ```
 
-`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Accounts, Banks & companies (admin only), Profiles and Settings, and logs you out; hover over an icon to see its name. The sun or moon button switches between light and dark, and your choice is remembered. Home will show balances and spending once statements can be imported.
+`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Accounts, Banks & companies (only the admin can change it), Profiles and Settings, and logs you out; hover over an icon to see its name. The sun or moon button switches between light and dark, and your choice is remembered. Home will show balances and spending once statements can be imported.
 
 To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up, including a UK current account and an India savings account (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
 
@@ -123,7 +123,9 @@ Profile passwords control who can do what in Penzo. They do not encrypt each per
 
 Each profile adds its own accounts on the **Accounts** screen: a type, a nickname, a country, a bank or company and a currency. Cash and other accounts can leave the country, bank and company out. An optional **Details** section holds numbers such as the account number and sort code, IFSC or routing number. The country starts as your tax region; choose another for an account held abroad. Numbers are checked as you type: UK, Indian and US account numbers follow their own rules, IBAN countries need a valid IBAN, and other countries accept 4 to 34 letters or digits. A preview of the account's card updates as you type, and an empty list offers quick starts for current, savings and cash accounts. In the account list, account and card numbers show only their ending while details are shown, and nothing while they are hidden. Accounts are private: no other profile sees them, including the admin.
 
-If your bank or company is not listed, you can still type its name. The admin can also add it on the **Banks & companies** screen, and later rename it, split it into two or delete it.
+If your bank or company is not listed, you can still type its name. The family admin sees new names under **Pending approval**, reached from the count at the top of that screen, with their country and which profiles use them, and can approve each one, merge it into a listed bank or company, or dismiss it. A **Notifications** bell in the menu tells the admin when names are waiting, counting the unread ones; handled ones stay in the list as history. The full page is a table showing when each was added, which you can search, filter, sort, page through and choose columns for. The admin can also add it on the **Banks & companies** screen, and later rename it or delete it. That screen looks and works like Accounts: it follows your rows or cards choice, and you can search, filter by kind, country or source, sort and choose columns. Built-in entries are marked **System** and can only be viewed; yours are marked **User**.
+
+Both Accounts and Banks & companies show 10 entries to a page, in rows or cards. Pick 25, 50 or 100 under the list for now, or set your default in **Settings**.
 
 Close an account to keep its history, or delete it to remove it with its statements and transactions. The free plan includes these open accounts per profile:
 

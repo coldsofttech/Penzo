@@ -1,0 +1,34 @@
+import Icon from '../../shared/components/Icon/Icon.jsx';
+import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
+
+/** The top of the list of banks and companies, or of the names waiting to join it. */
+export default function InstitutionsHeader(props) {
+  const { reviewing, admin, institutions, waiting, onTab, children } = props;
+  if (reviewing) {
+    return (
+      <PageHeader
+        icon="hourglass-split"
+        title="Banks & companies - Pending approval"
+        summary={waiting === 1 ? '1 name to review' : `${waiting} names to review`}
+      />
+    );
+  }
+  const added = institutions?.filter((institution) => institution.custom).length;
+  const counts = institutions
+    ? `${institutions.length} listed · ${added} added by ${admin ? 'you' : 'your admin'} · `
+    : '';
+  return (
+    <PageHeader icon="bank" title="Banks & companies" summary={`${counts}Shared with your family`}>
+      <div className="header-actions">
+        {waiting > 0 && (
+          <button type="button" className="approvals-pill" onClick={() => onTab('pending')}>
+            <span className="approvals-count">{waiting}</span>
+            {waiting === 1 ? 'approval pending' : 'approvals pending'}
+            <Icon name="chevron-right" />
+          </button>
+        )}
+        {children}
+      </div>
+    </PageHeader>
+  );
+}

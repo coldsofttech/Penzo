@@ -289,3 +289,127 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pager label,
+.page-size-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.pager label {
+  margin-right: auto;
+}
+
+.page-size-choice {
+  margin-top: 0.75rem;
+}
+
+.pager select,
+.page-size-choice select {
+  width: auto;
+  margin: 0;
+}
+
+.page .pager button {
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.page .header-actions button {
+  margin: 0;
+}
+
+.page .header-actions button.approvals-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.approvals-count {
+  min-width: 1.5rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Three buttons rather than a menu, so the last column keeps them on one line. */
+.pending-table tr > :last-child {
+  white-space: nowrap;
+}
+
+.page .pending-table td button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: auto;
+  margin: 0 0 0 0.4rem;
+  padding: 0.35rem 0.75rem;
+}
+
+/* Buttons sit side by side, and unread rows are marked at their left edge. */
+.accounts-table .notification-actions {
+  white-space: nowrap;
+}
+
+.page .accounts-table .notification-actions button {
+  margin: 0 0 0 0.35rem;
+}
+
+.accounts-table tr.notification--unread > th {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.accounts-table tr:not(.notification--unread) .accounts-table-name strong {
+  font-weight: normal;
+}
+
+/* The approval list opens under its button, inside the table's right edge. */
+.pending-table .dropdown {
+  display: inline-block;
+}
+
+.pending-table .dropdown-list {
+  right: 0;
+  left: auto;
+  text-align: left;
+}
+
+.page .pending-table .approve-menu button {
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.page .pending-table .approve-menu button:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}

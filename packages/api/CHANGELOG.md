@@ -11,7 +11,8 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ### Added
 
-- Endpoints to list institutions and for the admin to add, change, split and delete them. An account's `bank` field is now `institution`.
+- Endpoints to list institutions and for the admin to add, change and delete them, and endpoints to review names waiting for approval. An account's `bank` field is now `institution`.
+- Endpoints to list notifications and mark them as read.
 - Accounts and institutions take any ISO country code, listed by `/api/v1/countries`.
 - Accounts accept and return their account number, sort code, IFSC, routing number, card ending and email.
 - Routes for accounts and currencies. Removing a profile that has accounts needs `transfer_accounts_to` or `delete_accounts`.

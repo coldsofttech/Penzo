@@ -14,19 +14,6 @@ if TYPE_CHECKING:
 _FILE_NAME = "desktop.json"
 _THEMES = ("light", "dark")
 _ACCOUNTS_VIEWS = ("rows", "cards")
-# The accounts table's columns besides the name; the first few are shown until chosen.
-_ACCOUNT_COLUMNS = (
-    "institution",
-    "country",
-    "type",
-    "currency",
-    "number",
-    "code",
-    "card",
-    "email",
-    "added",
-)
-_DEFAULT_ACCOUNT_COLUMNS = _ACCOUNT_COLUMNS[:4]
 # A profile id is a UUID. The limits stop the page from growing the file without end.
 _PROFILE_LIMIT = 500
 _PROFILE_ID_LENGTH = 36
@@ -139,22 +126,3 @@ def _save_accounts_view(view: str, profile: str | None = None) -> None:
     if view not in _ACCOUNTS_VIEWS:
         raise ValueError("Unknown accounts view")
     _save("accounts_view", view, profile)
-
-
-def _read_account_columns(profile: str | None = None) -> list[str]:
-    """Return the columns the profile's accounts table shows."""
-    saved = _read("account_columns", profile)
-    if not isinstance(saved, list):
-        return list(_DEFAULT_ACCOUNT_COLUMNS)
-    return [column for column in _ACCOUNT_COLUMNS if column in saved]
-
-
-def _save_account_columns(columns: list[str], profile: str | None = None) -> None:
-    """Save which columns the accounts table shows.
-
-    Raises:
-        ValueError: If a column or the profile is not usable.
-    """
-    if not isinstance(columns, list) or any(c not in _ACCOUNT_COLUMNS for c in columns):
-        raise ValueError("Unknown accounts column")
-    _save("account_columns", [c for c in _ACCOUNT_COLUMNS if c in columns], profile)

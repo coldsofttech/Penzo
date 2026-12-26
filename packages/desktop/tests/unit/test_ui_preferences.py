@@ -14,10 +14,16 @@ from penzo_desktop._actions import (
     _set_rail_expanded,
     _set_theme,
 )
-from penzo_desktop._preferences import (
-    _preferences_file,
+from penzo_desktop._preferences import _preferences_file
+from penzo_desktop._table_preferences import (
     _read_account_columns,
+    _read_institution_columns,
+    _read_notification_columns,
+    _read_page_size,
     _save_account_columns,
+    _save_institution_columns,
+    _save_notification_columns,
+    _save_page_size,
 )
 
 
@@ -104,3 +110,30 @@ def test_account_columns_are_remembered_per_profile() -> None:
     assert not hidden & set(_read_account_columns("sam"))
     with pytest.raises(ValueError, match="column"):
         _save_account_columns(["pin"], "alex")
+
+
+def test_institution_columns_are_remembered_per_profile() -> None:
+    assert _read_institution_columns("sam") == ["kind", "country", "source"]
+    _save_institution_columns(["country"], "alex")
+    assert _read_institution_columns("alex") == ["country"]
+    assert _read_institution_columns("sam") == ["kind", "country", "source"]
+    with pytest.raises(ValueError, match="column"):
+        _save_institution_columns(["pin"], "alex")
+
+
+def test_page_size_is_remembered_per_profile() -> None:
+    assert _read_page_size("alex") == 10
+    _save_page_size(50, "alex")
+    assert _read_page_size("alex") == 50
+    assert _read_page_size("sam") == 10
+    with pytest.raises(ValueError, match="page size"):
+        _save_page_size(7, "alex")
+
+
+def test_notification_columns_are_remembered_per_profile() -> None:
+    assert _read_notification_columns("sam") == ["type", "details", "status", "added"]
+    _save_notification_columns(["added"], "alex")
+    assert _read_notification_columns("alex") == ["added"]
+    assert _read_notification_columns("sam") == ["type", "details", "status", "added"]
+    with pytest.raises(ValueError, match="column"):
+        _save_notification_columns(["pin"], "alex")

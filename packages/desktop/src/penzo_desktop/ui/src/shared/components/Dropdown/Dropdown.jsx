@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import Icon from '../../shared/components/Icon/Icon.jsx';
+import Icon from '../Icon/Icon.jsx';
 
 /**
  * A button that opens a panel. It closes on Escape or when focus moves away.
  * `children` is given the key handler that each control in the panel needs for Escape.
  */
-export default function Dropdown({ label, icon, children }) {
+export default function Dropdown({ label, icon, children, ...button }) {
   const [open, setOpen] = useState(false);
   const onKeyDown = (event) => {
     if (event.key === 'Escape') setOpen(false);
@@ -19,6 +19,7 @@ export default function Dropdown({ label, icon, children }) {
     >
       <button
         type="button"
+        {...button}
         aria-expanded={open}
         onKeyDown={onKeyDown}
         onClick={(event) => {

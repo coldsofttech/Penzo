@@ -1,7 +1,7 @@
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import accountActions from './accountActions.js';
 import AccountTags from './AccountTags.jsx';
-import ActionsMenu from './ActionsMenu.jsx';
+import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
 import { DETAIL_COLUMNS } from './columns.js';
 import { TYPE_ICONS } from './types.js';
 

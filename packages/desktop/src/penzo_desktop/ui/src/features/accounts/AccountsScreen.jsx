@@ -12,20 +12,17 @@ import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { ACCOUNT_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import AccountDialogs from './AccountDialogs.jsx';
-import AccountFilters from './AccountFilters.jsx';
 import AccountForm from './AccountForm.jsx';
+import AccountList from './AccountList.jsx';
 import AccountsHeader from './AccountsHeader.jsx';
-import AccountRow from './AccountRow.jsx';
-import AccountsTable from './AccountsTable.jsx';
 import EmptyAccounts from './EmptyAccounts.jsx';
-import NoMatches from './NoMatches.jsx';
-import { filterAccounts, filterChoices, NO_FILTERS, usableFilters } from './filters.js';
+import { NO_FILTERS } from './filters.js';
 import { useAccounts } from './useAccounts.js';
-import { useSort } from './useSort.js';
+import { useListState } from '../../hooks/useListState.js';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** The signed-in profile's own accounts. */
-export default function AccountsScreen({ session, view = 'rows' }) {
+export default function AccountsScreen({ session, view = 'rows', pageSize = 10, onSaved }) {
   const { data, change, load, error } = useAccounts();
   // null: the list. 'new': adding. Otherwise the account being edited.
   const [editing, setEditing] = useState(null);
@@ -36,8 +33,7 @@ export default function AccountsScreen({ session, view = 'rows' }) {
   // The type a quick-start button asked for.
   const [startType, setStartType] = useState(undefined);
   // Held here so it outlasts a visit to the form.
-  const [sort, sortBy] = useSort('name');
-  const [filters, setFilters] = useState(NO_FILTERS);
+  const list = useListState(NO_FILTERS, pageSize);
 
   const page = (content, action) => (
     <>
@@ -95,6 +91,8 @@ export default function AccountsScreen({ session, view = 'rows' }) {
       else await createAccount(details);
       await load();
       setEditing(null);
+      // A newly typed name is something for the admin to hear about.
+      onSaved?.();
     };
     return page(
       <div className="account-panel">
@@ -141,31 +139,6 @@ export default function AccountsScreen({ session, view = 'rows' }) {
     onReopen: () => setClosing(account),
     onDelete: () => askDelete(account),
   });
-  const choices = filterChoices(data.accounts);
-  const applied = usableFilters(filters, choices);
-  const matches = filterAccounts(data.accounts, applied);
-  const bar = <AccountFilters filters={applied} choices={choices} onChange={setFilters} />;
-  const list =
-    view === 'rows' ? (
-      <AccountsTable
-        accounts={matches}
-        sort={sort}
-        onSort={sortBy}
-        actionsFor={actionsFor}
-        profile={session.profile_id}
-      >
-        {bar}
-      </AccountsTable>
-    ) : (
-      <>
-        <div className="accounts-toolbar">{bar}</div>
-        <ul className="accounts accounts--cards">
-          {matches.map((account) => (
-            <AccountRow key={account.id} account={account} {...actionsFor(account)} />
-          ))}
-        </ul>
-      </>
-    );
   const empty = (
     <EmptyAccounts room={data.room} onStart={startNew}>
       {add}
@@ -176,9 +149,16 @@ export default function AccountsScreen({ session, view = 'rows' }) {
   return page(
     <>
       {error && <p role="alert">{error}</p>}
-      {listed ? list : empty}
-      {listed && !matches.length && (
-        <NoMatches total={data.accounts.length} onClear={() => setFilters(NO_FILTERS)} />
+      {listed ? (
+        <AccountList
+          accounts={data.accounts}
+          view={view}
+          actionsFor={actionsFor}
+          profile={session.profile_id}
+          state={list}
+        />
+      ) : (
+        empty
       )}
       {dialogs}
     </>,

@@ -1,7 +1,7 @@
 import accountActions from './accountActions.js';
 import AccountSummary from './AccountSummary.jsx';
 import AccountTags from './AccountTags.jsx';
-import ActionsMenu from './ActionsMenu.jsx';
+import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
 import { storedNumbers } from './details.js';
 
 /** One account as a card, with its actions. */

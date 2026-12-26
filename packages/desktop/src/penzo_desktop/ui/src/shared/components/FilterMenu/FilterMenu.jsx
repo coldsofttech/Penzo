@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import Icon from '../../shared/components/Icon/Icon.jsx';
-import Dropdown from './Dropdown.jsx';
+import Icon from '../Icon/Icon.jsx';
+import Dropdown from '../Dropdown/Dropdown.jsx';
 
 /**
  * One button for every filter, each with a sub-menu of its values.

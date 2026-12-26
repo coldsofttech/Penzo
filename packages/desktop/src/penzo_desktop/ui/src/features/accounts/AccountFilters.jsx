@@ -1,4 +1,4 @@
-import FilterMenu from './FilterMenu.jsx';
+import FilterMenu from '../../shared/components/FilterMenu/FilterMenu.jsx';
 import { NO_FILTERS } from './filters.js';
 import { ACCOUNT_TYPES } from './types.js';
 

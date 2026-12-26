@@ -19,7 +19,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - Every profile avatar now has a name, such as Piggy bank.
 - Every country now has a full name, such as India, alongside its code.
 - Every currency now has a full name, such as Great British Pound, alongside its code, and amounts can be formatted with its separators.
-- The family admin can add banks and companies that are missing from the list, then rename, split or delete them.
+- Every profile can browse banks and companies. The family admin can add ones that are missing from the list, then rename or delete them. New names typed on accounts wait under Pending approval for the admin to approve, merge or dismiss.
+- A Notifications bell in the menu, with a drop-down and a full page, a table with date and time, search, filters, sorting, column choice and pages; the admin is told about names waiting for approval, with a pop-up at the bottom right when one arrives. Notifications can be marked as read and stay as history once handled. Deleting one asks you to type its name.
+- The Banks & companies screen now matches Accounts, with rows or cards, search, filters, sorting, a column picker and a preview while editing. It also lists the built-in ones, marked System or User.
+- Accounts and Banks & companies show 10 entries to a page, with a page size you can change on the list or set as your default in Settings.
 - Adding or editing an account now shows a live preview of its card, with an icon dropdown for the account type and quick starts on an empty list. The preview and saved cards also show the account details.
 - The account form now requires a bank or company and a country where the account type needs them, renames Main currency to Currency, and has an optional Details section for account numbers.
 - The account form has a slimmer, softer look, with matching dropdowns.

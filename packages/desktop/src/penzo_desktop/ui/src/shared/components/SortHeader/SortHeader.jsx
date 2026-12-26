@@ -1,4 +1,4 @@
-import Icon from '../../shared/components/Icon/Icon.jsx';
+import Icon from '../Icon/Icon.jsx';
 
 /** A column header that sorts the table when clicked. */
 export default function SortHeader({ column, label, sort, onSort }) {

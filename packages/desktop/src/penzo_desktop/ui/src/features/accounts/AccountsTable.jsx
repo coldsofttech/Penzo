@@ -2,13 +2,24 @@ import { useContext } from 'react';
 import { RevealContext } from '../../shared/privacy.js';
 import { useAccountColumns } from '../../hooks/useAccountColumns.js';
 import AccountTableRow from './AccountTableRow.jsx';
-import ColumnPicker from './ColumnPicker.jsx';
+import ColumnPicker from '../../shared/components/ColumnPicker/ColumnPicker.jsx';
 import { COLUMNS } from './columns.js';
-import SortHeader from './SortHeader.jsx';
-import { sortRows, tableRow } from './tableRows.js';
+import Pager from '../../shared/components/Pager/Pager.jsx';
+import SortHeader from '../../shared/components/SortHeader/SortHeader.jsx';
+import { paginate } from '../../shared/paginate.js';
+import { sortRows } from '../../shared/sortRows.js';
+import { tableRow } from './tableRows.js';
 
 /** The accounts as a table that sorts by any column the profile chose to show. */
-export default function AccountsTable({ accounts, sort, onSort, actionsFor, profile, children }) {
+export default function AccountsTable({
+  accounts,
+  sort,
+  onSort,
+  actionsFor,
+  profile,
+  paging,
+  children,
+}) {
   const revealed = useContext(RevealContext);
   const [chosen, choose] = useAccountColumns(profile);
   const shown = COLUMNS.filter(([column]) => chosen.includes(column));
@@ -19,6 +30,7 @@ export default function AccountsTable({ accounts, sort, onSort, actionsFor, prof
     accounts.map((account) => tableRow(account, revealed)),
     order,
   );
+  const view = paginate(rows, paging);
   // Other countries call their bank code something else.
   const otherCodes = rows.some((row) => row.codes.some((code) => code.name !== 'sort_code'));
   const labelled = (column, label) => (column === 'code' && otherCodes ? 'Bank code' : label);
@@ -51,7 +63,7 @@ export default function AccountsTable({ accounts, sort, onSort, actionsFor, prof
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
+            {view.shown.map((row) => (
               <AccountTableRow
                 key={row.account.id}
                 row={row}
@@ -62,6 +74,7 @@ export default function AccountsTable({ accounts, sort, onSort, actionsFor, prof
           </tbody>
         </table>
       )}
+      <Pager total={rows.length} view={view} paging={paging} />
     </>
   );
 }

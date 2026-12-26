@@ -70,6 +70,7 @@ def _seed(folder: Path) -> None:
 
 def _add_members(client: Client) -> None:
     session = client.family.login(_FAMILY, _PASSWORD)
+    _add_institutions(session)
     _add_current_account(session)
     for name, profile_type, age, avatar in _MEMBERS:
         profile = session.profiles.create(
@@ -81,6 +82,17 @@ def _add_members(client: Client) -> None:
         member.change_password(temporary, _PASSWORD)
         if profile_type == "adult":
             _add_savings_account(member)
+
+
+def _add_institutions(session: FamilySession) -> None:
+    """Add a couple of the family's own banks and companies. The session must be the admin's."""
+    from penzo.countries import Country
+    from penzo.institutions import InstitutionKind
+
+    session.institutions.create("Penzo", InstitutionKind.BANK, country=Country.GB)
+    session.institutions.create(
+        "Riverside Credit Union", InstitutionKind.BUILDING_SOCIETY, country=Country.US
+    )
 
 
 def _add_current_account(session: FamilySession) -> None:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ._store import _InstitutionStore
+from ._pending import _PendingInstitutions
 
 if TYPE_CHECKING:
     from types import EllipsisType
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 __all__ = ["Institutions"]
 
 
-class Institutions(_InstitutionStore):
+class Institutions(_PendingInstitutions):
     """The shipped institutions and the family's own. Get it from ``FamilySession.institutions``.
 
     Everyone can list them; only the admin can change the family's own.
@@ -30,7 +30,10 @@ class Institutions(_InstitutionStore):
 
         with self._family._sessions()() as session:
             custom = [self._to_info(row) for row in self._rows(session)]
-        shipped = [InstitutionInfo(name=member.value, kind=member.kind) for member in Institution]
+        shipped = [
+            InstitutionInfo(name=member.value, kind=member.kind, countries=member.countries)
+            for member in Institution
+        ]
         return sorted(shipped + custom, key=lambda info: info.name.casefold())
 
     def create(
@@ -43,18 +46,11 @@ class Institutions(_InstitutionStore):
             DuplicateInstitutionError: If an institution already has this name.
             NotAllowedError: If the signed-in profile is not the admin.
         """
-        from penzo.data import new_id, utc_now
-
         from ._errors import DuplicateInstitutionError
         from ._rules import _check_country, _check_kind, _clean_institution_name
-        from ._table import _InstitutionRow
 
-        row = _InstitutionRow(
-            id=new_id(),
-            created_at=utc_now(),
-            name=_clean_institution_name(name),
-            kind=_check_kind(kind),
-            country=_check_country(country),
+        row = self._new_row(
+            _clean_institution_name(name), _check_kind(kind), _check_country(country)
         )
         with self._write() as session:
             if row.name.casefold() in self._names(session):
@@ -103,33 +99,3 @@ class Institutions(_InstitutionStore):
 
         with self._write() as session:
             self._row(session, institution_id).deleted_at = utc_now()
-
-    def split(self, institution_id: str, into: tuple[str, str], *, default: str) -> None:
-        """Replace a custom institution with two others, for example one added as both. Admin only.
-
-        Its accounts, of every profile, move to ``default``. Each owner can then move an account
-        to the other one.
-
-        Args:
-            institution_id: The custom institution to replace.
-            into: The names of two other institutions, shipped or custom.
-            default: Which of the two the accounts move to.
-
-        Raises:
-            InstitutionError: If the two names or the default are not allowed.
-        """
-        from penzo.data import utc_now
-
-        from ._errors import InstitutionError
-
-        with self._write() as session:
-            row = self._row(session, institution_id)
-            known = self._names(session, excluding=row.id)
-            names = [known.get(str(name).strip().casefold()) for name in into]
-            if len(names) != 2 or None in names or names[0] == names[1]:
-                raise InstitutionError("Choose two different banks or companies that exist.")
-            chosen = known.get(str(default).strip().casefold())
-            if chosen is None or chosen not in names:
-                raise InstitutionError("The default must be one of the two banks or companies.")
-            self._move_accounts(session, row.name, chosen)
-            row.deleted_at = utc_now()

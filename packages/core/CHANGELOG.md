@@ -7,7 +7,8 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 ### Added
 
 - Per-country rules for account numbers and bank codes, checked on add and edit, and `identifier_rules()` to read them.
-- The family admin can add, change, split and delete custom institutions (`session.institutions`).
+- The family admin can add, change and delete custom institutions (`session.institutions`), and review names typed on accounts: list pending ones, then approve, merge or dismiss them.
+- Notifications for each profile (`session.notifications`), with read and resolved state.
 - Profiles and accounts are imported from `penzo.profiles` and `penzo.accounts`.
 - `Currency` in `penzo.money` lists every supported currency, for use in place of code strings, with its short (`.code`) and full (`.full_name`) forms and default separators.
 - Each `Institution` has `.countries`, the countries it is offered in.

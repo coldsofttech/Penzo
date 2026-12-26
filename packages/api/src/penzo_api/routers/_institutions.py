@@ -6,8 +6,11 @@ from penzo_api._deps import _SignedInDep
 from penzo_api._institution_schemas import (
     _Institution,
     _InstitutionCreate,
-    _InstitutionSplit,
     _InstitutionUpdate,
+    _PendingApproval,
+    _PendingInstitution,
+    _PendingMerge,
+    _PendingName,
 )
 from penzo_api._routing import _CoreRoute
 
@@ -48,13 +51,41 @@ def delete_institution(institution_id: str, signed_in: _SignedInDep) -> None:
     signed_in.session.institutions.delete(institution_id)
 
 
+@router.get("/institutions/pending", summary="List names waiting for approval")
+def list_pending(signed_in: _SignedInDep) -> list[_PendingInstitution]:
+    """Admin only. Names typed on accounts that are not listed yet, newest first."""
+    waiting = signed_in.session.institutions.pending()
+    return [_PendingInstitution.model_validate(each) for each in waiting]
+
+
 @router.post(
-    "/institutions/{institution_id}/split",
-    summary="Split an institution in two",
+    "/institutions/pending/approve",
+    summary="Add a pending name",
+    status_code=status.HTTP_201_CREATED,
+)
+def approve_pending(body: _PendingApproval, signed_in: _SignedInDep) -> _Institution:
+    """Admin only. Add the name to the list; accounts using it follow."""
+    info = signed_in.session.institutions.approve(
+        body.pending, body.name, body.kind, country=body.country
+    )
+    return _Institution.model_validate(info)
+
+
+@router.post(
+    "/institutions/pending/merge",
+    summary="Merge a pending name into a listed one",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def split_institution(
-    institution_id: str, body: _InstitutionSplit, signed_in: _SignedInDep
-) -> None:
-    """Admin only. Accounts move to the default, and their owners can change it."""
-    signed_in.session.institutions.split(institution_id, body.into, default=body.default)
+def merge_pending(body: _PendingMerge, signed_in: _SignedInDep) -> None:
+    """Admin only. Every account using the name takes the listed one."""
+    signed_in.session.institutions.merge(body.pending, body.into)
+
+
+@router.post(
+    "/institutions/pending/dismiss",
+    summary="Dismiss a pending name",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def dismiss_pending(body: _PendingName, signed_in: _SignedInDep) -> None:
+    """Admin only. Accounts keep the name; it is not offered again."""
+    signed_in.session.institutions.dismiss(body.pending)

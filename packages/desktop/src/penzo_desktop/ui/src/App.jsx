@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { setLoggedOutListener, setToken } from './api/core/index.js';
 import { logoutFamily } from './api/families/index.js';
+import { usePageSize } from './hooks/usePageSize.js';
 import { useAccountsView } from './hooks/useAccountsView.js';
 import { useAction } from './hooks/useAction.js';
 import { useRail } from './hooks/useRail.js';
@@ -12,6 +13,9 @@ import AccountsScreen from './features/accounts/AccountsScreen.jsx';
 import AuthScreen from './features/auth/AuthScreen.jsx';
 import ChoosePassword from './features/auth/ChoosePassword.jsx';
 import Home from './features/home/Home.jsx';
+import NotificationToast from './features/notifications/NotificationToast.jsx';
+import NotificationsScreen from './features/notifications/NotificationsScreen.jsx';
+import { useNotifications } from './features/notifications/useNotifications.js';
 import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import { useOwnProfile } from './features/profiles/useOwnProfile.js';
@@ -31,7 +35,9 @@ export default function App() {
   const [theme, toggleTheme] = useTheme(profileId);
   const [railExpanded, toggleRail] = useRail(profileId);
   const [accountsView, setAccountsView] = useAccountsView(profileId);
+  const [pageSize, setPageSize] = usePageSize(profileId);
   const { run, error } = useAction();
+  const notices = useNotifications(profileId, visit);
   const own = useOwnProfile(session, view);
 
   const signedOut = useCallback(() => {
@@ -85,12 +91,41 @@ export default function App() {
         onSession={setSession}
         accountsView={accountsView}
         onAccountsView={setAccountsView}
+        pageSize={pageSize}
+        onPageSize={setPageSize}
       />
     );
   } else if (view === 'accounts') {
-    screen = <AccountsScreen session={session} view={accountsView} />;
-  } else if (view === 'institutions' && session.is_admin) {
-    screen = <InstitutionsScreen />;
+    screen = (
+      <AccountsScreen
+        session={session}
+        view={accountsView}
+        pageSize={pageSize}
+        onSaved={notices.refresh}
+      />
+    );
+  } else if (view === 'notifications') {
+    screen = (
+      <NotificationsScreen
+        items={notices.items}
+        unread={notices.unread}
+        profile={session.profile_id}
+        pageSize={pageSize}
+        onOpen={openPage}
+        onRead={notices.read}
+        onReadAll={notices.readAll}
+      />
+    );
+  } else if (view === 'institutions' || (view === 'pending' && session.is_admin)) {
+    screen = (
+      <InstitutionsScreen
+        session={session}
+        view={accountsView}
+        pageSize={pageSize}
+        initialTab={view === 'pending' ? 'pending' : 'all'}
+        onReviewed={notices.refresh}
+      />
+    );
   } else if (view === 'profiles') {
     screen = <ProfilesScreen session={session} />;
   } else if (own.profile) {
@@ -103,7 +138,6 @@ export default function App() {
 
   const title = new Map([
     ['settings', 'Settings'],
-    ['institutions', 'Banks & companies'],
     ['profiles', session.is_admin ? 'Profiles' : 'My profile'],
   ]).get(view);
 
@@ -111,7 +145,11 @@ export default function App() {
     <div className="shell">
       <Rail
         profile={own.profile}
-        view={view}
+        view={view === 'pending' ? 'institutions' : view}
+        notifications={notices.items}
+        onRefreshNotifications={notices.refresh}
+        unread={notices.unread}
+        onReadNotification={notices.read}
         admin={session.is_admin}
         onView={openPage}
         onLogout={logout}
@@ -136,6 +174,12 @@ export default function App() {
           <Fragment key={visit}>{screen}</Fragment>
         </RevealContext>
       </main>
+      <NotificationToast
+        arrived={notices.arrived}
+        onOpen={openPage}
+        onRead={notices.read}
+        onClose={notices.dismiss}
+      />
     </div>
   );
 }

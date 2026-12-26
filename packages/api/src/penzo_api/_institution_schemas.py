@@ -1,5 +1,7 @@
 """Request and response models for institutions."""
 
+from datetime import datetime
+
 from penzo.countries import Country
 from penzo.institutions import InstitutionKind
 from pydantic import BaseModel, ConfigDict, Field
@@ -19,11 +21,6 @@ class _InstitutionUpdate(BaseModel):
     country: Country | None = None
 
 
-class _InstitutionSplit(BaseModel):
-    into: tuple[str, str] = Field(examples=[["Lloyds", "Halifax"]])
-    default: str = Field(max_length=200)
-
-
 class _Institution(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -31,4 +28,27 @@ class _Institution(BaseModel):
     name: str
     kind: InstitutionKind
     country: Country | None
+    countries: list[Country]
     custom: bool
+
+
+class _PendingInstitution(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    name: str
+    countries: list[Country]
+    profiles: list[str]
+    added_at: datetime
+    own_profile: str | None
+
+
+class _PendingName(BaseModel):
+    pending: str = Field(max_length=200, examples=["My Credit Union"])
+
+
+class _PendingApproval(_PendingName, _InstitutionCreate):
+    """``pending`` is the typed name; ``name`` is what to list it as."""
+
+
+class _PendingMerge(_PendingName):
+    into: str = Field(max_length=200, examples=["Monzo"])

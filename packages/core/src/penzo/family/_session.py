@@ -12,6 +12,7 @@ if TYPE_CHECKING:
 
     from penzo.accounts import Accounts
     from penzo.institutions import Institutions
+    from penzo.notifications._repo import Notifications
     from penzo.profiles import Profiles, TaxRegion
 
     from ._model import Family
@@ -92,6 +93,15 @@ class FamilySession(_SessionSecrets):
 
         self._check_ready()
         return Institutions(self)
+
+    @property
+    def notifications(self) -> Notifications:
+        """The signed-in profile's notifications."""
+        from penzo.notifications._model import NotificationKind
+        from penzo.notifications._repo import Notifications
+
+        sources = {NotificationKind.APPROVAL: self.institutions._approval_entries}
+        return Notifications(self, sources)
 
     @property
     def tax_region(self) -> TaxRegion:

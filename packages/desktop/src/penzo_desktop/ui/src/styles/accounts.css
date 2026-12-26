@@ -569,3 +569,23 @@
 .accounts-table tbody tr.account--closed > * {
   background: color-mix(in srgb, var(--muted) 14%, var(--surface));
 }
+
+/* Nothing can be done with what is being viewed, so there is no button row or its line. */
+.account-builder ~ .form-actions:empty {
+  display: none;
+}
+
+/* Where a preview's card will go, before there is anything to show. */
+.preview-empty {
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* A line of explanation stands apart from the fields under it. */
+.account-builder p.muted {
+  margin: 0 0 1.1rem;
+}

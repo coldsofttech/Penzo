@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Icon from '../../shared/components/Icon/Icon.jsx';
+import Icon from '../Icon/Icon.jsx';
 
 /**
  * A button that opens a short list of actions. It closes on Escape or when focus moves away.

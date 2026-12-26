@@ -30,6 +30,7 @@ from penzo.institutions import (
     InstitutionError,
     InstitutionNotFoundError,
 )
+from penzo.notifications import NotificationNotFoundError
 from penzo.profiles import (
     DuplicateProfileError,
     ProfileError,
@@ -57,6 +58,7 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (ProfileNotFoundError, 404),
     (AccountNotFoundError, 404),
     (InstitutionNotFoundError, 404),
+    (NotificationNotFoundError, 404),
     (DuplicateInstitutionError, 409),
     (DuplicateFamilyError, 409),
     (DuplicateProfileError, 409),

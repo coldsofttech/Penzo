@@ -1,5 +1,6 @@
 import RailButton from './RailButton.jsx';
 import RailGroup from './RailGroup.jsx';
+import RailNotifications from './RailNotifications.jsx';
 import RailProfile from './RailProfile.jsx';
 import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx';
 import Logo from '../Logo/Logo.jsx';
@@ -18,6 +19,10 @@ export default function Rail(props) {
     onToggleReveal,
     expanded,
     onToggleExpanded,
+    notifications = [],
+    onRefreshNotifications,
+    unread,
+    onReadNotification,
   } = props;
   const page = (id, label, icon) => (
     <RailButton
@@ -37,12 +42,21 @@ export default function Rail(props) {
       <RailGroup label="Money" expanded={expanded}>
         {page('home', 'Overview', 'house-door')}
         {page('accounts', 'Accounts', 'wallet2')}
-        {admin && page('institutions', 'Banks & companies', 'bank')}
+        {page('institutions', 'Banks & companies', 'bank')}
       </RailGroup>
       <RailGroup label="Family" expanded={expanded}>
         {page('profiles', admin ? 'Profiles' : 'My profile', 'people')}
       </RailGroup>
       <span className="rail-spacer" />
+      <RailNotifications
+        items={notifications}
+        expanded={expanded}
+        current={view === 'notifications'}
+        onOpen={onView}
+        onRefresh={onRefreshNotifications}
+        unread={unread}
+        onRead={onReadNotification}
+      />
       <ThemeToggle theme={theme} onToggle={onToggleTheme} expanded={expanded} />
       <RailButton
         label={revealed ? 'Hide account details' : 'Show account details'}
