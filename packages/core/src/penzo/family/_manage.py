@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
     from penzo.addons._contract import Addon
 
-    from ._model import Family
+    from ._model import Family, SignInProfile
     from ._table import _FamilyRow
 
 
@@ -74,6 +74,30 @@ class _FamilyManagement:
             )
 
             return [self._to_family(row) for row in rows]
+
+    def sign_ins(self, family_id: str) -> list_type[SignInProfile]:
+        """Return the profiles that can be chosen at sign-in, the admin first.
+
+        Raises:
+            DataError: If the ID is not a valid UUID.
+        """
+        from sqlalchemy import select
+
+        from penzo.data import parse_id
+
+        from ._model import SignInProfile
+        from ._sign_in_table import _SignInRow
+
+        query = (
+            select(_SignInRow)
+            .where(_SignInRow.family_id == parse_id(family_id), _SignInRow.archived.is_(False))
+            .order_by(_SignInRow.is_admin.desc(), _SignInRow.created_at, _SignInRow.id)
+        )
+        with self._sessions() as session:
+            return [
+                SignInProfile(row.id, row.name, row.avatar, row.is_admin)
+                for row in session.scalars(query)
+            ]
 
     def set_primary(self, family_id: str) -> None:
         """Set the given family as primary.

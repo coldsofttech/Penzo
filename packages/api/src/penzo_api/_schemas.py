@@ -5,7 +5,7 @@ Passwords and recovery keys are ``SecretStr`` so they cannot be printed by accid
 
 from datetime import date, datetime
 
-from penzo.profiles import ProfileType, TaxRegion
+from penzo.family.profiles import ProfileType, TaxRegion
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 _NAME = Field(max_length=200, examples=["Smith"])
@@ -15,6 +15,26 @@ _SECRET = Field(max_length=2048)
 class _Credentials(BaseModel):
     name: str = _NAME
     password: SecretStr = _SECRET
+
+
+class _NewFamily(_Credentials):
+    admin_name: str = Field(max_length=200, examples=["Asha"])
+    date_of_birth: date = Field(description="The admin's. They must be 18 or over.")
+
+
+class _SignIn(_Credentials):
+    profile_id: str | None = Field(
+        default=None, max_length=36, description="Leave out to sign in as the admin."
+    )
+
+
+class _SignInProfile(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    name: str
+    avatar: str
+    is_admin: bool
 
 
 class _Recovery(BaseModel):
@@ -64,22 +84,25 @@ class _Session(BaseModel):
     family: _Family
     read_only: bool
     tax_region: TaxRegion
+    profile_id: str
+    is_admin: bool
+    must_change_password: bool
 
 
-class _Unlocked(_Session):
+class _LoggedIn(_Session):
     token: str = Field(description="Send it as 'Authorization: Bearer <token>'.")
 
 
 class _ProfileCreate(BaseModel):
     name: str = Field(max_length=200, examples=["Asha"])
     type: ProfileType
-    date_of_birth: date | None = None
+    date_of_birth: date
     tax_region: TaxRegion | None = None
     avatar: str = Field(default="fox", max_length=20)
 
 
 class _ProfileUpdate(BaseModel):
-    """Fields left out are not changed. A null date of birth clears it."""
+    """Fields left out are not changed. A date of birth cannot be cleared."""
 
     name: str | None = Field(default=None, max_length=200)
     avatar: str | None = Field(default=None, max_length=20)
@@ -97,6 +120,14 @@ class _Profile(BaseModel):
     created_at: datetime
     archived_at: datetime | None
     read_only: bool
+
+
+class _TemporaryPassword(BaseModel):
+    temporary_password: str = Field(description="Shown once. The member replaces it.")
+
+
+class _ProfileAdded(_Profile, _TemporaryPassword):
+    pass
 
 
 class _Age(BaseModel):

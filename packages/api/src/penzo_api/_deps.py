@@ -10,7 +10,7 @@ from penzo.family import FamilySession
 
 from penzo_api._state import _get_client, _get_registry, _SessionRegistry
 
-_bearer = HTTPBearer(auto_error=False, description="The token returned when a family is unlocked.")
+_bearer = HTTPBearer(auto_error=False, description="The token returned when logging in.")
 
 _ClientDep = Annotated[Client, Depends(_get_client)]
 _RegistryDep = Annotated[_SessionRegistry, Depends(_get_registry)]
@@ -26,12 +26,12 @@ def _signed_in(
     registry: _RegistryDep,
     credentials: Annotated[HTTPAuthorizationCredentials | None, Security(_bearer)],
 ) -> _SignedIn:
-    """Return the unlocked family of the request's token, or raise 401."""
+    """Return the logged in family of the request's token, or raise 401."""
     session = None if credentials is None else registry._get(credentials.credentials)
-    if credentials is None or session is None or session.locked:
+    if credentials is None or session is None or session.logged_out:
         raise HTTPException(
             status.HTTP_401_UNAUTHORIZED,
-            detail="Unlock a family first.",
+            detail="Log in to a family first.",
             headers={"WWW-Authenticate": "Bearer"},
         )
     return _SignedIn(credentials.credentials, session)

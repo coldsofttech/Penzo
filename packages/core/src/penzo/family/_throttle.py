@@ -1,4 +1,4 @@
-"""Rate limit attempts to open a family. The count is stored, so a restart keeps it."""
+"""Rate limit sign-in attempts. The count is stored, so a restart keeps it."""
 
 from __future__ import annotations
 
@@ -6,11 +6,10 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from typing import Any
 
     from sqlalchemy import ColumnElement
     from sqlalchemy.orm import Session, sessionmaker
-
-    from ._table import _FamilyRow
 
 __all__: list[str] = []
 
@@ -20,15 +19,15 @@ _MAX_DELAY_SECONDS = 15 * 60
 
 
 def _claim_attempt(
-    sessions: sessionmaker[Session], where: ColumnElement[bool]
-) -> _FamilyRow | None:
+    sessions: sessionmaker[Session], table: type[Any], *where: ColumnElement[bool]
+) -> Any:
     """Count an attempt before it is checked, so parallel guesses cannot skip the limit.
 
     Returns:
-        The matching active family, or None when there is none.
+        The matching row, or None when there is none.
 
     Raises:
-        TooManyAttemptsError: If the family is locked out.
+        TooManyAttemptsError: If the row is locked out.
     """
     from datetime import timedelta
 
@@ -37,15 +36,13 @@ def _claim_attempt(
     from penzo.data import utc_now
 
     from ._errors import TooManyAttemptsError
-    from ._table import _FamilyRow
 
-    active = (where, _FamilyRow.deleted_at.is_(None))
     with sessions.begin() as session:
         # Writing first takes the database lock, so attempts are counted one at a time.
         session.execute(
-            update(_FamilyRow).where(*active).values(failed_attempts=_FamilyRow.failed_attempts + 1)
+            update(table).where(*where).values(failed_attempts=table.failed_attempts + 1)
         )
-        row = session.scalar(select(_FamilyRow).where(*active))
+        row = session.scalar(select(table).where(*where))
         if row is None:
             return None
         now = utc_now()
@@ -58,17 +55,16 @@ def _claim_attempt(
         return row
 
 
-def _open_family(
+def _open_row(
     sessions: sessionmaker[Session],
-    opener: Callable[[_FamilyRow], bytearray | None],
-    where: ColumnElement[bool],
-) -> tuple[_FamilyRow, bytearray] | None:
-    """Try to open the family matching ``where``; a success clears the attempt count."""
+    opener: Callable[[Any], bytearray | None],
+    table: type[Any],
+    *where: ColumnElement[bool],
+) -> tuple[Any, bytearray] | None:
+    """Try to open the row matching ``where``; a success clears the attempt count."""
     from sqlalchemy import update
 
-    from ._table import _FamilyRow
-
-    row = _claim_attempt(sessions, where)
+    row = _claim_attempt(sessions, table, *where)
     if row is None:
         return None
     data_key = opener(row)
@@ -76,8 +72,17 @@ def _open_family(
         return None
     with sessions.begin() as session:
         session.execute(
-            update(_FamilyRow)
-            .where(_FamilyRow.id == row.id)
-            .values(failed_attempts=0, locked_until=None)
+            update(table).where(table.id == row.id).values(failed_attempts=0, locked_until=None)
         )
     return row, data_key
+
+
+def _open_family(
+    sessions: sessionmaker[Session],
+    opener: Callable[[Any], bytearray | None],
+    where: ColumnElement[bool],
+) -> tuple[Any, bytearray] | None:
+    """Try to open the active family matching ``where``."""
+    from ._table import _FamilyRow
+
+    return _open_row(sessions, opener, _FamilyRow, where, _FamilyRow.deleted_at.is_(None))

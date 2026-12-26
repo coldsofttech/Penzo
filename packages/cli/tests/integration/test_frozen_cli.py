@@ -41,16 +41,14 @@ def test_reports_its_version(folder: str) -> None:
 def test_runs_a_command(folder: str) -> None:
     exe = locate(folder, "penzo-cli")
 
-    greeting = _run(exe, "hello", "Ada")
     details = _run(exe, "info", "--json")
 
-    assert greeting.stdout.strip() == "Hello, Ada!"
     assert json.loads(details.stdout)["version"] == penzo_cli.__version__
 
 
 @pytest.mark.parametrize("folder", FOLDERS)
 def test_reports_errors_with_a_failing_exit_code(folder: str) -> None:
-    result = _run(locate(folder, "penzo-cli"), "hello", " ")
+    result = _run(locate(folder, "penzo-cli"), "nope")
 
-    assert result.returncode == 1
-    assert "empty" in result.stderr
+    assert result.returncode == 2
+    assert "nope" in result.stderr

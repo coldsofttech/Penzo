@@ -23,15 +23,21 @@ every request under `/api/v1`. `/health` and `/ready` tell you whether the serve
 
 ## Sign in
 
-1. `POST /api/v1/families` with a `name` and `password` creates a family. Save the recovery key in
-   the answer: it is shown only once.
-2. `POST /api/v1/families/unlock` returns a `token`.
+1. `POST /api/v1/families` with a `name`, `admin_name`,
+   `date_of_birth` (18 or over) and `password` creates a family and its admin
+   profile. Save the recovery key in the answer: it is shown only once.
+2. `GET /api/v1/families/{family_id}/profiles` lists who can sign in. `POST /api/v1/families/login`
+   with a `profile_id` and that profile's password returns a `token`; leave `profile_id` out to sign
+   in as the admin.
 3. Send `Authorization: Bearer <token>` to work with that family, for example `/api/v1/profiles`.
-4. `DELETE /api/v1/session` locks it. Stopping the server locks everything.
+4. `DELETE /api/v1/session` logs out. Stopping the server logs out everything.
 
 Forgot the password? `POST /api/v1/families/recover` with the recovery key sets a new one.
 
-Profiles are not a security boundary: a token for a family can read all of its data.
+Adding a profile, or `POST /api/v1/profiles/{profile_id}/reset-password`, returns a temporary
+password. Until the member changes it, most routes answer 403, as do admin routes for a member.
+
+These checks are made by Penzo. Every profile's password opens the same family data.
 
 Turn on `PENZO_API_DOCS_ENABLED` to see every route.
 

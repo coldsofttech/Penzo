@@ -1,4 +1,4 @@
-import Avatar from '../../shared/components/Avatar.jsx';
+import Avatar from '../../shared/components/Avatar/Avatar.jsx';
 
 export default function AvatarChoice({ avatars, value, onChange }) {
   return (

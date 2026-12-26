@@ -20,7 +20,7 @@ _SOURCE = Path(__file__).resolve().parent / "src" / _NAME
 _OUT = Path("build/nuitka")
 _STUBS = Path("build/stubs")
 # The files the compiled package still reads from disk.
-_DATA_PATTERNS: tuple[str, ...] = ()
+_DATA_PATTERNS: tuple[str, ...] = ("*.toml",)
 # Folders copied whole: the built interface (run `npm run build` in ui/ first).
 _DATA_DIRS = ("ui/dist",)
 

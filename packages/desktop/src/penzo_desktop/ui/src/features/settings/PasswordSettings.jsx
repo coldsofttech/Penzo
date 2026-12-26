@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { changePassword } from '../../api/families.js';
-import { useAction } from '../../shared/useAction.js';
-import Field from '../../shared/components/Field.jsx';
-import Form from '../../shared/components/Form.jsx';
-import NewPasswordFields from '../auth/NewPasswordFields.jsx';
-import { checkMatch } from '../auth/passwords.js';
+import { changePassword } from '../../api/families/index.js';
+import { useAction } from '../../hooks/useAction.js';
+import Field from '../../shared/components/Field/Field.jsx';
+import Form from '../../shared/components/Form/Form.jsx';
+import NewPasswordFields from '../../shared/components/NewPasswordFields/NewPasswordFields.jsx';
+import { checkMatch } from '../../shared/passwords.js';
 
-export default function PasswordSettings() {
+export default function PasswordSettings({ admin }) {
   const [current, setCurrent] = useState('');
   const [password, setPassword] = useState('');
   const [repeat, setRepeat] = useState('');
@@ -25,6 +25,7 @@ export default function PasswordSettings() {
 
   return (
     <Form title="Change password" action={action} submitLabel="Change" onSubmit={change}>
+      {admin && <p>Your password is also the family password.</p>}
       <Field
         label="Current password"
         type="password"

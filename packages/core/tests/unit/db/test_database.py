@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from datetime import date
 from typing import TYPE_CHECKING
 
 import pytest
@@ -51,5 +52,5 @@ def test_unusable_data_folder_variable_is_ignored(
 
 def test_names_and_passwords_match_however_accents_were_typed(tmp_path: Path) -> None:
     with penzo.client(tmp_path) as client:
-        client.family.create("Jos\u00e9", "caf\u00e9-password")
-        client.family.unlock("Jose\u0301", "cafe\u0301-password").lock()
+        client.family.create("Jos\u00e9", "caf\u00e9-password", "Admin", date(1990, 1, 1))
+        client.family.login("Jose\u0301", "cafe\u0301-password").logout()

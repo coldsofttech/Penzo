@@ -6,7 +6,7 @@ from pathlib import Path
 import httpx2
 import pytest
 
-from penzo_desktop.app import build_shell
+from penzo_desktop._app import _build_shell
 
 pytestmark = [
     pytest.mark.integration,
@@ -18,7 +18,7 @@ DIST = Path(__file__).parents[2] / "src" / "penzo_desktop" / "ui" / "dist"
 
 @pytest.mark.skipif(not DIST.is_dir(), reason="build the frontend first: npm ci && npm run build")
 def test_page_api_and_native_action_work_through_cornea() -> None:
-    with build_shell(window=False) as shell, httpx2.Client(follow_redirects=True) as client:
+    with _build_shell(window=False) as shell, httpx2.Client(follow_redirects=True) as client:
         page = client.get(shell.url)
         assert page.status_code == 200
         assert '<div id="root">' in page.text
@@ -38,13 +38,13 @@ def test_page_api_and_native_action_work_through_cornea() -> None:
 def test_sign_in_and_profiles_work_through_cornea() -> None:
     """The family token and every method the page uses must pass Cornea's gate."""
     credentials = {"name": "Smith", "password": "password123456"}
-    with build_shell(window=False) as shell, httpx2.Client(follow_redirects=True) as client:
+    with _build_shell(window=False) as shell, httpx2.Client(follow_redirects=True) as client:
         client.get(shell.url)
         client.headers["Origin"] = shell.base_url
         api = f"{shell.base_url}/api/v1"
 
         assert client.post(f"{api}/families", json=credentials).status_code == 201
-        token = client.post(f"{api}/families/unlock", json=credentials).json()["token"]
+        token = client.post(f"{api}/families/login", json=credentials).json()["token"]
         client.headers["Authorization"] = f"Bearer {token}"
         region = client.put(f"{api}/session/tax-region", json={"tax_region": "IN"})
         made = client.post(f"{api}/profiles", json={"name": "Asha", "type": "adult"})
@@ -54,6 +54,6 @@ def test_sign_in_and_profiles_work_through_cornea() -> None:
         assert client.patch(one, json={"avatar": "owl"}).json()["avatar"] == "owl"
         assert client.delete(one).status_code == 204
         assert client.delete(f"{api}/session").status_code == 204
-        locked = client.get(f"{api}/profiles")
-        assert locked.status_code == 401
-        assert locked.headers["WWW-Authenticate"] == "Bearer"
+        signed_out = client.get(f"{api}/profiles")
+        assert signed_out.status_code == 401
+        assert signed_out.headers["WWW-Authenticate"] == "Bearer"

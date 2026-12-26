@@ -4,17 +4,23 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Removed
+
+- The example `penzo-cli hello` command.
+
 ### Added
 
 - `Money` and `MoneyError` can now be imported directly from `penzo`.
 - New helpers for UUID ids, UTC timestamps and statement dates kept exactly as read.
 - Deleting transactions, statements and batches is now reversible: records are marked deleted instead of removed, hidden by default, and can be restored. Deleting a batch can include its statements and transactions.
-- You can create a family with a name and a password. Names are unique regardless of capitals and passwords need at least 12 characters.
+- You can create a family with a name and a password. Names are unique regardless of capitals and passwords need 12 to 60 characters.
 - Each family's data is encrypted, with a one-time recovery key in case the password is forgotten.
 - Each family can have adult and junior profiles. Free allows 2 adults and 1 junior; Pro has no limit.
-- The HTTP API can create, unlock and recover families and manage profiles.
-- The desktop app has sign-in, a profile picker, profile management and settings, and locks when closed.
+- Whoever creates a family is its first profile and admin, and every profile needs a date of birth. Each other profile signs in with its own password, starting from a temporary one Penzo generates, and only the admin manages the family.
+- The HTTP API can create, log in to and recover families and manage profiles.
+- The desktop app has sign-in, a profile picker, profile management and settings, and logs out when closed.
 - The command that opens the desktop app is now `penzo-desktop`.
+- A redesigned desktop app with an icon sidebar, a home screen, light and dark themes and a loading screen.
 - Free allows one family on a computer. Pro can keep several families, and if Pro ends no family is deleted: one stays editable and the others become read-only.
 - CI, security and release workflows now check and release each package separately.
 - New `penzo-addon-api` package: the contract Penzo's licensed add-ons build on, so Pro features can check a licence.

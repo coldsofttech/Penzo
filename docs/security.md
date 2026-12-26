@@ -24,6 +24,14 @@ When run alone (`python -m penzo_api`), Cornea is absent, so the API protects it
 - **Errors:** a `500` never shows details; they go to the log with the request ID.
 - **Not included:** HTTPS, rate limiting, JWT and multi-user authentication, a database. Add them, or put the API behind a proxy, before exposing it publicly.
 
+## Families and profiles
+
+Each family has one encrypted database and one data key. The key is stored only wrapped: under the admin's password (the family password), under the recovery key and, separately, under each member's password. Passwords go through Argon2id and repeated wrong attempts are delayed per password.
+
+Because every profile's password unwraps the same key, admin rights are access control enforced by Penzo, not a cryptographic boundary. Someone who has the data folder, a member password and their own code can read all of the family's data. Removing a profile deletes its wrap but does not change the data key, so a copy of the folder taken earlier still opens with the old password.
+
+Family names, and profile names, avatars and the admin badge, are not encrypted so that sign-in can show them.
+
 ## Supply chain
 
 Dependabot covers Python, npm and Actions. `audit.yml` checks locked dependencies weekly, dependency review blocks vulnerable additions, and the lock files are committed.

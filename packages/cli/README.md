@@ -12,7 +12,6 @@ It needs Python 3.11 or newer.
 penzo-cli --help
 penzo-cli info            # version and environment details
 penzo-cli info --json     # the same, as JSON
-penzo-cli hello Ada       # print a greeting
 ```
 
 `python -m penzo_cli` does the same as `penzo-cli`.

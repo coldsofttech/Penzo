@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { listFamilies } from '../../api/families.js';
-import { useAction } from '../../shared/useAction.js';
+import { listFamilies } from '../../api/families/index.js';
+import { useAction } from '../../hooks/useAction.js';
 import CreateFamily from './CreateFamily.jsx';
 import Recover from './Recover.jsx';
-import RecoveryKey from './RecoveryKey.jsx';
+import RecoveryKey from '../../shared/components/RecoveryKey/RecoveryKey.jsx';
 import SignIn from './SignIn.jsx';
 
-/** Everything before a family is unlocked. */
+/** Everything before logging in to a family. */
 export default function AuthScreen({ onSignedIn }) {
   const [families, setFamilies] = useState(null);
   const [view, setView] = useState('sign-in');

@@ -1,14 +1,21 @@
-"""Profiles of the unlocked family. They are not a security boundary."""
+"""Profiles of the logged in family. They are not a security boundary."""
 
 from datetime import date
 
 from fastapi import APIRouter, status
 from penzo.family import FamilySession
-from penzo.profiles import AVATARS, Profile, ProfileNotFoundError
+from penzo.family.profiles import AVATARS, Profile, ProfileNotFoundError
 
-from penzo_api._deps import _SignedInDep
+from penzo_api._deps import _RegistryDep, _SignedInDep
 from penzo_api._routing import _CoreRoute
-from penzo_api._schemas import _Age, _Profile, _ProfileCreate, _ProfileUpdate
+from penzo_api._schemas import (
+    _Age,
+    _Profile,
+    _ProfileAdded,
+    _ProfileCreate,
+    _ProfileUpdate,
+    _TemporaryPassword,
+)
 
 router = APIRouter(route_class=_CoreRoute, tags=["profiles"])
 
@@ -49,8 +56,8 @@ def list_profiles(signed_in: _SignedInDep, include_archived: bool = False) -> li
 
 
 @router.post("/profiles", summary="Add a profile", status_code=status.HTTP_201_CREATED)
-def create_profile(body: _ProfileCreate, signed_in: _SignedInDep) -> _Profile:
-    """Add an adult or junior profile."""
+def create_profile(body: _ProfileCreate, signed_in: _SignedInDep) -> _ProfileAdded:
+    """Add a profile. Its temporary password is in the answer, only this once."""
     session = signed_in.session
     profile = session.profiles.create(
         body.name,
@@ -59,7 +66,20 @@ def create_profile(body: _ProfileCreate, signed_in: _SignedInDep) -> _Profile:
         tax_region=body.tax_region,
         avatar=body.avatar,
     )
-    return _answer(session, profile)
+    password = session.profiles.reset_password(profile.id)
+    answer = _answer(session, profile)
+    return _ProfileAdded(**answer.model_dump(), temporary_password=password)
+
+
+@router.post("/profiles/{profile_id}/reset-password", summary="Give a new temporary password")
+def reset_password(
+    profile_id: str, signed_in: _SignedInDep, registry: _RegistryDep
+) -> _TemporaryPassword:
+    """Replace a member's password and log out their sessions."""
+    session = signed_in.session
+    password = session.profiles.reset_password(profile_id)
+    registry._close_profile(session.family.id, _find(session, profile_id).id)
+    return _TemporaryPassword(temporary_password=password)
 
 
 @router.get("/profiles/due-for-adulthood", summary="Juniors who are now adults")
@@ -86,16 +106,21 @@ def update_profile(profile_id: str, body: _ProfileUpdate, signed_in: _SignedInDe
 @router.delete(
     "/profiles/{profile_id}", summary="Remove a profile", status_code=status.HTTP_204_NO_CONTENT
 )
-def remove_profile(profile_id: str, signed_in: _SignedInDep) -> None:
-    """Remove a profile."""
-    signed_in.session.profiles.remove(profile_id)
+def remove_profile(profile_id: str, signed_in: _SignedInDep, registry: _RegistryDep) -> None:
+    """Remove a profile and log out its sessions."""
+    session = signed_in.session
+    found = _find(session, profile_id)
+    session.profiles.remove(found.id)
+    registry._close_profile(session.family.id, found.id)
 
 
 @router.post("/profiles/{profile_id}/archive", summary="Archive a profile")
-def archive_profile(profile_id: str, signed_in: _SignedInDep) -> _Profile:
-    """An archived profile does not count against the limit."""
+def archive_profile(profile_id: str, signed_in: _SignedInDep, registry: _RegistryDep) -> _Profile:
+    """An archived profile does not count against the limit and cannot sign in."""
     session = signed_in.session
-    return _answer(session, session.profiles.archive(profile_id))
+    profile = session.profiles.archive(profile_id)
+    registry._close_profile(session.family.id, profile.id)
+    return _answer(session, profile)
 
 
 @router.post("/profiles/{profile_id}/unarchive", summary="Restore an archived profile")

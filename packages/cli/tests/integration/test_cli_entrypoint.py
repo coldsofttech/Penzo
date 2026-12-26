@@ -21,15 +21,15 @@ def test_console_script() -> None:
         "penzo-cli.exe" if sys.platform == "win32" else "penzo-cli"
     )
 
-    result = _run(str(script), "hello", "Ada")
+    result = _run(str(script), "info")
 
     assert result.returncode == 0
-    assert "Hello, Ada!" in result.stdout
+    assert penzo_cli.__version__ in result.stdout
 
 
 def test_errors_go_to_stderr() -> None:
-    result = _run(sys.executable, "-m", "penzo_cli", "hello", " ")
+    result = _run(sys.executable, "-m", "penzo_cli", "nope")
 
-    assert result.returncode == 1
-    assert "must not be empty" in result.stderr
+    assert result.returncode == 2
+    assert "nope" in result.stderr
     assert result.stdout == ""

@@ -5,9 +5,7 @@ from dataclasses import dataclass
 from typing import Annotated
 
 import typer
-from penzo_package import greet
 from rich.table import Table
-from rich.text import Text
 
 from penzo_cli import __version__, output
 
@@ -35,13 +33,6 @@ def _show_version(value: bool) -> None:
     if value:
         output.console.print(f"penzo-cli {__version__}")
         raise typer.Exit
-
-
-def _state(ctx: typer.Context) -> State:
-    state = ctx.obj
-    # Set by the callback below, so this only narrows the type.
-    assert isinstance(state, State)  # noqa: S101
-    return state
 
 
 @app.callback()
@@ -75,27 +66,6 @@ def main(
         raise typer.BadParameter("--verbose and --quiet cannot be used together.")
     output.configure(no_color=no_color, verbose=verbose)
     ctx.obj = State(verbose=verbose, quiet=quiet)
-
-
-@app.command()
-def hello(
-    ctx: typer.Context,
-    name: Annotated[str, typer.Argument(help="Who to greet.")] = "world",
-    json_output: JsonOption = False,
-) -> None:
-    """Print a greeting."""
-    state = _state(ctx)
-    try:
-        message = greet(name)
-    except ValueError as exc:
-        output.error(str(exc))
-        raise typer.Exit(code=1) from exc
-    if state.verbose:
-        output.err_console.print(Text(f"Greeting {name!r}", style="dim"))
-    if json_output:
-        output.console.print_json(data={"message": message})
-    elif not state.quiet:
-        output.console.print(Text(message, style="bold green"))
 
 
 @app.command()

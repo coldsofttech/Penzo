@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { recoverFamily } from '../../api/families.js';
-import { useAction } from '../../shared/useAction.js';
-import Field from '../../shared/components/Field.jsx';
-import Form from '../../shared/components/Form.jsx';
-import NewPasswordFields from './NewPasswordFields.jsx';
-import { checkMatch } from './passwords.js';
+import { recoverFamily } from '../../api/families/index.js';
+import { useAction } from '../../hooks/useAction.js';
+import Field from '../../shared/components/Field/Field.jsx';
+import Form from '../../shared/components/Form/Form.jsx';
+import NewPasswordFields from '../../shared/components/NewPasswordFields/NewPasswordFields.jsx';
+import { checkMatch } from '../../shared/passwords.js';
 
 export default function Recover({ onRecovered }) {
   const [name, setName] = useState('');

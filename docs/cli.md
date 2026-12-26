@@ -12,7 +12,7 @@ uvx --from Penzo penzo-cli --help   # one-off, no install
 
 ## Global options
 
-These go before the command name, for example `penzo-cli --quiet hello`.
+These go before the command name, for example `penzo-cli --verbose info`.
 
 | Option | Short | Environment variable | Description |
 | --- | --- | --- | --- |
@@ -36,15 +36,6 @@ CI fails if the file is out of date.
 
 ## Commands
 
-### `hello [NAME]`
-
-Print a greeting. `NAME` defaults to `world`. Add `--json` for machine-readable output.
-
-```console
-$ penzo-cli hello Ada
-Hello, Ada!
-```
-
 ### `info`
 
 Show the tool version, the Python version and the platform in a table. Add `--json` for machine-readable output.
@@ -61,7 +52,7 @@ Show the tool version, the Python version and the platform in a table. Add `--js
 | Code | Meaning |
 | --- | --- |
 | `0` | Success. |
-| `1` | The command failed, for example an empty name given to `hello`, or an unexpected error. |
+| `1` | The command failed, for example with an unexpected error. |
 | `2` | Invalid usage, such as an unknown option or conflicting options. |
 
 ## Errors
@@ -70,7 +61,7 @@ Expected failures print `Error: <message>` to stderr and exit with code 1. Unexp
 
 ## Adding a command
 
-1. Add the logic to `penzo_package` as a plain function that returns a value or raises an exception. It must not print or exit.
+1. Add the logic to the `penzo` library as a plain function that returns a value or raises an exception. It must not print or exit.
 2. Add a command to `src/penzo_cli/cli.py` that calls it, writes through the consoles in `output.py`, and raises `typer.Exit(code=1)` on failure.
 3. Add a `--json` option if the command returns data.
 4. Add tests with `typer.testing.CliRunner`, document the command in this file, and regenerate `cli-reference.md`.

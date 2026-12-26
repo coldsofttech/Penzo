@@ -9,7 +9,8 @@ import sys
 from collections.abc import Sequence
 
 from penzo_desktop import __version__
-from penzo_desktop.app import UiUnavailableError, run_ui
+from penzo_desktop._app import _run_ui
+from penzo_desktop._errors import _UiUnavailableError
 
 
 def _show_ready(line: str) -> None:
@@ -31,12 +32,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
-        run_ui(
+        _run_ui(
             dev=args.dev,
             window=not args.no_window,
             on_ready=_show_ready if args.no_window else None,
         )
-    except UiUnavailableError as exc:
+    except _UiUnavailableError as exc:
         sys.stderr.write(f"Error: {exc}\n")
         return 1
     return 0

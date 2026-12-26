@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { listAvatars, listDueForAdulthood, listProfiles } from '../../api/profiles.js';
-import { useAction } from '../../shared/useAction.js';
+import { listAvatars, listDueForAdulthood, listProfiles } from '../../api/profiles/index.js';
+import { useAction } from '../../hooks/useAction.js';
 
 /** The family's profiles, the avatars and the juniors due to become adults. */
 export function useProfiles() {

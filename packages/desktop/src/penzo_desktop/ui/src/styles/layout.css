@@ -1,0 +1,146 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 4rem;
+  height: 100vh;
+  padding: 0.85rem 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.rail-logo {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.5rem;
+  background: var(--accent);
+  border-radius: var(--radius);
+  color: var(--on-accent);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.rail-spacer {
+  flex: 1;
+}
+
+.rail .rail-item,
+.auth .rail-item {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.rail .rail-item[aria-current='page'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.page {
+  flex: 1;
+  min-width: 0;
+  max-width: 70rem;
+  padding: 1.75rem 2rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.page-header .avatar {
+  font-size: 2.25rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-main {
+  grid-template-columns: 1.6fr 1fr;
+}
+
+.card,
+.page form,
+.page section[aria-label],
+.auth form {
+  margin-bottom: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.grid > .card {
+  margin: 0;
+}
+
+.figure {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.empty {
+  padding: 1.5rem 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty .bi {
+  font-size: 1.75rem;
+}
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(28rem, 100%);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+.auth form {
+  width: 100%;
+}
+
+.auth h1 {
+  margin-bottom: 1.25rem;
+}
+
+.auth-theme {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+@media (max-width: 48rem) {
+  .grid-3,
+  .grid-main {
+    grid-template-columns: 1fr;
+  }
+}

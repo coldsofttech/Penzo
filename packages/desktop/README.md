@@ -14,21 +14,25 @@ penzo-desktop
 
 ## Using it
 
-1. **Create a family** with a name and a password of at least 12 characters.
+1. **Create a family** with a name, your own name, your date of birth and a password of at least 12
+   characters. You are the family's admin, so you must be 18 or over.
 2. **Save the recovery key** and type it back. It is shown only once.
-3. **Sign in**, then pick who is using Penzo.
+3. **Sign in**: choose the family, then your profile, then enter your password.
 
-In **Manage profiles** you can add, edit, archive and remove profiles. Free allows 2 adults and
-1 junior. In **Settings** you can change the password, check or replace the recovery key, set the
-family's tax region and choose the primary family.
+The admin uses **Profiles** to add, edit, archive and remove profiles and to reset passwords. Penzo
+shows a temporary password once, and that person chooses their own when they first sign in. Free
+allows 2 adults (the admin is one) and 1 junior. In **Settings** the admin can change the password,
+check or replace the recovery key, set the family's tax region and choose the primary family.
 
-**Lock**, or closing the window, locks the family.
+Members can change their own name, picture and password.
+
+**Log out**, or closing the window, logs out of the family.
 
 If you forget your password, use **Forgot password?** with the recovery key. There is no email reset:
 if you lose both, the data cannot be recovered.
 
-Profiles are not a security boundary. Anyone who knows the family password can read all of the
-family's data.
+Profile passwords control who can do what in Penzo. They do not encrypt each person's data
+separately.
 
 ## Options
 

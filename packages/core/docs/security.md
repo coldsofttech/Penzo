@@ -9,10 +9,10 @@ To report a vulnerability, see [SECURITY.md](../../../SECURITY.md).
 - That key is stored only encrypted (AES-256-GCM): under an Argon2id key from the password (at least
   3 passes, 64 MiB, 4 lanes, more passes on fast computers), and under a key from the recovery key.
 - The recovery key is 160 random bits, returned once and never stored.
-- Passwords must be 12 to 1024 characters and are never stored.
+- Passwords must be 12 to 60 characters and are never stored.
 - Five wrong attempts lock the family for 30 seconds, doubling up to 15 minutes. The count survives
   a restart. An unknown name and a wrong password give the same error.
-- Locking a session overwrites the data key in memory. Python and SQLCipher may hold copies that
+- Logging out of a session overwrites the data key in memory. Python and SQLCipher may hold copies that
   cannot be wiped.
 
 ## Profiles

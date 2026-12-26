@@ -1,0 +1,129 @@
+from __future__ import annotations
+
+from datetime import date
+from typing import TYPE_CHECKING
+
+import pytest
+
+from penzo.family import (
+    FamilyError,
+    InvalidCredentialsError,
+    NotAllowedError,
+    PasswordChangeRequiredError,
+    TooManyAttemptsError,
+)
+from penzo.family.profiles import ProfileError
+
+if TYPE_CHECKING:
+    import penzo
+    from penzo.family import FamilySession
+
+PASSWORD = "password123456"  # noqa: S105 - test value
+OWN = "members-own-password"
+
+
+def add_member(session: FamilySession) -> tuple[str, str]:
+    """Add a member and return their ID and temporary password."""
+    profile = session.profiles.create("Ravi", "adult", date_of_birth=date(1990, 1, 1))
+    return profile.id, session.profiles.reset_password(profile.id)
+
+
+def test_the_creator_is_the_admin(c: penzo.Client) -> None:
+    family = c.family.create("Smith", PASSWORD, "Asha", date(1990, 1, 1)).family
+
+    [admin] = c.family.sign_ins(family.id)
+    assert (admin.name, admin.is_admin) == ("Asha", True)
+    for profile_id in (None, admin.id):
+        with c.family.login("Smith", PASSWORD, profile_id) as session:
+            assert (session.is_admin, session.profile_id) == (True, admin.id)
+
+
+def test_an_admin_name_is_required(c: penzo.Client) -> None:
+    with pytest.raises(ProfileError):
+        c.family.create("Smith", PASSWORD, "  ", date(1990, 1, 1))
+    assert c.family.list() == []
+
+
+def test_a_member_replaces_the_temporary_password(c: penzo.Client, session: FamilySession) -> None:
+    member, temporary = add_member(session)
+
+    with pytest.raises(InvalidCredentialsError):
+        c.family.login("Smith", PASSWORD, member)
+    with c.family.login("Smith", temporary, member) as theirs:
+        assert (theirs.is_admin, theirs.must_change_password) == (False, True)
+        with pytest.raises(PasswordChangeRequiredError):
+            theirs.profiles.list()
+        with pytest.raises(FamilyError):
+            theirs.change_password(temporary, temporary)
+        theirs.change_password(temporary, OWN)
+        assert not theirs.must_change_password
+        assert len(theirs.profiles.list()) == 2
+
+    with pytest.raises(InvalidCredentialsError):
+        c.family.login("Smith", temporary, member)
+    c.family.login("Smith", OWN, member).logout()
+    c.family.login("Smith", PASSWORD).logout()
+
+
+def test_a_member_manages_only_themselves(c: penzo.Client, session: FamilySession) -> None:
+    member, temporary = add_member(session)
+    admin = session.profile_id
+
+    with c.family.login("Smith", temporary, member) as theirs:
+        theirs.change_password(temporary, OWN)
+        theirs.profiles.update(member, name="Ravi K", avatar="owl")
+        for attempt in (
+            lambda: theirs.profiles.create("X", "adult", date_of_birth=date(1990, 1, 1)),
+            lambda: theirs.profiles.rename(admin, "Me"),
+            lambda: theirs.profiles.set_tax_region(member, "US"),
+            lambda: theirs.profiles.archive(admin),
+            lambda: theirs.profiles.remove(admin),
+            lambda: theirs.profiles.reset_password(admin),
+            lambda: theirs.set_tax_region("US"),
+            lambda: theirs.new_recovery_key(OWN),
+        ):
+            with pytest.raises(NotAllowedError):
+                attempt()
+
+    assert [p.name for p in c.family.sign_ins(session.family.id)] == ["Admin", "Ravi K"]
+
+
+def test_the_admin_cannot_be_removed_or_reset(session: FamilySession) -> None:
+    for attempt in (
+        session.profiles.archive,
+        session.profiles.remove,
+        session.profiles.reset_password,
+    ):
+        with pytest.raises(ProfileError):
+            attempt(session.profile_id)
+
+
+def test_archived_and_removed_profiles_cannot_sign_in(
+    c: penzo.Client, session: FamilySession
+) -> None:
+    member, temporary = add_member(session)
+
+    session.profiles.archive(member)
+    assert len(c.family.sign_ins(session.family.id)) == 1
+    with pytest.raises(InvalidCredentialsError):
+        c.family.login("Smith", temporary, member)
+
+    session.profiles.unarchive(member)
+    c.family.login("Smith", temporary, member).logout()
+    session.profiles.remove(member)
+    with pytest.raises(InvalidCredentialsError):
+        c.family.login("Smith", temporary, member)
+
+
+def test_a_reset_replaces_a_locked_out_password(c: penzo.Client, session: FamilySession) -> None:
+    member, temporary = add_member(session)
+    for _ in range(5):
+        with pytest.raises(InvalidCredentialsError):
+            c.family.login("Smith", "wrong", member)
+    with pytest.raises(TooManyAttemptsError):
+        c.family.login("Smith", temporary, member)
+
+    c.family.login("Smith", PASSWORD).logout()
+    fresh = session.profiles.reset_password(member)
+    assert fresh != temporary
+    c.family.login("Smith", fresh, member).logout()

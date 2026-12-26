@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from penzo_api._state import lock_all
+from penzo_api._state import logout_all
 from penzo_api.config import get_settings
 
 
@@ -28,5 +28,5 @@ def _fresh_state(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[No
     monkeypatch.delenv("PENZO_API_API_KEYS", raising=False)
     get_settings.cache_clear()
     yield
-    lock_all()
+    logout_all()
     get_settings.cache_clear()

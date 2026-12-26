@@ -5,12 +5,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ._sign_in_table import _SignInRow
     from ._table import _FamilyRow
 
 __all__: list[str] = []
 
 
-def _seal_password(row: _FamilyRow, data_key: bytearray, password: str) -> None:
+def _seal_password(row: _FamilyRow | _SignInRow, data_key: bytearray, password: str) -> None:
     """Wrap the data key under the password, with a new salt."""
     import os
 
@@ -24,11 +25,18 @@ def _seal_password(row: _FamilyRow, data_key: bytearray, password: str) -> None:
     row.password_wrap = _wrap(key, data_key, f"{row.id}:password")
 
 
-def _open_with_password(row: _FamilyRow, password: str) -> bytearray | None:
+def _open_with_password(row: _FamilyRow | _SignInRow, password: str) -> bytearray | None:
     """Return the data key, or None when the password is wrong."""
     from penzo._crypto._kdf import _derive, _KdfParams
     from penzo._crypto._wrap import _unwrap
 
+    if row.password_wrap is None:
+        return None
+    # A row with a wrap always has the settings it was made with.
+    assert row.kdf_salt is not None  # noqa: S101
+    assert row.kdf_time is not None  # noqa: S101
+    assert row.kdf_memory_kib is not None  # noqa: S101
+    assert row.kdf_lanes is not None  # noqa: S101
     params = _KdfParams(row.kdf_time, row.kdf_memory_kib, row.kdf_lanes)
     if not params._is_safe():
         return None

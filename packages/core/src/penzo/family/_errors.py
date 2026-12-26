@@ -32,16 +32,24 @@ class TooManyAttemptsError(FamilyError):
         super().__init__(f"Too many wrong attempts. Try again in {self.retry_after} seconds.")
 
 
-class FamilyLockedError(FamilyError):
-    """Raised when a locked session is used."""
+class FamilyLoggedOutError(FamilyError):
+    """Raised when a logged out session is used."""
 
 
 __all__ = [
     "DuplicateFamilyError",
     "FamilyError",
     "FamilyLimitError",
-    "FamilyLockedError",
+    "FamilyLoggedOutError",
     "InvalidCredentialsError",
     "ReadOnlyFamilyError",
     "TooManyAttemptsError",
 ]
+
+
+class NotAllowedError(FamilyError):
+    """Raised when the signed-in profile may not do something, usually because it is not admin."""
+
+
+class PasswordChangeRequiredError(NotAllowedError):
+    """Raised when a temporary password must be replaced before anything else is done."""

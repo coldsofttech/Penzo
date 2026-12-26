@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { getSession, makePrimary, setFamilyTaxRegion } from '../../api/families.js';
-import { appInfo } from '../../api/core.js';
-import { useAction } from '../../shared/useAction.js';
+import { getSession, makePrimary, setFamilyTaxRegion } from '../../api/families/index.js';
+import { useAction } from '../../hooks/useAction.js';
 import { TAX_REGIONS } from '../../shared/regions.js';
-import SelectField from '../../shared/components/SelectField.jsx';
+import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 
 export default function FamilySettings({ taxRegion, onSession }) {
   const [message, setMessage] = useState('');
@@ -40,17 +39,6 @@ export default function FamilySettings({ taxRegion, onSession }) {
         }
       >
         Make this the primary family
-      </button>
-      <button
-        type="button"
-        onClick={() =>
-          run(async () => {
-            const info = await appInfo();
-            setMessage(`${info.name} ${info.version}`);
-          })
-        }
-      >
-        About this app
       </button>
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}

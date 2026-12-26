@@ -6,9 +6,12 @@ from ._access import _FamilyAccess
 from ._manage import _FamilyManagement
 
 if TYPE_CHECKING:
+    from datetime import date
     from pathlib import Path
 
     from sqlalchemy.orm import Session, sessionmaker
+
+    from penzo.family.profiles._table import _ProfileRow
 
     from ._model import Family, NewFamily
     from ._table import _FamilyRow
@@ -35,12 +38,23 @@ class Families(_FamilyManagement, _FamilyAccess):
         self._addons = None
         self._open = WeakSet()
 
-    def create(self, name: str, password: str) -> NewFamily:
+    def create(
+        self,
+        name: str,
+        password: str,
+        admin_name: str,
+        date_of_birth: date,
+        *,
+        avatar: str = "fox",
+    ) -> NewFamily:
         """Create a new family with its own encrypted database.
 
         Args:
             name: The family name.
-            password: The family password.
+            password: The family password, which is also the admin's.
+            admin_name: The name of the first profile, the family's admin.
+            date_of_birth: The admin's, who must be 18 or over.
+            avatar: The admin's avatar, one of ``AVATARS``.
 
         Returns:
             The new family and its recovery key. Show the key once; it cannot be read again.
@@ -49,10 +63,12 @@ class Families(_FamilyManagement, _FamilyAccess):
             DuplicateFamilyError: If a family with this name already exists.
             FamilyLimitError: If the current plan does not allow another family.
             FamilyError: If the name or password is not allowed.
+            ProfileError: If the admin's name, date of birth or avatar is not allowed.
         """
         import os
 
         from penzo.data import new_id, utc_now
+        from penzo.family.profiles._new import _new_row
 
         from ._model import NewFamily
         from ._seal import _seal_password, _seal_recovery
@@ -61,13 +77,16 @@ class Families(_FamilyManagement, _FamilyAccess):
 
         clean = _clean_name(name)
         _check_password(password)
+        admin = _new_row(
+            admin_name, "adult", date_of_birth=date_of_birth, avatar=avatar, tax_region="UK"
+        )
 
         row = _FamilyRow(id=new_id(), name=clean, name_key=_name_key(clean), created_at=utc_now())
         data_key = bytearray(os.urandom(32))
         try:
             _seal_password(row, data_key, password)
             recovery_key = _seal_recovery(row, data_key)
-            family = self._store(row, data_key)
+            family = self._store(row, data_key, admin)
         finally:
             data_key[:] = bytes(len(data_key))
 
@@ -98,19 +117,19 @@ class Families(_FamilyManagement, _FamilyAccess):
             )
             return None if row is None else self._to_family(row)
 
-    def _lock_all(self) -> None:
-        """Lock every session opened through this object."""
+    def _logout_all(self) -> None:
+        """Log out every session opened through this object."""
         for session in list(self._open):
-            session.lock()
+            session.logout()
 
-    def _store(self, row: _FamilyRow, data_key: bytearray) -> Family:
+    def _store(self, row: _FamilyRow, data_key: bytearray, admin: _ProfileRow) -> Family:
         """Save the index row and create the family database, or neither."""
         from sqlalchemy.exc import IntegrityError
 
-        from penzo._db._vault import _open_vault
-
         from ._errors import DuplicateFamilyError
         from ._policy import _enforce_limit
+        from ._setup import _create_vault
+        from ._sign_ins import _publish
 
         limit = self._limit()
         path = self._vault_path(row.id)
@@ -119,7 +138,8 @@ class Families(_FamilyManagement, _FamilyAccess):
                 session.add(row)
                 session.flush()
                 row.is_primary = _enforce_limit(session, limit) == 1
-                _open_vault(path, data_key, create=True).dispose()
+                _create_vault(path, data_key, admin)
+                _publish(session, row.id, [admin], admin.id)
                 return self._to_family(row)
         except IntegrityError:
             raise DuplicateFamilyError("A family with this name already exists.") from None

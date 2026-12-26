@@ -1,4 +1,4 @@
-"""The Penzo client and the unlocked families this process holds, all in memory."""
+"""The Penzo client and the logged in families this process holds, all in memory."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def _key(token: str) -> str:
 
 
 class _SessionRegistry:
-    """One unlocked family per token. The oldest is locked when there are too many."""
+    """One logged in family per token. The oldest is logged out when there are too many."""
 
     def __init__(self) -> None:
         self._sessions: OrderedDict[str, FamilySession] = OrderedDict()
@@ -36,7 +36,7 @@ class _SessionRegistry:
         token = secrets.token_urlsafe(32)
         with self._lock:
             while len(self._sessions) >= _MAX_SESSIONS:
-                self._sessions.popitem(last=False)[1].lock()
+                self._sessions.popitem(last=False)[1].logout()
             self._sessions[_key(token)] = session
         return token
 
@@ -48,20 +48,29 @@ class _SessionRegistry:
         with self._lock:
             session = self._sessions.pop(_key(token), None)
         if session is not None:
-            session.lock()
+            session.logout()
 
     def _close_family(self, family_id: str, keep: str | None = None) -> None:
-        """Lock a family's sessions, except the one reached by ``keep``."""
+        """Log out a family's sessions, except the one reached by ``keep``."""
         spared = None if keep is None else _key(keep)
         with self._lock:
             for key, session in list(self._sessions.items()):
                 if session.family.id == family_id and key != spared:
-                    self._sessions.pop(key).lock()
+                    self._sessions.pop(key).logout()
+
+    def _close_profile(self, family_id: str, profile_id: str, keep: str | None = None) -> None:
+        """Log out a profile's sessions, except the one reached by ``keep``."""
+        spared = None if keep is None else _key(keep)
+        with self._lock:
+            for key, session in list(self._sessions.items()):
+                of_profile = session.family.id == family_id and session.profile_id == profile_id
+                if of_profile and key != spared:
+                    self._sessions.pop(key).logout()
 
     def _close_all(self) -> None:
         with self._lock:
             while self._sessions:
-                self._sessions.popitem()[1].lock()
+                self._sessions.popitem()[1].logout()
 
 
 @lru_cache
@@ -79,8 +88,8 @@ def _get_registry() -> _SessionRegistry:
     return _SessionRegistry()
 
 
-def lock_all() -> None:
-    """Lock every unlocked family and close the data folder. A later request opens it again."""
+def logout_all() -> None:
+    """Log out every family and close the data folder. A later request opens it again."""
     if _get_registry.cache_info().currsize:
         _get_registry()._close_all()
     if _get_client.cache_info().currsize:
@@ -91,6 +100,6 @@ def lock_all() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Lock everything when the server stops."""
+    """Log out everything when the server stops."""
     yield
-    lock_all()
+    logout_all()

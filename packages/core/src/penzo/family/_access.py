@@ -1,4 +1,4 @@
-"""Opening a family: unlock, recovery and recovery key checks."""
+"""Opening a family: login, recovery and recovery key checks."""
 
 from __future__ import annotations
 
@@ -31,15 +31,16 @@ class _FamilyAccess:
     _open: WeakSet[FamilySession]
     _to_family: Callable[[_FamilyRow], Family]
 
-    def unlock(self, name: str, password: str) -> FamilySession:
-        """Unlock a family with its name and password.
+    def login(self, name: str, password: str, profile_id: str | None = None) -> FamilySession:
+        """Sign in to a family as one of its profiles.
 
         Args:
             name: The family name.
-            password: The family password.
+            password: The profile's password. The admin's is the family password.
+            profile_id: The profile to sign in as. Leave out to sign in as the admin.
 
         Returns:
-            An unlocked session. Lock it, or close the client, when done.
+            A logged in session. Log out, or close the client, when done.
 
         Raises:
             InvalidCredentialsError: If the name or password is wrong.
@@ -50,24 +51,23 @@ class _FamilyAccess:
         from penzo._db._vault import _open_vault
 
         from ._errors import InvalidCredentialsError
-        from ._seal import _open_with_password, _spend_derivation_time
+        from ._seal import _spend_derivation_time
         from ._session import FamilySession
-        from ._throttle import _open_family
+        from ._sign_ins import _sign_in
 
         opened = None
         where = self._by_name(name)
         if where is not None and isinstance(password, str):
-            opened = _open_family(
-                self._sessions, lambda row: _open_with_password(row, password), where
-            )
+            opened = _sign_in(self._sessions, where, password, profile_id)
         if opened is None:
             if where is None or not self._exists(where):
                 _spend_derivation_time(password)
             raise InvalidCredentialsError(_WRONG_PASSWORD)
 
-        row, data_key = opened
+        row, data_key, must_change = opened
         engine = _open_vault(self._vault_path(row.id), data_key)
         session = FamilySession(cast("Families", self), self._to_family(row), engine, data_key)
+        session._enter(profile_id, must_change)
         self._open.add(session)
         return session
 

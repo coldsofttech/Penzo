@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 import pytest
@@ -9,7 +9,7 @@ from sqlalchemy import text
 import penzo
 from penzo.family import (
     FamilyError,
-    FamilyLockedError,
+    FamilyLoggedOutError,
     InvalidCredentialsError,
     TooManyAttemptsError,
 )
@@ -22,8 +22,8 @@ NEW_PASSWORD = "another-password-1"  # noqa: S105 - test value
 
 
 def test_family_database_is_encrypted_and_holds_no_plaintext(c: penzo.Client, folder: Path) -> None:
-    created = c.family.create("Smith", PASSWORD)
-    with c.family.unlock("Smith", PASSWORD) as session, session._sessions().begin() as db:
+    created = c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
+    with c.family.login("Smith", PASSWORD) as session, session._sessions().begin() as db:
         db.execute(text("INSERT INTO meta VALUES ('probe', 'SECRET-MARKER')"))
 
     raw = (folder / "families" / f"{created.family.id}.db").read_bytes()
@@ -34,16 +34,18 @@ def test_family_database_is_encrypted_and_holds_no_plaintext(c: penzo.Client, fo
 
 def test_data_persists_and_reads_back_after_reopening(folder: Path) -> None:
     with penzo.client(folder) as first:
-        first.family.create("Smith", PASSWORD)
-        session = first.family.unlock("Smith", PASSWORD)
+        first.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
+        session = first.family.login("Smith", PASSWORD)
         with session._sessions().begin() as db:
             db.execute(text("INSERT INTO meta VALUES ('probe', 'kept')"))
-    assert session.locked
+    assert session.logged_out
 
     with penzo.client(folder) as second:
-        session = second.family.unlock("smith", PASSWORD)
+        session = second.family.login("smith", PASSWORD)
         with session._sessions()() as db:
-            assert db.execute(text("SELECT value FROM meta")).scalar_one() == "kept"
+            assert (
+                db.execute(text("SELECT value FROM meta WHERE key='probe'")).scalar_one() == "kept"
+            )
 
 
 @pytest.mark.parametrize(
@@ -52,28 +54,28 @@ def test_data_persists_and_reads_back_after_reopening(folder: Path) -> None:
 def test_wrong_name_or_password_gives_the_same_error(
     c: penzo.Client, name: str, password: str
 ) -> None:
-    c.family.create("Smith", PASSWORD)
+    c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
     with pytest.raises(InvalidCredentialsError, match="Wrong family name or password"):
-        c.family.unlock(name, password)
+        c.family.login(name, password)
 
 
-def test_lock_wipes_the_key_and_stops_access(c: penzo.Client) -> None:
-    c.family.create("Smith", PASSWORD)
-    session = c.family.unlock("Smith", PASSWORD)
+def test_logout_wipes_the_key_and_stops_access(c: penzo.Client) -> None:
+    c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
+    session = c.family.login("Smith", PASSWORD)
     assert session.read_only is False
     key = session._data_key
-    session.lock()
-    session.lock()
+    session.logout()
+    session.logout()
 
-    assert session.locked
+    assert session.logged_out
     assert not key
-    with pytest.raises(FamilyLockedError):
+    with pytest.raises(FamilyLoggedOutError):
         session._sessions()
 
 
 def test_change_password_keeps_data_and_recovery_key(c: penzo.Client) -> None:
-    created = c.family.create("Smith", PASSWORD)
-    with c.family.unlock("Smith", PASSWORD) as session:
+    created = c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
+    with c.family.login("Smith", PASSWORD) as session:
         with pytest.raises(InvalidCredentialsError):
             session.change_password("wrong", NEW_PASSWORD)
         with pytest.raises(FamilyError):
@@ -81,27 +83,27 @@ def test_change_password_keeps_data_and_recovery_key(c: penzo.Client) -> None:
         session.change_password(PASSWORD, NEW_PASSWORD)
 
     with pytest.raises(InvalidCredentialsError):
-        c.family.unlock("Smith", PASSWORD)
-    c.family.unlock("Smith", NEW_PASSWORD).lock()
+        c.family.login("Smith", PASSWORD)
+    c.family.login("Smith", NEW_PASSWORD).logout()
     assert c.family.check_recovery_key("Smith", created.recovery_key)
 
 
 def test_recover_sets_a_new_password(c: penzo.Client) -> None:
-    created = c.family.create("Smith", PASSWORD)
+    created = c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
     typed = created.recovery_key.lower().replace("-", " ")
 
     with pytest.raises(InvalidCredentialsError):
         c.family.recover("Smith", "not-a-key", NEW_PASSWORD)
     c.family.recover("Smith", typed, NEW_PASSWORD)
 
-    c.family.unlock("Smith", NEW_PASSWORD).lock()
+    c.family.login("Smith", NEW_PASSWORD).logout()
     with pytest.raises(InvalidCredentialsError):
-        c.family.unlock("Smith", PASSWORD)
+        c.family.login("Smith", PASSWORD)
 
 
 def test_new_recovery_key_replaces_the_old_one(c: penzo.Client) -> None:
-    created = c.family.create("Smith", PASSWORD)
-    with c.family.unlock("Smith", PASSWORD) as session:
+    created = c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
+    with c.family.login("Smith", PASSWORD) as session:
         replacement = session.new_recovery_key(PASSWORD)
 
     assert c.family.check_recovery_key("Smith", created.recovery_key) is False
@@ -109,7 +111,7 @@ def test_new_recovery_key_replaces_the_old_one(c: penzo.Client) -> None:
 
 
 def test_recovery_key_is_not_shown_in_repr(c: penzo.Client) -> None:
-    created = c.family.create("Smith", PASSWORD)
+    created = c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
     assert created.recovery_key not in repr(created)
 
 
@@ -117,40 +119,40 @@ def test_repeated_wrong_attempts_lock_out_until_the_delay_passes(
     folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     with penzo.client(folder) as first:
-        first.family.create("Smith", PASSWORD)
+        first.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
         for _ in range(5):
             with pytest.raises(InvalidCredentialsError):
-                first.family.unlock("Smith", "wrong")
+                first.family.login("Smith", "wrong")
 
     with penzo.client(folder) as second:
         with pytest.raises(TooManyAttemptsError) as locked:
-            second.family.unlock("Smith", PASSWORD)
+            second.family.login("Smith", PASSWORD)
         assert 0 < locked.value.retry_after <= 30
 
         later = penzo.data.utc_now() + timedelta(minutes=1)
         monkeypatch.setattr("penzo.data.utc_now", lambda: later)
-        second.family.unlock("Smith", PASSWORD).lock()
+        second.family.login("Smith", PASSWORD).logout()
         with pytest.raises(InvalidCredentialsError):
-            second.family.unlock("Smith", "wrong")
+            second.family.login("Smith", "wrong")
 
 
 def test_unsafe_stored_settings_are_refused(c: penzo.Client) -> None:
-    c.family.create("Smith", PASSWORD)
+    c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
     with c._engine.begin() as connection:
         connection.execute(text("UPDATE family SET kdf_memory_kib = 2000000000"))
     with pytest.raises(InvalidCredentialsError):
-        c.family.unlock("Smith", PASSWORD)
+        c.family.login("Smith", PASSWORD)
 
 
 def test_missing_data_file_is_an_error_not_a_new_empty_family(
     c: penzo.Client, folder: Path
 ) -> None:
-    created = c.family.create("Smith", PASSWORD)
+    created = c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
     path = folder / "families" / f"{created.family.id}.db"
     path.unlink()
 
     with pytest.raises(FileNotFoundError):
-        c.family.unlock("Smith", PASSWORD)
+        c.family.login("Smith", PASSWORD)
     assert not path.exists()
 
 
@@ -163,7 +165,7 @@ def test_failed_create_leaves_no_row_or_file(
     monkeypatch.setattr("penzo._db._vault._upgrade", _fail, raising=False)
     monkeypatch.setattr("penzo._db._migrate._upgrade", _fail)
     with pytest.raises(OSError, match="disk full"):
-        c.family.create("Smith", PASSWORD)
+        c.family.create("Smith", PASSWORD, "Admin", date(1990, 1, 1))
 
     assert c.family.list() == []
     assert list((folder / "families").glob("*")) == []

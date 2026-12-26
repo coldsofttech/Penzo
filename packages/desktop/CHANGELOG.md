@@ -11,5 +11,5 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
-- Create a family, sign in, reset a forgotten password with a recovery key, and lock.
-- A profile picker, profile management and settings. Closing the window locks the family.
+- Create a family, sign in, reset a forgotten password with a recovery key, and log out.
+- A profile picker, profile management and settings. Closing the window logs out.

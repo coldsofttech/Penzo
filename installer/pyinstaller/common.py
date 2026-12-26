@@ -136,6 +136,8 @@ def ui_dependencies() -> Collected:
     collected.hiddenimports.extend(collect_submodules(INFO.ui_package))
     # The window finds the bundle through its package (Static(package=<ui package>, ...)).
     collected.datas.append((str(UI_DIR / "dist"), f"{INFO.ui_package}/ui/dist"))
+    config = UI_DIR.parent / "_config" / "app.desktop.toml"
+    collected.datas.append((str(config), f"{INFO.ui_package}/_config"))
     return collected
 
 
