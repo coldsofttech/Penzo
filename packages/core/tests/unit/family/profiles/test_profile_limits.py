@@ -96,3 +96,10 @@ def test_a_read_only_family_refuses_profile_changes(
             session.profiles.create("A", "adult", date_of_birth=date(1990, 1, 1))
         with pytest.raises(ReadOnlyFamilyError):
             session.set_tax_region("US")
+
+
+def test_has_free_slot_is_per_type(session: FamilySession) -> None:
+    assert session.profiles.has_free_slot("junior")
+    session.profiles.create("Kid", "junior", date_of_birth=junior_born(10))
+    assert not session.profiles.has_free_slot("junior")
+    assert session.profiles.has_free_slot("adult")

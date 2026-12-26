@@ -1,14 +1,20 @@
 import Avatar from '../../shared/components/Avatar/Avatar.jsx';
 
-/** Choose which profile is signing in. */
-export default function ProfilePicker({ profiles, selected, onChoose }) {
+// Defined once, so React only calls it when the tile appears.
+const takeFocus = (node) => node?.focus();
+
+// More than this and tiles get cramped, so each profile gets a row.
+const MAX_TILES = 3;
+
+/** A tile for each profile that can sign in, or a row each when there are many. */
+export default function ProfilePicker({ profiles, focusId, onChoose }) {
   return (
-    <ul className="picker" aria-label="Profiles">
+    <ul className={profiles.length > MAX_TILES ? 'picker rows' : 'picker'} aria-label="Profiles">
       {profiles.map((profile) => (
         <li key={profile.id}>
           <button
             type="button"
-            aria-pressed={profile.id === selected}
+            ref={profile.id === focusId ? takeFocus : undefined}
             onClick={() => onChoose(profile.id)}
           >
             <Avatar name={profile.avatar} />

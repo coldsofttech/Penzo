@@ -117,3 +117,9 @@ def test_limit_none_all_families_writable(pro: list[int | None], c: penzo.Client
 def test_is_read_only_unknown_uuid_raises_family_error(c: penzo.Client) -> None:
     with pytest.raises(FamilyError):
         c.family.is_read_only(str(uuid.uuid4()))
+
+
+def test_can_create_says_when_the_family_limit_is_reached(c: penzo.Client) -> None:
+    assert c.family.can_create()
+    c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1))
+    assert not c.family.can_create()

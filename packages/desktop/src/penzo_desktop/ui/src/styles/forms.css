@@ -45,14 +45,53 @@ fieldset {
   border-radius: var(--radius);
 }
 
+.field {
+  margin: 1em 0;
+}
+
 .field label {
   display: block;
   font-weight: 600;
 }
 
+/* Marks a mandatory field. Screen readers already hear "required" from the input. */
+.field:has(input:required) > label::after {
+  content: ' *' / '';
+  color: var(--danger);
+}
+
 .field small {
   display: block;
   color: var(--muted);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* A bubble that points up at its input and pushes the rest down, so it covers nothing. */
+.field-problem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--danger);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.field-problem::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0.9rem;
+  border: 6px solid transparent;
+  border-bottom-color: color-mix(in srgb, var(--danger) 12%, var(--surface));
 }
 
 .notice {
@@ -66,32 +105,9 @@ fieldset {
   word-break: break-all;
 }
 
-.picker,
 .profile-list {
   padding: 0;
   list-style: none;
-}
-
-.picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.picker button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 8rem;
-  padding: 1.25rem 1rem;
-}
-
-.picker button[aria-pressed='true'] {
-  outline: 2px solid currentColor;
-}
-
-.picker .avatar {
-  font-size: 3rem;
 }
 
 .profile-list li {
@@ -114,4 +130,32 @@ fieldset {
 .choice {
   display: inline-block;
   margin-right: 0.5rem;
+}
+
+/* A button drawn inside the input box: the calendar, or show password. */
+.has-control .field-control {
+  position: relative;
+}
+
+.has-control input {
+  padding-right: 3rem;
+}
+
+.has-control .field-toggle,
+.auth:has(.intro) form .field-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  transform: translateY(-50%);
+}
+
+/* Edge's own eye would sit on top of ours. */
+.has-control input::-ms-reveal {
+  display: none;
 }

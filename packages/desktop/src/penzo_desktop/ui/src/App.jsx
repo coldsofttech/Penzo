@@ -11,6 +11,7 @@ import Home from './features/home/Home.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import { useOwnProfile } from './features/profiles/useOwnProfile.js';
 import SettingsScreen from './features/settings/SettingsScreen.jsx';
+import Logo from './shared/components/Logo/Logo.jsx';
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -42,9 +43,7 @@ export default function App() {
         <div className="auth-theme">
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
-        <span className="rail-logo" aria-hidden="true">
-          P
-        </span>
+        <Logo />
         <h1>Penzo</h1>
         {session ? (
           <ChoosePassword

@@ -5,6 +5,7 @@ const one = (id) => `${PROFILES}/${encodeURIComponent(id)}`;
 
 export const listAvatars = () => request('/api/v1/avatars');
 export const listProfiles = () => request(`${PROFILES}?include_archived=true`);
+export const getProfileRoom = () => request(`${PROFILES}/availability`);
 export const listDueForAdulthood = () => request(`${PROFILES}/due-for-adulthood`);
 export const createProfile = (details) => request(PROFILES, 'POST', details);
 export const updateProfile = (id, changes) => request(one(id), 'PATCH', changes);

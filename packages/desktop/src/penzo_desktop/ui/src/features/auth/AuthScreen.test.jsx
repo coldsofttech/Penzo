@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import AuthScreen from './AuthScreen.jsx';
 import { ADMIN, FAMILY, mockApi } from '../../test/mockApi.js';
+import { chooseProfile } from '../../test/signIn.js';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -44,6 +45,17 @@ describe('AuthScreen', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Your family is ready');
   });
 
+  it('swaps only the form for a new family, keeping the introduction', async () => {
+    mockApi({ 'GET /api/v1/families': [FAMILY], 'GET /api/v1/families/f1/profiles': [ADMIN] });
+    const { container } = render(<AuthScreen onSignedIn={() => {}} />);
+    const intro = await screen.findByRole('region', { name: /in one private place/ });
+    await click('New family');
+
+    expect(screen.getByRole('heading', { name: 'Create a family' })).toBeInTheDocument();
+    expect(intro).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('refuses passwords that differ', async () => {
     const calls = mockApi({ 'GET /api/v1/families': [] });
     render(<AuthScreen onSignedIn={() => {}} />);
@@ -60,7 +72,8 @@ describe('AuthScreen', () => {
       'POST /api/v1/families/login': { status: 401, detail: 'Wrong family name or password.' },
     });
     render(<AuthScreen onSignedIn={() => {}} />);
-    await userEvent.type(await screen.findByLabelText('Password'), 'nope');
+    await chooseProfile();
+    await type('Password', 'nope');
     await click('Log in');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Wrong family name or password');
@@ -73,6 +86,7 @@ describe('AuthScreen', () => {
     });
     render(<AuthScreen onSignedIn={() => {}} />);
     await userEvent.click(await screen.findByRole('button', { name: 'Forgot password?' }));
+    expect(screen.getByRole('region', { name: /in one private place/ })).toBeInTheDocument();
     await type('Family name', 'Smith');
     await type('Recovery key', 'AAAA');
     await type('New password', 'password123456');

@@ -65,7 +65,7 @@ window. See [security](security.md#network-modes).
 
 ## Packaging
 
-Users get the window from the Windows installer, which freezes `ui/dist` and the config file into the build (`installer/pyinstaller/ui.spec`) and needs no Node. The window and taskbar icon is `ui/public/icon.png`. The setup and standalone executables are described in [packaging](packaging.md).
+Users get the window from the Windows installer, which freezes `ui/dist` and the config file into the build (`installer/pyinstaller/ui.spec`) and needs no Node. The window and taskbar icon is `ui/public/app.ico`. The setup and standalone executables are described in [packaging](packaging.md).
 
 ## Tests
 

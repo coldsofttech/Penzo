@@ -5,6 +5,7 @@ import Field from '../../shared/components/Field/Field.jsx';
 import Form from '../../shared/components/Form/Form.jsx';
 import NewPasswordFields from '../../shared/components/NewPasswordFields/NewPasswordFields.jsx';
 import { checkMatch } from '../../shared/passwords.js';
+import DateField from '../../shared/components/DateField/DateField.jsx';
 
 export default function CreateFamily({ onCreated }) {
   const [name, setName] = useState('');
@@ -21,7 +22,17 @@ export default function CreateFamily({ onCreated }) {
   };
 
   return (
-    <Form title="Create a family" action={action} submitLabel="Create" onSubmit={create}>
+    <Form
+      title="Create a family"
+      action={action}
+      submitLabel={
+        <>
+          <i className="bi bi-house-add" aria-hidden="true" />
+          Create
+        </>
+      }
+      onSubmit={create}
+    >
       <Field label="Family name" value={name} onChange={setName} maxLength={60} required />
       <Field
         label="Your name"
@@ -31,10 +42,9 @@ export default function CreateFamily({ onCreated }) {
         maxLength={60}
         required
       />
-      <Field
+      <DateField
         label="Your date of birth"
         hint="The admin must be 18 or over. Stored encrypted."
-        type="date"
         value={born}
         onChange={setBorn}
         required

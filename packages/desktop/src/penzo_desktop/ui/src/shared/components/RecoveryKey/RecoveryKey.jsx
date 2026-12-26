@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { checkRecoveryKey } from '../../../api/families/index.js';
 import { useAction } from '../../../hooks/useAction.js';
-import Field from '../Field/Field.jsx';
 import Form from '../Form/Form.jsx';
+import RecoveryKeyField from '../RecoveryKeyField/RecoveryKeyField.jsx';
 
 /** Show a new recovery key once, and go on only after it has been typed back. */
 export default function RecoveryKey({ familyName, recoveryKey, onConfirmed }) {
@@ -25,7 +25,7 @@ export default function RecoveryKey({ familyName, recoveryKey, onConfirmed }) {
       <p>
         <code className="recovery-key">{recoveryKey}</code>
       </p>
-      <Field label="Type the recovery key" value={typed} onChange={setTyped} required />
+      <RecoveryKeyField label="Type the recovery key" value={typed} onChange={setTyped} required />
     </Form>
   );
 }

@@ -32,6 +32,9 @@ every request under `/api/v1`. `/health` and `/ready` tell you whether the serve
 3. Send `Authorization: Bearer <token>` to work with that family, for example `/api/v1/profiles`.
 4. `DELETE /api/v1/session` logs out. Stopping the server logs out everything.
 
+To show a plan limit before asking for details, call `GET /api/v1/families/availability` or, when
+signed in, `GET /api/v1/profiles/availability`.
+
 Forgot the password? `POST /api/v1/families/recover` with the recovery key sets a new one.
 
 Adding a profile, or `POST /api/v1/profiles/{profile_id}/reset-password`, returns a temporary

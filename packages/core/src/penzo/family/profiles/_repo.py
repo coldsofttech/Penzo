@@ -115,6 +115,14 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
             rows = session.scalars(query.order_by(_ProfileRow.created_at, _ProfileRow.id))
             return [self._to_profile(row) for row in rows]
 
+    def has_free_slot(self, profile_type: str) -> bool:
+        """Return whether the plan allows another active profile of a type."""
+        limit = self._limit(profile_type)
+        if limit is None:
+            return True
+        with self._family._sessions()() as session:
+            return self._active_of_type(session, profile_type) < limit
+
     def is_read_only(self, profile_id: str) -> bool:
         """Return whether the plan stops changes to a profile."""
         family_read_only = self._family.read_only

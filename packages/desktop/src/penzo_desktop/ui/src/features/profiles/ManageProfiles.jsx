@@ -7,6 +7,9 @@ import {
   unarchiveProfile,
   updateProfile,
 } from '../../api/profiles/index.js';
+import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
+import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
+import { PROFILE_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import ProfileForm from './ProfileForm.jsx';
 import ProfileRow from './ProfileRow.jsx';
 import TemporaryPassword from './TemporaryPassword.jsx';
@@ -19,6 +22,16 @@ export default function ManageProfiles({ data, change, load, taxRegion, adminId 
 
   if (issued) {
     return <TemporaryPassword {...issued} onDone={() => setIssued(null)} />;
+  }
+
+  const full = !data.room.adult && !data.room.junior;
+
+  if (editing === 'new' && full) {
+    return (
+      <UpgradePrompt title={PROFILE_LIMIT.title} onClose={() => setEditing(null)}>
+        {PROFILE_LIMIT.text}
+      </UpgradePrompt>
+    );
   }
 
   if (editing) {
@@ -35,7 +48,13 @@ export default function ManageProfiles({ data, change, load, taxRegion, adminId 
     };
     return (
       <>
-        <ProfileForm profile={profile} avatars={data.avatars} taxRegion={taxRegion} onSave={save} />
+        <ProfileForm
+          profile={profile}
+          avatars={data.avatars}
+          room={data.room}
+          taxRegion={taxRegion}
+          onSave={save}
+        />
         <button type="button" onClick={() => setEditing(null)}>
           Cancel
         </button>
@@ -68,6 +87,7 @@ export default function ManageProfiles({ data, change, load, taxRegion, adminId 
       </ul>
       <button type="button" onClick={() => setEditing('new')}>
         Add a profile
+        {full && <ProBadge />}
       </button>
     </>
   );

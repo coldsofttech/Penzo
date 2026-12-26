@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Family databases can now hold accounts, statements and transactions, and imported values cannot be changed.
+- Penzo has its own logo, app icon, tray icon and installer artwork, in light and dark.
 - `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
 - `penzo-desktop --demo` tries the app with temporary data, `--demo data` adds a sample family, and `--browser` is another name for `--no-window`.
 - Profile avatars are now a set of 20 icons, and everyone can change their own from Settings.
@@ -21,7 +23,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Each family can have adult and junior profiles. Free allows 2 adults and 1 junior; Pro has no limit.
 - Whoever creates a family is its first profile and admin, and every profile needs a date of birth. Each other profile signs in with its own password, starting from a temporary one Penzo generates, and only the admin manages the family.
 - The HTTP API can create, log in to and recover families and manage profiles.
-- The desktop app has sign-in, a profile picker, profile management and settings, and logs out when closed.
+- The desktop app has sign-in, a "Who's using Penzo?" profile picker, profile management and settings, and logs out when closed.
 - The command that opens the desktop app is now `penzo-desktop`.
 - A redesigned desktop app with an icon sidebar, a home screen, light and dark themes and a loading screen.
 - Free allows one family on a computer. Pro can keep several families, and if Pro ends no family is deleted: one stays editable and the others become read-only.
@@ -30,6 +32,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
+- Forms explain missing or short values in Penzo's own style instead of the browser's popup.
+- Dates are typed as dd/mm/yyyy or picked from Penzo's own calendar.
+- Recovery keys are grouped and capitalised as you type.
+- Mandatory fields are marked with an asterisk.
+- Password fields have an eye button to show what you typed, in the app and in a browser.
+- A plan limit is shown as soon as you choose to add a family or profile, marked with a Pro tag, with a friendlier upgrade message.
+- The window and the app now show the Penzo icon.
 - Your Penzo data file is now updated to the latest layout automatically when it is opened.
 - Relicensed the project from the MIT License to the Apache License 2.0.
 

@@ -6,7 +6,12 @@ import { vi } from 'vitest';
  * Returns the calls made, as [key, body] pairs.
  */
 export function mockApi(table) {
-  const routes = new Map(Object.entries(table));
+  // Room for more unless a test says the plan is full.
+  const room = {
+    'GET /api/v1/families/availability': { can_add: true },
+    'GET /api/v1/profiles/availability': { adult: true, junior: true },
+  };
+  const routes = new Map(Object.entries({ ...room, ...table }));
   const calls = [];
   vi.stubGlobal(
     'fetch',

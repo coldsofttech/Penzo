@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { listAvatars, listDueForAdulthood, listProfiles } from '../../api/profiles/index.js';
+import {
+  getProfileRoom,
+  listAvatars,
+  listDueForAdulthood,
+  listProfiles,
+} from '../../api/profiles/index.js';
 import { useAction } from '../../hooks/useAction.js';
 
 /** The family's profiles, the avatars and the juniors due to become adults. */
@@ -9,12 +14,13 @@ export function useProfiles() {
   const { run } = action;
 
   const load = useCallback(async () => {
-    const [profiles, due, avatars] = await Promise.all([
+    const [profiles, due, avatars, room] = await Promise.all([
       listProfiles(),
       listDueForAdulthood(),
       listAvatars(),
+      getProfileRoom(),
     ]);
-    setData({ profiles, due, avatars });
+    setData({ profiles, due, avatars, room });
   }, []);
 
   useEffect(() => {

@@ -4,6 +4,7 @@ import { useAction } from '../../hooks/useAction.js';
 import Field from '../../shared/components/Field/Field.jsx';
 import Form from '../../shared/components/Form/Form.jsx';
 import RecoveryKey from '../../shared/components/RecoveryKey/RecoveryKey.jsx';
+import RecoveryKeyField from '../../shared/components/RecoveryKeyField/RecoveryKeyField.jsx';
 
 /** Check the saved recovery key, or replace it. */
 export default function RecoverySettings({ familyName }) {
@@ -32,7 +33,7 @@ export default function RecoverySettings({ familyName }) {
           setResult(valid ? 'This key works.' : 'This key does not work.');
         }}
       >
-        <Field label="Recovery key" value={key} onChange={setKey} required />
+        <RecoveryKeyField label="Recovery key" value={key} onChange={setKey} required />
         {result && <p role="status">{result}</p>}
       </Form>
       <Form

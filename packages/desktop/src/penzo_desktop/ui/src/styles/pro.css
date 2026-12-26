@@ -1,0 +1,62 @@
+/* The Pro tag on a button's corner, and the banner shown at a plan limit. */
+button:has(> .pro-badge) {
+  position: relative;
+}
+
+.pro-badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.4rem;
+  padding: 0 0.45rem;
+  color: #2b1c00;
+  font-weight: 800;
+  font-size: 0.625rem;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  background: #f5b54a;
+  border-radius: 6px;
+}
+
+.upgrade {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.75rem 0;
+  padding: 1.25rem;
+  color: #fff;
+  text-align: left;
+  background: linear-gradient(135deg, #0f766e, #06352f);
+  border-radius: 16px;
+}
+
+.upgrade small {
+  color: #f5b54a;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.upgrade h3 {
+  margin: 0.25rem 0;
+}
+
+.upgrade p {
+  color: #d5ebe7;
+}
+
+.upgrade-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Doubled class: these must win over the screens' own button styles. */
+.upgrade.upgrade button {
+  flex: 1;
+  margin: 0;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #ffffff55;
+}
+
+.upgrade.upgrade .upgrade-see {
+  color: #0f766e;
+  background: #fff;
+}

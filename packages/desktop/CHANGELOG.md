@@ -6,6 +6,14 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Changed
 
+- The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
+- Forms explain missing or short values in Penzo's own style instead of the browser's popup.
+- Dates are typed as dd/mm/yyyy or picked from Penzo's own calendar.
+- Recovery keys are grouped and capitalised as you type.
+- Mandatory fields are marked with an asterisk.
+- Password fields have an eye button to show what you typed, in the app and in a browser.
+- A plan limit is shown as soon as you choose to add a family or profile, marked with a Pro tag, with a friendlier upgrade message.
+- The window and the app now show the Penzo icon.
 - The desktop app is now its own package, `penzo-desktop`, with its own version.
 - The command that opens the desktop app is now `penzo-desktop`.
 
@@ -13,4 +21,4 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 - `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
 - Create a family, sign in, reset a forgotten password with a recovery key, and log out.
-- A profile picker, profile management and settings. Closing the window logs out.
+- A "Who's using Penzo?" profile picker, profile management and settings. Closing the window logs out.

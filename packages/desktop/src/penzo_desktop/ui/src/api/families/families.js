@@ -5,6 +5,8 @@ const SESSION = '/api/v1/session';
 
 export const listFamilies = () => request(FAMILIES);
 
+export const getFamilyRoom = () => request(`${FAMILIES}/availability`);
+
 export const listSignInProfiles = (familyId) =>
   request(`${FAMILIES}/${encodeURIComponent(familyId)}/profiles`);
 

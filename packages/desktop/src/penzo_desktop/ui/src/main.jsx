@@ -7,6 +7,10 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/forms.css';
+import './styles/pro.css';
+import './styles/picker.css';
+import './styles/intro.css';
+import './styles/calendar.css';
 import './styles/avatar.css';
 
 const root = document.getElementById('root');
