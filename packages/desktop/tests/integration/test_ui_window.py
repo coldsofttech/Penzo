@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 
-import httpx
+import httpx2
 import pytest
 
 from penzo_desktop.app import build_shell
@@ -18,13 +18,13 @@ DIST = Path(__file__).parents[2] / "src" / "penzo_desktop" / "ui" / "dist"
 
 @pytest.mark.skipif(not DIST.is_dir(), reason="build the frontend first: npm ci && npm run build")
 def test_page_api_and_native_action_work_through_cornea() -> None:
-    with build_shell(window=False) as shell, httpx.Client(follow_redirects=True) as client:
+    with build_shell(window=False) as shell, httpx2.Client(follow_redirects=True) as client:
         page = client.get(shell.url)
         assert page.status_code == 200
         assert '<div id="root">' in page.text
 
-        hello = client.get(f"{shell.base_url}/api/v1/hello/Ada")
-        assert hello.json() == {"message": "Hello, Ada!"}
+        answer = client.get(f"{shell.base_url}/api/v1/avatars")
+        assert "fox" in answer.json()
 
         info = client.post(
             f"{shell.base_url}/api/bridge/app_info",

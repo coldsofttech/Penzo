@@ -4,6 +4,7 @@ from ._errors import (
     DuplicateProfileError,
     ProfileError,
     ProfileLimitError,
+    ProfileNotFoundError,
     ReadOnlyProfileError,
 )
 from ._model import AVATARS, Profile, ProfileType, TaxRegion
@@ -15,6 +16,7 @@ __all__ = [
     "Profile",
     "ProfileError",
     "ProfileLimitError",
+    "ProfileNotFoundError",
     "ProfileType",
     "Profiles",
     "ReadOnlyProfileError",

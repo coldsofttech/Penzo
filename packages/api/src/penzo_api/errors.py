@@ -34,6 +34,12 @@ def problem(
     return JSONResponse(body, status_code=status_code, headers=headers, media_type=PROBLEM_JSON)
 
 
+def validation_problem(exc: RequestValidationError) -> JSONResponse:
+    """Say which fields are wrong without repeating what was sent, which may be a password."""
+    errors = [{key: error[key] for key in ("loc", "msg", "type")} for error in exc.errors()]
+    return problem(422, "Request validation failed.", errors=jsonable_encoder(errors))
+
+
 async def _http_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, StarletteHTTPException)  # noqa: S101
     return problem(exc.status_code, str(exc.detail), headers=exc.headers)
@@ -41,7 +47,7 @@ async def _http_error(_: Request, exc: Exception) -> JSONResponse:
 
 async def _validation_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, RequestValidationError)  # noqa: S101
-    return problem(422, "Request validation failed.", errors=jsonable_encoder(exc.errors()))
+    return validation_problem(exc)
 
 
 async def _unexpected_error(_: Request, exc: Exception) -> JSONResponse:

@@ -54,12 +54,12 @@ class _ProfileStore:
         """Return a profile that has not been removed."""
         from penzo.data import parse_id
 
-        from ._errors import ProfileError
+        from ._errors import ProfileNotFoundError
         from ._table import _ProfileRow
 
         row = session.get(_ProfileRow, parse_id(profile_id))
         if row is None or row.deleted_at is not None:
-            raise ProfileError("Profile not found.")
+            raise ProfileNotFoundError("Profile not found.")
         return row
 
     def _writable(self, session: Session, row: _ProfileRow, limit: int | None) -> bool:

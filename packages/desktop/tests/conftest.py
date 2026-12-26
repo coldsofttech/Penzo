@@ -1,8 +1,8 @@
 from collections.abc import Iterator
 
 import pytest
+from penzo_api._state import lock_all
 from penzo_api.config import get_settings
-from penzo_api.routers.v1 import get_store
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
@@ -14,11 +14,10 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 
 @pytest.fixture(autouse=True)
 def _fresh_state(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
-    """Give every test new settings and an empty greeting store, with no API key needed."""
+    """Give every test new settings and an closed data folder, with no API key needed."""
     monkeypatch.setenv("PENZO_API_AUTH_MODE", "none")
     monkeypatch.delenv("PENZO_API_API_KEYS", raising=False)
     get_settings.cache_clear()
-    get_store.cache_clear()
     yield
+    lock_all()
     get_settings.cache_clear()
-    get_store.cache_clear()

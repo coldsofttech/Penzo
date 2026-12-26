@@ -71,13 +71,16 @@ class _FamilyAccess:
         self._open.add(session)
         return session
 
-    def recover(self, name: str, recovery_key: str, new_password: str) -> None:
+    def recover(self, name: str, recovery_key: str, new_password: str) -> Family:
         """Set a new password using the recovery key. Data is not re-encrypted.
 
         Args:
             name: The family name.
             recovery_key: The key shown when the family was created.
             new_password: The new password.
+
+        Returns:
+            The recovered family.
 
         Raises:
             InvalidCredentialsError: If the name or recovery key is wrong.
@@ -98,6 +101,7 @@ class _FamilyAccess:
             stored = session.merge(row, load=False)
             _seal_password(stored, data_key, new_password)
         data_key[:] = bytes(len(data_key))
+        return self._to_family(row)
 
     def check_recovery_key(self, name: str, recovery_key: str) -> bool:
         """Check a recovery key without changing anything.

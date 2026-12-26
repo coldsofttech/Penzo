@@ -7,3 +7,13 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 ### Changed
 
 - The HTTP API is now its own package, `penzo-api`, with its own version.
+- Every route under `/api/v1` now needs the API key, and the greeting example routes are gone.
+
+### Added
+
+- Create, unlock, lock and recover families, change the password, and manage profiles.
+- A setting for the data folder, `PENZO_API_DATA_DIR`.
+
+### Security
+
+- Validation errors no longer repeat what was sent, such as passwords.
