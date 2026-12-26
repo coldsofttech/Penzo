@@ -1,0 +1,108 @@
+# penzo-core
+
+The core of Penzo: the building blocks for handling money, in one library that never prints or
+exits, so any front end can reuse it.
+
+## What it does
+
+- **Money**: hold an amount in a currency exactly, without the rounding surprises of floating
+  point numbers.
+- **One sign convention**: money out is negative and money in is positive. `direction_of`, `outflow`,
+  `inflow` and `to_account_sign` (from `penzo.money`) tell you which way money moves and convert
+  bank-style amounts, such as a credit-card purchase shown as positive.
+- **Plain errors**: a bad amount or an unknown currency is reported as a `MoneyError`, never as a
+  raw exception.
+- **Ids and dates**: new ids are UUIDs, timestamps are always UTC, and a date read from a statement
+  is kept exactly as it was written. Problems are reported as a `DataError`.
+- **Families**: create a family with a name and a password. Each family's data is encrypted on your
+  computer, and the password is never stored.
+
+## Install
+
+```bash
+pip install penzo-core
+```
+
+It needs Python 3.11 or newer.
+
+## Use it
+
+```python
+from penzo import Money
+
+price = Money.from_string("19.99", "GBP")
+print(price.to_string())
+```
+
+```python
+from penzo.data import new_id, parse_statement_date, utc_now
+
+row_id = new_id()
+created_at = utc_now()
+statement_date = parse_statement_date("2026-01-05")
+```
+
+Records are never removed outright; mark them deleted and restore them later:
+
+```python
+from penzo.data import active, delete_cascade, mark_deleted, restore
+
+deleted = mark_deleted(row)  # sets deleted_at (UTC)
+visible = active([deleted, other])  # deleted records are hidden by default
+back = restore(deleted)
+batch, statements = delete_cascade(batch, statements)  # one shared timestamp
+```
+
+Create a family (the data folder is optional and defaults to your user data folder):
+
+```python
+from datetime import date
+
+import penzo
+
+with penzo.client() as client:
+    # Asha is the admin and must be 18 or over.
+    created = client.family.create("Smith", "a-long-password", "Asha", date(1990, 5, 17))
+    print(created.recovery_key)  # save it: it is shown only once
+
+    with client.family.login("smith", "a-long-password") as session:
+        print(session.family.name)
+```
+
+## Profiles
+
+Each person in a family has a profile: an adult, or a junior (under 18). Each needs a date of birth.
+
+```python
+with penzo.client() as client:
+    with client.family.login("Smith", "a-long-password") as session:
+        ravi = session.profiles.create("Ravi", "adult", date_of_birth=date(1992, 3, 1))
+        temporary = session.profiles.reset_password(ravi.id)  # show it to Ravi once
+
+    with client.family.login("Smith", temporary, ravi.id) as session:
+        session.change_password(temporary, "ravis-own-password")
+```
+
+Free allows 2 adults and 1 junior; Pro has no limit. Archived profiles do not count.
+
+The first profile is the admin, and the family password is theirs. Each other profile has its own
+password, and only the admin can manage profiles, family settings and the recovery key. These rules
+are enforced by Penzo: every profile's password opens the same encrypted data.
+
+## Signing in and recovery
+
+There is no email reset. When a family is created you get a recovery key; keep it somewhere safe.
+If you forget the password, the key lets you set a new one. **If you lose both, the data cannot be
+read by anyone.**
+
+## Families on one computer
+
+Free allows one family on a computer. Pro allows more, each with its own data. If Pro ends, nothing is deleted: you choose one family to keep editing and the others become read-only until Pro returns.
+
+## Learn more
+
+The [Python guide](docs/guides/python.md) shows how to open a client, and links to families and profiles.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

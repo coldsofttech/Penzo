@@ -1,0 +1,71 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  color: #fff;
+  background: #495057;
+}
+
+.avatar-bug {
+  background: #2f6f4e;
+}
+.avatar-bird {
+  background: #1d6996;
+}
+.avatar-piggy_bank {
+  background: #a83a6b;
+}
+.avatar-car {
+  background: #b02a37;
+}
+.avatar-bicycle {
+  background: #0f766e;
+}
+.avatar-scooter {
+  background: #7c4d12;
+}
+.avatar-train {
+  background: #3b4a9f;
+}
+.avatar-airplane {
+  background: #2563a8;
+}
+.avatar-rocket {
+  background: #6f42c1;
+}
+.avatar-tree {
+  background: #276221;
+}
+.avatar-flower {
+  background: #99358f;
+}
+.avatar-sun {
+  background: #a85d00;
+}
+.avatar-moon {
+  background: #312e63;
+}
+.avatar-snowflake {
+  background: #0b7285;
+}
+.avatar-controller {
+  background: #5b3a8e;
+}
+.avatar-music {
+  background: #c02660;
+}
+.avatar-palette {
+  background: #b4471f;
+}
+.avatar-book {
+  background: #6b4a35;
+}
+.avatar-trophy {
+  background: #7a6200;
+}
+.avatar-star {
+  background: #8a5a00;
+}

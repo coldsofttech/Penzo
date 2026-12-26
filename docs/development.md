@@ -6,7 +6,7 @@
 src/penzo_package/   library: all the logic, never prints or exits (typed)
 src/penzo_cli/       Typer + Rich command line: parses input, calls the library, shows output
 src/penzo_api/       FastAPI app: routers, schemas, errors, settings (see api.md)
-src/penzo_ui/        Cornea Shell wiring and the `penzo-ui` command (see ui.md)
+src/penzo_ui/        Cornea Shell wiring and the `penzo-desktop` command (see ui.md)
 src/penzo_ui/ui/     React + Vite frontend (JavaScript)
 tests/                 pytest tests, one folder per component: core/, cli/, api/, ui/ (each with integration/)
 installer/             PyInstaller specs, NSIS scripts, nfpm config, pinned tool versions (see packaging.md)
@@ -16,7 +16,7 @@ pyproject.toml         metadata, dependencies and tool configuration
 uv.lock                locked dependencies (commit this file)
 ```
 
-The example names are `penzo_package` (library), `penzo_cli` (command line package), `penzo_api`, `penzo_ui`, and the commands `penzo-cli` and `penzo-ui`. After creating a repo from this template, run the **Init** workflow with a short lowercase `name` (for example `acme`) and a display `title` (for example "Acme Studio"). It opens a pull request that:
+The example names are `penzo_package` (library), `penzo_cli` (command line package), `penzo_api`, `penzo_ui`, and the commands `penzo-cli` and `penzo-desktop`. After creating a repo from this template, run the **Init** workflow with a short lowercase `name` (for example `acme`) and a display `title` (for example "Acme Studio"). It opens a pull request that:
 
 - replaces the owner and repository name;
 - renames the packages (`acme_package`, `acme_cli`, `acme_api`, `acme_ui`), the commands (`acme-cli`, `acme-ui`), the settings prefix (`ACME_API_`) and the app id, and replaces "Penzo" with your title;

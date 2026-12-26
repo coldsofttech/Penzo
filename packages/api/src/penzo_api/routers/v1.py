@@ -1,0 +1,24 @@
+"""Version 1 of the API, served under ``/api/v1``."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, status
+
+from penzo_api.auth import Principal, authenticate
+from penzo_api.routers import _families, _profiles, _session
+from penzo_api.schemas import WhoAmIResponse
+
+# Every route needs the caller to be authenticated: by API key, or by Cornea when embedded.
+router = APIRouter(
+    dependencies=[Depends(authenticate)],
+    responses={status.HTTP_401_UNAUTHORIZED: {"description": "Authentication failed."}},
+)
+router.include_router(_families.router)
+router.include_router(_session.router)
+router.include_router(_profiles.router)
+
+
+@router.get("/whoami", summary="Show the caller", tags=["v1"])
+def whoami(principal: Annotated[Principal, Depends(authenticate)]) -> WhoAmIResponse:
+    """Return the authenticated caller."""
+    return WhoAmIResponse(subject=principal.subject, method=principal.method)

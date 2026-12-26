@@ -1,0 +1,21 @@
+[general]
+title = "Penzo"
+app_id = "com.penzo.app"
+dev_url = "http://localhost:5173"
+dev_command = "npm run dev"
+ui_dir = "ui"
+dist_dir = "ui/dist"
+# Window and taskbar icon: public/icon.png is copied into dist by the build.
+icon_file = "icon.png"
+
+# The size the window opens at, in pixels.
+[window]
+width = 1280
+height = 720
+
+# The screen shown while the app starts; its title is the app title.
+[loading]
+subtitle = "Your money, on your own computer"
+theme = "light"
+background = "#f4f6f5"
+min_display = 1

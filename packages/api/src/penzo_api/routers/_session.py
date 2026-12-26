@@ -1,0 +1,60 @@
+"""The logged in family of the request's token."""
+
+from fastapi import APIRouter, status
+
+from penzo_api._deps import _ClientDep, _RegistryDep, _SignedInDep
+from penzo_api._routing import _CoreRoute
+from penzo_api._schemas import (
+    _Password,
+    _PasswordChange,
+    _RecoveryKey,
+    _Region,
+    _Session,
+)
+from penzo_api._session_answer import _describe
+
+router = APIRouter(prefix="/session", route_class=_CoreRoute, tags=["session"])
+_NO_CONTENT = status.HTTP_204_NO_CONTENT
+
+
+@router.get("", summary="Show the logged in family")
+def show_session(signed_in: _SignedInDep, client: _ClientDep) -> _Session:
+    """Return the family and profile this token is logged in as."""
+    session = signed_in.session
+    return _describe(session, client.family.get(session.family.id))
+
+
+@router.delete("", summary="Log out of the family", status_code=_NO_CONTENT)
+def logout(signed_in: _SignedInDep, registry: _RegistryDep) -> None:
+    """Log out of the family and forget the token."""
+    registry._close(signed_in.token)
+
+
+@router.post("/password", summary="Change the password", status_code=_NO_CONTENT)
+def change_password(body: _PasswordChange, signed_in: _SignedInDep, registry: _RegistryDep) -> None:
+    """Change the signed-in profile's password and log out its other sessions."""
+    session = signed_in.session
+    session.change_password(
+        body.current_password.get_secret_value(), body.new_password.get_secret_value()
+    )
+    registry._close_profile(session.family.id, session.profile_id, keep=signed_in.token)
+
+
+@router.post("/recovery-key", summary="Replace the recovery key")
+def new_recovery_key(body: _Password, signed_in: _SignedInDep) -> _RecoveryKey:
+    """Return a new recovery key, shown once. The old one stops working."""
+    key = signed_in.session.new_recovery_key(body.password.get_secret_value())
+    return _RecoveryKey(recovery_key=key)
+
+
+@router.put("/tax-region", summary="Set the main tax region", status_code=_NO_CONTENT)
+def set_tax_region(body: _Region, signed_in: _SignedInDep) -> None:
+    """Set the region new profiles start with."""
+    signed_in.session.set_tax_region(body.tax_region)
+
+
+@router.post("/primary", summary="Make this the primary family", status_code=_NO_CONTENT)
+def set_primary(signed_in: _SignedInDep, client: _ClientDep) -> None:
+    """The primary family stays editable when the plan allows fewer families."""
+    signed_in.session.require_admin()
+    client.family.set_primary(signed_in.session.family.id)

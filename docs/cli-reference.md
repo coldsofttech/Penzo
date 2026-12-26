@@ -1,6 +1,6 @@
 # `penzo-cli`
 
-Example command line tool built on <span style="font-weight: bold">penzo_package</span>.
+The command line of <span style="font-weight: bold">Penzo</span>.
 
 **Usage**:
 
@@ -20,27 +20,7 @@ $ penzo-cli [OPTIONS] COMMAND [ARGS]...
 
 **Commands**:
 
-* `hello`: Print a greeting.
 * `info`: Show version and environment details.
-
-## `penzo-cli hello`
-
-Print a greeting.
-
-**Usage**:
-
-```console
-$ penzo-cli hello [OPTIONS] [name]
-```
-
-**Arguments**:
-
-* `name`: Who to greet.  [default: world]
-
-**Options**:
-
-* `--json`: Output as JSON.
-* `--help`: Show this message and exit.
 
 ## `penzo-cli info`
 

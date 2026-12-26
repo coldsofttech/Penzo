@@ -1,0 +1,62 @@
+# penzo-api
+
+The HTTP API of Penzo. It runs on your own computer and, by default, only that computer can reach
+it.
+
+## Requirements
+
+It needs Python 3.11 or newer.
+
+## Start it
+
+Set an API key, then start the server:
+
+```bash
+export PENZO_API_API_KEYS='["choose-a-long-secret"]'
+python -m penzo_api
+```
+
+On Windows PowerShell, set the key with `$env:PENZO_API_API_KEYS='["choose-a-long-secret"]'`.
+
+The server listens on `http://127.0.0.1:8000`. Send your key in the `X-API-Key` header on
+every request under `/api/v1`. `/health` and `/ready` tell you whether the server is running.
+
+## Sign in
+
+1. `POST /api/v1/families` with a `name`, `admin_name`,
+   `date_of_birth` (18 or over) and `password` creates a family and its admin
+   profile. Save the recovery key in the answer: it is shown only once.
+2. `GET /api/v1/families/{family_id}/profiles` lists who can sign in. `POST /api/v1/families/login`
+   with a `profile_id` and that profile's password returns a `token`; leave `profile_id` out to sign
+   in as the admin.
+3. Send `Authorization: Bearer <token>` to work with that family, for example `/api/v1/profiles`.
+4. `DELETE /api/v1/session` logs out. Stopping the server logs out everything.
+
+Forgot the password? `POST /api/v1/families/recover` with the recovery key sets a new one.
+
+Adding a profile, or `POST /api/v1/profiles/{profile_id}/reset-password`, returns a temporary
+password. Until the member changes it, most routes answer 403, as do admin routes for a member.
+
+These checks are made by Penzo. Every profile's password opens the same family data.
+
+Turn on `PENZO_API_DOCS_ENABLED` to see every route.
+
+## Settings
+
+Set these as environment variables, or in a `.env` file in the folder you start the server from.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `PENZO_API_API_KEYS` | none | The accepted API keys, as a list. Required unless sign-in is off. |
+| `PENZO_API_AUTH_MODE` | `api_key` | `none` turns sign-in off. Use it for local development only. |
+| `PENZO_API_HOST` | `127.0.0.1` | The address to listen on. |
+| `PENZO_API_PORT` | `8000` | The port to listen on. |
+| `PENZO_API_LOG_LEVEL` | `info` | How much is logged. |
+| `PENZO_API_DATA_DIR` | your user data folder | Where families are stored. |
+| `PENZO_API_DOCS_ENABLED` | `false` | `true` serves the interactive docs at `/docs`. |
+| `PENZO_API_CORS_ORIGINS` | empty | Web pages allowed to call the API, as a list. |
+| `PENZO_API_MAX_BODY_BYTES` | `1048576` | The largest request accepted. |
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

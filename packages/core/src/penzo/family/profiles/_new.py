@@ -1,0 +1,49 @@
+"""Build a validated profile row."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ._table import _ProfileRow
+
+__all__: list[str] = []
+
+
+def _new_row(
+    name: str,
+    profile_type: str,
+    *,
+    tax_region: str,
+    avatar: str,
+    date_of_birth: date,
+) -> _ProfileRow:
+    """Return a new row, or raise ``ProfileError`` when a detail is not allowed."""
+    from penzo.data import new_id, utc_now
+    from penzo.family._validate import _name_key
+
+    from ._model import ProfileType, TaxRegion
+    from ._table import _ProfileRow
+    from ._validate import (
+        _check_avatar,
+        _check_choice,
+        _check_date_of_birth,
+        _clean_profile_name,
+    )
+
+    clean = _clean_profile_name(name)
+    kind = _check_choice(profile_type, ProfileType, "Type")
+    now = utc_now()
+    return _ProfileRow(
+        id=new_id(),
+        name=clean,
+        name_key=_name_key(clean),
+        type=kind,
+        avatar=_check_avatar(avatar),
+        tax_region=_check_choice(tax_region, TaxRegion, "Tax region"),
+        date_of_birth=_check_date_of_birth(date_of_birth, kind),
+        created_at=now,
+        type_since=now,
+    )
