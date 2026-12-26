@@ -3,22 +3,34 @@
 How the `penzo` package protects passwords and local data, and what it leaves to the application.
 To report a vulnerability, see [SECURITY.md](../../../SECURITY.md).
 
-## Family passwords
+## Family passwords and keys
 
-- Passwords are hashed with scrypt (n=16384, r=8, p=1) and a fresh random salt, never stored as
-  written, and compared in constant time. The settings are stored with each hash.
-- Passwords must be 12 to 1024 characters.
-- `Family` records never carry the password hash.
+- Each family's data is encrypted with its own random 256-bit key (SQLCipher).
+- That key is stored only encrypted (AES-256-GCM): under an Argon2id key from the password (at least
+  3 passes, 64 MiB, 4 lanes, more passes on fast computers), and under a key from the recovery key.
+- The recovery key is 160 random bits, returned once and never stored.
+- Passwords must be 12 to 1024 characters and are never stored.
+- Five wrong attempts lock the family for 30 seconds, doubling up to 15 minutes. The count survives
+  a restart. An unknown name and a wrong password give the same error.
+- Locking a session overwrites the data key in memory. Python and SQLCipher may hold copies that
+  cannot be wiped.
+
+## Profiles
+
+Profiles are an access convention, not a security boundary: one key opens all of a family's data.
+Dates of birth are stored in the encrypted database, left out of `repr`, and database errors do not
+repeat stored values.
 
 ## Local data
 
-- Everything stays on the computer in one SQLite file. The package makes no network calls.
-- New folders and the database file are created for their owner only. On Windows, the folder's
-  access rules apply.
-- An empty or relative data folder setting is ignored, so the file is not written to the current
+- Everything stays on the computer. The package makes no network calls.
+- Family databases hold no plaintext on disk, and temporary data stays in memory.
+- New folders and files are created for their owner only. On Windows, the folder's access rules
+  apply.
+- An empty or relative data folder setting is ignored, so files are not written to the current
   folder.
-- Tables and queries go through SQLAlchemy. The only literal SQL is fixed statements that take no
-  input.
+- Tables and queries go through SQLAlchemy. The only literal SQL is fixed statements and the
+  connection settings, whose one variable is the data key as hexadecimal.
 - Schema upgrades run in one locked transaction, so a failure leaves the file unchanged.
 
 ## Add-ons
@@ -29,16 +41,18 @@ fails is logged and skipped, and the Free limit still applies.
 
 ## Not included
 
-- **No encryption.** Anyone who can read the database file can read its contents, including family
-  names and the hashes of deleted families. Protect it as you would any financial data.
-- **No sign-in or lockout.** `verify` checks a password but does not limit attempts, and the other
-  family methods do not ask for one. The application decides who may call them.
+- **The family index is not encrypted.** Anyone who can read it can see family names and wrapped
+  keys, and can try passwords against them offline, without the attempt limit. A strong password is
+  the protection.
+- **Attempt limits are not tamper-proof.** Whoever can edit the index can reset the count.
+- **Other methods need no password.** `list`, `get` and `set_primary` work on the index alone. The
+  application decides who may call them.
 - **No enforced read-only.** `is_read_only` reports the plan limit; the application must respect it.
-- **Family names are not secret.** `verify` answers faster for a name that does not exist.
 
 ## Supply chain
 
-The runtime dependencies are `sqlalchemy` and `alembic`, locked in `uv.lock`, which is committed.
+The runtime dependencies are `sqlalchemy`, `alembic`, `sqlcipher3-wheels`, `argon2-cffi` and
+`cryptography`, locked in `uv.lock`, which is committed.
 [security.yml](../../../.github/workflows/security.yml) scans the repository with Semgrep, and
 [dependency review](../../../.github/workflows/dependency-review.yml) checks pull requests.
 Dependabot and [audit.yml](../../../.github/workflows/audit.yml) only cover the root lock file, not
@@ -47,6 +61,6 @@ this package's.
 ## Rules to keep
 
 - Keep every protection on unless the maintainer says otherwise, and document a new one here.
-- Never log or show a password or its hash.
+- Never log or show a password, a recovery key (except once, at creation) or a data key.
 - Never build SQL from text.
 - Explain any `# noqa` or `# nosemgrep` with a reason in the comment.

@@ -11,12 +11,14 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 - New helpers for UUID ids, UTC timestamps and statement dates kept exactly as read.
 - Deleting transactions, statements and batches is now reversible: records are marked deleted instead of removed, hidden by default, and can be restored. Deleting a batch can include its statements and transactions.
 - Compiled wheels can be built for a release.
-- You can create a family with a name and a password through `penzo.client()`. Names are unique regardless of capitals, passwords need at least 12 characters, and the password is stored only in a protected form.
+- You can create a family with a name and a password through `penzo.client()`. Names are unique regardless of capitals and passwords need at least 12 characters.
+- Each family's data is encrypted. Unlock it with the password, change the password, or reset it with a one-time recovery key. Repeated wrong attempts are slowed down.
+- Add adult and junior profiles to a family, with avatars, tax regions, ages, archiving and junior to adult conversion. Free allows 2 adults and 1 junior.
 - Free allows one family on a computer. Pro add-ons can allow more, and if Pro ends no family is deleted: one stays editable and the others become read-only.
 
 ### Changed
 
-- Your Penzo data file is now updated to the latest layout automatically when it is opened. `penzo-core` now depends on SQLAlchemy and Alembic.
+- `penzo.client()` now takes a data folder, and data is updated to the latest layout when opened. `penzo-core` depends on SQLAlchemy, Alembic, SQLCipher, argon2-cffi and cryptography.
 
 ### Fixed
 

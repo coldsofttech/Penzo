@@ -24,7 +24,7 @@ def pro(monkeypatch: pytest.MonkeyPatch) -> list[int | None]:
 
 
 def test_first_family_is_primary(c: penzo.Client) -> None:
-    family = c.family.create("Smith", "password123456")
+    family = c.family.create("Smith", "password123456").family
     assert family.is_primary is True
 
 
@@ -45,9 +45,9 @@ def test_pro_limit_3_creates_three_families_then_raises_limit_error(
     pro: list[int | None], c: penzo.Client
 ) -> None:
     pro[0] = 3
-    f1 = c.family.create("Smith", "password123456")
-    f2 = c.family.create("Jones", "password123456")
-    f3 = c.family.create("Williams", "password123456")
+    f1 = c.family.create("Smith", "password123456").family
+    f2 = c.family.create("Jones", "password123456").family
+    f3 = c.family.create("Williams", "password123456").family
     assert f1.is_primary is True
     assert f2.is_primary is False
     assert f3.is_primary is False
@@ -77,7 +77,7 @@ def test_set_primary_makes_second_primary_and_first_not(
 ) -> None:
     pro[0] = 3
     c.family.create("Smith", "password123456")
-    f2 = c.family.create("Jones", "password123456")
+    f2 = c.family.create("Jones", "password123456").family
 
     c.family.set_primary(f2.id)
     primary = {f.name: f.is_primary for f in c.family.list()}
@@ -91,9 +91,9 @@ def test_set_primary_with_unknown_uuid_raises_family_error(c: penzo.Client) -> N
 
 def test_downgrade_limit(pro: list[int | None], c: penzo.Client) -> None:
     pro[0] = 3
-    f1 = c.family.create("Smith", "password123456")
-    f2 = c.family.create("Jones", "password123456")
-    f3 = c.family.create("Williams", "password123456")
+    f1 = c.family.create("Smith", "password123456").family
+    f2 = c.family.create("Jones", "password123456").family
+    f3 = c.family.create("Williams", "password123456").family
 
     pro[0] = 1
     assert c.family.is_read_only(f1.id) is False
@@ -107,8 +107,8 @@ def test_downgrade_limit(pro: list[int | None], c: penzo.Client) -> None:
 
 def test_limit_none_all_families_writable(pro: list[int | None], c: penzo.Client) -> None:
     pro[0] = None
-    f1 = c.family.create("Smith", "password123456")
-    f2 = c.family.create("Jones", "password123456")
+    f1 = c.family.create("Smith", "password123456").family
+    f2 = c.family.create("Jones", "password123456").family
     assert c.family.is_read_only(f1.id) is False
     assert c.family.is_read_only(f2.id) is False
 

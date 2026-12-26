@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 @dataclass(frozen=True)
 class Family:
-    """An immutable family record; the password hash is never exposed."""
+    """An immutable family record; keys and passwords are never part of it."""
 
     id: str
     name: str
@@ -18,4 +18,12 @@ class Family:
     is_primary: bool = False
 
 
-__all__ = ["Family"]
+@dataclass(frozen=True)
+class NewFamily:
+    """A just created family and its recovery key, which cannot be read again."""
+
+    family: Family
+    recovery_key: str = field(repr=False)
+
+
+__all__ = ["Family", "NewFamily"]

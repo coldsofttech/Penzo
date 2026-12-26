@@ -4,7 +4,6 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 
 import pytest
-from sqlalchemy import text
 
 import penzo
 from penzo.data import DataError
@@ -15,7 +14,7 @@ if TYPE_CHECKING:
 
 
 def test_create_returns_family_with_uuid_id_stripped_name_and_created_at(c: penzo.Client) -> None:
-    family = c.family.create("  Smith  ", "password123456")
+    family = c.family.create("  Smith  ", "password123456").family
     assert isinstance(family.id, str)
     assert len(family.id) == 36  # UUID length
     assert family.name == "Smith"
@@ -57,16 +56,8 @@ def test_create_invalid_password_raises_family_error(c: penzo.Client) -> None:
         c.family.create("Smith", 123)  # type: ignore[arg-type]
 
 
-def test_create_password_not_stored_in_plaintext(c: penzo.Client) -> None:
-    c.family.create("Smith", "password123456")
-    with c._engine.connect() as connection:
-        stored = connection.execute(text("SELECT password_hash FROM family")).scalar_one()
-    assert stored.startswith("scrypt$")
-    assert "password123456" not in stored
-
-
 def test_get_returns_family_by_id(c: penzo.Client) -> None:
-    family = c.family.create("Smith", "password123456")
+    family = c.family.create("Smith", "password123456").family
     retrieved = c.family.get(family.id)
     assert retrieved is not None
     assert retrieved.id == family.id
@@ -80,35 +71,10 @@ def test_get_invalid_id_raises_data_error(c: penzo.Client) -> None:
         c.family.get("not-a-uuid")
 
 
-def test_verify_returns_correct_values(c: penzo.Client) -> None:
-    c.family.create("Smith", "password123456")
-
-    # Correct password
-    assert c.family.verify("Smith", "password123456") is True
-
-    # Wrong password
-    assert c.family.verify("Smith", "wrong") is False
-
-    # Unknown family
-    assert c.family.verify("Unknown", "password123456") is False
-
-    # Invalid name
-    assert c.family.verify("", "password123456") is False
-
-    # Non-str password
-    assert c.family.verify("Smith", 123) is False  # type: ignore[arg-type]
-
-
-def test_verify_is_case_insensitive(c: penzo.Client) -> None:
-    c.family.create("Smith", "password123456")
-    assert c.family.verify("smith", "password123456") is True
-    assert c.family.verify("SMITH", "password123456") is True
-
-
 def test_database_persists_across_clients(tmp_path: Path) -> None:
-    path = tmp_path / "sub" / "p.db"
+    path = tmp_path / "data"
     client1 = penzo.client(path)
-    family = client1.family.create("Smith", "password123456")
+    family = client1.family.create("Smith", "password123456").family
     client1.close()
 
     client2 = penzo.client(path)
@@ -119,9 +85,9 @@ def test_database_persists_across_clients(tmp_path: Path) -> None:
 
 
 def test_client_creates_missing_directories(tmp_path: Path) -> None:
-    path = tmp_path / "sub" / "p.db"
+    path = tmp_path / "data"
     client = penzo.client(path)
-    assert path.exists()
+    assert (path / "penzo.db").exists()
     client.close()
 
 
