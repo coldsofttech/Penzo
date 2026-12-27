@@ -142,3 +142,13 @@
 .page .confirm button.confirm-extra {
   margin-right: auto;
 }
+
+.password-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.password-copy button {
+  margin: 0;
+}

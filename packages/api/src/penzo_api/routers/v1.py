@@ -7,8 +7,11 @@ from fastapi import APIRouter, Depends, status
 from penzo_api.auth import Principal, authenticate
 from penzo_api.routers import (
     _accounts,
+    _categories,
+    _category_rules,
     _families,
     _institutions,
+    _license,
     _notifications,
     _profiles,
     _session,
@@ -25,7 +28,10 @@ router.include_router(_session.router)
 router.include_router(_profiles.router)
 router.include_router(_accounts.router)
 router.include_router(_institutions.router)
+router.include_router(_categories.router)
+router.include_router(_category_rules.router)
 router.include_router(_notifications.router)
+router.include_router(_license.router)
 
 
 @router.get("/whoami", summary="Show the caller", tags=["v1"])

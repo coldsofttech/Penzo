@@ -8,7 +8,8 @@ const WRONG = 'Enter a date as dd/mm/yyyy, not in the future.';
 /** A date that is typed or picked; `value` and `onChange` use `yyyy-mm-dd`. */
 export default function DateField({ value, onChange, ...props }) {
   const [text, setText] = useState('');
-  const [open, setOpen] = useState(false);
+  // How the calendar was opened: from its button, from the text box, or not at all.
+  const [open, setOpen] = useState(null);
   const input = useRef(null);
   const toggle = useRef(null);
   const popup = useRef(null);
@@ -22,14 +23,14 @@ export default function DateField({ value, onChange, ...props }) {
   useEffect(() => {
     if (!open) return undefined;
     const outside = (event) => {
-      if (!popup.current.contains(event.target)) setOpen(false);
+      if (!popup.current.contains(event.target)) setOpen(null);
     };
     document.addEventListener('pointerdown', outside);
     return () => document.removeEventListener('pointerdown', outside);
   }, [open]);
 
   const close = () => {
-    setOpen(false);
+    setOpen(null);
     toggle.current.focus();
   };
 
@@ -48,6 +49,11 @@ export default function DateField({ value, onChange, ...props }) {
       autoComplete="off"
       value={shown}
       onChange={type}
+      // Focus stays in the box, so the date can still be typed with the calendar open.
+      onClick={() => setOpen('field')}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' || event.key === 'Tab') setOpen(null);
+      }}
     >
       {/* Escape bubbles up from whatever has the focus inside. */}
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
@@ -57,8 +63,8 @@ export default function DateField({ value, onChange, ...props }) {
           type="button"
           className="field-toggle"
           aria-label="Open calendar"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          aria-expanded={Boolean(open)}
+          onClick={() => setOpen(open ? null : 'button')}
         >
           <i className="bi bi-calendar3" aria-hidden="true" />
         </button>
@@ -67,6 +73,7 @@ export default function DateField({ value, onChange, ...props }) {
             <Calendar
               selected={value}
               max={max}
+              takeFocus={open === 'button'}
               onPick={(day) => {
                 setText(show(day));
                 onChange(day);

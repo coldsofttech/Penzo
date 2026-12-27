@@ -13,3 +13,9 @@ export function withOwners(accounts, profiles, admin) {
     me: { id: admin, name: names.get(admin) ?? '' },
   };
 }
+
+/** The accounts to list: on `own`, only the admin's, without the owner's name. */
+export const inScope = (accounts, own) =>
+  own
+    ? accounts.filter((each) => each.own).map((each) => ({ ...each, owner: undefined }))
+    : accounts;

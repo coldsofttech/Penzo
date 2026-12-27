@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
     from penzo.profiles._table import _ProfileRow
 
-    from ._table import _FamilyRow
+    from .._table import _FamilyRow
 
 __all__: list[str] = []
 
@@ -21,7 +21,7 @@ def _publish(
     session: Session, family_id: str, profiles: Iterable[_ProfileRow], admin_id: str | None
 ) -> None:
     """Copy what sign-in shows from the profiles. A removed profile loses its sign-in."""
-    from ._sign_in_table import _SignInRow
+    from ._table import _SignInRow
 
     for profile in profiles:
         row = session.get(_SignInRow, profile.id)
@@ -52,10 +52,10 @@ def _sign_in(
 
     from penzo.data import parse_id
 
-    from ._seal import _open_with_password
-    from ._sign_in_table import _SignInRow
-    from ._table import _FamilyRow
-    from ._throttle import _open_family, _open_row
+    from .._seal import _open_with_password
+    from .._table import _FamilyRow
+    from .._throttle import _open_family, _open_row
+    from ._table import _SignInRow
 
     with sessions() as session:
         family = session.scalar(select(_FamilyRow).where(where, _FamilyRow.deleted_at.is_(None)))

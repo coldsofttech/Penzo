@@ -28,7 +28,7 @@ shows a temporary password once, and that person chooses their own when they fir
 allows 2 adults (the admin is one) and 1 junior. In **Settings** everyone can change their avatar and password, and the admin can also
 check or replace the recovery key, set the family's tax region and choose the primary family.
 
-Members can change their own name, avatar and password.
+Members can change their own name, avatar and password; adults can also change their date of birth and tax region.
 
 Account numbers and other account details start hidden. Use the eye button in the menu to show or hide them.
 
@@ -39,6 +39,10 @@ if you lose both, the data cannot be recovered.
 
 Profile passwords control who can do what in Penzo. They do not encrypt each person's data
 separately.
+
+### Categories
+
+Categories show as cards or rows, following the view you chose for your other lists. Open a category to see its subcategories, or use **Expand all**. Search by name, filter by type or source, and use the menu beside an entry to add a subcategory, rename it or remove it. The admin reviews what members added from the approval button at the top.
 
 ## Using Penzo from your phone or another computer
 

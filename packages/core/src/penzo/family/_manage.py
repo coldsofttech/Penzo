@@ -102,7 +102,7 @@ class _FamilyManagement:
         from penzo.data import parse_id
 
         from ._model import SignInProfile
-        from ._sign_in_table import _SignInRow
+        from ._sign_in._table import _SignInRow
 
         query = (
             select(_SignInRow)

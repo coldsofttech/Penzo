@@ -19,7 +19,7 @@ const used = (accounts, field) =>
 
 const plain = (values) => values.map((value) => ({ value, label: value }));
 
-/** The profiles that own accounts, always offering `me` so the default choice holds. */
+/** The profiles that own accounts, always offering `me`. */
 const owners = (accounts, me) =>
   [...new Map([[me.id, me.name], ...accounts.map((each) => [each.profile_id, each.owner])])]
     .map(([value, label]) => ({ value, label }))

@@ -6,6 +6,7 @@ if TYPE_CHECKING:
     import os
 
     from penzo.family import Families
+    from penzo.licensing import Licensing
 
 
 class Client:
@@ -26,6 +27,7 @@ class Client:
         from penzo._db._migrate import _upgrade
         from penzo._db._paths import _default_data_dir
         from penzo.family import Families
+        from penzo.licensing import Licensing
 
         from ._host import _host_for
 
@@ -37,12 +39,19 @@ class Client:
             self._engine.dispose()
             raise
         self._sessions = sessionmaker(self._engine, expire_on_commit=False)
-        self._family = Families(self._sessions, folder, _host_for(folder))
+        host = _host_for(folder)
+        self._family = Families(self._sessions, folder, host)
+        self._license = Licensing(host)
 
     @property
     def family(self) -> Families:
         """Get the families interface."""
         return self._family
+
+    @property
+    def license(self) -> Licensing:
+        """Get the licence interface."""
+        return self._license
 
     def close(self) -> None:
         """Log out every family and close the database connections."""

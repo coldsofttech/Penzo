@@ -3,6 +3,7 @@ import { getSession, makePrimary, setFamilyTaxRegion } from '../../api/families/
 import { useAction } from '../../hooks/useAction.js';
 import { TAX_REGIONS } from '../../shared/regions.js';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
+import SuccessBanner from '../../shared/components/SuccessBanner/SuccessBanner.jsx';
 
 export default function FamilySettings({ taxRegion, onSession }) {
   const [message, setMessage] = useState('');
@@ -40,7 +41,7 @@ export default function FamilySettings({ taxRegion, onSession }) {
       >
         Make this the primary family
       </button>
-      {message && <p role="status">{message}</p>}
+      <SuccessBanner message={message} onClose={() => setMessage('')} />
       {error && <p role="alert">{error}</p>}
     </section>
   );

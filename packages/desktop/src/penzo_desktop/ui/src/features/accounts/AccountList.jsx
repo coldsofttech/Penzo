@@ -7,13 +7,37 @@ import NoMatches from './NoMatches.jsx';
 import { filterAccounts, filterChoices, NO_FILTERS, usableFilters } from './filters.js';
 
 /** The accounts as rows or cards, with search, filters, sorting and pages. */
-export default function AccountList({ accounts, me, view, actionsFor, profile, state }) {
+export default function AccountList({
+  accounts,
+  me,
+  view,
+  actionsFor,
+  profile,
+  state,
+  toggle,
+  empty,
+}) {
   const { sort, sortBy, filters, setFilters, paging } = state;
   const choices = filterChoices(accounts, me);
-  const applied = usableFilters(filters, choices);
+  // Without `me` there is no User name filter, so no owner is left chosen.
+  const applied = usableFilters(me ? filters : { ...filters, profile_id: [] }, choices);
   const matches = filterAccounts(accounts, applied);
-  const bar = <AccountFilters filters={applied} choices={choices} onChange={setFilters} />;
+  const bar = (
+    <AccountFilters filters={applied} choices={choices} onChange={setFilters}>
+      {toggle}
+    </AccountFilters>
+  );
   const cards = paginate(matches, paging);
+
+  // The admin has none of their own, but still needs the way to everyone's.
+  if (!accounts.length) {
+    return (
+      <>
+        <div className="accounts-toolbar">{toggle}</div>
+        {empty}
+      </>
+    );
+  }
 
   return (
     <>

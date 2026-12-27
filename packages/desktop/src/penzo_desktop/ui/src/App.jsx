@@ -16,12 +16,19 @@ import Home from './features/home/Home.jsx';
 import NotificationToast from './features/notifications/NotificationToast.jsx';
 import NotificationsScreen from './features/notifications/NotificationsScreen.jsx';
 import { useNotifications } from './features/notifications/useNotifications.js';
+import CategoriesScreen from './features/categories/CategoriesScreen.jsx';
 import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import { useOwnProfile } from './features/profiles/useOwnProfile.js';
 import SettingsScreen from './features/settings/SettingsScreen.jsx';
 import Logo from './shared/components/Logo/Logo.jsx';
 import Skeleton from './shared/components/Skeleton/Skeleton.jsx';
+
+// A review opens inside its own page, which stays chosen in the menu.
+const RAIL_VIEW = new Map([
+  ['pending', 'institutions'],
+  ['category-pending', 'categories'],
+]);
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -126,8 +133,18 @@ export default function App() {
         onReviewed={notices.refresh}
       />
     );
-  } else if (view === 'profiles') {
-    screen = <ProfilesScreen session={session} />;
+  } else if (view === 'categories' || view === 'category-pending') {
+    screen = (
+      <CategoriesScreen
+        {...{ session, pageSize }}
+        view={accountsView}
+        initialTab={view === 'categories' ? 'categories' : 'pending'}
+        onReviewed={notices.refresh}
+      />
+    );
+  } else if (view === 'profiles' || view === 'my-profile') {
+    const mine = view === 'my-profile';
+    screen = <ProfilesScreen {...{ session, pageSize, mine }} view={accountsView} />;
   } else if (own.profile) {
     screen = (
       <Home profile={own.profile} familyName={session.family.name} admin={session.is_admin} />
@@ -136,16 +153,14 @@ export default function App() {
     screen = own.error ? <p role="alert">{own.error}</p> : <Skeleton />;
   }
 
-  const title = new Map([
-    ['settings', 'Settings'],
-    ['profiles', session.is_admin ? 'Profiles' : 'My profile'],
-  ]).get(view);
+  // Other screens draw their own header.
+  const title = view === 'settings' ? 'Settings' : undefined;
 
   return (
     <div className="shell">
       <Rail
         profile={own.profile}
-        view={view === 'pending' ? 'institutions' : view}
+        view={RAIL_VIEW.get(view) ?? view}
         notifications={notices.items}
         onRefreshNotifications={notices.refresh}
         unread={notices.unread}

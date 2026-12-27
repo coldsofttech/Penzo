@@ -140,7 +140,7 @@
   font-size: 1.9rem;
 }
 
-.picker small {
+.admin-badge {
   padding: 0.05rem 0.5rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -168,7 +168,7 @@
   font-size: 1.25rem;
 }
 
-.picker.rows small {
+.picker.rows .admin-badge {
   margin-left: auto;
 }
 

@@ -53,7 +53,7 @@ class _FamilyAccess:
         from ._errors import InvalidCredentialsError
         from ._seal import _spend_derivation_time
         from ._session import FamilySession
-        from ._sign_ins import _sign_in
+        from ._sign_in._entries import _sign_in
 
         opened = None
         where = self._by_name(name)

@@ -105,7 +105,8 @@ member forgets their password, the admin calls `reset_password` again.
 `sign_ins` returns each profile's `id`, `name`, `avatar` and `is_admin`, with the admin first. Use it
 to build a "who is signing in?" screen.
 
-A member can change only their own name, avatar and password. Anything reserved for the admin raises
+A member can change only their own name, avatar and password; an adult can also change their own tax
+region and date of birth. Anything reserved for the admin raises
 `NotAllowedError`.
 
 > Profiles control what people can **do**, but are **not a security boundary**: all of a family's

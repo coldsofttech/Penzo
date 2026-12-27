@@ -24,10 +24,6 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  border-color: var(--accent);
-}
-
 button[type='submit'] {
   background: var(--accent);
   border-color: var(--accent);
@@ -111,28 +107,6 @@ fieldset {
   word-break: break-all;
 }
 
-.profile-list {
-  padding: 0;
-  list-style: none;
-}
-
-.profile-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.profile-list li > .profile-name {
-  margin-right: auto;
-}
-
-.profile-list button {
-  margin: 0;
-}
-
 .choice {
   display: inline-block;
   margin-right: 0.5rem;
@@ -176,6 +150,19 @@ fieldset {
   color: var(--danger);
   background: color-mix(in srgb, var(--danger) 10%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--surface));
+  border-left-width: 4px;
+  border-radius: 12px;
+}
+
+.form-success {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0.7rem 0.9rem;
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--success) 35%, var(--surface));
   border-left-width: 4px;
   border-radius: 12px;
 }

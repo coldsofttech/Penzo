@@ -12,6 +12,7 @@ import './styles/picker.css';
 import './styles/intro.css';
 import './styles/calendar.css';
 import './styles/avatar.css';
+import './styles/categories.css';
 import './styles/crash.css';
 import './styles/accounts.css';
 import './styles/confirm.css';

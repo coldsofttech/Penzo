@@ -15,8 +15,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Enter a license key or file under Settings to unlock installed add-ons, or prepare a trial or Pro request. Also in the library (`client.license`) and API (`/api/v1/license`).
+- A **Categories** screen, API and Python support for categories, subcategories, merchants and category rules, with a default list for UK, India and US households. Members' additions wait for the admin's approval.
 - The desktop app is released as a Windows zip and setup with a licence agreement.
-- The family admin can see every member's accounts, view only, with a **User name** column and filter.
+- The family admin can see every member's accounts, view only, through an **Own** / **All profiles** switch, with a **User name** column and filter.
 - Account numbers and bank codes are checked against each country's rules, including IBAN and US routing number checksums, with errors shown as you type.
 - The account list shows only the end of account and card numbers when details are shown, and hides them completely otherwise.
 - Every profile avatar now has a name, such as Piggy bank.
@@ -54,6 +56,21 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The Categories screen has card and rows views, subcategories that open and close, search, filters and paging. Merchants and rules are hidden from the screen for now.
+- The profile form matches the Accounts form, the avatar is picked from a dropdown, and the buttons now read Archive and Delete.
+- Clicking a date box opens its calendar.
+- Resetting a password asks first, and the temporary password opens in a popup with a copy button.
+- Editing a junior who is now 18 offers to make them an adult, or says Pro is needed, instead of an age error.
+- The profile type list marks locked types with the Pro badge, and the Pro banner no longer displaces the fields.
+- A date of birth that does not fit the profile type is explained under the field, with a button to switch type.
+- A new profile starts on an unused avatar, and avatars in use are faded with their owner's name.
+- Restoring a profile over the free limit shows the Pro card, and errors on the Profiles screen show as a banner you can close.
+- Only the admin sees Family > Profiles; everyone edits their own name and avatar on My profile, from the account menu. Adults can also change their date of birth and tax region there.
+- Avatars used by another profile can no longer be picked.
+- Success messages on My profile and Settings now show as a banner you can close.
+- The three-dots menu on account and company cards now sits in the top right corner.
+- Menus draw one line above the actions in red, instead of one above each.
+- The Profiles screen now looks and works like the other lists, with rows or cards, search, filters, column choice, sorting, paging and an actions menu, with cards laid out like account cards. Opening a profile shows it read-only until you choose Edit. Long actions in menus stay on one line. The profile password notice is now only in Settings.
 - My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
 - Confirmation popups have a new design, and deleting an account now asks you to type its name, with the option to close it instead.
 - Screens now use the full window width on large displays.
@@ -81,6 +98,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Buttons no longer get a highlighted border when you hover over them.
 - A thin dark line no longer shows down the left edge of the window on a second screen with different scaling.
 - The "Banks & companies" menu item fits on one line and has a bank icon; Accounts now has a wallet icon.
 - Opening a new data file from several programs at once no longer fails, and a failed update leaves it unchanged.

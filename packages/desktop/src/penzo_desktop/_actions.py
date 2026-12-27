@@ -5,9 +5,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from penzo_desktop._preferences import (
+    _read_accounts_scope,
     _read_accounts_view,
     _read_rail_expanded,
     _read_theme,
+    _save_accounts_scope,
     _save_accounts_view,
     _save_rail_expanded,
     _save_theme,
@@ -15,13 +17,17 @@ from penzo_desktop._preferences import (
 from penzo_desktop._settings import _TITLE, _VERSION
 from penzo_desktop._table_preferences import (
     _read_account_columns,
+    _read_category_columns,
     _read_institution_columns,
     _read_notification_columns,
     _read_page_size,
+    _read_profile_columns,
     _save_account_columns,
+    _save_category_columns,
     _save_institution_columns,
     _save_notification_columns,
     _save_page_size,
+    _save_profile_columns,
 )
 
 if TYPE_CHECKING:
@@ -60,12 +66,28 @@ def _set_accounts_view(view: str, profile: str | None = None) -> None:
     _save_accounts_view(view, profile)
 
 
+def _get_accounts_scope(profile: str | None = None) -> str:
+    return _read_accounts_scope(profile)
+
+
+def _set_accounts_scope(scope: str, profile: str | None = None) -> None:
+    _save_accounts_scope(scope, profile)
+
+
 def _get_account_columns(profile: str | None = None) -> list[str]:
     return _read_account_columns(profile)
 
 
 def _set_account_columns(columns: list[str], profile: str | None = None) -> None:
     _save_account_columns(columns, profile)
+
+
+def _get_category_columns(profile: str | None = None) -> list[str]:
+    return _read_category_columns(profile)
+
+
+def _set_category_columns(columns: list[str], profile: str | None = None) -> None:
+    _save_category_columns(columns, profile)
 
 
 def _get_institution_columns(profile: str | None = None) -> list[str]:
@@ -82,6 +104,14 @@ def _get_notification_columns(profile: str | None = None) -> list[str]:
 
 def _set_notification_columns(columns: list[str], profile: str | None = None) -> None:
     _save_notification_columns(columns, profile)
+
+
+def _get_profile_columns(profile: str | None = None) -> list[str]:
+    return _read_profile_columns(profile)
+
+
+def _set_profile_columns(columns: list[str], profile: str | None = None) -> None:
+    _save_profile_columns(columns, profile)
 
 
 def _get_page_size(profile: str | None = None) -> int:
@@ -109,12 +139,18 @@ _ACTIONS: dict[str, Callable[..., Any]] = {
     "set_rail_expanded": _set_rail_expanded,
     "get_accounts_view": _get_accounts_view,
     "set_accounts_view": _set_accounts_view,
+    "get_accounts_scope": _get_accounts_scope,
+    "set_accounts_scope": _set_accounts_scope,
     "get_account_columns": _get_account_columns,
     "set_account_columns": _set_account_columns,
+    "get_category_columns": _get_category_columns,
+    "set_category_columns": _set_category_columns,
     "get_institution_columns": _get_institution_columns,
     "set_institution_columns": _set_institution_columns,
     "get_notification_columns": _get_notification_columns,
     "set_notification_columns": _set_notification_columns,
+    "get_profile_columns": _get_profile_columns,
+    "set_profile_columns": _set_profile_columns,
     "get_page_size": _get_page_size,
     "set_page_size": _set_page_size,
     "log_ui_error": _log_ui_error,

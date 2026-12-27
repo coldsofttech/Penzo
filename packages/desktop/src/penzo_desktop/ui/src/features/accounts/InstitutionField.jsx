@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import Field from '../../shared/components/Field/Field.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
-import { moveIn } from './listKeys.js';
+import { moveIn } from '../../shared/components/ListSelect/listKeys.js';
 
 /**
  * A text field suggesting known institutions in our own list, as a `datalist` popup cannot be

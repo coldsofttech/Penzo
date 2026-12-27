@@ -37,5 +37,5 @@ export function useProfiles() {
     [run, load],
   );
 
-  return { data, change, load, error: action.error };
+  return { data, change, load, error: action.error, clearError: action.clear };
 }

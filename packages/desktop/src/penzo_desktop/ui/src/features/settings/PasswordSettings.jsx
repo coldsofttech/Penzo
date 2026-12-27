@@ -5,6 +5,7 @@ import Field from '../../shared/components/Field/Field.jsx';
 import Form from '../../shared/components/Form/Form.jsx';
 import NewPasswordFields from '../../shared/components/NewPasswordFields/NewPasswordFields.jsx';
 import { checkMatch } from '../../shared/passwords.js';
+import SuccessBanner from '../../shared/components/SuccessBanner/SuccessBanner.jsx';
 
 export default function PasswordSettings({ admin }) {
   const [current, setCurrent] = useState('');
@@ -40,7 +41,7 @@ export default function PasswordSettings({ admin }) {
         repeat={repeat}
         onRepeat={setRepeat}
       />
-      {done && <p role="status">Password changed.</p>}
+      <SuccessBanner message={done && 'Password changed.'} onClose={() => setDone(false)} />
     </Form>
   );
 }

@@ -15,6 +15,8 @@ from penzo.family import (
 from penzo.profiles import ProfileError
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     import penzo
     from penzo.family import FamilySession
 
@@ -72,10 +74,13 @@ def test_a_member_manages_only_themselves(c: penzo.Client, session: FamilySessio
     with c.family.login("Smith", temporary, member) as theirs:
         theirs.change_password(temporary, OWN)
         theirs.profiles.update(member, name="Ravi K", avatar="bird")
+        born = date(1991, 2, 3)
+        changed = theirs.profiles.update(member, tax_region="US", date_of_birth=born)
+        assert (changed.tax_region, changed.date_of_birth) == ("US", born)
         for attempt in (
             lambda: theirs.profiles.create("X", "adult", date_of_birth=date(1990, 1, 1)),
             lambda: theirs.profiles.rename(admin, "Me"),
-            lambda: theirs.profiles.set_tax_region(member, "US"),
+            lambda: theirs.profiles.set_tax_region(admin, "US"),
             lambda: theirs.profiles.archive(admin),
             lambda: theirs.profiles.remove(admin),
             lambda: theirs.profiles.reset_password(admin),
@@ -86,6 +91,23 @@ def test_a_member_manages_only_themselves(c: penzo.Client, session: FamilySessio
                 attempt()
 
     assert [p.name for p in c.family.sign_ins(session.family.id)] == ["Admin", "Ravi K"]
+
+
+def test_a_junior_changes_only_name_and_avatar(c: penzo.Client, session: FamilySession) -> None:
+    born = date(date.today().year - 10, 1, 1)
+    junior = session.profiles.create("Kid", "junior", date_of_birth=born).id
+    temporary = session.profiles.reset_password(junior)
+
+    with c.family.login("Smith", temporary, junior) as theirs:
+        theirs.change_password(temporary, OWN)
+        theirs.profiles.update(junior, name="Kiddo", avatar="bird")
+        attempts: tuple[Callable[[], object], ...] = (
+            lambda: theirs.profiles.set_tax_region(junior, "US"),
+            lambda: theirs.profiles.set_date_of_birth(junior, date(1990, 1, 1)),
+        )
+        for attempt in attempts:
+            with pytest.raises(NotAllowedError):
+                attempt()
 
 
 def test_the_admin_cannot_be_removed_or_reset(session: FamilySession) -> None:

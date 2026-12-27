@@ -8,8 +8,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from typing import Any
 
-    from ._model import Family
-    from ._repo import Families
+    from .._model import Family
+    from .._repo import Families
 
 __all__: list[str] = []
 
@@ -39,9 +39,9 @@ class _SessionSecrets:
             FamilyError: If the new password is not allowed.
             FamilyLoggedOutError: If the session is logged out.
         """
-        from ._errors import FamilyError
-        from ._seal import _seal_password
-        from ._validate import _check_password
+        from .._errors import FamilyError
+        from .._seal import _seal_password
+        from .._validate import _check_password
 
         _check_password(new_password)
         if new_password == current_password:
@@ -70,7 +70,7 @@ class _SessionSecrets:
             TooManyAttemptsError: If too many wrong attempts were made.
             FamilyLoggedOutError: If the session is logged out.
         """
-        from ._seal import _seal_recovery
+        from .._seal import _seal_recovery
 
         self.require_admin()
         keys: list[str] = []
@@ -79,8 +79,8 @@ class _SessionSecrets:
 
     def _set_temporary_password(self, profile_id: str, password: str) -> None:
         """Let a member sign in with a password they have to replace."""
-        from ._seal import _seal_password
-        from ._sign_in_table import _SignInRow
+        from .._seal import _seal_password
+        from .._sign_in._table import _SignInRow
 
         self.require_admin()
         with self._families._sessions.begin() as session:
@@ -93,11 +93,11 @@ class _SessionSecrets:
 
         ``own`` checks the signed-in member's password, otherwise the family's.
         """
-        from ._errors import InvalidCredentialsError
-        from ._seal import _open_with_password
-        from ._sign_in_table import _SignInRow
-        from ._table import _FamilyRow
-        from ._throttle import _open_family, _open_row
+        from .._errors import InvalidCredentialsError
+        from .._seal import _open_with_password
+        from .._sign_in._table import _SignInRow
+        from .._table import _FamilyRow
+        from .._throttle import _open_family, _open_row
 
         self._check_logged_in()
         sessions = self._families._sessions

@@ -44,6 +44,8 @@ export const PROFILE = {
 
 export const ADMIN = { id: 'p1', name: 'Asha', avatar: 'bird', is_admin: true };
 
+const NO_ADDONS = { addons_installed: false, active: false, type: null, features: [] };
+
 /** The answers needed to sign in as the admin and use the app. */
 export const signedInRoutes = (profiles = [PROFILE]) => ({
   'GET /api/v1/families': [FAMILY],
@@ -61,4 +63,5 @@ export const signedInRoutes = (profiles = [PROFILE]) => ({
   'GET /api/v1/profiles?include_archived=true': profiles,
   'GET /api/v1/profiles/due-for-adulthood': [],
   'GET /api/v1/avatars': ['star', 'bird'],
+  'GET /api/v1/license': NO_ADDONS,
 });

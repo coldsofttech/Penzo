@@ -17,8 +17,11 @@ import AccountList from './AccountList.jsx';
 import AccountsHeader from './AccountsHeader.jsx';
 import EmptyAccounts from './EmptyAccounts.jsx';
 import { NO_FILTERS, ownedBy } from './filters.js';
+import { inScope } from './owners.js';
+import ScopeToggle from './ScopeToggle.jsx';
 import { useAccounts } from './useAccounts.js';
 import { useListState } from '../../hooks/useListState.js';
+import { useAccountsScope } from '../../hooks/useAccountsScope.js';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** The signed-in profile's accounts; the admin can also look at everyone else's. */
@@ -34,9 +37,11 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
   // The type a quick-start button asked for.
   const [startType, setStartType] = useState(undefined);
   // Held here so it outlasts a visit to the form.
-  // The admin starts with their own accounts.
-  const list = useListState({ ...NO_FILTERS, profile_id: admin ? [admin] : [] }, pageSize);
-  const inView = data?.accounts.filter((each) => ownedBy(each, list.filters.profile_id));
+  const list = useListState(NO_FILTERS, pageSize);
+  const [scope, chooseScope] = useAccountsScope(session.profile_id);
+  const own = Boolean(admin) && scope === 'own';
+  const scoped = data && inScope(data.accounts, own);
+  const inView = own ? scoped : scoped?.filter((each) => ownedBy(each, list.filters.profile_id));
 
   const page = (content, action) => (
     <>
@@ -150,14 +155,25 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
     </EmptyAccounts>
   );
   const listed = data.accounts.length > 0;
+  const toggle = admin && (
+    <ScopeToggle
+      scope={scope}
+      onScope={(next) => {
+        chooseScope(next);
+        list.paging.setPage(0);
+      }}
+    />
+  );
 
   return page(
     <>
       {error && <p role="alert">{error}</p>}
       {listed ? (
         <AccountList
-          accounts={data.accounts}
-          me={data.me}
+          accounts={scoped}
+          me={own ? undefined : data.me}
+          toggle={toggle}
+          empty={empty}
           view={view}
           actionsFor={actionsFor}
           profile={session.profile_id}
@@ -168,6 +184,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
       )}
       {dialogs}
     </>,
-    listed && add,
+    // The empty list has its own button.
+    scoped.length > 0 && add,
   );
 }

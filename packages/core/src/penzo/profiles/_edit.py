@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from types import EllipsisType
 
     from ._model import Avatar, Profile, TaxRegion
+    from ._table import _ProfileRow
 
 __all__: list[str] = []
 
@@ -26,18 +27,22 @@ class _ProfileEditing(_ProfileStore):
         avatar: str | EllipsisType = ...,
         tax_region: TaxRegion | str | EllipsisType = ...,
         date_of_birth: date | EllipsisType = ...,
+        become_adult: bool = False,
     ) -> Profile:
         """Change several details at once; either all are saved or none.
 
-        A member may change only their own name and avatar.
+        A member may change only their own name and avatar; an adult may also change their
+        own tax region and date of birth.
 
         Details left out stay as they are. A date of birth cannot be cleared.
+        ``become_adult`` makes a junior who is 18 or over an adult, if a place is free.
 
         Raises:
             NotAllowedError: If a member changes something else.
             ProfileError: If a detail is not allowed or the profile is not found.
             DuplicateProfileError: If another profile has the new name.
             ReadOnlyProfileError: If the profile is read-only.
+            ProfileLimitError: If ``become_adult`` and the plan has no free adult place.
         """
         from penzo.family._validate import _name_key
 
@@ -50,11 +55,14 @@ class _ProfileEditing(_ProfileStore):
             _clean_profile_name,
         )
 
-        own_fields = tax_region is ... and date_of_birth is ...
-        if profile_id != self._family.profile_id or not own_fields:
+        own = profile_id == self._family.profile_id and not become_adult
+        if not own:
             self._family.require_admin()
+        adult_only = tax_region is not ... or date_of_birth is not ...
         with self._write() as session:
             row = self._row(session, profile_id)
+            if own and adult_only and row.type != "adult":
+                self._family.require_admin()
             if not self._writable(session, row, self._limit(row.type)):
                 raise ReadOnlyProfileError("This profile is read-only on the current plan.")
             if name is not ...:
@@ -64,10 +72,27 @@ class _ProfileEditing(_ProfileStore):
                 row.avatar = _check_avatar(avatar)
             if tax_region is not ...:
                 row.tax_region = _check_choice(tax_region, TaxRegion, "Tax region")
+            if become_adult:
+                self._grow_up(row, date_of_birth)
             if date_of_birth is not ...:
                 row.date_of_birth = _check_date_of_birth(date_of_birth, row.type)
+            if become_adult:
+                self._claim_slot(session, row.type, self._limit(row.type))
             session.flush()
             return self._to_profile(row)
+
+    def _grow_up(self, row: _ProfileRow, date_of_birth: date | EllipsisType) -> None:
+        """Turn a junior into an adult, checking the new or stored date of birth."""
+        from penzo.data import utc_now
+
+        from ._errors import ProfileError
+        from ._validate import _check_date_of_birth
+
+        if row.type != "junior":
+            raise ProfileError("Only a junior can become an adult.")
+        born = row.date_of_birth if date_of_birth is ... else date_of_birth
+        _check_date_of_birth(born, "adult")
+        row.type, row.type_since = "adult", utc_now()
 
     def rename(self, profile_id: str, name: str) -> Profile:
         """Rename a profile. See ``update``."""

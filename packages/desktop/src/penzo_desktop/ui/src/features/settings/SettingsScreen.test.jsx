@@ -20,7 +20,8 @@ describe('SettingsScreen', () => {
   it('changes your avatar', async () => {
     const calls = mockApi({ ...signedInRoutes(), 'PATCH /api/v1/profiles/p1': PROFILE });
     show();
-    await userEvent.click(await screen.findByRole('radio', { name: 'Star' }));
+    await userEvent.click(await screen.findByRole('button', { name: /Change avatar/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Star' }));
     await userEvent.click(screen.getByRole('button', { name: 'Save avatar' }));
 
     expect(await screen.findByText('Avatar saved.')).toBeInTheDocument();

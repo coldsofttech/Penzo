@@ -64,7 +64,7 @@ describe('Rail', () => {
 
     await userEvent.click(avatar);
     await userEvent.click(screen.getByRole('button', { name: 'My profile' }));
-    expect(onView).toHaveBeenCalledWith('profiles');
+    expect(onView).toHaveBeenCalledWith('my-profile');
   });
 
   it('closes the account menu with Escape, back to the avatar', async () => {
@@ -90,6 +90,12 @@ describe('Rail', () => {
     rail({ expanded: false });
     expect(screen.getByRole('group', { name: 'Money' })).toBeInTheDocument();
     expect(screen.queryByText('Family')).not.toBeInTheDocument();
+  });
+
+  it('leaves the family pages out for a member', () => {
+    rail({ admin: false });
+    expect(screen.queryByRole('group', { name: 'Family' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Profiles' })).not.toBeInTheDocument();
   });
 
   it('shows names beside the icons when expanded', async () => {

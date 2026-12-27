@@ -130,7 +130,7 @@ class Families(_FamilyManagement, _FamilyAccess):
         from ._errors import DuplicateFamilyError
         from ._policy import _enforce_limit
         from ._setup import _create_vault
-        from ._sign_ins import _publish
+        from ._sign_in._entries import _publish
 
         limit = self._limit()
         path = self._vault_path(row.id)

@@ -1,10 +1,12 @@
 /**
  * A titled form that shows its error and stops a second submit while busy.
  * `aside` is a control at the left end of the button row.
+ * `hideTitle` drops the visible heading; the title still names the form.
  * A `footer` takes the place of the submit and cancel buttons; it may be null.
  */
 export default function Form({
   title,
+  hideTitle,
   action,
   submitLabel,
   onSubmit,
@@ -21,7 +23,7 @@ export default function Form({
         action.run(onSubmit);
       }}
     >
-      <h2>{title}</h2>
+      {!hideTitle && <h2>{title}</h2>}
       {children}
       {action.error && (
         <p className="form-error" role="alert">

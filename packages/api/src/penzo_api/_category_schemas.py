@@ -1,0 +1,99 @@
+"""Request and response models for categories, merchants and category rules."""
+
+from datetime import datetime
+from decimal import Decimal
+
+from penzo.categories import CategoryType
+from pydantic import BaseModel, ConfigDict, Field
+
+_NAME = Field(max_length=200, examples=["Farm shops"])
+_AMOUNT = Field(default=None, ge=0, examples=["50.00"])
+
+
+class _Out(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class _Category(_Out):
+    id: str
+    name: str
+    type: CategoryType
+    parent_id: str | None
+    system: bool
+    shared: bool
+
+
+class _CategoryCreate(BaseModel):
+    """A subcategory takes the type of its parent."""
+
+    name: str = _NAME
+    parent_id: str | None = None
+    type: CategoryType = CategoryType.SPEND
+
+
+class _Name(BaseModel):
+    name: str = _NAME
+
+
+class _Merchant(_Out):
+    id: str
+    name: str
+    category_id: str | None
+    shared: bool
+
+
+class _MerchantCreate(BaseModel):
+    name: str = _NAME
+    category_id: str
+
+
+class _MerchantUpdate(BaseModel):
+    """Fields left out are not changed."""
+
+    name: str | None = Field(default=None, max_length=200)
+    category_id: str | None = None
+
+
+class _RuleBody(BaseModel):
+    """A rule needs a merchant or some text. Every condition set must match."""
+
+    category_id: str
+    merchant: str | None = Field(default=None, max_length=60)
+    text: str | None = Field(default=None, max_length=100)
+    min_amount: Decimal | None = _AMOUNT
+    max_amount: Decimal | None = _AMOUNT
+    account_id: str | None = None
+
+
+class _Rule(_Out):
+    id: str
+    category_id: str
+    merchant: str | None
+    text: str | None
+    min_amount: Decimal | None
+    max_amount: Decimal | None
+    account_id: str | None
+    shared: bool
+
+
+class _Pending(_Out):
+    id: str
+    name: str
+    added_by: str
+    added_at: datetime
+
+
+class _Merge(BaseModel):
+    into: str
+
+
+class _Describe(BaseModel):
+    description: str = Field(max_length=500, examples=["CARD PAYMENT TO TESCO 1234"])
+    amount: Decimal | None = None
+    account_id: str | None = None
+
+
+class _Categorisation(_Out):
+    merchant: str
+    category_id: str
+    reason: str

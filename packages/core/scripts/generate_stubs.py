@@ -11,6 +11,7 @@ _PACKAGE = Path(__file__).parents[1] / "src" / "penzo"
 _SHARED = ("_ConfigEnum", "penzo._config")
 _ENUMS = {
     "AccountType": ("accounts.penzo.toml", "types", "accounts/account_type", _SHARED, False),
+    "CategoryType": ("categories.penzo.toml", "types", "categories/type", _SHARED, False),
     "Currency": (
         "currencies.penzo.toml",
         "currencies",

@@ -3,6 +3,7 @@
 from alembic import context
 
 # Importing the table modules registers every table on the metadata.
+import penzo._db._vault_migrations._tables._category_tables
 import penzo._db._vault_migrations._tables._ledger_tables
 import penzo._db._vault_migrations._tables._vault_tables
 import penzo.institutions._table

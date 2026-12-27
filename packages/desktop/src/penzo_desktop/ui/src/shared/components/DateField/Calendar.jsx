@@ -6,10 +6,10 @@ const STEPS = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
 const OLDEST_YEARS = 120;
 
 /** A month of days up to `max`, with arrow keys to move between them. */
-export default function Calendar({ selected, max, onPick }) {
+export default function Calendar({ selected, max, onPick, takeFocus }) {
   const [active, setActive] = useState(selected || max);
   const grid = useRef(null);
-  const follow = useRef(true);
+  const follow = useRef(takeFocus);
   const year = toDate(active).getUTCFullYear();
   const month = toDate(active).getUTCMonth();
   const lastYear = toDate(max).getUTCFullYear();

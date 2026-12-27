@@ -226,6 +226,32 @@
 }
 
 /* The filter menu opens from the left, and its values beside it. */
+.scope-toggle {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.accounts-toolbar .scope-toggle button {
+  width: auto;
+  height: 2.15rem;
+  margin: 0;
+  padding: 0 0.8rem;
+  color: var(--text);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 0;
+  border-radius: 0;
+}
+
+.accounts-toolbar .scope-toggle button[aria-pressed='true'] {
+  color: var(--on-accent);
+  font-weight: 600;
+  background: var(--accent);
+}
+
 .dropdown-list.filter-menu {
   right: auto;
   left: 0;

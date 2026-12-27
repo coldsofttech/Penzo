@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ._sign_in_table import _SignInRow
+    from ._sign_in._table import _SignInRow
     from ._table import _FamilyRow
 
 __all__: list[str] = []

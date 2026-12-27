@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 from functools import cache
-from typing import Any
+from typing import Any, cast
 
 __all__: list[str] = []
 
@@ -42,6 +42,11 @@ class _ConfigEnum(StrEnum):
         """The full form, such as ``Great British Pound``."""
         name: str = self._row()["name"]
         return name
+
+
+def _load_array(filename: str, name: str) -> list[dict[str, Any]]:
+    """Return one array of tables of a data file."""
+    return cast("list[dict[str, Any]]", _load_table(filename, name))
 
 
 def _config_enum(

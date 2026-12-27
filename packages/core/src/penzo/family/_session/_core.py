@@ -4,24 +4,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ._session_secrets import _SessionSecrets
+from ._lists import _SessionLists
 
 if TYPE_CHECKING:
     from sqlalchemy.engine import Engine
     from sqlalchemy.orm import Session, sessionmaker
 
-    from penzo.accounts import Accounts
-    from penzo.institutions import Institutions
-    from penzo.notifications._repo import Notifications
     from penzo.profiles import Profiles, TaxRegion
 
-    from ._model import Family
-    from ._repo import Families
+    from .._model import Family
+    from .._repo import Families
 
 __all__ = ["FamilySession"]
 
 
-class FamilySession(_SessionSecrets):
+class FamilySession(_SessionLists):
     """A family logged in to by one of its profiles.
 
     The data key is held until logout. Get one from ``Families.login``; use it with ``with``.
@@ -79,31 +76,6 @@ class FamilySession(_SessionSecrets):
         return Profiles(self)
 
     @property
-    def accounts(self) -> Accounts:
-        """The signed-in profile's accounts."""
-        from penzo.accounts._repo import Accounts
-
-        self._check_ready()
-        return Accounts(self)
-
-    @property
-    def institutions(self) -> Institutions:
-        """The shipped institutions and the family's own."""
-        from penzo.institutions._repo import Institutions
-
-        self._check_ready()
-        return Institutions(self)
-
-    @property
-    def notifications(self) -> Notifications:
-        """The signed-in profile's notifications."""
-        from penzo.notifications._kind_enum import NotificationKind
-        from penzo.notifications._repo import Notifications
-
-        sources = {NotificationKind.APPROVAL: self.institutions._approval_entries}
-        return Notifications(self, sources)
-
-    @property
     def tax_region(self) -> TaxRegion:
         """The family's main tax region, the default for new profiles."""
         from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
@@ -119,7 +91,7 @@ class FamilySession(_SessionSecrets):
         from penzo.profiles._model import TaxRegion
         from penzo.profiles._validate import _check_choice
 
-        from ._errors import ReadOnlyFamilyError
+        from .._errors import ReadOnlyFamilyError
 
         self.require_admin()
         value = _check_choice(tax_region, TaxRegion, "Tax region")
@@ -136,7 +108,7 @@ class FamilySession(_SessionSecrets):
             PasswordChangeRequiredError: If a temporary password is still in use.
             FamilyLoggedOutError: If the session is logged out.
         """
-        from ._errors import NotAllowedError
+        from .._errors import NotAllowedError
 
         self._check_ready()
         if not self._is_admin:
@@ -161,7 +133,7 @@ class FamilySession(_SessionSecrets):
         from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
         from penzo.data import parse_id
 
-        from ._setup import _ADMIN_KEY
+        from .._setup import _ADMIN_KEY
 
         with self._sessions()() as session:
             row = session.get(_MetaRow, _ADMIN_KEY)
@@ -178,8 +150,8 @@ class FamilySession(_SessionSecrets):
         from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
         from penzo.profiles._table import _ProfileRow
 
-        from ._setup import _ADMIN_KEY
-        from ._sign_ins import _publish
+        from .._setup import _ADMIN_KEY
+        from .._sign_in._entries import _publish
 
         with self._sessions()() as session:
             admin = session.get(_MetaRow, _ADMIN_KEY)
@@ -196,14 +168,14 @@ class FamilySession(_SessionSecrets):
 
     def _check_logged_in(self) -> None:
         """Raise when the session has been logged out."""
-        from ._errors import FamilyLoggedOutError
+        from .._errors import FamilyLoggedOutError
 
         if self.logged_out:
             raise FamilyLoggedOutError("The family is logged out.")
 
     def _check_ready(self) -> None:
         """Raise when logged out, or while a temporary password is in use."""
-        from ._errors import PasswordChangeRequiredError
+        from .._errors import PasswordChangeRequiredError
 
         self._check_logged_in()
         if self._must_change:

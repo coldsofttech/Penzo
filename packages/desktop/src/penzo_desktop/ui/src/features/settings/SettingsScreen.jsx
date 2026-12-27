@@ -3,6 +3,7 @@ import AboutSettings from './AboutSettings.jsx';
 import AccountsViewSettings from './AccountsViewSettings.jsx';
 import AvatarSettings from './AvatarSettings.jsx';
 import FamilySettings from './FamilySettings.jsx';
+import LicenseSettings from './license/LicenseSettings.jsx';
 import PasswordSettings from './PasswordSettings.jsx';
 import RecoverySettings from './RecoverySettings.jsx';
 
@@ -28,6 +29,7 @@ export default function SettingsScreen(props) {
       />
       <PasswordSettings admin={admin} />
       {admin && <RecoverySettings familyName={session.family.name} />}
+      {admin && <LicenseSettings />}
       <AboutSettings />
       <SecurityNotice />
     </>
