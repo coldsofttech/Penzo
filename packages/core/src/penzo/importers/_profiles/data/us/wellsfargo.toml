@@ -13,3 +13,28 @@ fixed = { Marker = "*" }
 date = "Date"
 description = "Description"
 amount = "Amount"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Check Number", "Description", "Deposits/Additions", "Withdrawals/Subtractions", "Ending daily balance"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+credit = "Deposits/Additions"
+debit = "Withdrawals/Subtractions"
+balance = "Ending daily balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Trans Date", "Post Date", "Reference Number", "Description", "Credits", "Charges"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Trans Date"
+description = "Description"
+credit = "Credits"
+debit = "Charges"

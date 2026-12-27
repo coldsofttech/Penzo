@@ -45,6 +45,13 @@ async def _refuse(send: Any, status: int, message: str) -> None:
     await _respond(send, status, body, [(b"content-type", b"application/json")])
 
 
+def _limit(path: str) -> int:
+    """The largest body for a path. Only statement uploads carry a whole file."""
+    from penzo_api.security import MAX_UPLOAD_BYTES, _is_upload
+
+    return MAX_UPLOAD_BYTES if _is_upload(path) else _MAX_BODY
+
+
 def _window_or_unknown_action(path: str) -> bool:
     """Whether the path controls this computer's window or calls an action Penzo did not add."""
     if path == "/api/window" or path.startswith("/api/window/"):
@@ -74,7 +81,7 @@ class _Gateway:
         length = headers.get("content-length", "0")
         if headers.get("host", "").lower() not in self._hosts:
             await _refuse(send, 403, "Unexpected Host")
-        elif "transfer-encoding" in headers or not length.isdigit() or int(length) > _MAX_BODY:
+        elif "transfer-encoding" in headers or not length.isdigit() or int(length) > _limit(path):
             await _refuse(send, 413, "Request too large")
         elif _window_or_unknown_action(path):
             await _refuse(send, 403, "Only available on the computer running Penzo")

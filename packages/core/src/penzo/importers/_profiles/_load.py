@@ -12,21 +12,6 @@ if TYPE_CHECKING:
 
 __all__: list[str] = []
 
-_SCHEMA = 1
-_FILE_KEYS = {"schema", "banks", "min_penzo", "profile"}
-_PROFILE_KEYS = {"account_types", "header", "date_format", "decimal", "columns"}
-_OPTIONAL_KEYS = {"decimal", "credit_values", "fill_dates", "headerless", "fixed"}
-_COLUMN_KEYS = {
-    "date",
-    "description",
-    "amount",
-    "debit",
-    "credit",
-    "balance",
-    "transaction_id",
-    "flag",
-}
-
 
 class _Profile(NamedTuple):
     country: str
@@ -36,6 +21,15 @@ class _Profile(NamedTuple):
     mapping: ColumnMapping
     # For a file with no heading row, what some columns always hold, by position.
     fixed: tuple[tuple[int, str], ...] | None = None
+    file_type: str = "csv"
+
+
+@cache
+def _schema() -> dict[str, Any]:
+    """Return what a profile file may hold, read once."""
+    from ..._config import _IMPORTERS_FILE, _load_table
+
+    return _load_table(_IMPORTERS_FILE, "profiles")
 
 
 def _bank_key(name: str) -> str:
@@ -55,13 +49,16 @@ def _profile(country: str, banks: frozenset[str], entry: dict[str, Any]) -> _Pro
     """
     from .._model import ColumnMapping
 
-    required, allowed = _PROFILE_KEYS - _OPTIONAL_KEYS, _PROFILE_KEYS | _OPTIONAL_KEYS
+    schema = _schema()
+    keys, optional = set(schema["profile_keys"]), set(schema["optional_keys"])
+    required, allowed = keys - optional, keys | optional
     if not required <= entry.keys() <= allowed:
         raise ValueError("A profile has missing or unknown keys.")
     header, columns = entry["header"], entry["columns"]
     if not (_texts(header) and _texts(entry["account_types"])):
         raise ValueError("A profile's header and account types are lists of text.")
-    if not columns.keys() <= _COLUMN_KEYS or not {"date", "description"} <= columns.keys():
+    known = set(schema["column_keys"])
+    if not ({"date", "description"} <= columns.keys() <= known):
         raise ValueError("A profile has missing or unknown columns.")
     if not set(columns.values()) <= set(header):
         raise ValueError("A profile maps a column that its header does not have.")
@@ -73,16 +70,20 @@ def _profile(country: str, banks: frozenset[str], entry: dict[str, Any]) -> _Pro
         raise ValueError(
             "A profile's flag column goes with an amount and the values that mean money in."
         )
+    file_type = entry.get("file_type", "csv")
+    if file_type not in ("csv", "pdf"):
+        raise ValueError("A profile reads either a csv or a pdf file.")
     mapping = ColumnMapping(
         **columns,
         date_format=str(entry["date_format"]),
         decimal=str(entry.get("decimal", ".")),
         credit_values=tuple(credit_values),
-        fill_dates=entry.get("fill_dates") is True,
+        # A PDF often prints a day's date once, above all its rows.
+        fill_dates=entry.get("fill_dates") is True or file_type == "pdf",
     )
     types = frozenset(entry["account_types"])
     fixed = _fixed(header, entry)
-    return _Profile(country, banks, types, tuple(header), mapping, fixed)
+    return _Profile(country, banks, types, tuple(header), mapping, fixed, file_type)
 
 
 def _fixed(header: list[str], entry: dict[str, Any]) -> tuple[tuple[int, str], ...] | None:
@@ -106,7 +107,9 @@ def _file(path: Path) -> list[_Profile]:
 
     with path.open("rb") as file:
         data = tomllib.load(file)
-    if data.keys() != _FILE_KEYS or data["schema"] != _SCHEMA or not _texts(data["banks"]):
+    schema = _schema()
+    known = data.keys() == set(schema["file_keys"]) and data["schema"] == schema["schema"]
+    if not (known and _texts(data["banks"])):
         raise ValueError(f"{path.name} does not follow the profile schema.")
     banks = frozenset(map(_bank_key, data["banks"]))
     return [_profile(path.parent.name.upper(), banks, entry) for entry in data["profile"]]

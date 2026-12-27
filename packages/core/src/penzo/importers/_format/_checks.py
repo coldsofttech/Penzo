@@ -6,7 +6,7 @@ __all__: list[str] = []
 
 
 def _format_name(name: str) -> str:
-    from ._errors import StatementError
+    from .._errors import StatementError
 
     name = " ".join(name.split())
     if not 1 <= len(name) <= 60:
@@ -17,7 +17,7 @@ def _format_name(name: str) -> str:
 def _account_kind(account_type: str | None) -> str | None:
     from penzo.accounts import AccountType
 
-    from ._errors import StatementError
+    from .._errors import StatementError
 
     if not account_type:
         return None
@@ -25,3 +25,10 @@ def _account_kind(account_type: str | None) -> str | None:
         return AccountType(account_type).value
     except ValueError:
         raise StatementError("There is no such account type.") from None
+
+
+def _check_file_type(file_type: str) -> None:
+    from .._errors import StatementError
+
+    if file_type not in ("csv", "pdf"):
+        raise StatementError("There is no such file type.")

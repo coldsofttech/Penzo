@@ -19,8 +19,35 @@ class MappingRequiredError(StatementError):
         self.sample = sample
 
 
+class PasswordRequiredError(StatementError):
+    """Raised when a PDF is locked and no password opens it."""
+
+
+class SectionRequiredError(StatementError):
+    """Raised when a file covers several accounts, so one section has to be chosen.
+
+    Attributes:
+        sections: The names of the sections that have transactions.
+    """
+
+    def __init__(self, message: str, sections: list[str]) -> None:
+        super().__init__(message)
+        self.sections = sections
+
+
+class YearRequiredError(StatementError):
+    """Raised when a file's dates have no year and nothing in it says which."""
+
+
 class ImportCancelledError(StatementError):
     """Raised when an import is cancelled. Nothing has been saved."""
 
 
-__all__ = ["ImportCancelledError", "MappingRequiredError", "StatementError"]
+__all__ = [
+    "ImportCancelledError",
+    "MappingRequiredError",
+    "PasswordRequiredError",
+    "SectionRequiredError",
+    "StatementError",
+    "YearRequiredError",
+]

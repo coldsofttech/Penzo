@@ -1,51 +1,11 @@
-"""Reading a CSV file into headings and rows, whatever its encoding and delimiter."""
+"""Splitting a CSV file into headings and rows."""
 
 from __future__ import annotations
 
-from typing import Any, NamedTuple
+from .._shared import _settings, _Table
+from ._text import _decode, _delimiter
 
 __all__: list[str] = []
-
-
-class _Table(NamedTuple):
-    columns: list[str]
-    rows: list[tuple[int, list[str]]]
-
-
-def _settings() -> dict[str, Any]:
-    """Return the limits and delimiters for reading a CSV file."""
-    from .._config import _IMPORTERS_FILE, _load_table
-
-    return _load_table(_IMPORTERS_FILE, "csv")
-
-
-def _decode(data: bytes) -> str:
-    from ._errors import StatementError
-
-    max_bytes = _settings()["max_bytes"]
-    if len(data) > max_bytes:
-        raise StatementError(f"The file is larger than {max_bytes // (1024 * 1024)} MB.")
-    encodings: tuple[str, ...]
-    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
-        encodings = ("utf-16",)
-    elif b"\x00" in data:
-        raise StatementError("This is not a CSV file.")
-    else:
-        encodings = ("utf-8-sig", "cp1252")
-    for encoding in encodings:
-        try:
-            return data.decode(encoding)
-        except UnicodeDecodeError:
-            continue
-    raise StatementError("The file's text encoding is not supported.")
-
-
-def _delimiter(text: str) -> str:
-    """Return the delimiter that appears on the most of the first lines."""
-    settings = _settings()
-    lines = text.splitlines()[: settings["header_search"]]
-    delimiters: str = settings["delimiters"]
-    return max(delimiters, key=lambda mark: sum(mark in line for line in lines))
 
 
 def _read(data: bytes) -> _Table:
@@ -59,8 +19,8 @@ def _read(data: bytes) -> _Table:
     import csv
     import io
 
-    from ._errors import StatementError
-    from ._profiles._headerless import _headerless_columns
+    from .._errors import StatementError
+    from .._profiles._headerless import _headerless_columns
 
     settings = _settings()
     max_rows, header_search = settings["max_rows"], settings["header_search"]

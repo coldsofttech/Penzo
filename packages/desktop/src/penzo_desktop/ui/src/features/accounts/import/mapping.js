@@ -37,7 +37,10 @@ export const isComplete = (mapping) =>
  * The name suggested for a new format: bank, account type and file type. An account without a
  * bank goes by its own name, and "Any bank" or "Any account type" is left out.
  */
-export function defaultName(account, { institution, account_type }) {
+export function defaultName(account, { institution, account_type }, fileType = 'csv') {
   const bank = institution ?? (account.institution ? '' : account.name);
-  return [bank, typeLabel(account_type), 'CSV'].filter(Boolean).join(' ').slice(0, 60);
+  return [bank, typeLabel(account_type), fileType.toUpperCase()]
+    .filter(Boolean)
+    .join(' ')
+    .slice(0, 60);
 }

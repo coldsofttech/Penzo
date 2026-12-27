@@ -11,3 +11,14 @@ date_format = "%d/%m/%Y"
 date = "Date"
 description = "Description"
 amount = "Amount"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Transaction Date", "Process Date", "Transaction Details", "Foreign Spend", "Amount £"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Transaction Date"
+description = "Transaction Details"
+amount = "Amount £"

@@ -51,7 +51,7 @@ test('goes through each step, saving the format and then the rows', async () => 
   const next = () => user.click(screen.getByRole('button', { name: 'Next' }));
   const at = () => screen.getByRole('listitem', { current: 'step' });
 
-  await user.upload(screen.getByLabelText('CSV statement'), new File(['x'], 'jan.csv'));
+  await user.upload(screen.getByLabelText('CSV or PDF statement'), new File(['x'], 'jan.csv'));
   await vi.waitFor(() => expect(screen.getByLabelText('Account')).toHaveValue('b'));
   await next();
   // Detected columns are still shown, not skipped.
@@ -185,7 +185,7 @@ test('started from an account, it keeps that account', async () => {
   const user = userEvent.setup();
   render(<ImportPanel accounts={accounts} initial="b" onDone={() => {}} />);
 
-  await user.upload(screen.getByLabelText('CSV statement'), new File(['x'], 'jan.csv'));
+  await user.upload(screen.getByLabelText('CSV or PDF statement'), new File(['x'], 'jan.csv'));
 
   expect(screen.getByLabelText('Account')).toHaveValue('b');
   expect(suggestAccount).not.toHaveBeenCalled();

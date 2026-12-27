@@ -9,6 +9,8 @@ repos:
       - id: check-json
       - id: check-merge-conflict
       - id: check-added-large-files
+        # A 4,000-row sample statement for the PDF import tests.
+        exclude: ^packages/core/tests/fixtures/statement_large\.pdf$
       - id: mixed-line-ending
         args: [--fix=lf]
         exclude: \.(ps1|bat)$

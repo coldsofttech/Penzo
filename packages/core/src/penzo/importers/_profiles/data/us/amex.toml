@@ -11,3 +11,14 @@ date_format = "%m/%d/%Y"
 date = "Date"
 description = "Description"
 amount = "Amount"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Description", "Amount"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"

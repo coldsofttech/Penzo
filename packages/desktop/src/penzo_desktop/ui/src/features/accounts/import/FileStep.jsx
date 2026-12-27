@@ -1,7 +1,9 @@
 import FilePicker from '../../../shared/components/FilePicker/FilePicker.jsx';
 import SelectField from '../../../shared/components/SelectField/SelectField.jsx';
 import IconButton from './IconButton.jsx';
+import PdfPassword from './PdfPassword.jsx';
 import StepActions from './StepActions.jsx';
+import YearField from './YearField.jsx';
 
 /** Picks the file and the account it belongs to. */
 export default function FileStep({ accounts, flow, onCancel, onNext }) {
@@ -21,9 +23,9 @@ export default function FileStep({ accounts, flow, onCancel, onNext }) {
           </div>
         </div>
         <FilePicker
-          label="CSV statement"
-          hint="Drop it here or click to browse. Up to 700 KB."
-          accept=".csv,.txt,text/csv"
+          label="CSV or PDF statement"
+          hint="Drop it here or click to browse. Up to 10 MB."
+          accept=".csv,.txt,.pdf,text/csv,application/pdf"
           fileName={flow.file?.name}
           onFile={flow.chooseFile}
         />
@@ -38,6 +40,20 @@ export default function FileStep({ accounts, flow, onCancel, onNext }) {
             onChange={flow.setAccountId}
             required
           />
+          {flow.sections.length > 0 && (
+            <SelectField
+              label="Section of the file"
+              value={flow.section}
+              options={[
+                { value: '', label: 'Choose a section' },
+                ...flow.sections.map((name) => ({ value: name, label: name })),
+              ]}
+              onChange={flow.setSection}
+              required
+            />
+          )}
+          {flow.yearProblem && <YearField flow={flow} />}
+          <PdfPassword pdf={flow.pdf} file={flow.file} accountId={flow.accountId} />
         </div>
       </div>
       <StepActions>

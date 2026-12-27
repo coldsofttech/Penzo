@@ -18,7 +18,7 @@ excludes = ["tkinter", "pytest", "setuptools", "pkg_resources", "mypy", "hypothe
 collect = [
     "cornea", "webview", "clr_loader", "pythonnet", "proxy_tools", "bottle", "uvicorn", "fastapi",
     "starlette", "pydantic", "pydantic_settings", "pydantic_core", "anyio", "h11", "alembic",
-    "sqlalchemy", "sqlcipher3", "argon2", "cryptography", "segno",
+    "sqlalchemy", "sqlcipher3", "argon2", "cryptography", "segno", "pdfminer",
 ]
 compile = [
     "cornea", "webview", "clr_loader", "pythonnet", "proxy_tools", "uvicorn", "fastapi",

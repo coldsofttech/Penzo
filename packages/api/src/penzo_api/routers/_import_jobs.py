@@ -37,7 +37,9 @@ def start_read(body: _Read, signed_in: _SignedInDep, jobs: _JobsDep) -> _JobStat
     def _work(job: _Job) -> BaseModel:
         from penzo.importers import ImportCancelledError
 
-        staged = _read_staged(signed_in.session, body, data)
+        staged = _read_staged(
+            signed_in.session, body, data, progress=job._progress, cancelled=job._cancelled
+        )
         if job._cancelled():
             raise ImportCancelledError("The import was cancelled. Nothing was saved.")
         return staged

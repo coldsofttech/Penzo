@@ -4,7 +4,15 @@ from collections.abc import Callable
 
 from fastapi import APIRouter
 from penzo.family import FamilySession
-from penzo.importers import ColumnMapping, ImportRow, MappingRequiredError, StagedImport
+from penzo.importers import (
+    ColumnMapping,
+    ImportRow,
+    MappingRequiredError,
+    PasswordRequiredError,
+    SectionRequiredError,
+    StagedImport,
+    YearRequiredError,
+)
 
 from penzo_api._deps import _SignedInDep
 from penzo_api._importer_schemas import (
@@ -14,6 +22,7 @@ from penzo_api._importer_schemas import (
     _FormatName,
     _Formats,
     _FormatSave,
+    _Password,
     _Read,
     _Staged,
     _Suggestion,
@@ -45,20 +54,46 @@ def suggest_account(body: _File, signed_in: _SignedInDep) -> _Suggestion:
 
 @router.post("/importers/read", summary="Read a statement for review")
 def read_statement(body: _Read, signed_in: _SignedInDep) -> _Staged:
-    """Nothing is saved. A null ``mapping`` means the columns have to be chosen."""
+    """Nothing is saved. A null ``mapping`` means the columns have to be chosen, unless
+    ``password_problem`` says the PDF has to be unlocked first or ``sections`` lists the
+    accounts it covers, one of which has to be sent back as ``section``. ``year_problem`` says the
+    PDF's dates have no year, so ``year`` has to be sent.
+    """
     return _read_staged(signed_in.session, body, _bytes(body.content))
 
 
-def _read_staged(session: FamilySession, body: _Read, data: bytes) -> _Staged:
+def _read_staged(
+    session: FamilySession,
+    body: _Read,
+    data: bytes,
+    progress: Callable[[int, int], None] | None = None,
+    cancelled: Callable[[], bool] | None = None,
+) -> _Staged:
     from penzo.money import Currency, Money
 
     mapping = ColumnMapping(**body.mapping.model_dump()) if body.mapping else None
     try:
         staged = session.importers.read(
-            body.account_id, data, file_name=body.file_name, mapping=mapping
+            body.account_id,
+            data,
+            file_name=body.file_name,
+            mapping=mapping,
+            password=body.password,
+            remember_password=body.remember_password,
+            section=body.section,
+            year=body.year,
+            progress=progress,
+            cancelled=cancelled,
         )
     except MappingRequiredError as exc:
-        return _Staged(columns=exc.columns, sample=exc.sample)
+        file_type = "pdf" if data.startswith(b"%PDF-") else "csv"
+        return _Staged(columns=exc.columns, sample=exc.sample, file_type=file_type)
+    except PasswordRequiredError as exc:
+        return _Staged(columns=[], password_problem=str(exc), file_type="pdf")
+    except SectionRequiredError as exc:
+        return _Staged(columns=[], sections=exc.sections, file_type="pdf")
+    except YearRequiredError as exc:
+        return _Staged(columns=[], year_problem=str(exc), file_type="pdf")
     currency = Currency(staged.currency)
     return _Staged.model_validate(
         {
@@ -73,6 +108,7 @@ def _read_staged(session: FamilySession, body: _Read, data: bytes) -> _Staged:
             "thousands_separator": currency.thousands_separator,
             "file_name": staged.file_name,
             "file_sha256": staged.file_sha256,
+            "file_type": staged.file_type,
         },
         from_attributes=True,
     )
@@ -124,6 +160,7 @@ def save_format(body: _FormatSave, signed_in: _SignedInDep) -> _Format:
         body.columns,
         institution=body.institution,
         account_type=body.account_type,
+        file_type=body.file_type,
     )
     return _Format.model_validate(saved)
 
@@ -145,3 +182,16 @@ def rename_format(format_id: str, body: _FormatName, signed_in: _SignedInDep) ->
     """Only its creator or the admin can."""
     renamed = signed_in.session.importers.formats.rename(format_id, body.name)
     return _Format.model_validate(renamed)
+
+
+@router.get("/importers/passwords/{account_id}", summary="Check for a saved PDF password")
+def get_password(account_id: str, signed_in: _SignedInDep) -> _Password:
+    """Says only whether there is one."""
+    return _Password(saved=signed_in.session.importers.has_password(account_id))
+
+
+@router.delete(
+    "/importers/passwords/{account_id}", status_code=204, summary="Forget a saved PDF password"
+)
+def forget_password(account_id: str, signed_in: _SignedInDep) -> None:
+    signed_in.session.importers.forget_password(account_id)

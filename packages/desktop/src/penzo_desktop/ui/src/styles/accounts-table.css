@@ -140,7 +140,8 @@
 }
 
 /* Drawn here so the box matches the theme in light and dark. */
-.dropdown-list input[type='checkbox'] {
+.dropdown-list input[type='checkbox'],
+.import-remember input[type='checkbox'] {
   appearance: none;
   display: grid;
   place-content: center;
@@ -158,13 +159,15 @@
     border-color 0.15s;
 }
 
-.dropdown-list input[type='checkbox']:checked {
+.dropdown-list input[type='checkbox']:checked,
+.import-remember input[type='checkbox']:checked {
   background: var(--accent);
   border-color: var(--accent);
 }
 
 /* The tick: two sides of a rotated rectangle. */
-.dropdown-list input[type='checkbox']:checked::after {
+.dropdown-list input[type='checkbox']:checked::after,
+.import-remember input[type='checkbox']:checked::after {
   content: '';
   width: 0.3rem;
   height: 0.6rem;
@@ -174,13 +177,15 @@
   transform: rotate(45deg);
 }
 
-.dropdown-list input[type='checkbox']:focus-visible {
+.dropdown-list input[type='checkbox']:focus-visible,
+.import-remember input[type='checkbox']:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dropdown-list input[type='checkbox'] {
+  .dropdown-list input[type='checkbox'],
+  .import-remember input[type='checkbox'] {
     transition: none;
   }
 }

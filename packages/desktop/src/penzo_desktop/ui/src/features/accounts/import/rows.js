@@ -1,12 +1,12 @@
 // The review table's rows. Amounts are edited as text and sent as whole minor units.
 
-// Keeps the request inside the server's 1 MB limit once the file is base64 encoded.
-const MAX_FILE_BYTES = 700_000;
+// The server's limit for a statement.
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
 /** The file as base64. */
 export function encodeFile(file) {
   if (file.size > MAX_FILE_BYTES) {
-    return Promise.reject(new Error('Choose a file of 700 KB or less, such as a shorter period.'));
+    return Promise.reject(new Error('Choose a file of 10 MB or less, such as a shorter period.'));
   }
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

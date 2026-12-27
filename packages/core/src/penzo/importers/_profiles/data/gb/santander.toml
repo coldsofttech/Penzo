@@ -23,3 +23,27 @@ date = "Date"
 description = "Merchant/Description"
 amount = "Debit/Credit"
 balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Money in", "Money out", "£ Balance"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+credit = "Money in"
+debit = "Money out"
+balance = "£ Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Card", "Description", "Amount"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"

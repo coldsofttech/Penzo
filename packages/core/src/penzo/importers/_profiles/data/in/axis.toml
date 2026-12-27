@@ -25,3 +25,27 @@ description = "PARTICULARS"
 debit = "DR"
 credit = "CR"
 balance = "BAL"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Tran Date", "Chq No", "Particulars", "Debit", "Credit", "Balance", "Init. Br"]
+date_format = "%d-%m-%Y"
+
+[profile.columns]
+date = "Tran Date"
+description = "Particulars"
+debit = "Debit"
+credit = "Credit"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Transaction Details", "Merchant Category", "Amount (Rs.)"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Transaction Details"
+amount = "Amount (Rs.)"

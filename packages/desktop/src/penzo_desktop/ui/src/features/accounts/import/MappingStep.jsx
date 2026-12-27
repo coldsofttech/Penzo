@@ -50,7 +50,7 @@ export default function MappingStep({ flow, account, institutions, applied, onBa
   // The suggested name follows the chosen bank and type until one is typed.
   const save = {
     saving: !chosen,
-    name: chosen?.editable ? chosen.name : defaultName(account, target),
+    name: chosen?.editable ? chosen.name : defaultName(account, target, flow.staged.file_type),
     ...target,
   };
 

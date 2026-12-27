@@ -32,3 +32,38 @@ description = "Transaction Description"
 debit = "Debit Amount"
 credit = "Credit Amount"
 balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Type", "Money In (£)", "Money Out (£)", "Balance (£)"]
+date_format = "%d %b %y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+credit = "Money In (£)"
+debit = "Money Out (£)"
+balance = "Balance (£)"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Description", "Amount"]
+date_format = "%d %b %y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Posting Date", "Rate Code", "Description of Transactions", "Amount (£)"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description of Transactions"
+amount = "Amount (£)"

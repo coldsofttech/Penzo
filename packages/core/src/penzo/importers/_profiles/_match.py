@@ -11,7 +11,7 @@ __all__: list[str] = []
 
 
 def _profile_mapping(
-    columns: list[str], *, country: str, account_type: str, bank: str | None
+    columns: list[str], *, country: str, account_type: str, bank: str | None, file_type: str = "csv"
 ) -> ColumnMapping | None:
     """Return how to read a file with these headings, or None if no profile settles it.
 
@@ -28,6 +28,7 @@ def _profile_mapping(
         for profile in _profiles()
         if tuple(name.casefold() for name in profile.header) == header
         and profile.country == country
+        and profile.file_type == file_type
         and account_type in profile.account_types
     ]
     key = _bank_key(bank or "")

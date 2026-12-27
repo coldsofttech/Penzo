@@ -9,24 +9,57 @@ header_search = 30
 # The delimiters a file may use. The first wins a tie.
 delimiters = ",;\t|"
 
+[pdf]
+# The largest file, in bytes (10 MB), and the most pages and words it may hold.
+max_bytes = 10485760
+max_pages = 200
+max_words = 300000
+# A PDF with fewer words than this is a scanned image: it has none, or only a stamp.
+min_words = 5
+# The titles that start each account's pages in a PDF covering several. "named_by" is the label
+# printed under the section's own name.
+sections = [
+    { title = "Personal Account statement", label = "Personal Account" },
+    { title = "Joint Account statement", label = "Joint Account" },
+    { title = "Pot statement", label = "Pot", named_by = "Pot name" },
+]
+
 # The headings that name each column, in order of preference. They are compared in
 # lower case, without punctuation, digits or anything in brackets.
 [headings]
-date = ["date", "transaction date", "txn date", "posting date", "posted date", "value date"]
+date = ["date", "tran date", "trans date", "date of transaction", "transaction date", "txn date", "posting date", "posted date", "value date"]
 description = [
     "description", "details", "transaction details", "narration", "particulars",
-    "merchant", "payee", "name", "memo", "reference", "transaction description",
+    "merchant", "payee", "name", "memo", "reference", "transaction description", "payment type and details", "transaction",
+    "description of transactions", "transaction remarks",
+    "merchant name or transaction description",
 ]
 amount = ["amount", "transaction amount", "value", "amount gbp", "amount inr", "amount usd"]
 debit = [
+    "amount subtracted", "withdrawals subtractions", "charges",
+    "withdrawal amount",
     "debit", "money out", "paid out", "withdrawal", "withdrawals", "debit amount",
     "withdrawal amt",
 ]
 credit = [
+    "amount added", "deposits additions", "credits",
+    "deposit amount",
     "credit", "money in", "paid in", "deposit", "deposits", "credit amount", "deposit amt",
 ]
 transaction_id = ["transaction id"]
-balance = ["balance", "running balance", "running bal", "closing balance", "account balance"]
+balance = ["ending daily balance", "balance", "running balance", "running bal", "closing balance", "account balance"]
+
+# What a bundled bank profile file may hold.
+[profiles]
+# The version of the profile layout.
+schema = 1
+file_keys = ["schema", "banks", "min_penzo", "profile"]
+# The keys of one profile, and those it may leave out or add.
+profile_keys = ["account_types", "header", "date_format", "decimal", "columns"]
+optional_keys = ["decimal", "credit_values", "fill_dates", "headerless", "fixed", "file_type"]
+column_keys = [
+    "date", "description", "amount", "debit", "credit", "balance", "transaction_id", "flag",
+]
 
 # Saved statement formats.
 [formats]

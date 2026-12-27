@@ -31,3 +31,16 @@ date = "Date"
 description = "Description"
 amount = "Amount"
 transaction_id = "Transaction ID"
+
+# PDF statement: the Personal Account and each Pot are sections with the same headings.
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings", "credit"]
+header = ["Date", "Description", "(GBP) Amount", "(GBP) Balance"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "(GBP) Amount"
+balance = "(GBP) Balance"

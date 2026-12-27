@@ -12,3 +12,7 @@ export const saveFormat = (details) => request(`${IMPORTERS}/formats`, 'POST', d
 export const deleteFormat = (id) => request(`${IMPORTERS}/formats/${id}`, 'DELETE');
 export const listAllFormats = () => request(`${IMPORTERS}/formats/all`);
 export const renameFormat = (id, name) => request(`${IMPORTERS}/formats/${id}`, 'PATCH', { name });
+
+const passwordOf = (accountId) => `${IMPORTERS}/passwords/${encodeURIComponent(accountId)}`;
+export const hasPassword = (accountId) => request(passwordOf(accountId));
+export const forgetPassword = (accountId) => request(passwordOf(accountId), 'DELETE');

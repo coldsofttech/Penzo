@@ -16,6 +16,7 @@ from penzo_api.routers import v1
 
 from penzo_desktop import _settings
 from penzo_desktop._actions import _ACTIONS
+from penzo_desktop._dev_server import _dev_server
 from penzo_desktop._errors import _UiUnavailableError
 
 if TYPE_CHECKING:
@@ -66,9 +67,8 @@ def _build_shell(*, dev: bool = False, window: bool = True, shared: bool = False
     source: Any
     security = Security(public_paths=("/",)) if shared else Security()
     if dev:
-        source = Process(
-            _settings._DEV_COMMAND, url=_settings._DEV_URL, cwd=_settings._UI_DIR, mode="proxy"
-        )
+        command, url = _dev_server()
+        source = Process(command, url=url, cwd=_settings._UI_DIR, mode="proxy")
         security = Security(csp=DEV_CSP)
     else:
         source = Static(package="penzo_desktop", package_path=_settings._DIST_PATH)

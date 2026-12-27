@@ -22,3 +22,26 @@ date = "Posting Date"
 description = "Description"
 amount = "Amount"
 balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["DATE", "DESCRIPTION", "AMOUNT", "BALANCE"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "DATE"
+description = "DESCRIPTION"
+amount = "AMOUNT"
+balance = "BALANCE"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date of Transaction", "Merchant Name or Transaction Description", "$ Amount"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Date of Transaction"
+description = "Merchant Name or Transaction Description"
+amount = "$ Amount"

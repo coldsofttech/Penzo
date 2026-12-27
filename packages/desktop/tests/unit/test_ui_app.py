@@ -82,7 +82,11 @@ def test_dev_mode_starts_vite_through_cornea(shell_on_windows: type[FakeShell]) 
 
     shell = shell_on_windows.instances[0]
     assert isinstance(shell.source, cornea.Process)
-    assert shell.source.command == _settings._DEV_COMMAND
+    port = shell.source.url.rsplit(":", 1)[1]
+    assert shell.source.url == f"http://{_settings._DEV_HOST}:{port}"
+    assert isinstance(shell.source.command, str)
+    assert shell.source.command.startswith(_settings._DEV_COMMAND)
+    assert f"--port {port} --strictPort" in shell.source.command
     assert shell.source.mode == "proxy"
     assert shell.options["security"].csp == cornea.DEV_CSP
 

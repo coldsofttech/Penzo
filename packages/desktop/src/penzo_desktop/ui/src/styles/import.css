@@ -610,3 +610,20 @@
   flex: 1;
   accent-color: var(--accent);
 }
+
+.import-password .field {
+  margin-bottom: 0.5rem;
+}
+
+.import-remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.import-saved-password {
+  margin: 0;
+}

@@ -89,3 +89,16 @@ def test_other_files_are_not_taken_for_one_with_no_headings(cells: list[str]) ->
 def test_a_profile_with_no_headings_needs_something_to_be_found_by() -> None:
     with pytest.raises(ValueError, match="profile"):
         _profile("US", frozenset({"bank"}), {**_ENTRY, "headerless": True})
+
+
+@pytest.mark.parametrize("account_type", ["current", "savings"])
+def test_monzo_pdf_statements_have_a_profile(account_type: str) -> None:
+    header = ["Date", "Description", "(GBP) Amount", "(GBP) Balance"]
+
+    mapping = _profile_mapping(
+        header, country="GB", account_type=account_type, bank="Monzo", file_type="pdf"
+    )
+
+    assert mapping is not None
+    assert (mapping.amount, mapping.balance) == ("(GBP) Amount", "(GBP) Balance")
+    assert mapping.date_format == "%d/%m/%Y"

@@ -33,3 +33,27 @@ description = "Narration"
 debit = "Debit Amount"
 credit = "Credit Amount"
 balance = "Closing Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Narration", "Chq./Ref.No.", "Value Dt", "Withdrawal Amt.", "Deposit Amt.", "Closing Balance"]
+date_format = "%d/%m/%y"
+
+[profile.columns]
+date = "Date"
+description = "Narration"
+debit = "Withdrawal Amt."
+credit = "Deposit Amt."
+balance = "Closing Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Transaction Description", "Amount (in Rs.)"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Transaction Description"
+amount = "Amount (in Rs.)"

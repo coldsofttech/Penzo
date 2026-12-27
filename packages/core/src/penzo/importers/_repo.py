@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from penzo.accounts import Account
     from penzo.family._session import FamilySession
 
-    from ._formats import StatementFormats
+    from ._format import StatementFormats
     from ._model import ColumnMapping, ImportSummary, StagedImport
 
 __all__ = ["Importers"]
@@ -28,7 +28,7 @@ class Importers:
     @property
     def formats(self) -> StatementFormats:
         """The family's saved statement formats."""
-        from ._formats import StatementFormats
+        from ._format import StatementFormats
 
         return StatementFormats(self._family)
 
@@ -39,88 +39,72 @@ class Importers:
         *,
         file_name: str | None = None,
         mapping: ColumnMapping | None = None,
+        password: str | None = None,
+        remember_password: bool = False,
+        section: str | None = None,
+        year: int | None = None,
+        progress: Callable[[int, int], None] | None = None,
+        cancelled: Callable[[], bool] | None = None,
     ) -> StagedImport:
-        """Read a CSV statement for review.
+        """Read a CSV or digital PDF statement for review.
 
         Args:
             account_id: The account it belongs to.
             source: The file's contents, or its path.
             file_name: The name to record. Required when ``source`` is the contents.
             mapping: Which columns hold what. Worked out from the headings when None.
+            password: Opens a locked PDF. The account's remembered one is tried when None.
+            remember_password: Keep ``password`` for the account once it has opened the file.
+            section: Which account's part of a PDF covering several to read.
+            year: The year a PDF ends in, used only when none of its dates say.
+            progress: Called with the PDF pages read so far and the total.
+            cancelled: Called before each PDF page; return True to stop.
 
         Raises:
             MappingRequiredError: If the columns cannot be worked out.
+            SectionRequiredError: If the PDF covers several accounts and ``section`` names none.
+            YearRequiredError: If a PDF's dates have no year and ``year`` is None.
+            PasswordRequiredError: If the PDF is locked and no password opens it.
+            ImportCancelledError: If cancelled.
             StatementError: If the file cannot be read.
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
-        import hashlib
-        from dataclasses import replace
-        from pathlib import Path
+        from ._read import _stage
 
-        from penzo.countries import Country
-
-        from .._config import _IMPORTERS_FILE, _load_table
-        from ._csv import _read, _settings
-        from ._detect import _detect
-        from ._duplicates import _mark
-        from ._errors import MappingRequiredError, StatementError
-        from ._model import StagedImport
-        from ._normalise import _check_mapping, _complete, _inverted, _rows
-        from ._profiles._match import _profile_mapping
-
-        account = self._account(account_id)
-        if isinstance(source, bytes):
-            data = source
-        else:
-            path = Path(source)
-            file_name = file_name or path.name
-            try:
-                with path.open("rb") as file:
-                    data = file.read(_settings()["max_bytes"] + 1)
-            except OSError:
-                raise StatementError("The file could not be opened.") from None
-        # Keep only the name: a folder in it says nothing and may be private.
-        file_name = (file_name or "").replace("\\", "/").rsplit("/", 1)[-1].strip()[:255]
-        if not file_name:
-            raise StatementError("A file name is required.")
-        table = _read(data)
-        sample_rows = _load_table(_IMPORTERS_FILE, "rows")["sample_rows"]
-        chosen = (
-            mapping
-            or _profile_mapping(
-                table.columns,
-                country=str(account.country),
-                account_type=account.type.value,
-                bank=account.institution,
-            )
-            or _detect(table.columns)
-        )
-        if chosen is None:
-            raise MappingRequiredError(
-                "Choose which columns hold the date, description and amount.",
-                table.columns,
-                [cells for _, cells in table.rows[:sample_rows]],
-            )
-        _check_mapping(chosen, table.columns)
-        month_first = account.country == Country.US
-        complete = _complete(chosen, table, month_first=month_first)
-        is_card = account.type.value == "credit"
-        if mapping is None and is_card and complete.amount and not complete.flag:
-            complete = replace(complete, invert=_inverted(complete, table, account.currency))
-        rows = _rows(table, complete, account.currency)
-        with self._family._sessions()() as session:
-            rows = _mark(session, account.id, rows)
-        return StagedImport(
-            account_id=account.id,
+        return _stage(
+            self._family,
+            self._account(account_id),
+            source,
             file_name=file_name,
-            file_sha256=hashlib.sha256(data).hexdigest(),
-            currency=account.currency,
-            columns=tuple(table.columns),
-            mapping=complete,
-            rows=tuple(rows),
-            sample=tuple(tuple(cells) for _, cells in table.rows[:sample_rows]),
+            mapping=mapping,
+            password=password,
+            remember_password=remember_password,
+            section=section,
+            year=year,
+            progress=progress,
+            cancelled=cancelled,
         )
+
+    def has_password(self, account_id: str) -> bool:
+        """Say whether a PDF password is remembered for the account.
+
+        Raises:
+            AccountNotFoundError: If the profile has no such account.
+        """
+        from ._passwords import _remembered
+
+        return _remembered(self._family, self._family.accounts.get(account_id).id) is not None
+
+    def forget_password(self, account_id: str) -> None:
+        """Forget the account's remembered PDF password, if it has one.
+
+        Raises:
+            AccountNotFoundError: If the profile has no such account.
+        """
+        from ._passwords import _forget
+
+        _forget(self._family, self._family.accounts.get(account_id).id)
 
     def suggest_account(self, data: bytes) -> str | None:
         """Return the id of the account whose number appears in the file, or None if none or
@@ -130,9 +114,20 @@ class Importers:
             StatementError: If the file cannot be read.
         """
         from ._csv import _decode
+        from ._errors import PasswordRequiredError
+        from ._pdf._open import _is_pdf
+        from ._pdf._read import _pdf_text
         from ._suggest import _suggest
 
-        return _suggest(self._family.accounts.list(), _decode(data))
+        if not _is_pdf(data):
+            text = _decode(data)
+        else:
+            try:
+                text = _pdf_text(data)
+            except PasswordRequiredError:
+                # Which account's password to use is what is being asked.
+                return None
+        return _suggest(self._family.accounts.list(), text)
 
     def commit(
         self,

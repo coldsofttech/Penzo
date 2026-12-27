@@ -5,8 +5,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-# The API's 1 MB body limit is reached at about this much base64 text.
-_CONTENT = Field(min_length=1, max_length=1_000_000, description="The file, base64 encoded.")
+# A 10 MB file, the most core reads, as base64.
+_CONTENT = Field(min_length=1, max_length=13_981_016, description="The file, base64 encoded.")
 _COLUMN = Field(default=None, max_length=500)
 
 
@@ -40,6 +40,23 @@ class _Read(_File):
     account_id: str = Field(max_length=36)
     file_name: str = Field(min_length=1, max_length=255)
     mapping: _Mapping | None = None
+    password: str | None = Field(default=None, max_length=127, description="Opens a locked PDF.")
+    remember_password: bool = False
+    section: str | None = Field(
+        default=None, max_length=200, description="Which account's part of the PDF to read."
+    )
+    year: int | None = Field(
+        default=None,
+        ge=1900,
+        le=2200,
+        description="The year the PDF ends in, used only when none of its dates say.",
+    )
+
+
+class _Password(BaseModel):
+    """Whether a PDF password is remembered for an account. It is never sent back."""
+
+    saved: bool
 
 
 class _Row(BaseModel):
@@ -73,6 +90,10 @@ class _Staged(BaseModel):
     thousands_separator: str = ","
     file_name: str = ""
     file_sha256: str = ""
+    file_type: str = "csv"
+    password_problem: str | None = None
+    year_problem: str | None = None
+    sections: list[str] = Field(default=[], description="The sections to choose from.")
 
 
 class _Commit(BaseModel):
@@ -115,6 +136,7 @@ class _FormatSave(BaseModel):
     mapping: _Mapping
     institution: str | None = Field(default=None, max_length=60)
     account_type: str | None = Field(default=None, max_length=11)
+    file_type: Literal["csv", "pdf"] = "csv"
 
 
 class _Format(BaseModel):

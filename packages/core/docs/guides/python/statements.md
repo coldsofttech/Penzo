@@ -1,8 +1,8 @@
 # Import statements
 
-`session.importers` reads a CSV bank statement into one of the signed-in profile's
+`session.importers` reads a CSV or digital PDF bank statement into one of the signed-in profile's
 [accounts](accounts/README.md). Reading saves nothing: you get the rows back to check, then
-`commit` saves them. PDF statements are not supported yet.
+`commit` saves them.
 
 ## Read, check and save
 
@@ -40,7 +40,66 @@ with penzo.client() as client:
 ```
 
 `source` is the file's contents as `bytes`, with `file_name`, or its path. A file may be up to
-10 MB and 20,000 rows.
+10 MB and 20,000 rows, and a PDF up to 200 pages. Whether it is a CSV or a PDF is worked out from
+its contents.
+
+## PDF statements
+
+A PDF is read in the same way as a CSV. It has to be a digital PDF, as downloaded from the bank:
+a scanned image cannot be read.
+
+A large PDF takes a while, so `read` takes `progress`, called with the pages read so far and the
+total, and `cancelled`, a function returning `True` to stop.
+
+### Locked PDFs
+
+A locked PDF raises `PasswordRequiredError`, both when no password is given and when the one given
+is wrong. Read again with `password`. With `remember_password=True`, a password that opens the file
+is kept for the account and tried the next time.
+
+```python
+from penzo.importers import PasswordRequiredError
+
+try:
+    staged = session.importers.read(account.id, "september.pdf")
+except PasswordRequiredError:
+    staged = session.importers.read(
+        account.id, "september.pdf", password=typed_by_user, remember_password=True
+    )
+
+print(session.importers.has_password(account.id))  # True
+session.importers.forget_password(account.id)
+```
+
+A remembered password is also forgotten when its account is removed.
+
+### Dates without a year
+
+A date such as `12 Jan` takes its year from the latest full date in the file. If the file has none,
+`read` raises `YearRequiredError`; call it again with `year`, the year the statement ends in:
+
+```python
+try:
+    staged = session.importers.read(account.id, "statement.pdf")
+except YearRequiredError:
+    staged = session.importers.read(account.id, "statement.pdf", year=2025)
+```
+
+### PDFs covering several accounts
+
+Some statements cover more than one account, such as a personal account, a joint account and pots.
+If more than one has transactions, `read` raises `SectionRequiredError`, whose `sections` are their
+names. Read again with the one that belongs to this account.
+
+```python
+from penzo.importers import SectionRequiredError
+
+try:
+    staged = session.importers.read(account.id, "statement.pdf")
+except SectionRequiredError as error:
+    print(error.sections)  # the names to choose from
+    staged = session.importers.read(account.id, "statement.pdf", section=error.sections[0])
+```
 
 ## How columns are worked out
 
@@ -74,6 +133,9 @@ except MappingRequiredError as error:
 | `date_format`, `decimal` | A `strptime` format and `"."` or `","`. Worked out when not given. |
 | `invert` | Flips the sign of `amount`, for files that show spending as positive. |
 | `fill_dates` | A row with no date takes the date of the row above. |
+
+`StagedImport` also has `file_type`, `"csv"` or `"pdf"`, and `sample`, the file's first rows as
+text, to check the columns against.
 
 ### Banks with a known layout
 
@@ -121,7 +183,7 @@ For a progress bar or a Cancel button, pass `progress`, called with the rows sav
 and `cancelled`, a function returning `True` to stop.
 
 `session.importers.suggest_account(data)` returns the ID of the account whose number appears in
-the file, or `None` if none or several do.
+the file, or `None` if none or several do. It also returns `None` for a locked PDF.
 
 ## Saved formats
 
@@ -150,6 +212,9 @@ formats.rename(saved.id, "HSBC bills")
 formats.delete(saved.id)
 ```
 
+A format is for CSV files unless you save it with `file_type="pdf"`, and its `file_type` says
+which. `list` returns both kinds, so offer only those matching the file.
+
 `read` does not pick a saved format by itself: pass its `mapping`. Juniors can use formats but
 not create them, and only a format's creator or the admin can change or delete it. `formats.all()`
 lists every format, for the admin, and `formats.can_save()` says whether this profile may save.
@@ -162,6 +227,9 @@ All are imported from `penzo.importers`.
 | --- | --- |
 | `StatementError` | A file cannot be read or saved, or a format is not allowed. |
 | `MappingRequiredError` | The columns or dates cannot be worked out. A `StatementError`. |
+| `PasswordRequiredError` | A PDF is locked and no password opens it. A `StatementError`. |
+| `YearRequiredError` | A PDF's dates have no year and `year` is not given. A `StatementError`. |
+| `SectionRequiredError` | A PDF covers several accounts and `section` names none. A `StatementError`. |
 | `ImportCancelledError` | `cancelled` returned `True`. Nothing is saved. A `StatementError`. |
 
 `read` and `commit` also raise the [account errors](accounts/limits.md) for an account that is

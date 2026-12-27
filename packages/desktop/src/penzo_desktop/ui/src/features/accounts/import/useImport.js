@@ -9,6 +9,7 @@ import {
 import { useAction } from '../../../hooks/useAction.js';
 import { encodeFile, toReview, toSave } from './rows.js';
 import { useJob } from './useJob.js';
+import { usePdfPassword } from './usePdfPassword.js';
 
 /**
  * One statement from choosing its file to saving it. `staged` is what was read: without a
@@ -21,12 +22,19 @@ export function useImport(accounts, initial) {
   const [file, setFile] = useState(null);
   const [staged, setStaged] = useState(null);
   const [readFrom, setReadFrom] = useState('');
+  const pdf = usePdfPassword();
+  // The accounts a file covers, when one has to be chosen.
+  const [sections, setSections] = useState([]);
+  const [section, setSection] = useState('');
+  // Asked for when the file's dates have no year.
+  const [yearProblem, setYearProblem] = useState('');
+  const [year, setYear] = useState('');
   const [rows, setRows] = useState([]);
   const [formats, setFormats] = useState({ can_save: false, formats: [] });
   const [summary, setSummary] = useState(null);
   const action = useAction();
   const { job, track, cancel } = useJob();
-  const source = `${accountId}:${file?.content}`;
+  const source = `${accountId}:${section}:${year}:${file?.content}`;
 
   /** Run `task`, saying whether it worked. */
   const attempt = async (task) => {
@@ -42,6 +50,11 @@ export function useImport(accounts, initial) {
   const chooseFile = (chosen) =>
     action.run(async () => {
       setFile(null);
+      pdf.reset();
+      setSections([]);
+      setSection('');
+      setYearProblem('');
+      setYear('');
       if (!chosen) return;
       const content = await encodeFile(chosen);
       setFile({ name: chosen.name, content });
@@ -51,24 +64,44 @@ export function useImport(accounts, initial) {
     });
 
   /** Read the file, with the columns Penzo detects when there is no `mapping`. */
-  const read = (mapping) =>
-    attempt(async () => {
+  const read = async (mapping) => {
+    let locked = false;
+    let choosing = false;
+    let undated = false;
+    const worked = await attempt(async () => {
       const details = {
         account_id: accountId,
         file_name: file.name,
         content: file.content,
         mapping,
+        section: section || undefined,
+        year: year ? Number(year) : undefined,
+        ...pdf.details,
       };
       const answer = await track('Reading the file', (options) => readStatement(details, options));
+      locked = Boolean(answer.password_problem);
+      pdf.setProblem(answer.password_problem ?? '');
+      if (locked) return;
+      choosing = Boolean(answer.sections?.length);
+      if (choosing) {
+        setSections(answer.sections);
+        return;
+      }
+      undated = Boolean(answer.year_problem);
+      setYearProblem(answer.year_problem ?? '');
+      if (undated) return;
       if (!mapping) setFormats(await listFormats(accountId));
       setStaged(answer);
       setReadFrom(source);
       setRows(toReview(answer.rows, answer.exponent));
     });
+    return worked && !locked && !choosing && !undated;
+  };
 
   const keepFormat = (format, mapping) =>
     attempt(async () => {
-      await saveFormat({ ...format, account_id: accountId, mapping, columns: staged.columns });
+      const { columns, file_type } = staged;
+      await saveFormat({ ...format, account_id: accountId, mapping, columns, file_type });
       setFormats(await listFormats(accountId));
     });
 
@@ -87,10 +120,12 @@ export function useImport(accounts, initial) {
     });
 
   return {
-    ...{ accountId, setAccountId, file, chooseFile, read, staged },
+    ...{ accountId, setAccountId, file, chooseFile, read, staged, pdf },
     // Whether the chosen account and file are not the ones `staged` came from.
     stale: !staged || source !== readFrom,
     ...{ formats, keepFormat, job, cancel },
+    ...{ sections, section, setSection },
+    ...{ yearProblem, year, setYear },
     ...{
       rows,
       setRows,

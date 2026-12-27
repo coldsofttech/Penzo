@@ -35,3 +35,27 @@ description = "Description"
 amount = "Amount"
 flag = "Dr / Cr"
 balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Narration", "Chq/Ref No", "Withdrawal (Dr)", "Deposit (Cr)", "Balance"]
+date_format = "%d-%m-%Y"
+
+[profile.columns]
+date = "Date"
+description = "Narration"
+debit = "Withdrawal (Dr)"
+credit = "Deposit (Cr)"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Transaction Details", "Amount (Rs.)"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Transaction Details"
+amount = "Amount (Rs.)"

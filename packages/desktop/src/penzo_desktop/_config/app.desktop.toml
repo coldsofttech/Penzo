@@ -1,7 +1,7 @@
 [general]
 title = "Penzo"
 app_id = "com.penzo.app"
-dev_url = "http://localhost:5173"
+dev_host = "127.0.0.1"
 dev_command = "npm run dev"
 ui_dir = "ui"
 dist_dir = "ui/dist"

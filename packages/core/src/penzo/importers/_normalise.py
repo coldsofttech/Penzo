@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ._csv import _Table
     from ._model import ColumnMapping, ImportRow
+    from ._shared import _Table
 
 __all__: list[str] = []
 
@@ -70,7 +70,7 @@ def _rows(table: _Table, mapping: ColumnMapping, currency: str) -> list[ImportRo
     """Read every line that looks like a transaction. Unreadable ones are kept, not included."""
     from .._config import _IMPORTERS_FILE, _load_table
     from ._model import ImportRow
-    from ._values import _amount, _date
+    from ._values import _amount, _date, _says_direction
 
     at = {name: index for index, name in enumerate(table.columns)}
     decimal = mapping.decimal or "."
@@ -98,7 +98,7 @@ def _rows(table: _Table, mapping: ColumnMapping, currency: str) -> list[ImportRo
             if amount is not None and mapping.flag is not None:
                 incoming = _cell(mapping.flag).casefold() in money_in
                 amount = abs(amount) if incoming else -abs(amount)
-            if amount is not None and mapping.invert:
+            if amount is not None and mapping.invert and not _says_direction(text):
                 amount = -amount
         else:
             debit, credit = _money(mapping.debit), _money(mapping.credit)

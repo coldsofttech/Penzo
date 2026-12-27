@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A PDF covering several accounts, such as Monzo's with its Pots, asks which section to import.
+- A PDF whose dates have no year asks which year the statement ends in.
+- Import digital PDF statements, including password-protected ones, with the option to remember the password for the account. Scanned PDFs are refused.
+- Statement files can now be up to 10 MB.
 - Reading and saving a statement shows progress and can be cancelled, saving nothing. The API can run both as background jobs.
 - Files can be dropped onto the app, for a statement or a license.
 - Statements from the main UK, India and US banks are read without choosing columns, including files with a separate Dr/Cr column.
@@ -118,6 +122,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- `--dev` now runs on a free port instead of always using 5173.
 - Activating Pro no longer shows an error while its categories are being added.
 - The installed app now loads the add-ons the Pro setup puts beside it.
 - A category still waiting for approval is now marked in the table, not only on cards.

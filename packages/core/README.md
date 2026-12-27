@@ -142,7 +142,7 @@ To remove a profile that has accounts, say what happens to them:
 
 ## Statement import
 
-Read a CSV statement, check the rows, then save them. Nothing is saved until `commit`, and it saves
+Read a CSV or digital PDF statement, check the rows, then save them. Nothing is saved until `commit`, and it saves
 every chosen row or none. Rows the account already has are marked as duplicates and left out.
 
 ```python
@@ -156,3 +156,9 @@ Money out is negative and money in is positive, in the currency's smallest unit 
 If Penzo cannot tell which columns to use, `read` raises `MappingRequiredError` with the column
 headings; pass `mapping=ColumnMapping(date=..., description=..., amount=...)`. To change what is
 saved, replace rows in `staged.rows` with `dataclasses.replace`.
+
+Files can be up to 10 MB. A locked PDF raises `PasswordRequiredError`; pass `password=...`, and
+`remember_password=True` to keep it for the account (`has_password` and `forget_password` manage
+it). Scanned PDFs are refused. A PDF covering several accounts, such as Monzo's with its Pots, raises
+`SectionRequiredError`; pass one of its `sections` as `section=...`. A PDF whose dates have no year
+raises `YearRequiredError`; pass `year=...`, the year it ends in.

@@ -28,7 +28,7 @@ def _count(session: Session, profile_id: str) -> int:
 
 def _delete(session: Session, account_ids: list[str]) -> None:
     """Soft delete accounts and everything imported into them, with one timestamp."""
-    from sqlalchemy import update
+    from sqlalchemy import delete, update
 
     from penzo._db._vault_migrations._tables._ledger_tables import (
         _AccountRow,
@@ -36,11 +36,14 @@ def _delete(session: Session, account_ids: list[str]) -> None:
         _StatementRow,
         _TxnRow,
     )
+    from penzo._db._vault_migrations._tables._passwords import _PasswordRow
     from penzo.data import utc_now
 
     from ._identifiers import _IDENTIFIERS
 
     now = utc_now()
+    # A password has no history worth keeping, so it goes for good.
+    session.execute(delete(_PasswordRow).where(_PasswordRow.account_id.in_(account_ids)))
     for table in (_TxnRow, _StatementRow, _ImportBatchRow):
         session.execute(
             update(table)

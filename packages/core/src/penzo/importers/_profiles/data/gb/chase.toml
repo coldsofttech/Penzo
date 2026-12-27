@@ -24,3 +24,26 @@ description = "Description"
 debit = "Paid out"
 credit = "Paid in"
 balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Transaction details", "Amount", "Balance"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Transaction details"
+amount = "Amount"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Transaction details", "Amount"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Transaction details"
+amount = "Amount"

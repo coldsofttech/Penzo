@@ -20,3 +20,27 @@ date = "Date"
 description = "Counter Party"
 amount = "Amount (GBP)"
 balance = "Balance (GBP)"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["DATE", "TYPE", "TRANSACTION", "IN", "OUT", "ACCOUNT BALANCE"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "DATE"
+description = "TRANSACTION"
+credit = "IN"
+debit = "OUT"
+balance = "ACCOUNT BALANCE"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["DATE", "TYPE", "TRANSACTION", "AMOUNT"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "DATE"
+description = "TRANSACTION"
+amount = "AMOUNT"

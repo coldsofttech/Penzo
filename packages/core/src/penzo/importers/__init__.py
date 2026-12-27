@@ -5,9 +5,12 @@ from __future__ import annotations
 from ._errors import (
     ImportCancelledError,
     MappingRequiredError,
+    PasswordRequiredError,
+    SectionRequiredError,
     StatementError,
+    YearRequiredError,
 )
-from ._formats import StatementFormats
+from ._format import StatementFormats
 from ._model import ColumnMapping, ImportRow, ImportSummary, StagedImport, StatementFormat
 from ._repo import Importers
 
@@ -18,8 +21,11 @@ __all__ = [
     "ImportSummary",
     "Importers",
     "MappingRequiredError",
+    "PasswordRequiredError",
+    "SectionRequiredError",
     "StagedImport",
     "StatementError",
     "StatementFormat",
     "StatementFormats",
+    "YearRequiredError",
 ]

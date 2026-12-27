@@ -12,8 +12,8 @@ if TYPE_CHECKING:
 
     from penzo.family._session import FamilySession
 
-    from ._model import ColumnMapping, StatementFormat
-    from ._table import _FormatRow
+    from .._model import ColumnMapping, StatementFormat
+    from .._table import _FormatRow
 
 __all__ = ["StatementFormats"]
 
@@ -66,6 +66,7 @@ class StatementFormats:
         *,
         institution: str | None = None,
         account_type: str | None = None,
+        file_type: str = "csv",
     ) -> StatementFormat:
         """Save a mapping, replacing the format with the same name, bank and type.
 
@@ -81,11 +82,11 @@ class StatementFormats:
 
         from penzo.data import new_id, utc_now
 
-        from .._config import _IMPORTERS_FILE, _load_table
-        from ._errors import StatementError
-        from ._format_checks import _account_kind, _format_name
-        from ._normalise import _check_mapping
-        from ._table import _FormatRow
+        from ..._config import _IMPORTERS_FILE, _load_table
+        from .._errors import StatementError
+        from .._normalise import _check_mapping
+        from .._table import _FormatRow
+        from ._checks import _account_kind, _check_file_type, _format_name
 
         name = _format_name(name)
         headings = [str(column) for column in columns]
@@ -94,20 +95,20 @@ class StatementFormats:
             raise StatementError("The file has too many or too long column headings to save.")
         _check_mapping(mapping, headings)
         kept = replace(mapping, date_format=None, decimal=None)
-        # Only a profile that can read the account may save from its statement.
-        self._bank_and_type(account_id)
+        self._bank_and_type(account_id)  # Only a profile that can read the account may save.
         bank = " ".join((institution or "").split()) or None
         if bank is not None and len(bank) > 60:
             raise StatementError("A bank name has up to 60 characters.")
         kind = _account_kind(account_type)
+        _check_file_type(file_type)
         if not self.can_save():
             raise StatementError("A junior cannot save statement formats.")
         with self._family._sessions().begin() as db:
             same = [
                 row
                 for row in self._rows(db)
-                if (row.name.casefold(), row.institution, row.account_type)
-                == (name.casefold(), bank, kind)
+                if (row.name.casefold(), row.institution, row.account_type, row.file_type)
+                == (name.casefold(), bank, kind, file_type)
             ]
             if same:
                 row = same[0]
@@ -120,7 +121,7 @@ class StatementFormats:
                     created_by=self._family.profile_id or "",
                     institution=bank,
                     account_type=kind,
-                    file_type="csv",
+                    file_type=file_type,
                 )
                 db.add(row)
             row.name = name
@@ -135,7 +136,7 @@ class StatementFormats:
             StatementError: If the name is not valid, there is no such format, or the profile
                 may not change it.
         """
-        from ._format_checks import _format_name
+        from ._checks import _format_name
 
         name = _format_name(name)
         with self._family._sessions().begin() as db:
@@ -155,8 +156,8 @@ class StatementFormats:
             self._owned(db, format_id).deleted_at = utc_now()
 
     def _owned(self, db: Session, format_id: str) -> _FormatRow:
-        from ._errors import StatementError
-        from ._table import _FormatRow
+        from .._errors import StatementError
+        from .._table import _FormatRow
 
         row = db.get(_FormatRow, format_id)
         if row is None or row.deleted_at is not None:
@@ -166,7 +167,7 @@ class StatementFormats:
         return row
 
     def _bank_and_type(self, account_id: str) -> tuple[str | None, str]:
-        from ._repo import Importers
+        from .._repo import Importers
 
         account = Importers(self._family)._account(account_id)
         return account.institution, account.type.value
@@ -177,7 +178,7 @@ class StatementFormats:
     def _rows(self, db: Session) -> Sequence[_FormatRow]:
         from sqlalchemy import select
 
-        from ._table import _FormatRow
+        from .._table import _FormatRow
 
         query = select(_FormatRow).where(_FormatRow.deleted_at.is_(None))
         return db.scalars(query.order_by(_FormatRow.name)).all()
@@ -185,7 +186,7 @@ class StatementFormats:
     def _format(self, row: _FormatRow) -> StatementFormat:
         import json
 
-        from ._model import ColumnMapping, StatementFormat
+        from .._model import ColumnMapping, StatementFormat
 
         return StatementFormat(
             id=row.id,

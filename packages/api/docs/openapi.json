@@ -1233,7 +1233,7 @@
         "properties": {
           "content": {
             "description": "The file, base64 encoded.",
-            "maxLength": 1000000,
+            "maxLength": 13981016,
             "minLength": 1,
             "title": "Content",
             "type": "string"
@@ -1352,6 +1352,15 @@
             "minItems": 1,
             "title": "Columns",
             "type": "array"
+          },
+          "file_type": {
+            "default": "csv",
+            "enum": [
+              "csv",
+              "pdf"
+            ],
+            "title": "File Type",
+            "type": "string"
           },
           "institution": {
             "anyOf": [
@@ -2281,7 +2290,7 @@
         "title": "_Notification",
         "type": "object"
       },
-      "_Password": {
+      "_Password-Input": {
         "properties": {
           "password": {
             "format": "password",
@@ -2293,6 +2302,20 @@
         },
         "required": [
           "password"
+        ],
+        "title": "_Password",
+        "type": "object"
+      },
+      "_Password-Output": {
+        "description": "Whether a PDF password is remembered for an account. It is never sent back.",
+        "properties": {
+          "saved": {
+            "title": "Saved",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
         ],
         "title": "_Password",
         "type": "object"
@@ -2751,7 +2774,7 @@
           },
           "content": {
             "description": "The file, base64 encoded.",
-            "maxLength": 1000000,
+            "maxLength": 13981016,
             "minLength": 1,
             "title": "Content",
             "type": "string"
@@ -2771,6 +2794,51 @@
                 "type": "null"
               }
             ]
+          },
+          "password": {
+            "anyOf": [
+              {
+                "maxLength": 127,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opens a locked PDF.",
+            "title": "Password"
+          },
+          "remember_password": {
+            "default": false,
+            "title": "Remember Password",
+            "type": "boolean"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Which account's part of the PDF to read.",
+            "title": "Section"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "maximum": 2200.0,
+                "minimum": 1900.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The year the PDF ends in, used only when none of its dates say.",
+            "title": "Year"
           }
         },
         "required": [
@@ -3270,6 +3338,11 @@
             "title": "File Sha256",
             "type": "string"
           },
+          "file_type": {
+            "default": "csv",
+            "title": "File Type",
+            "type": "string"
+          },
           "mapping": {
             "anyOf": [
               {
@@ -3279,6 +3352,17 @@
                 "type": "null"
               }
             ]
+          },
+          "password_problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password Problem"
           },
           "rows": {
             "default": [],
@@ -3299,6 +3383,15 @@
             "title": "Sample",
             "type": "array"
           },
+          "sections": {
+            "default": [],
+            "description": "The sections to choose from.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
           "symbol": {
             "default": "",
             "title": "Symbol",
@@ -3308,6 +3401,17 @@
             "default": ",",
             "title": "Thousands Separator",
             "type": "string"
+          },
+          "year_problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year Problem"
           }
         },
         "required": [
@@ -5765,9 +5869,107 @@
         ]
       }
     },
+    "/api/v1/importers/passwords/{account_id}": {
+      "delete": {
+        "operationId": "forget_password_api_v1_importers_passwords__account_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "title": "Account Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Forget a saved PDF password",
+        "tags": [
+          "importers"
+        ]
+      },
+      "get": {
+        "description": "Says only whether there is one.",
+        "operationId": "get_password_api_v1_importers_passwords__account_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "title": "Account Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Password-Output"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Check for a saved PDF password",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
     "/api/v1/importers/read": {
       "post": {
-        "description": "Nothing is saved. A null ``mapping`` means the columns have to be chosen.",
+        "description": "Nothing is saved. A null ``mapping`` means the columns have to be chosen, unless\n``password_problem`` says the PDF has to be unlocked first or ``sections`` lists the\naccounts it covers, one of which has to be sent back as ``section``. ``year_problem`` says the\nPDF's dates have no year, so ``year`` has to be sent.",
         "operationId": "read_statement_api_v1_importers_read_post",
         "requestBody": {
           "content": {
@@ -7878,7 +8080,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/_Password"
+                "$ref": "#/components/schemas/_Password-Input"
               }
             }
           },

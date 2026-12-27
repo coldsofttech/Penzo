@@ -17,7 +17,13 @@ def upgrade() -> None:
     from alembic import op
 
     from penzo._db._base import _VaultBase
-    from penzo._db._vault_migrations._tables import _family, _formats, _ledger, _profile
+    from penzo._db._vault_migrations._tables import (
+        _family,
+        _formats,
+        _ledger,
+        _passwords,
+        _profile,
+    )
     from penzo._db._vault_migrations._tables._category_tables import (
         _CategoryRow,
         _MerchantRow,
@@ -29,6 +35,7 @@ def upgrade() -> None:
     _ledger._create()
     _family._create()
     _formats._create()
+    _passwords._create()
 
     rows = (_CategoryRow, _MerchantRow, _RuleRow)
     tables = [_VaultBase.metadata.tables[row.__tablename__] for row in rows]
@@ -41,10 +48,17 @@ def downgrade() -> None:
     """Drop every table, in the reverse order of creation."""
     from alembic import op
 
-    from penzo._db._vault_migrations._tables import _family, _formats, _ledger, _profile
+    from penzo._db._vault_migrations._tables import (
+        _family,
+        _formats,
+        _ledger,
+        _passwords,
+        _profile,
+    )
 
     for name in ("category_rule", "merchant", "category"):
         op.drop_table(name)
+    _passwords._drop()
     _formats._drop()
     _family._drop()
     _ledger._drop()

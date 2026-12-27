@@ -12,3 +12,27 @@ date = "Date"
 description = "Description"
 debit = "Debit"
 credit = "Credit"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Amount Subtracted", "Amount Added", "Balance"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+debit = "Amount Subtracted"
+credit = "Amount Added"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Trans. Date", "Post Date", "Description", "Amount"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Trans. Date"
+description = "Description"
+amount = "Amount"

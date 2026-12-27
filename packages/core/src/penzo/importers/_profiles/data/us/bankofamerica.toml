@@ -23,3 +23,25 @@ date = "Date"
 description = "Description"
 amount = "Amount"
 balance = "Running Bal."
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Amount"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Transaction Date", "Posting Date", "Description", "Reference Number", "Account Number", "Amount"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Transaction Date"
+description = "Description"
+amount = "Amount"
