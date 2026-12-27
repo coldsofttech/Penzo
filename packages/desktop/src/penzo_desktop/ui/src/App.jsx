@@ -17,6 +17,7 @@ import NotificationToast from './features/notifications/NotificationToast.jsx';
 import NotificationsScreen from './features/notifications/NotificationsScreen.jsx';
 import { useNotifications } from './features/notifications/useNotifications.js';
 import CategoriesScreen from './features/categories/CategoriesScreen.jsx';
+import MerchantsScreen from './features/categories/MerchantsScreen.jsx';
 import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import { useOwnProfile } from './features/profiles/useOwnProfile.js';
@@ -133,6 +134,9 @@ export default function App() {
         onReviewed={notices.refresh}
       />
     );
+  } else if (view === 'merchants') {
+    const shared = { session, pageSize, view: accountsView };
+    screen = <MerchantsScreen {...shared} onReviewed={notices.refresh} />;
   } else if (view === 'categories' || view === 'category-pending') {
     screen = (
       <CategoriesScreen

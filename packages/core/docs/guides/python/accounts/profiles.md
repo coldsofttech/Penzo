@@ -1,6 +1,6 @@
 # Accounts and profiles
 
-Who can see an account, and what happens to accounts when a [profile](../profile.md) is removed.
+Who can see an account, and what happens to accounts when a [profile](../profiles/README.md) is removed.
 
 ## Privacy
 

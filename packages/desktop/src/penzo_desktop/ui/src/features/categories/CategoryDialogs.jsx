@@ -29,7 +29,9 @@ export default function CategoryDialogs({ task, data, onDone, onRemove, onCancel
     );
   }
   if (type === 'merchant') {
-    return <MerchantDialog merchant={item} onSave={save(merchantsApi)} {...shared} />;
+    return (
+      <MerchantDialog merchant={item} types={data.types} onSave={save(merchantsApi)} {...shared} />
+    );
   }
   if (type === 'rule') {
     return <RuleDialog rule={item} accounts={data.accounts} onSave={save(rulesApi)} {...shared} />;
@@ -50,7 +52,7 @@ export default function CategoryDialogs({ task, data, onDone, onRemove, onCancel
       subtitle="This can't be undone."
       icon="trash"
       confirmLabel="Remove"
-      phrase={item.kind === 'category' ? item.name : undefined}
+      phrase={item.kind === 'rule' ? undefined : item.name}
       onConfirm={() => onRemove(() => APIS[item.kind].remove(item.id))}
       onCancel={onCancel}
     >

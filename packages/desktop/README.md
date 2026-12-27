@@ -65,6 +65,7 @@ Add `--qr` to show a QR code and pairing code that a device must use before it s
 | Option | What it does |
 | --- | --- |
 | `--version` | Show the version. |
+| `--activate-license FILE` | Install a licence file and exit. Needs the Pro add-ons. |
 | `--no-window` | Print the address instead of opening a window, so you can use a browser. |
 | `--mode none\|lan\|tailscale\|cloudflared` | Who can reach Penzo. The default, `none`, is this computer only. |
 | `--qr` | With a network mode, make each device pair with a QR code or pairing code. |

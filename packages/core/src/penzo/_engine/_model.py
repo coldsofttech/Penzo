@@ -14,3 +14,4 @@ class Categorisation:
     merchant: str
     category_id: str
     reason: str
+    merchant_type: str | None = None

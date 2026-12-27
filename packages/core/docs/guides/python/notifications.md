@@ -44,7 +44,7 @@ happened, and it stays as history and counts as read.
 | The name was dismissed | `Dismissed` |
 | The name stopped waiting some other way | `No longer waiting` |
 
-See [Institutions](institution.md) for how to approve, merge and dismiss a name.
+See [Institutions](institutions/README.md) for how to approve, merge and dismiss a name.
 
 ## Marking as read
 

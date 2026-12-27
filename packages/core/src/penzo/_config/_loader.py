@@ -20,6 +20,31 @@ def _load_table(filename: str, table: str) -> dict[str, Any]:
     return rows
 
 
+def _keyed_rows(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Key the rows of an array by their ``key``, else by their name.
+
+    A row keyed by name is given a ``member`` if it has none.
+    """
+    import re
+
+    keyed: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if "key" in row:
+            keyed[row["key"]] = row
+            continue
+        words = row["name"].upper().replace("&", " AND ").replace("'", "")
+        member = re.sub(r"[^A-Z0-9]+", "_", words).strip("_")
+        keyed[row["name"]] = {"member": member, **row}
+    return keyed
+
+
+@cache
+def _load_rows(filename: str, table: str) -> dict[str, Any]:
+    """Return the rows of a table, or of an keyed array of tables."""
+    rows: Any = _load_table(filename, table)
+    return _keyed_rows(rows) if isinstance(rows, list) else rows
+
+
 class _ConfigEnum(StrEnum):
     """An enum of the codes in a table. It has no members, so other enums can extend it."""
 
@@ -29,7 +54,7 @@ class _ConfigEnum(StrEnum):
         raise NotImplementedError
 
     def _row(self) -> dict[str, Any]:
-        row: dict[str, Any] = _load_table(*self._source())[self.value]
+        row: dict[str, Any] = _load_rows(*self._source())[self.value]
         return row
 
     @property
@@ -58,7 +83,7 @@ def _config_enum(
     base: type[_ConfigEnum] = _ConfigEnum,
     value: str | None = None,
 ) -> Any:
-    """Return an enum with a member for each row of a table, in the order of the file.
+    """Return an enum with a member for each row of a table or array, in the order of the file.
 
     A member is named after its code in capitals, with ``_`` for ``-``, unless the row has a
     ``member``.
@@ -79,6 +104,6 @@ def _config_enum(
 
     members = [
         (row.get("member", code.upper().replace("-", "_")), row[value] if value else code)
-        for code, row in _load_table(filename, table).items()
+        for code, row in _load_rows(filename, table).items()
     ]
     return _Bound(name, members, module=module, qualname=name)

@@ -37,6 +37,13 @@ def _matches(
     return rule.max_amount is None or size <= Decimal(rule.max_amount)
 
 
+def _known_type(value: str | None, family: Any) -> str | None:
+    """Drop a type Penzo doesn't have, which an add-on's merchant may carry."""
+    from penzo.merchants._types import _all_types
+
+    return value if value in {each.key for each in _all_types(family)} else None
+
+
 def _categorise(
     rules: CategoryRules,
     session: Session,
@@ -45,6 +52,7 @@ def _categorise(
     account_id: str | None,
 ) -> Categorisation:
     from penzo._db._vault_migrations._tables._category_tables import _CategoryRow, _MerchantRow
+    from penzo.merchants._seed import _merchant_id
 
     from ._clean import _find_bundled, _tidy
     from ._model import Categorisation
@@ -54,18 +62,30 @@ def _categorise(
     keys = {row.key: row.id for row in categories if row.key}
     bundled = _find_bundled(description, rules._family._families._addon_entries("merchants"))
     # A merchant the family added wins over a shipped one; the longest name is most exact.
-    own = sorted(rules._rows(session, _MerchantRow), key=lambda row: -len(row.name))
+    rows = rules._rows(session, _MerchantRow)
+    # Shipped merchants match by their words, not their name; the family may have edited the row.
+    own = sorted((row for row in rows if not row.system), key=lambda row: -len(row.name))
     custom = next((row for row in own if row.name.casefold() in description.casefold()), None)
-    merchant = custom.name if custom else bundled["name"] if bundled else _tidy(description)
+    saved = None
+    if bundled and not custom:
+        wanted = _merchant_id(bundled["name"])
+        saved = next((row for row in rows if row.id == wanted), None)
+    found = custom or saved
+    if found:
+        merchant, kind = found.name, found.type
+    elif bundled:
+        merchant, kind = bundled["name"], _known_type(bundled.get("type"), rules._family)
+    else:
+        merchant, kind = _tidy(description), None
 
     for rule in rules._ordered(session):
         if rule.category_id in usable and _matches(rule, description, merchant, amount, account_id):
             what = rule.merchant or rule.text
-            return Categorisation(merchant, rule.category_id, f"Your rule for {what}")
+            return Categorisation(merchant, rule.category_id, f"Your rule for {what}", kind)
     if custom and custom.category_id in usable:
-        return Categorisation(merchant, custom.category_id, f"Your merchant {custom.name}")
+        return Categorisation(merchant, custom.category_id, f"Your merchant {custom.name}", kind)
     if bundled:
-        key = bundled["category"]
-        if key in keys:
-            return Categorisation(merchant, keys[key], f"Penzo's rule for {bundled['name']}")
-    return Categorisation(merchant, keys.get("other.uncategorised", ""), "No rule matched")
+        chosen = saved.category_id if saved else keys.get(bundled["category"])
+        if chosen and chosen in usable:
+            return Categorisation(merchant, chosen, f"Penzo's rule for {bundled['name']}", kind)
+    return Categorisation(merchant, keys.get("other.uncategorised", ""), "No rule matched", kind)

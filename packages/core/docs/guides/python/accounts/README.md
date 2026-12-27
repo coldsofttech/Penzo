@@ -1,12 +1,12 @@
 # Accounts
 
 An **account** is somewhere money is kept: a bank account, a card, cash and so on. Each belongs to
-one [profile](../profile.md), and `session.accounts` works only with the accounts of the profile that
+one [profile](../profiles/README.md), and `session.accounts` works only with the accounts of the profile that
 is signed in.
 
 ## Pages
 
-These examples follow on from the [profile guide](../profile.md), so read the pages in this order.
+These examples follow on from the [profile guide](../profiles/README.md), so read the pages in this order.
 
 | Page | What it covers |
 | --- | --- |

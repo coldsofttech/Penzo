@@ -136,12 +136,16 @@ Accounts over the limit, for example after a Pro licence ends, are read-only but
 
 Penzo comes with a list of categories for household money, each with an icon that you can choose
 for your own. You can add, rename and remove them,
-add your own merchants and write rules that choose a category. What a family member adds is theirs
+add your own merchants, each with an optional type such as Shop or Utility (each with its own icon), and write rules that
+choose a category. Penzo already recognises 40 common UK, India, US and global merchants (`Merchant` in Python), and the
+free plan lets you add 5 of your own. Filter merchants by region, and pick Region from the columns. Pro recognises many more and has no limit. What a family member adds is theirs
 alone until the admin approves it for everyone.
 
-In the desktop app, open **Categories** in the menu. The admin reviews what members added under
+In the desktop app, open **Categories** in the menu, or **Merchants** to search every merchant, built in (System) or your own (User).
+You can edit the built-in ones but not remove them. The admin reviews what members added under
 **Pending approval**, or from the notification. For code, see the
-[Python guide](packages/core/docs/guides/python/category.md).
+Python guides for [categories](packages/core/docs/guides/python/categories.md),
+[merchants](packages/core/docs/guides/python/merchants.md) and [rules](packages/core/docs/guides/python/rules.md).
 
 The free plan includes Income, Housing, Utilities, Groceries and Transport, plus Transfers, Cash and Other, with 5 categories of your own and up to 5 subcategories in each. Pro adds more categories and has no limit.
 The free plan can choose from 40 category icons and 10 profile avatars; Pro unlocks the rest. In Python, you can choose them by name or as `Icon` and `Avatar` members, with `ProIcon` and `ProAvatar` for the Pro ones. Banks and companies work the same way, as `Institution` and `ProInstitution`.

@@ -54,23 +54,37 @@ class _Name(BaseModel):
     name: str = _NAME
 
 
+class _MerchantType(_Out):
+    key: str
+    name: str
+    available: bool
+    icon: str
+
+
 class _Merchant(_Out):
     id: str
     name: str
     category_id: str | None
     shared: bool
+    type: str | None
+    system: bool
+    region: str | None
 
 
 class _MerchantCreate(BaseModel):
     name: str = _NAME
     category_id: str
+    type: str | None = Field(default=None, max_length=40)
+    region: str | None = Field(default=None, max_length=10)
 
 
 class _MerchantUpdate(BaseModel):
-    """Fields left out are not changed."""
+    """Fields left out are not changed. A ``type`` or ``region`` of null clears it."""
 
     name: str | None = Field(default=None, max_length=200)
     category_id: str | None = None
+    type: str | None = Field(default=None, max_length=40)
+    region: str | None = Field(default=None, max_length=10)
 
 
 class _RuleBody(BaseModel):
@@ -116,8 +130,13 @@ class _Categorisation(_Out):
     merchant: str
     category_id: str
     reason: str
+    merchant_type: str | None
 
 
 class _CategoryPlan(BaseModel):
     custom_limit: int | None
     subcategory_limit: int | None
+
+
+class _MerchantPlan(BaseModel):
+    custom_limit: int | None

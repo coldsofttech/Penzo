@@ -119,3 +119,12 @@ def test_pro_icons_lock_without_a_licence_and_stay_once_chosen(session: FamilySe
 
     session._families._addons = []
     assert categories.rename(made.id, "Waves", icon="tsunami").icon == "tsunami"
+
+
+def test_a_category_another_request_has_just_added_is_skipped(session: FamilySession) -> None:
+    # A second copy of each row stands in for a request that read before the first one saved.
+    session._families._addons = [_AddOn(True), _AddOn(True)]  # type: ignore[list-item]
+
+    names = [each.name for each in session.categories.list()]
+
+    assert names.count("Eating out") == names.count("Restaurants") == 1

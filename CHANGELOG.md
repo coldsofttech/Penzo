@@ -4,17 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-### Security
-
-- The certificate for `--mode lan` now uses a stronger encryption key.
-
-### Removed
-
-- The command line installers, Linux packages, Scoop and winget channels.
-- The example `penzo-cli hello` command.
-
 ### Added
 
+- Merchants can have an optional type, such as Shop, Utility or Company (Pro adds more), in the desktop app, API and Python. Each type has its own icon.
+- The merchants Penzo ships with are available in Python as `Merchant`: ten each for the UK, India and US, and ten global ones. Pro adds the rest as `ProMerchant`.
+- Free allows 5 merchants of your own for each family; Pro has no limit.
+- Merchants have a region (UK, India, US or Global): filter by it, add it as a column, or set it on your own merchants.
+- The desktop app has a **Merchants** page in the menu, listing built-in and your own merchants with search, filters and columns. Only the category of a built-in one can be changed, and it cannot be removed. Removing your own asks you to type its name. The admin reviews members’ new merchants on the same page.
+- Penzo Pro now recognises many more UK and India merchants, and US merchants for the first time.
+- `--activate-license FILE` installs a licence file from the command line.
 - Python code can choose a free category icon as `Icon.BASKET`, as well as by name.
 - A button copies a new recovery key to the clipboard.
 - A license request is shown as one email draft, with a copy button for the address, subject and message. Enter a license key or file under Settings to unlock installed add-ons, or prepare a trial or Pro request, even before add-ons are installed. Also in the library (`client.license`) and API (`/api/v1/license`).
@@ -107,8 +105,15 @@ All notable changes to this project are documented here. The format follows [Kee
 - Your Penzo data file is now updated to the latest layout automatically when it is opened.
 - Relicensed the project from the MIT License to the Apache License 2.0.
 
+### Removed
+
+- The command line installers, Linux packages, Scoop and winget channels.
+- The example `penzo-cli hello` command.
+
 ### Fixed
 
+- Activating Pro no longer shows an error while its categories are being added.
+- The installed app now loads the add-ons the Pro setup puts beside it.
 - A category still waiting for approval is now marked in the table, not only on cards.
 - The Approve button for categories is now green, as it is for institutions.
 - In the account menu, the hovered item no longer runs into the current page's highlight.
@@ -121,3 +126,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - The data file is no longer created in the current folder when the system data folder setting is empty.
 - Family names and passwords with accented characters now match however they were typed.
 - Invalid money amounts always report a money error, and restoring a deleted batch brings back everything deleted with it.
+
+### Security
+
+- The certificate for `--mode lan` now uses a stronger encryption key.

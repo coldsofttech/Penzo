@@ -17,7 +17,7 @@ from ._files import (
     _PROFILES_FILE,
     _SETTINGS_FILE,
 )
-from ._loader import _config_enum, _ConfigEnum, _load_array, _load_table
+from ._loader import _config_enum, _ConfigEnum, _keyed_rows, _load_array, _load_rows, _load_table
 
 __all__ = [
     "_ACCOUNTS_FILE",
@@ -35,6 +35,8 @@ __all__ = [
     "_SETTINGS_FILE",
     "_ConfigEnum",
     "_config_enum",
+    "_keyed_rows",
     "_load_array",
+    "_load_rows",
     "_load_table",
 ]

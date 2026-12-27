@@ -24,6 +24,11 @@ export const CATEGORY_LIMIT = {
   text: 'The free plan includes 5 categories of your own, and up to 5 subcategories in any category. Pro has no limit, and adds more built-in ones.',
 };
 
+export const MERCHANT_LIMIT = {
+  title: 'Another merchant to add?',
+  text: 'The free plan includes 5 merchants of your own for each family. Pro has no limit, and adds more built-in ones.',
+};
+
 export const PROFILE_LIMIT = {
   title: 'Your family is growing!',
   text: 'The free plan includes 2 adults and 1 junior. Pro gives everyone their own profile, with no limit.',

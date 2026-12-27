@@ -26,6 +26,9 @@ export const setAccountsScope = (scope, profile) => call('set_accounts_scope', {
 export const getAccountColumns = (profile) => call('get_account_columns', { profile });
 export const setAccountColumns = (columns, profile) =>
   call('set_account_columns', { columns, profile });
+export const getMerchantColumns = (profile) => call('get_merchant_columns', { profile });
+export const setMerchantColumns = (columns, profile) =>
+  call('set_merchant_columns', { columns, profile });
 export const getCategoryColumns = (profile) => call('get_category_columns', { profile });
 export const setCategoryColumns = (columns, profile) =>
   call('set_category_columns', { columns, profile });

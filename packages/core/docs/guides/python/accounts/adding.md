@@ -5,9 +5,9 @@ Start with the [account types](README.md#account-types).
 ## With arguments
 
 Give a nickname, a type and a currency, and for current, savings, credit and wallet accounts the
-[country](#country). The institution is optional: pass a [`Institution`](../institution.md)
+[country](#country). The institution is optional: pass a [`Institution`](../institutions/README.md)
 member, the name of one your family's admin
-[added](../institution.md#add-your-own-institutions), or any other name.
+[added](../institutions/own.md#add-your-own-institutions), or any other name.
 
 ```python
 import penzo
@@ -44,7 +44,7 @@ A currency is a [`Currency`](../money.md#currencies) member or its ISO code, suc
 ## Country
 
 Every account has the country it is held in, which can differ from where you pay tax. Pass a
-[`Country`](../country.md) member from `penzo.countries` (`.code` gives `GB`, `.full_name` gives `United Kingdom`) or its ISO 3166-1 two letter code, such as `"GB"` (the UK)
+[`Country`](../countries.md) member from `penzo.countries` (`.code` gives `GB`, `.full_name` gives `United Kingdom`) or its ISO 3166-1 two letter code, such as `"GB"` (the UK)
 or `"FR"`. `country_codes()` lists them all.
 
 Some bank numbers are used in one country only: `sort_code` in `Country.GB`, `ifsc` in `Country.IN`

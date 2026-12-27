@@ -19,12 +19,14 @@ from penzo_desktop._table_preferences import (
     _read_account_columns,
     _read_category_columns,
     _read_institution_columns,
+    _read_merchant_columns,
     _read_notification_columns,
     _read_page_size,
     _read_profile_columns,
     _save_account_columns,
     _save_category_columns,
     _save_institution_columns,
+    _save_merchant_columns,
     _save_notification_columns,
     _save_page_size,
     _save_profile_columns,
@@ -90,6 +92,14 @@ def _set_category_columns(columns: list[str], profile: str | None = None) -> Non
     _save_category_columns(columns, profile)
 
 
+def _get_merchant_columns(profile: str | None = None) -> list[str]:
+    return _read_merchant_columns(profile)
+
+
+def _set_merchant_columns(columns: list[str], profile: str | None = None) -> None:
+    _save_merchant_columns(columns, profile)
+
+
 def _get_institution_columns(profile: str | None = None) -> list[str]:
     return _read_institution_columns(profile)
 
@@ -145,6 +155,8 @@ _ACTIONS: dict[str, Callable[..., Any]] = {
     "set_account_columns": _set_account_columns,
     "get_category_columns": _get_category_columns,
     "set_category_columns": _set_category_columns,
+    "get_merchant_columns": _get_merchant_columns,
+    "set_merchant_columns": _set_merchant_columns,
     "get_institution_columns": _get_institution_columns,
     "set_institution_columns": _set_institution_columns,
     "get_notification_columns": _get_notification_columns,

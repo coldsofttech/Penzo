@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from sqlalchemy import String
+from sqlalchemy import String, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from penzo._db._base import _VaultBase
@@ -39,6 +39,9 @@ class _MerchantRow(_Shareable, _VaultBase):
 
     name: Mapped[str] = mapped_column(String(60))
     category_id: Mapped[str | None] = mapped_column(String(36), default=None)
+    type: Mapped[str | None] = mapped_column(String(20), default=None)
+    system: Mapped[bool] = mapped_column(default=False, server_default=false())
+    region: Mapped[str | None] = mapped_column(String(10), default=None)
 
 
 class _RuleRow(_Shareable, _VaultBase):

@@ -888,6 +888,17 @@
             "title": "Merchant",
             "type": "string"
           },
+          "merchant_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Type"
+          },
           "reason": {
             "title": "Reason",
             "type": "string"
@@ -896,7 +907,8 @@
         "required": [
           "merchant",
           "category_id",
-          "reason"
+          "reason",
+          "merchant_type"
         ],
         "title": "_Categorisation",
         "type": "object"
@@ -1561,16 +1573,45 @@
             "title": "Name",
             "type": "string"
           },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
           "shared": {
             "title": "Shared",
             "type": "boolean"
+          },
+          "system": {
+            "title": "System",
+            "type": "boolean"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
           }
         },
         "required": [
           "id",
           "name",
           "category_id",
-          "shared"
+          "shared",
+          "type",
+          "system",
+          "region"
         ],
         "title": "_Merchant",
         "type": "object"
@@ -1588,6 +1629,30 @@
             "maxLength": 200,
             "title": "Name",
             "type": "string"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "maxLength": 10,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
           }
         },
         "required": [
@@ -1597,8 +1662,56 @@
         "title": "_MerchantCreate",
         "type": "object"
       },
+      "_MerchantPlan": {
+        "properties": {
+          "custom_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Limit"
+          }
+        },
+        "required": [
+          "custom_limit"
+        ],
+        "title": "_MerchantPlan",
+        "type": "object"
+      },
+      "_MerchantType": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "available",
+          "icon"
+        ],
+        "title": "_MerchantType",
+        "type": "object"
+      },
       "_MerchantUpdate": {
-        "description": "Fields left out are not changed.",
+        "description": "Fields left out are not changed. A ``type`` or ``region`` of null clears it.",
         "properties": {
           "category_id": {
             "anyOf": [
@@ -1622,6 +1735,30 @@
               }
             ],
             "title": "Name"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "maxLength": 10,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
           }
         },
         "title": "_MerchantUpdate",
@@ -5012,6 +5149,43 @@
         ]
       }
     },
+    "/api/v1/merchant-types": {
+      "get": {
+        "description": "Return the types a merchant can have, and whether each can be chosen.",
+        "operationId": "list_merchant_types_api_v1_merchant_types_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_MerchantType"
+                  },
+                  "title": "Response List Merchant Types Api V1 Merchant Types Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List merchant types",
+        "tags": [
+          "categories"
+        ]
+      }
+    },
     "/api/v1/merchants": {
       "get": {
         "description": "Return the merchants the family added.",
@@ -5132,6 +5306,39 @@
           }
         ],
         "summary": "List merchants waiting for approval",
+        "tags": [
+          "categories"
+        ]
+      }
+    },
+    "/api/v1/merchants/plan": {
+      "get": {
+        "description": "Return the plan's limit on the family's own merchants. Null is no limit.",
+        "operationId": "merchant_plan_api_v1_merchants_plan_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_MerchantPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get the merchant limit",
         "tags": [
           "categories"
         ]

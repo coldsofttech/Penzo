@@ -45,7 +45,7 @@ repos:
         name: enum stubs
         entry: uv run python packages/core/scripts/generate_stubs.py
         language: system
-        files: ^packages/core/(src/penzo/_config/(accounts|categories|currencies|countries|profiles|institutions|notification|icons)\.penzo\.toml|scripts/generate_stubs\.py)$
+        files: ^packages/core/(src/penzo/_config/(accounts|categories|currencies|countries|profiles|institutions|notification|icons|merchants)\.penzo\.toml|scripts/generate_stubs\.py)$
         pass_filenames: false
       - id: openapi
         name: openapi contract

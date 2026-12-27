@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import re
 from functools import cache
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 __all__: list[str] = []
 
@@ -34,12 +37,23 @@ def _find_bundled(
     description: str, extra: list[dict[str, Any]] | None = None
 ) -> dict[str, Any] | None:
     """Find a merchant among Penzo's own and those an add-on brings."""
-    for pattern, merchant in _bundled():
-        if pattern.search(description):
-            return merchant
-    for merchant in extra or []:
-        if merchant.get("match") and _pattern(merchant).search(description):
-            return merchant
+    own = _first_match(description, _bundled())
+    added = _first_match(
+        description, ((_pattern(each), each) for each in extra or [] if each.get("match"))
+    )
+    # The longer match is the more exact: "tesco mobile" says more than "tesco".
+    if added and (not own or added[0] > own[0]):
+        return added[1]
+    return own[1] if own else None
+
+
+def _first_match(
+    description: str, merchants: Iterable[tuple[re.Pattern[str], dict[str, Any]]]
+) -> tuple[int, dict[str, Any]] | None:
+    """Return the first merchant found in the description, with the length of the words found."""
+    for pattern, merchant in merchants:
+        if found := pattern.search(description):
+            return len(found.group()), merchant
     return None
 
 
