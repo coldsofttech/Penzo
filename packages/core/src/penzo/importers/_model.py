@@ -111,12 +111,13 @@ class BalanceCheck:
 
     Attributes:
         status: ``"passed"``, ``"failed"``, ``"incomplete"`` when an amount could not be read
-            between two balances, or ``"not_checked"`` when the file has too few balances.
+            between two balances, ``"not_checked"`` when the file has too few balances, or
+            ``"locked"`` when the plan does not include the warning.
         line: The first line that does not add up, when failed.
         difference_minor: How far that line's balance is from the expected one.
     """
 
-    status: Literal["passed", "failed", "incomplete", "not_checked"]
+    status: Literal["passed", "failed", "incomplete", "not_checked", "locked"]
     line: int | None = None
     difference_minor: int | None = None
 

@@ -3,7 +3,7 @@ import Icon from '../../../shared/components/Icon/Icon.jsx';
 import { toMinor } from './rows.js';
 
 /** One row to check, edit, leave out or remove. */
-export default function ReviewRow({ row, number, exponent, onChange, onRemove }) {
+export default function ReviewRow({ row, number, exponent, mismatch, onChange, onRemove }) {
   const tone = row.amount.trim().startsWith('-') ? 'amount-out' : 'amount-in';
   const field = (name, label, invalid = false) => (
     <input
@@ -16,11 +16,16 @@ export default function ReviewRow({ row, number, exponent, onChange, onRemove })
       onChange={(event) => onChange({ ...row, [name]: event.target.value })}
     />
   );
-  const note = row.problem ?? (row.duplicate ? 'Already saved' : '');
+  const note =
+    row.problem ?? (mismatch ? 'Balance does not add up' : row.duplicate ? 'Already saved' : '');
   // The bank's ID matches a saved transaction, so it is certainly there already.
   const locked = Boolean(row.blocked);
   return (
-    <tr className={row.include ? undefined : 'is-skipped'}>
+    <tr
+      className={[!row.include && 'is-skipped', mismatch && 'is-mismatch']
+        .filter(Boolean)
+        .join(' ')}
+    >
       <td>
         <input
           type="checkbox"

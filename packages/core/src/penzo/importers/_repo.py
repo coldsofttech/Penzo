@@ -5,14 +5,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Sequence
     from pathlib import Path
 
     from penzo.accounts import Account
     from penzo.family._session import FamilySession
 
     from ._format import StatementFormats
-    from ._model import ColumnMapping, ImportSummary, StagedImport
+    from ._model import BalanceCheck, ColumnMapping, ImportRow, ImportSummary, StagedImport
 
 __all__ = ["Importers"]
 
@@ -129,6 +129,24 @@ class Importers:
                 return None
         return _suggest(self._family.accounts.list(), text)
 
+    def check_balances(self, rows: Sequence[ImportRow], *, invert: bool = False) -> BalanceCheck:
+        """Check the running balance of rows under review. Nothing is saved.
+
+        Args:
+            rows: The rows read, with any edits. Rows added by hand are ignored.
+            invert: The mapping's ``invert``.
+
+        Returns:
+            The check, with status ``"locked"`` when the plan does not include the warning.
+        """
+        from ._balances import _check_balances
+        from ._model import BalanceCheck
+
+        check = _check_balances(rows, invert)
+        if self._family._families._balance_warnings():
+            return check
+        return BalanceCheck("locked")
+
     def commit(
         self,
         staged: StagedImport,
@@ -149,7 +167,6 @@ class Importers:
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
-        from ._balances import _check_balances
         from ._commit import _checked, _save
         from ._duplicates import _refuse_repeats
         from ._model import ImportSummary
@@ -166,7 +183,7 @@ class Importers:
             needing_attention=sum(row.problem is not None for row in staged.rows),
             duplicates=sum(row.duplicate for row in staged.rows),
             saved=len(rows),
-            balance_check=_check_balances(staged.rows, staged.mapping.invert),
+            balance_check=self.check_balances(staged.rows, invert=staged.mapping.invert),
         )
 
     def _account(self, account_id: str) -> Account:

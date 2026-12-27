@@ -908,7 +908,8 @@
               "passed",
               "failed",
               "incomplete",
-              "not_checked"
+              "not_checked",
+              "locked"
             ],
             "title": "Status",
             "type": "string"
@@ -918,6 +919,29 @@
           "status"
         ],
         "title": "_BalanceCheck",
+        "type": "object"
+      },
+      "_BalanceRows": {
+        "properties": {
+          "invert": {
+            "default": false,
+            "description": "The mapping's invert.",
+            "title": "Invert",
+            "type": "boolean"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/_Row"
+            },
+            "maxItems": 20000,
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "title": "_BalanceRows",
         "type": "object"
       },
       "_Categorisation": {
@@ -5424,6 +5448,59 @@
         "summary": "List icons",
         "tags": [
           "categories"
+        ]
+      }
+    },
+    "/api/v1/importers/balance-check": {
+      "post": {
+        "description": "Nothing is saved. The status is ``locked`` when the plan does not include the warning.",
+        "operationId": "check_balances_api_v1_importers_balance_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_BalanceRows"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_BalanceCheck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Check the running balance of reviewed rows",
+        "tags": [
+          "importers"
         ]
       }
     },

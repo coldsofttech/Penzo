@@ -106,12 +106,17 @@ class _Commit(BaseModel):
     invert: bool = Field(default=False, description="The mapping's invert, for the balance check.")
 
 
+class _BalanceRows(BaseModel):
+    rows: list[_Row] = Field(max_length=20_000)
+    invert: bool = Field(default=False, description="The mapping's invert.")
+
+
 class _BalanceCheck(BaseModel):
     """``line`` and ``difference_minor`` are set when the check failed."""
 
     model_config = ConfigDict(from_attributes=True)
 
-    status: Literal["passed", "failed", "incomplete", "not_checked"]
+    status: Literal["passed", "failed", "incomplete", "not_checked", "locked"]
     line: int | None = None
     difference_minor: int | None = None
 

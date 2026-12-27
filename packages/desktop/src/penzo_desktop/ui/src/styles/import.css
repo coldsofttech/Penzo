@@ -636,3 +636,18 @@
   gap: 0.75rem;
   margin: 0 0 0.75rem;
 }
+
+.import-balance {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+
+.import-balance.is-failed {
+  color: var(--danger);
+}
+
+.import-table tr.is-mismatch {
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}

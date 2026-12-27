@@ -7,15 +7,14 @@ from penzo.family import FamilySession
 from penzo.importers import (
     ColumnMapping,
     ImportRow,
-    MappingRequiredError,
-    PasswordRequiredError,
-    SectionRequiredError,
     StagedImport,
-    YearRequiredError,
 )
 
 from penzo_api._deps import _SignedInDep
+from penzo_api._importer_read import _read_staged
 from penzo_api._importer_schemas import (
+    _BalanceCheck,
+    _BalanceRows,
     _Commit,
     _File,
     _Format,
@@ -24,6 +23,7 @@ from penzo_api._importer_schemas import (
     _FormatSave,
     _Password,
     _Read,
+    _Row,
     _Staged,
     _Suggestion,
     _Summary,
@@ -62,58 +62,15 @@ def read_statement(body: _Read, signed_in: _SignedInDep) -> _Staged:
     return _read_staged(signed_in.session, body, _bytes(body.content))
 
 
-def _read_staged(
-    session: FamilySession,
-    body: _Read,
-    data: bytes,
-    progress: Callable[[int, int], None] | None = None,
-    cancelled: Callable[[], bool] | None = None,
-) -> _Staged:
-    from penzo.money import Currency, Money
+def _import_rows(rows: list[_Row]) -> tuple[ImportRow, ...]:
+    return tuple(ImportRow(**row.model_dump()) for row in rows)
 
-    mapping = ColumnMapping(**body.mapping.model_dump()) if body.mapping else None
-    try:
-        staged = session.importers.read(
-            body.account_id,
-            data,
-            file_name=body.file_name,
-            mapping=mapping,
-            password=body.password,
-            remember_password=body.remember_password,
-            section=body.section,
-            year=body.year,
-            progress=progress,
-            cancelled=cancelled,
-        )
-    except MappingRequiredError as exc:
-        file_type = "pdf" if data.startswith(b"%PDF-") else "csv"
-        return _Staged(columns=exc.columns, sample=exc.sample, file_type=file_type)
-    except PasswordRequiredError as exc:
-        return _Staged(columns=[], password_problem=str(exc), file_type="pdf")
-    except SectionRequiredError as exc:
-        return _Staged(columns=[], sections=exc.sections, file_type="pdf")
-    except YearRequiredError as exc:
-        return _Staged(columns=[], year_problem=str(exc), file_type="pdf")
-    currency = Currency(staged.currency)
-    return _Staged.model_validate(
-        {
-            "mapping": staged.mapping,
-            "columns": list(staged.columns),
-            "rows": list(staged.rows),
-            "sample": [list(cells) for cells in staged.sample],
-            "currency": staged.currency,
-            "exponent": Money(0, staged.currency).exponent,
-            "symbol": currency.symbol,
-            "decimal_separator": currency.decimal_separator,
-            "thousands_separator": currency.thousands_separator,
-            "file_name": staged.file_name,
-            "file_sha256": staged.file_sha256,
-            "file_type": staged.file_type,
-            "layout": staged.layout,
-            "format_id": staged.format_id,
-        },
-        from_attributes=True,
-    )
+
+@router.post("/importers/balance-check", summary="Check the running balance of reviewed rows")
+def check_balances(body: _BalanceRows, signed_in: _SignedInDep) -> _BalanceCheck:
+    """Nothing is saved. The status is ``locked`` when the plan does not include the warning."""
+    check = signed_in.session.importers.check_balances(_import_rows(body.rows), invert=body.invert)
+    return _BalanceCheck.model_validate(check)
 
 
 @router.post("/importers/commit", summary="Save reviewed rows")
@@ -136,7 +93,7 @@ def _save_rows(
         currency="",
         columns=(),
         mapping=ColumnMapping(date="", description="", invert=body.invert),
-        rows=tuple(ImportRow(**row.model_dump()) for row in body.rows),
+        rows=_import_rows(body.rows),
     )
     summary = session.importers.commit(staged, progress=progress, cancelled=cancelled)
     return _Summary.model_validate(summary)

@@ -18,6 +18,7 @@ test.each([
   [{ status: 'incomplete' }, 'an amount was not read'],
   [{ status: 'not_checked' }, 'the file has no balances'],
   [{ status: 'passed' }, 'Passed'],
+  [{ status: 'locked' }, 'PRO'],
 ])('says how the balance check went: %o', (balanceCheck, text) => {
   show(balanceCheck);
   expect(screen.getByText(text, { exact: false })).toBeInTheDocument();

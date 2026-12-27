@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Pager from '../../../shared/components/Pager/Pager.jsx';
 import { paginate } from '../../../shared/paginate.js';
+import BalanceWarning from './BalanceWarning.jsx';
 import IconButton from './IconButton.jsx';
 import LayoutNote from './LayoutNote.jsx';
 import ReviewRow from './ReviewRow.jsx';
@@ -10,6 +11,7 @@ import { isComplete } from './rows.js';
 import SelectAll from './SelectAll.jsx';
 import StatementSummary from './StatementSummary.jsx';
 import StepActions from './StepActions.jsx';
+import { useBalanceCheck } from './useBalanceCheck.js';
 
 /** Every row that was read, for checking before anything is saved. */
 export default function ReviewStep({ flow, onBack, onNext }) {
@@ -18,6 +20,7 @@ export default function ReviewStep({ flow, onBack, onNext }) {
   const [size, setSize] = useState(25);
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const balance = useBalanceCheck(rows, staged);
   const term = search.trim().toLowerCase();
   const shows = (row) => matches(row, filter) && row.description.toLowerCase().includes(term);
   const listed = rows.filter(shows);
@@ -44,6 +47,7 @@ export default function ReviewStep({ flow, onBack, onNext }) {
     <>
       <LayoutNote staged={staged} formats={flow.formats.formats} onChange={onBack} />
       <StatementSummary staged={staged} rows={rows} />
+      <BalanceWarning check={balance} currency={staged} />
       <ReviewToolbar
         {...{ rows, filter, search }}
         onFilter={(next) => show(next)}
@@ -66,6 +70,7 @@ export default function ReviewStep({ flow, onBack, onNext }) {
             <ReviewRow
               key={row.key}
               row={row}
+              mismatch={balance?.status === 'failed' && row.line === balance.line}
               number={view.start + index + 1}
               exponent={staged.exponent}
               onChange={(next) => setRows(rows.map((each) => (each.key === row.key ? next : each)))}

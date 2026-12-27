@@ -30,6 +30,9 @@ def test_read_then_save(client: TestClient, auth: dict[str, str]) -> None:
         | {"account_id": account},
     ).json()
     assert saved["saved"] == 1
+    assert saved["balance_check"]["status"] == "locked"
+    checked = client.post(f"{URL}/balance-check", headers=auth, json={"rows": staged["rows"]})
+    assert checked.json() == {"status": "locked", "line": None, "difference_minor": None}
 
     unknown = body | {"content": _content("A,B\n1,2\n")}
     answer = client.post(f"{URL}/read", headers=auth, json=unknown).json()
