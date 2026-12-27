@@ -41,9 +41,11 @@ with penzo.client() as client:
 > **Keep the recovery key somewhere safe.** Without both the family password and the recovery key,
 > nobody can read the data, and there is no other way to get it back.
 
+`create` returns a `NewFamily`, with the `family` and its `recovery_key`.
+
 ## Sign in as the admin
 
-`login` returns a session. Use it in a `with` block so it is logged out when you finish. The
+`login` returns a `FamilySession`. Use it in a `with` block so it is logged out when you finish. The
 family name is not case sensitive.
 
 ```python

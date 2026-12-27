@@ -46,9 +46,12 @@ class CategoryRules(_Reviewable):
         account_id: str | None = None,
     ) -> RuleInfo:
         """Add a rule. It needs a merchant or some text; every condition set must match."""
+        from penzo.categories._plan import _sync_plan
+
+        locked = _sync_plan(self._family)
         with self._write() as session:
             values = self._values(
-                session, category_id, merchant, text, min_amount, max_amount, account_id
+                session, category_id, merchant, text, min_amount, max_amount, account_id, locked
             )
             row = self._new(**values)
             session.add(row)
@@ -66,10 +69,21 @@ class CategoryRules(_Reviewable):
         account_id: str | None = None,
     ) -> RuleInfo:
         """Replace a rule's category and conditions."""
+        from penzo.categories._plan import _sync_plan
+
+        locked = _sync_plan(self._family)
         with self._write() as session:
             row = self._changeable(session, rule_id)
+            # A rule keeps the category it has, whatever the plan.
             values = self._values(
-                session, category_id, merchant, text, min_amount, max_amount, account_id
+                session,
+                category_id,
+                merchant,
+                text,
+                min_amount,
+                max_amount,
+                account_id,
+                locked - {row.category_id},
             )
             for name, value in values.items():
                 setattr(row, name, value)
@@ -91,7 +105,9 @@ class CategoryRules(_Reviewable):
     ) -> Categorisation:
         """Choose a category: the family's rules, then its merchants, then the shipped ones."""
         from penzo._engine._categorise import _categorise
+        from penzo.categories._plan import _sync_plan
 
+        _sync_plan(self._family)
         with self._family._sessions()() as session:
             return _categorise(self, session, description, amount, account_id)
 
@@ -104,13 +120,17 @@ class CategoryRules(_Reviewable):
         min_amount: object,
         max_amount: object,
         account_id: str | None,
+        locked: frozenset[str],
     ) -> dict[str, str | None]:
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._engine._conditions import _conditions
+        from penzo.categories._plan import _check_unlocked
         from penzo.data import parse_id
 
         values = _conditions(merchant, text, min_amount, max_amount)
-        values["category_id"] = self._row(session, category_id, _CategoryRow).id
+        category = self._row(session, category_id, _CategoryRow)
+        _check_unlocked(category, locked)
+        values["category_id"] = category.id
         values["account_id"] = parse_id(account_id) if account_id else None
         return values
 

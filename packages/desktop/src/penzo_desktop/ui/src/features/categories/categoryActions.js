@@ -6,11 +6,9 @@ export function categoryActions(item, { admin, onAdd, onRename, onRemove }) {
   if (!item.parent_id) {
     actions.push({ label: 'Add a subcategory', icon: 'plus-lg', run: () => onAdd(item) });
   }
-  if (canChange(item, admin)) {
+  if (!item.system && canChange(item, admin)) {
     actions.push({ label: 'Rename', icon: 'pencil', run: () => onRename(item) });
-    if (!item.system) {
-      actions.push({ label: 'Remove', icon: 'trash', danger: true, run: () => onRemove(item) });
-    }
+    actions.push({ label: 'Remove', icon: 'trash', danger: true, run: () => onRemove(item) });
   }
   return actions;
 }

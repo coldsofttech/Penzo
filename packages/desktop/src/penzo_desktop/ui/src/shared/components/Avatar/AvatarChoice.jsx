@@ -1,17 +1,27 @@
 import { useId, useState } from 'react';
+import { listLockedAvatars, listPremiumAvatars } from '../../../api/profiles/index.js';
+import { useLoaded } from '../../../hooks/useLoaded.js';
 import Icon from '../Icon/Icon.jsx';
+import ProBadge from '../ProBadge/ProBadge.jsx';
 import Avatar from './Avatar.jsx';
 import { avatarDetails } from './avatars.js';
 
+const NONE = [];
+
 /**
  * A large avatar with an edit badge, which opens a dropdown of the avatars to choose from.
- * Avatars in `used` cannot be picked, unless every one is taken.
+ * Avatars in `used` cannot be picked, unless every one is taken; nor ones that need Pro.
  */
 export default function AvatarChoice({ avatars, value, used, onChange }) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [, current] = avatarDetails(value);
-  const allTaken = avatars.every((avatar) => used?.has(avatar));
+  const { value: locked } = useLoaded(listLockedAvatars, NONE);
+  // Null until loaded, so the note does not flash up first.
+  const { value: premium } = useLoaded(listPremiumAvatars, null);
+  const allTaken = avatars
+    .filter((avatar) => !locked.includes(avatar))
+    .every((avatar) => used?.has(avatar));
 
   const pick = (avatar) => {
     setOpen(false);
@@ -63,7 +73,9 @@ export default function AvatarChoice({ avatars, value, used, onChange }) {
         {avatars.map((avatar) => {
           const [, label] = avatarDetails(avatar);
           const owner = used?.get(avatar);
-          const name = owner ? `${label}, used by ${owner}` : label;
+          const pro = locked.includes(avatar);
+          const taken = owner ? `${label}, used by ${owner}` : label;
+          const name = pro ? `${label}, needs Pro` : taken;
           return (
             <button
               key={avatar}
@@ -72,13 +84,20 @@ export default function AvatarChoice({ avatars, value, used, onChange }) {
               title={name}
               aria-label={name}
               aria-pressed={value === avatar}
-              disabled={Boolean(owner) && !allTaken && value !== avatar}
+              disabled={value !== avatar && (pro || (Boolean(owner) && !allTaken))}
               onClick={() => pick(avatar)}
             >
               <Avatar name={avatar} />
+              {pro && <ProBadge />}
             </button>
           );
         })}
+        {premium?.length === 0 && (
+          <p className="avatar-note">
+            <ProBadge />
+            Pro adds more avatars.
+          </p>
+        )}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { setLicense } from '../../../api/license/index.js';
+import CardHeading from '../../../shared/components/CardHeading/CardHeading.jsx';
 import Form from '../../../shared/components/Form/Form.jsx';
 import { useAction } from '../../../hooks/useAction.js';
 
@@ -24,6 +25,9 @@ export default function LicenseForm({ onInstalled }) {
   return (
     <Form
       title="Activate a license"
+      heading={
+        <CardHeading icon="key" title="Activate a license" help="Paste a key or choose a file." />
+      }
       action={action}
       submitLabel="Activate"
       onSubmit={async () => {

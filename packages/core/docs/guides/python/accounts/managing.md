@@ -12,7 +12,7 @@ with penzo.client() as client:
         accounts = session.accounts
         everyday = next(a for a in accounts.list() if a.name == "Everyday")
 
-        accounts.update(everyday.id, name="Bills", institution=Institution.STARLING)
+        accounts.update(everyday.id, name="Bills", institution=Institution.MONZO)
         print(accounts.get(everyday.id).name)  # Bills
 ```
 
@@ -49,5 +49,8 @@ with penzo.client() as client:
         print(contents.statements, contents.transactions)  # 0 0
         accounts.delete(wallet.id)
 ```
+
+`contents` returns an `AccountContents`, the number of `statements` and `transactions` the account
+holds.
 
 Next: [Accounts and profiles](profiles.md)

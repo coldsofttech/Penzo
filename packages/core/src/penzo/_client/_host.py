@@ -32,9 +32,14 @@ class _Host:
         """Return ``False`` when the product has turned paid features off."""
         return True
 
-    def trusted_now(self) -> datetime | None:
-        """Return a timezone-aware time the user cannot wind back, or ``None`` to use local time."""
-        return None
+    def trusted_now(self) -> datetime:
+        """Return the current UTC time from this computer's clock.
+
+        Never ``None``: the licensing runtime rejects every license when a source gives no time.
+        """
+        from datetime import UTC, datetime
+
+        return datetime.now(UTC)
 
 
 def _host_for(folder: Path) -> _Host:

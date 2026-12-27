@@ -26,3 +26,9 @@ temporary_groups = 4
 temporary_group = 4
 # AES-GCM nonce of a wrapped key. Part of the stored format: changing it locks existing families out.
 nonce_bytes = 12
+
+# Age rules of profiles. A junior is under adult_age. A date of birth before earliest_birth_year
+# is refused.
+[profiles]
+adult_age = 18
+earliest_birth_year = 1900

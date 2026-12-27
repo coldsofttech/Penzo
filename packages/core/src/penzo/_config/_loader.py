@@ -60,7 +60,8 @@ def _config_enum(
 ) -> Any:
     """Return an enum with a member for each row of a table, in the order of the file.
 
-    A member is named after its code in capitals, unless the row has a ``member``.
+    A member is named after its code in capitals, with ``_`` for ``-``, unless the row has a
+    ``member``.
 
     Args:
         name: The name of the enum.
@@ -77,7 +78,7 @@ def _config_enum(
             return filename, table
 
     members = [
-        (row.get("member", code.upper()), row[value] if value else code)
+        (row.get("member", code.upper().replace("-", "_")), row[value] if value else code)
         for code, row in _load_table(filename, table).items()
     ]
     return _Bound(name, members, module=module, qualname=name)

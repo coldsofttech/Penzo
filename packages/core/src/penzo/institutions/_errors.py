@@ -1,6 +1,11 @@
 from __future__ import annotations
 
-__all__ = ["DuplicateInstitutionError", "InstitutionError", "InstitutionNotFoundError"]
+__all__ = [
+    "DuplicateInstitutionError",
+    "InstitutionError",
+    "InstitutionLimitError",
+    "InstitutionNotFoundError",
+]
 
 
 class InstitutionError(ValueError):
@@ -13,3 +18,7 @@ class DuplicateInstitutionError(InstitutionError):
 
 class InstitutionNotFoundError(InstitutionError):
     """Raised when the family has no such custom institution."""
+
+
+class InstitutionLimitError(InstitutionError):
+    """Raised when the plan does not allow the institution."""

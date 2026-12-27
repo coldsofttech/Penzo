@@ -3,15 +3,11 @@ import { CATEGORY_TYPES } from './options.js';
 export const NO_FILTERS = { search: '', type: '', source: '' };
 
 export const SOURCES = [
-  { value: 'system', label: 'Built-in' },
-  { value: 'shared', label: 'Shared' },
-  { value: 'private', label: 'Only you' },
+  { value: 'system', label: 'System' },
+  { value: 'user', label: 'User' },
 ];
 
-export const sourceOf = (category) => {
-  if (category.system) return 'system';
-  return category.shared ? 'shared' : 'private';
-};
+export const sourceOf = (category) => (category.custom ? 'user' : 'system');
 
 const labelOf = (choices, value) => choices.find((each) => each.value === value)?.label ?? '';
 

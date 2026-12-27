@@ -1,3 +1,5 @@
+import Tabs from '../../shared/components/Tabs/Tabs.jsx';
+
 const TABS = [
   ['categories', 'Categories'],
   ['merchants', 'Merchants'],
@@ -6,13 +8,5 @@ const TABS = [
 
 export default function CategoryTabs({ tab, admin, waiting, onTab }) {
   const tabs = admin ? [...TABS, ['pending', `Pending approval (${waiting})`]] : TABS;
-  return (
-    <div className="category-tabs" role="group" aria-label="Show">
-      {tabs.map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={tab === id} onClick={() => onTab(id)}>
-          {label}
-        </button>
-      ))}
-    </div>
-  );
+  return <Tabs tabs={tabs} tab={tab} onTab={onTab} />;
 }

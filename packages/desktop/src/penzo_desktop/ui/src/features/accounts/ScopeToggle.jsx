@@ -1,3 +1,5 @@
+import SegmentedToggle from '../../shared/components/SegmentedToggle/SegmentedToggle.jsx';
+
 const SCOPES = [
   ['own', 'Own'],
   ['all', 'All profiles'],
@@ -6,12 +8,6 @@ const SCOPES = [
 /** Switches the admin's list between their own accounts and every profile's. */
 export default function ScopeToggle({ scope, onScope }) {
   return (
-    <div className="scope-toggle" role="group" aria-label="Whose accounts">
-      {SCOPES.map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={scope === id} onClick={() => onScope(id)}>
-          {label}
-        </button>
-      ))}
-    </div>
+    <SegmentedToggle label="Whose accounts" options={SCOPES} value={scope} onChange={onScope} />
   );
 }

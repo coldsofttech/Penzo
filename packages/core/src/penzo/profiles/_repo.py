@@ -50,6 +50,7 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
             ReadOnlyFamilyError: If the plan makes the family read-only.
         """
         from ._new import _new_row
+        from ._validate import _check_avatar_plan
 
         self._family.require_admin()
         region = tax_region if tax_region is not None else self._family.tax_region
@@ -59,7 +60,9 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
             date_of_birth=date_of_birth,
             tax_region=region,
             avatar=avatar,
+            added_avatars=self._family._families._added_avatars(),
         )
+        _check_avatar_plan(row.avatar, self._family._families.locked_avatars())
         limit = self._limit(row.type)
         with self._write() as session:
             session.add(row)

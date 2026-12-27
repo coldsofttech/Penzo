@@ -1,0 +1,72 @@
+/* Choosing a category's icon, and showing it beside its name. */
+.icon-picker {
+  position: relative;
+  margin: 0.75rem 0;
+}
+
+/* The chosen icon sits inside the start of the field. */
+.icon-picker > .bi {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  color: var(--accent);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.page .icon-picker input {
+  width: 100%;
+  margin: 0;
+  padding-inline: 2.5rem;
+}
+
+.icon-picker .listbox {
+  max-height: 13rem;
+}
+
+.icon-picker .listbox .bi {
+  color: var(--accent);
+}
+
+.icon-picker .listbox li[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* Stays at the foot of the list, so it is seen without scrolling to the end. */
+.icon-picker .listbox li.icon-more {
+  position: sticky;
+  bottom: -0.3rem;
+  justify-content: center;
+  margin: 0.3rem -0.3rem -0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  cursor: default;
+}
+
+.icon-picker .icon-none {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* Lets the list float past the popup's edge instead of being cut off inside it. */
+.page .edit-dialog:has(.icon-picker) {
+  overflow: visible;
+}
+
+/* The header's tinted tile, small enough for a row. */
+.account-icon.category-icon {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.6rem;
+  font-size: 1rem;
+  vertical-align: middle;
+}

@@ -78,7 +78,7 @@ def test_accounts_over_the_limit_are_read_only(session: FamilySession) -> None:
         def account_limit(self, group: str, profile_type: str) -> int | None:
             return None
 
-    session._families._addons = [_Pro(None)]
+    session._families._addons = [_Pro(None)]  # type: ignore[list-item]
     session.accounts.create("A", "current", "GBP", institution="Acme", country="GB")
     second = session.accounts.create("B", "current", "GBP", institution="Acme", country="GB")
     session._families._addons = []

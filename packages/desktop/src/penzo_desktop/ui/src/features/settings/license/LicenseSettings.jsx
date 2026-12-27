@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { getLicense, removeLicense } from '../../../api/license/index.js';
 import ConfirmDialog from '../../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
+import Icon from '../../../shared/components/Icon/Icon.jsx';
 import SuccessBanner from '../../../shared/components/SuccessBanner/SuccessBanner.jsx';
 import { useAction } from '../../../hooks/useAction.js';
 import LicenseForm from './LicenseForm.jsx';
 import LicenseRequest from './LicenseRequest.jsx';
 import LicenseStatus from './LicenseStatus.jsx';
+import { PLAN_NAMES } from './plans.js';
 
 /** The licence of this computer, which unlocks the installed add-ons. For the admin. */
 export default function LicenseSettings() {
@@ -31,21 +33,34 @@ export default function LicenseSettings() {
   };
 
   return (
-    <section aria-label="License">
-      <h2>License</h2>
-      {license && !license.addons_installed && (
-        <p>No add-ons are installed, so there is nothing to license.</p>
-      )}
-      {license?.addons_installed && (
+    <section className="plain" aria-label="License">
+      {license && (
         <>
-          <LicenseStatus license={license} />
-          <LicenseForm onInstalled={installed} />
-          {license.type && (
-            <button type="button" onClick={() => setConfirming(true)}>
-              Remove license
-            </button>
-          )}
-          <LicenseRequest />
+          <div className="hero">
+            <span className="account-icon account-icon--header">
+              <Icon name="patch-check" />
+            </span>
+            <div>
+              <h2>{license.active ? PLAN_NAMES[license.type] : 'Free'} plan</h2>
+              {license.addons_installed ? (
+                <LicenseStatus license={license} />
+              ) : (
+                <p>
+                  No add-ons are installed. You can request a license now; activating it needs the
+                  add-ons.
+                </p>
+              )}
+            </div>
+            {license.type && (
+              <button type="button" onClick={() => setConfirming(true)}>
+                Remove license
+              </button>
+            )}
+          </div>
+          <div className="tiles">
+            <LicenseForm onInstalled={installed} />
+            <LicenseRequest />
+          </div>
         </>
       )}
       {confirming && (

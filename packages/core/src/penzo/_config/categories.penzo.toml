@@ -10,139 +10,58 @@ excluded = { name = "Excluded" }
 [[category]]
 key = "income"
 name = "Income"
+icon = "cash-stack"
 type = "income"
-subcategories = [{ key = "salary", name = "Salary" }, { key = "bonus", name = "Bonus" }, { key = "business", name = "Business" }, { key = "interest", name = "Interest" }, { key = "benefits", name = "Benefits" }, { key = "pension", name = "Pension" }, { key = "rental_income", name = "Rental income" }, { key = "allowance", name = "Allowance" }, { key = "petty_cash", name = "Petty cash" }, { key = "refunds", name = "Refunds" }, { key = "cashback_and_rewards", name = "Cashback and rewards" }, { key = "gifts_received", name = "Gifts received" }, { key = "other_income", name = "Other income" }]
+subcategories = [{ key = "salary", name = "Salary", icon = "briefcase" }, { key = "interest", name = "Interest", icon = "percent" }, { key = "benefits", name = "Benefits", icon = "heart-pulse" }, { key = "pension", name = "Pension", icon = "piggy-bank" }, { key = "other_income", name = "Other income", icon = "plus-circle" }]
 
 [[category]]
 key = "housing"
 name = "Housing"
+icon = "house"
 type = "spend"
-subcategories = [{ key = "rent", name = "Rent" }, { key = "mortgage", name = "Mortgage" }, { key = "property_tax", name = "Property tax" }, { key = "council_tax", name = "Council tax" }, { key = "maintenance_and_repairs", name = "Maintenance and repairs" }, { key = "service_charge_hoa_society_fees", name = "Service charge / HOA / society fees" }, { key = "domestic_help", name = "Domestic help" }]
+subcategories = [{ key = "rent", name = "Rent", icon = "key" }, { key = "mortgage", name = "Mortgage", icon = "bank" }, { key = "property_tax", name = "Property tax", icon = "receipt" }, { key = "council_tax", name = "Council tax", icon = "building" }, { key = "maintenance_and_repairs", name = "Maintenance and repairs", icon = "tools" }]
 
 [[category]]
 key = "utilities"
 name = "Utilities"
+icon = "lightning-charge"
 type = "spend"
-subcategories = [{ key = "energy", name = "Energy" }, { key = "water", name = "Water" }, { key = "broadband", name = "Broadband" }, { key = "mobile_and_recharges", name = "Mobile and recharges" }, { key = "tv_and_dth", name = "TV and DTH" }, { key = "tv_licence", name = "TV licence" }, { key = "gas", name = "Gas" }, { key = "gas_cylinder", name = "Gas cylinder" }]
+subcategories = [{ key = "energy", name = "Energy", icon = "plug" }, { key = "water", name = "Water", icon = "droplet" }, { key = "broadband", name = "Broadband", icon = "wifi" }, { key = "mobile_and_recharges", name = "Mobile and recharges", icon = "phone" }, { key = "gas", name = "Gas", icon = "fire" }]
 
 [[category]]
 key = "groceries"
 name = "Groceries"
+icon = "basket"
 type = "spend"
-subcategories = [{ key = "supermarket", name = "Supermarket" }, { key = "convenience", name = "Convenience" }, { key = "online_groceries", name = "Online groceries" }, { key = "beverages", name = "Beverages" }]
-
-[[category]]
-key = "eating_out"
-name = "Eating out"
-type = "spend"
-subcategories = [{ key = "restaurants", name = "Restaurants" }, { key = "takeaway", name = "Takeaway" }, { key = "coffee_tea_and_snacks", name = "Coffee, tea and snacks" }, { key = "pubs_and_bars", name = "Pubs and bars" }, { key = "tips", name = "Tips" }]
+subcategories = [{ key = "supermarket", name = "Supermarket", icon = "cart" }, { key = "convenience", name = "Convenience", icon = "shop" }, { key = "online_groceries", name = "Online groceries", icon = "bag-check" }, { key = "beverages", name = "Beverages", icon = "cup-straw" }]
 
 [[category]]
 key = "transport"
 name = "Transport"
+icon = "car-front"
 type = "spend"
-subcategories = [{ key = "fuel", name = "Fuel" }, { key = "public_transport", name = "Public transport" }, { key = "taxi_and_ride_share", name = "Taxi and ride share" }, { key = "parking_and_tolls", name = "Parking and tolls" }, { key = "vehicle_servicing", name = "Vehicle servicing" }, { key = "inspection_and_mot", name = "Inspection and MOT" }, { key = "road_tax_and_registration", name = "Road tax and registration" }]
-
-[[category]]
-key = "shopping"
-name = "Shopping"
-type = "spend"
-subcategories = [{ key = "clothes_and_fashion", name = "Clothes and fashion" }, { key = "shoes_and_accessories", name = "Shoes and accessories" }, { key = "electronics", name = "Electronics" }, { key = "furniture", name = "Furniture" }, { key = "home_decor", name = "Home decor" }, { key = "garden", name = "Garden" }, { key = "gifts", name = "Gifts" }, { key = "online_shopping", name = "Online shopping" }]
-
-[[category]]
-key = "personal_care"
-name = "Personal care"
-type = "spend"
-subcategories = [{ key = "salon", name = "Salon" }, { key = "cosmetics", name = "Cosmetics" }, { key = "toiletries", name = "Toiletries" }, { key = "laundry", name = "Laundry" }]
-
-[[category]]
-key = "health"
-name = "Health"
-type = "spend"
-subcategories = [{ key = "medical_and_copays", name = "Medical and copays" }, { key = "medicines_and_pharmacy", name = "Medicines and pharmacy" }, { key = "dental_and_optical", name = "Dental and optical" }, { key = "fitness", name = "Fitness" }]
-
-[[category]]
-key = "insurance"
-name = "Insurance"
-type = "spend"
-subcategories = [{ key = "home", name = "Home" }, { key = "vehicle", name = "Vehicle" }, { key = "health", name = "Health" }, { key = "life", name = "Life" }, { key = "travel", name = "Travel" }, { key = "pet", name = "Pet" }, { key = "gadget", name = "Gadget" }, { key = "other_insurance", name = "Other insurance" }]
-
-[[category]]
-key = "family_and_kids"
-name = "Family and kids"
-type = "spend"
-subcategories = [{ key = "childcare", name = "Childcare" }, { key = "school", name = "School" }, { key = "tuition", name = "Tuition" }, { key = "activities", name = "Activities" }, { key = "pets", name = "Pets" }, { key = "family_support", name = "Family support" }]
-
-[[category]]
-key = "entertainment"
-name = "Entertainment"
-type = "spend"
-subcategories = [{ key = "events_and_cinema", name = "Events and cinema" }, { key = "games", name = "Games" }, { key = "hobbies", name = "Hobbies" }]
-
-[[category]]
-key = "subscriptions"
-name = "Subscriptions"
-type = "spend"
-subcategories = [{ key = "ott_platforms", name = "OTT platforms" }, { key = "music", name = "Music" }, { key = "ai_subscriptions", name = "AI subscriptions" }, { key = "software_and_cloud", name = "Software and cloud" }, { key = "memberships", name = "Memberships" }, { key = "other_subscriptions", name = "Other subscriptions" }]
-
-[[category]]
-key = "holidays"
-name = "Holidays"
-type = "spend"
-subcategories = [{ key = "flights_and_trains", name = "Flights and trains" }, { key = "hotels_and_stays", name = "Hotels and stays" }, { key = "food_and_drink", name = "Food and drink" }, { key = "local_travel", name = "Local travel" }, { key = "tickets_and_activities", name = "Tickets and activities" }, { key = "souvenirs", name = "Souvenirs" }, { key = "visa_and_fees", name = "Visa and fees" }]
-
-[[category]]
-key = "self_development"
-name = "Self-development"
-type = "spend"
-subcategories = [{ key = "courses", name = "Courses" }, { key = "books", name = "Books" }, { key = "coaching", name = "Coaching" }, { key = "certifications", name = "Certifications" }]
-
-[[category]]
-key = "giving"
-name = "Giving"
-type = "spend"
-subcategories = [{ key = "charity", name = "Charity" }, { key = "religious_donations", name = "Religious donations" }]
-
-[[category]]
-key = "legal_and_professional"
-name = "Legal and professional"
-type = "spend"
-subcategories = [{ key = "legal_fees", name = "Legal fees" }, { key = "accountant_and_tax_advice", name = "Accountant and tax advice" }, { key = "government_fees", name = "Government fees" }]
-
-[[category]]
-key = "finance"
-name = "Finance"
-type = "spend"
-subcategories = [{ key = "loan", name = "Loan" }, { key = "emi_and_finance_payments", name = "EMI and finance payments" }, { key = "credit_card_interest", name = "Credit card interest" }, { key = "bank_and_fx_fees", name = "Bank and FX fees" }]
-
-[[category]]
-key = "savings"
-name = "Savings"
-type = "neutral"
-subcategories = [{ key = "savings_transfers", name = "Savings transfers" }, { key = "investments", name = "Investments" }, { key = "fixed_and_recurring_deposits", name = "Fixed and recurring deposits" }, { key = "retirement_contributions", name = "Retirement contributions" }]
-
-[[category]]
-key = "tax"
-name = "Tax"
-type = "spend"
-subcategories = [{ key = "income_tax", name = "Income tax" }, { key = "other_tax", name = "Other tax" }]
+subcategories = [{ key = "fuel", name = "Fuel", icon = "fuel-pump" }, { key = "public_transport", name = "Public transport", icon = "bus-front" }, { key = "taxi_and_ride_share", name = "Taxi and ride share", icon = "taxi-front" }, { key = "parking_and_tolls", name = "Parking and tolls", icon = "p-square" }, { key = "vehicle_servicing", name = "Vehicle servicing", icon = "wrench-adjustable" }]
 
 [[category]]
 key = "transfers"
 name = "Transfers"
+icon = "arrow-left-right"
 type = "excluded"
 system = true
-subcategories = [{ key = "between_my_accounts", name = "Between my accounts" }, { key = "card_payments", name = "Card payments" }]
+subcategories = [{ key = "between_my_accounts", name = "Between my accounts", icon = "arrow-repeat", system = true }, { key = "card_payments", name = "Card payments", icon = "credit-card", system = true }]
 
 [[category]]
 key = "cash"
 name = "Cash"
+icon = "cash"
 type = "neutral"
-subcategories = [{ key = "cash_withdrawals", name = "Cash withdrawals" }]
+system = true
+subcategories = [{ key = "cash_withdrawals", name = "Cash withdrawals", icon = "cash-coin", system = true }]
 
 [[category]]
 key = "other"
 name = "Other"
+icon = "three-dots"
 type = "spend"
 system = true
-subcategories = [{ key = "uncategorised", name = "Uncategorised" }]
+subcategories = [{ key = "uncategorised", name = "Uncategorised", icon = "question-circle", system = true }]

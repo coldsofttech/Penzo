@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { useListState } from '../../hooks/useListState.js';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
+import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
+import { CATEGORY_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import CategoriesHeader from './CategoriesHeader.jsx';
 import CategoryDialogs from './CategoryDialogs.jsx';
 import CategoryList from './CategoryList.jsx';
 import PendingApproval from './PendingApproval.jsx';
 import { NO_FILTERS } from './filters.js';
+import { isFull } from './limits.js';
 import { useCategories } from './useCategories.js';
 
 /** The categories, and the admin's review of what members added. */
@@ -21,6 +24,7 @@ export default function CategoriesScreen(props) {
       reviewing={reviewing}
       categories={data?.categories}
       waiting={data?.pending.length ?? 0}
+      full={data ? isFull(data) : false}
       onReview={() => setReviewing(true)}
       onAdd={() => setTask({ type: 'category' })}
     />
@@ -40,6 +44,8 @@ export default function CategoriesScreen(props) {
     onReviewed?.();
   };
   const change = (work) => run(() => reload(work));
+  // Adding past the plan's limit offers Pro instead of the form.
+  const refused = task?.type === 'category' && !task.item && isFull(data, task.parent);
 
   return (
     <>
@@ -64,7 +70,12 @@ export default function CategoriesScreen(props) {
           onRemove={(item) => setTask({ type: 'remove', item: { ...item, kind: 'category' } })}
         />
       )}
-      {task && (
+      {refused && (
+        <UpgradePrompt title={CATEGORY_LIMIT.title} onClose={() => setTask(null)}>
+          {CATEGORY_LIMIT.text}
+        </UpgradePrompt>
+      )}
+      {task && !refused && (
         <CategoryDialogs
           task={task}
           data={data}

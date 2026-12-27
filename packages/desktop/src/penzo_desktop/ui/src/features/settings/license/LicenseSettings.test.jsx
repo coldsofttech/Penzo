@@ -24,10 +24,12 @@ const TRIAL = {
 };
 
 describe('LicenseSettings', () => {
-  it('says when no add-ons are installed', async () => {
+  it('offers a request and activation when no add-ons are installed', async () => {
     mockApi({ 'GET /api/v1/license': { ...FREE, addons_installed: false, features: [] } });
     render(<LicenseSettings />);
     expect(await screen.findByText(/No add-ons are installed/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Request a trial' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Activate' })).toBeInTheDocument();
   });
 
   it('activates a license from a file', async () => {
@@ -39,7 +41,6 @@ describe('LicenseSettings', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Activate' }));
 
     expect(await screen.findByText('Trial license active.')).toBeInTheDocument();
-    expect(screen.getByText('Families: unlocked')).toBeInTheDocument();
     expect(calls).toContainEqual(['PUT /api/v1/license', { key: 'the-key' }]);
   });
 
@@ -50,12 +51,17 @@ describe('LicenseSettings', () => {
         email: 'ask@example.com',
         subject: 'Trial request',
         message: 'Device ID: abc',
+        device_id: 'abc',
       },
     });
     render(<LicenseSettings />);
     await userEvent.click(await screen.findByRole('button', { name: 'Request a trial' }));
 
     expect(await screen.findByText('ask@example.com')).toBeInTheDocument();
-    expect(screen.getByText(/Device ID: abc/)).toBeInTheDocument();
+    expect(screen.getAllByText(/abc/)).toHaveLength(1);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Copy message' }));
+    expect(await screen.findByText('Copied.')).toBeInTheDocument();
+    expect(await navigator.clipboard.readText()).toBe('Device ID: abc');
   });
 });

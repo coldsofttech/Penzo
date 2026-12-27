@@ -51,6 +51,8 @@ class _AccountEditing(_AccountStore):
             AccountLimitError: If the new type has no free slot.
             ReadOnlyAccountError: If the account is read-only.
         """
+        from penzo.institutions._plan import _check_unlocked, _locked_names
+
         from ._errors import AccountError, ReadOnlyAccountError
         from ._identifiers import _IDENTIFIERS, _check_allowed, _clean_identifier
         from ._rules import (
@@ -76,12 +78,17 @@ class _AccountEditing(_AccountStore):
         changes = {f: _clean_identifier(f, v) for f, v in given.items() if v is not ...}
         kind = None if account_type is ... else _check_type(account_type)
         limit = None if kind is None else self._limit(_group_of(kind))
+        locked = frozenset() if institution is ... else _locked_names(self._family)
         with self._write() as session:
             row = self._row(session, account_id)
             if name is not ...:
                 row.name = _clean_text(name, "Name")
             if institution is not ...:
-                row.institution = _clean_institution(institution)
+                chosen = _clean_institution(institution)
+                # An account keeps the institution it already has, whatever the plan.
+                if (chosen or "").casefold() != (row.institution or "").casefold():
+                    _check_unlocked(chosen, locked)
+                row.institution = chosen
             if currency is not ...:
                 code = _check_currency(currency)
                 if code != row.currency and self._contents(session, row).transactions:

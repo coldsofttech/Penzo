@@ -100,16 +100,19 @@
 }
 
 .picker {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
   margin: 0 0 1.25rem;
   padding: 0;
   list-style: none;
 }
 
+/* One width however many profiles there are: three to a row, the rest centered below. */
 .picker li {
   display: flex;
+  width: 6.75rem;
 }
 
 .picker button {
@@ -152,8 +155,13 @@
 }
 
 .picker.rows {
-  grid-template-columns: 1fr;
+  flex-direction: column;
+  flex-wrap: nowrap;
   gap: 0.5rem;
+}
+
+.picker.rows li {
+  width: auto;
 }
 
 .picker.rows button {

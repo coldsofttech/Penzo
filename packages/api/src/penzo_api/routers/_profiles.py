@@ -4,9 +4,9 @@ from datetime import date
 
 from fastapi import APIRouter, status
 from penzo.family import FamilySession
-from penzo.profiles import Avatar, Profile, ProfileNotFoundError
+from penzo.profiles import Profile, ProfileNotFoundError
 
-from penzo_api._deps import _RegistryDep, _SignedInDep
+from penzo_api._deps import _ClientDep, _RegistryDep, _SignedInDep
 from penzo_api._routing import _CoreRoute
 from penzo_api._schemas import (
     _Age,
@@ -42,10 +42,22 @@ def _find(session: FamilySession, profile_id: str) -> Profile:
     return profile
 
 
-@router.get("/avatars", summary="List the built-in avatars")
-def list_avatars() -> list[str]:
-    """Names of the avatars a profile can use."""
-    return list(Avatar)
+@router.get("/avatars", summary="List the avatars")
+def list_avatars(client: _ClientDep) -> list[str]:
+    """Names of the free avatars, then those the add-ons add."""
+    return client.family.avatars()
+
+
+@router.get("/avatars/pro", summary="List the Pro avatars")
+def list_premium_avatars(client: _ClientDep) -> list[str]:
+    """Names of the avatars the add-ons add."""
+    return client.family.premium_avatars()
+
+
+@router.get("/avatars/locked", summary="List the avatars the plan leaves out")
+def list_locked_avatars(client: _ClientDep) -> list[str]:
+    """Names of the avatars that need Pro."""
+    return client.family.locked_avatars()
 
 
 @router.get("/profiles", summary="List profiles")

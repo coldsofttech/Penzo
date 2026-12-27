@@ -43,7 +43,7 @@ with penzo.client() as client:
     with client.family.login("Smith", "green-lantern-evening") as session:
         profiles = session.profiles
         profiles.create(
-            "Ravi", ProfileType.ADULT, date_of_birth=date(1990, 7, 2), avatar=Avatar.ROCKET
+            "Ravi", ProfileType.ADULT, date_of_birth=date(1990, 7, 2), avatar=Avatar.MOON
         )
         profiles.create(
             "Mia", ProfileType.JUNIOR, date_of_birth=date(2018, 5, 17), tax_region=TaxRegion.INDIA
@@ -63,14 +63,17 @@ with penzo.client() as client:
 
 Pass the enum member, such as `Avatar.MOON`, or its value, such as `"moon"`. `.code` gives the value and `.full_name`
 the name to show, such as `Piggy bank`. `list(Avatar)` gives
-them all.
+the free ones. With the Pro families add-on, `from penzo_addon_families import ProAvatar` gives the Pro ones, such
+as `ProAvatar.ROCKET`.
+`client.family.avatars()` lists every avatar installed, `client.family.premium_avatars()` those the
+add-ons add, and `client.family.locked_avatars()` those that cannot be chosen.
 
 | Group | Values |
 | --- | --- |
 | Animals | `bug`, `bird`, `piggy_bank` |
-| Vehicles | `car`, `bicycle`, `scooter`, `train`, `airplane`, `rocket` |
-| Nature | `tree`, `flower`, `sun`, `moon`, `snowflake` |
-| Hobbies | `controller`, `music`, `palette`, `book`, `trophy` |
+| Vehicles | `car` |
+| Nature | `tree`, `sun`, `moon` |
+| Hobbies | `music`, `book` |
 | Favourites | `star` |
 
 ## Sign in as a member
@@ -102,7 +105,7 @@ with penzo.client() as client:
 Until the temporary password is replaced, anything else raises `PasswordChangeRequiredError`. If a
 member forgets their password, the admin calls `reset_password` again.
 
-`sign_ins` returns each profile's `id`, `name`, `avatar` and `is_admin`, with the admin first. Use it
+`sign_ins` returns a `SignInProfile` for each profile, with its `id`, `name`, `avatar` and `is_admin`, with the admin first. Use it
 to build a "who is signing in?" screen.
 
 A member can change only their own name, avatar and password; an adult can also change their own tax
@@ -122,7 +125,7 @@ with penzo.client() as client:
 
         profiles.rename(mia.id, "Mia Rose")
         profiles.update(
-            mia.id, avatar=Avatar.BICYCLE, tax_region=TaxRegion.UK
+            mia.id, avatar=Avatar.TREE, tax_region=TaxRegion.UK
         )  # several changes at once
         profiles.set_avatar(mia.id, Avatar.MUSIC)  # or change only the avatar
         profiles.set_date_of_birth(mia.id, date(2018, 5, 18))

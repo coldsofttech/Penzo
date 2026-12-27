@@ -70,6 +70,7 @@ class Families(_FamilyManagement, _FamilyAccess):
 
         from penzo.data import new_id, utc_now
         from penzo.profiles._new import _new_row
+        from penzo.profiles._validate import _check_avatar_plan
 
         from ._model import NewFamily
         from ._seal import _seal_password, _seal_recovery
@@ -79,8 +80,14 @@ class Families(_FamilyManagement, _FamilyAccess):
         clean = _clean_name(name)
         _check_password(password)
         admin = _new_row(
-            admin_name, "adult", date_of_birth=date_of_birth, avatar=avatar, tax_region="UK"
+            admin_name,
+            "adult",
+            date_of_birth=date_of_birth,
+            avatar=avatar,
+            tax_region="UK",
+            added_avatars=self._added_avatars(),
         )
+        _check_avatar_plan(admin.avatar, self.locked_avatars())
 
         row = _FamilyRow(id=new_id(), name=clean, name_key=_name_key(clean), created_at=utc_now())
         data_key = bytearray(os.urandom(32))

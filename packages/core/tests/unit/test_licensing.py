@@ -97,3 +97,13 @@ def test_a_broken_addon_unlocks_nothing(c: penzo.Client, monkeypatch: pytest.Mon
     monkeypatch.setattr(_License, "check", lambda _self: 1 / 0)
     found = c.license.status()
     assert (found.addons_installed, found.active, found.features) == (True, False, ())
+
+
+def test_host_gives_the_license_check_a_current_time(tmp_path: Path) -> None:
+    from datetime import UTC, datetime
+
+    from penzo._client._host import _host_for
+
+    before = datetime.now(UTC)
+
+    assert before <= _host_for(tmp_path).trusted_now() <= datetime.now(UTC)

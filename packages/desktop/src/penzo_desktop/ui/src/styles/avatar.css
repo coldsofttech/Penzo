@@ -151,3 +151,14 @@
 .field-group {
   display: contents;
 }
+
+/* Holds the corner badge of an avatar that needs Pro. */
+.avatar-option {
+  position: relative;
+}
+
+.avatar-note {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  margin: 0;
+}

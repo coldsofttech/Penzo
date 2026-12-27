@@ -153,9 +153,6 @@ export default function App() {
     screen = own.error ? <p role="alert">{own.error}</p> : <Skeleton />;
   }
 
-  // Other screens draw their own header.
-  const title = view === 'settings' ? 'Settings' : undefined;
-
   return (
     <div className="shell">
       <Rail
@@ -180,11 +177,6 @@ export default function App() {
           <p className="notice">This family is read-only on the current plan.</p>
         )}
         {error && <p role="alert">{error}</p>}
-        {title && (
-          <header className="page-header">
-            <h1>{title}</h1>
-          </header>
-        )}
         <RevealContext value={revealed}>
           <Fragment key={visit}>{screen}</Fragment>
         </RevealContext>

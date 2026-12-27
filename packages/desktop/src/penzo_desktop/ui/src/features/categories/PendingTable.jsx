@@ -52,6 +52,7 @@ export default function PendingTable({ pending, pageSize, onPick }) {
                     <button
                       key={mode}
                       type="button"
+                      className={mode === 'approve' ? 'button-primary' : undefined}
                       aria-label={`${label} ${each.name}`}
                       onClick={() => onPick(mode, each)}
                     >

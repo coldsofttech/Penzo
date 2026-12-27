@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { listCountries } from '../../api/accounts/index.js';
-import { listInstitutions, listPending } from '../../api/institutions/index.js';
+import { getInstitutionPlan, listInstitutions, listPending } from '../../api/institutions/index.js';
 import { useAction } from '../../hooks/useAction.js';
 
 /** Every institution the family can use, shipped and custom. */
@@ -8,19 +8,22 @@ export function useInstitutions(admin) {
   const [institutions, setInstitutions] = useState(null);
   const [countries, setCountries] = useState([]);
   const [pending, setPending] = useState([]);
+  const [customLimit, setCustomLimit] = useState(null);
   const action = useAction();
   const { run } = action;
 
   const load = useCallback(async () => {
-    const [list, codes, waiting] = await Promise.all([
+    const [list, codes, waiting, plan] = await Promise.all([
       listInstitutions(),
       listCountries(),
       // Only the admin may read what is waiting.
       admin ? listPending() : [],
+      getInstitutionPlan(),
     ]);
     setInstitutions(list);
     setCountries(codes);
     setPending(waiting);
+    setCustomLimit(plan.custom_limit);
   }, [admin]);
 
   useEffect(() => {
@@ -37,5 +40,5 @@ export function useInstitutions(admin) {
     [run, load],
   );
 
-  return { institutions, countries, pending, change, load, error: action.error };
+  return { institutions, countries, pending, customLimit, change, load, error: action.error };
 }

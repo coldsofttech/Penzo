@@ -903,6 +903,14 @@
       },
       "_Category": {
         "properties": {
+          "custom": {
+            "title": "Custom",
+            "type": "boolean"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -940,7 +948,9 @@
           "type",
           "parent_id",
           "system",
-          "shared"
+          "shared",
+          "custom",
+          "icon"
         ],
         "title": "_Category",
         "type": "object"
@@ -948,6 +958,15 @@
       "_CategoryCreate": {
         "description": "A subcategory takes the type of its parent.",
         "properties": {
+          "icon": {
+            "default": "tag",
+            "examples": [
+              "basket"
+            ],
+            "maxLength": 64,
+            "title": "Icon",
+            "type": "string"
+          },
           "name": {
             "examples": [
               "Farm shops"
@@ -976,6 +995,71 @@
           "name"
         ],
         "title": "_CategoryCreate",
+        "type": "object"
+      },
+      "_CategoryPlan": {
+        "properties": {
+          "custom_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Limit"
+          },
+          "subcategory_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Limit"
+          }
+        },
+        "required": [
+          "custom_limit",
+          "subcategory_limit"
+        ],
+        "title": "_CategoryPlan",
+        "type": "object"
+      },
+      "_CategoryUpdate": {
+        "description": "The icon stays as it is when left out.",
+        "properties": {
+          "icon": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              "basket"
+            ],
+            "title": "Icon"
+          },
+          "name": {
+            "examples": [
+              "Farm shops"
+            ],
+            "maxLength": 200,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "_CategoryUpdate",
         "type": "object"
       },
       "_Created": {
@@ -1097,6 +1181,45 @@
         "title": "_Feature",
         "type": "object"
       },
+      "_Icon": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "locked": {
+            "default": false,
+            "title": "Locked",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "premium": {
+            "default": false,
+            "title": "Premium",
+            "type": "boolean"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "categories",
+          "tags"
+        ],
+        "title": "_Icon",
+        "type": "object"
+      },
       "_Institution": {
         "properties": {
           "countries": {
@@ -1179,6 +1302,26 @@
           "kind"
         ],
         "title": "_InstitutionCreate",
+        "type": "object"
+      },
+      "_InstitutionPlan": {
+        "properties": {
+          "custom_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Limit"
+          }
+        },
+        "required": [
+          "custom_limit"
+        ],
+        "title": "_InstitutionPlan",
         "type": "object"
       },
       "_InstitutionUpdate": {
@@ -1495,23 +1638,6 @@
           "into"
         ],
         "title": "_Merge",
-        "type": "object"
-      },
-      "_Name": {
-        "properties": {
-          "name": {
-            "examples": [
-              "Farm shops"
-            ],
-            "maxLength": 200,
-            "title": "Name",
-            "type": "string"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "title": "_Name",
         "type": "object"
       },
       "_NewFamily": {
@@ -2995,7 +3121,7 @@
     },
     "/api/v1/avatars": {
       "get": {
-        "description": "Names of the avatars a profile can use.",
+        "description": "Names of the free avatars, then those the add-ons add.",
         "operationId": "list_avatars_api_v1_avatars_get",
         "responses": {
           "200": {
@@ -3021,7 +3147,75 @@
             "APIKeyHeader": []
           }
         ],
-        "summary": "List the built-in avatars",
+        "summary": "List the avatars",
+        "tags": [
+          "profiles"
+        ]
+      }
+    },
+    "/api/v1/avatars/locked": {
+      "get": {
+        "description": "Names of the avatars that need Pro.",
+        "operationId": "list_locked_avatars_api_v1_avatars_locked_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response List Locked Avatars Api V1 Avatars Locked Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "List the avatars the plan leaves out",
+        "tags": [
+          "profiles"
+        ]
+      }
+    },
+    "/api/v1/avatars/pro": {
+      "get": {
+        "description": "Names of the avatars the add-ons add.",
+        "operationId": "list_premium_avatars_api_v1_avatars_pro_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response List Premium Avatars Api V1 Avatars Pro Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "List the Pro avatars",
         "tags": [
           "profiles"
         ]
@@ -3152,6 +3346,39 @@
         ]
       }
     },
+    "/api/v1/categories/plan": {
+      "get": {
+        "description": "Return the plan's limits. Null is no limit.",
+        "operationId": "category_plan_api_v1_categories_plan_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_CategoryPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get the category limits",
+        "tags": [
+          "categories"
+        ]
+      }
+    },
     "/api/v1/categories/{category_id}": {
       "delete": {
         "description": "Remove it with its subcategories and rules. Only the admin may remove a shared one.",
@@ -3199,7 +3426,7 @@
         ]
       },
       "patch": {
-        "description": "Only the admin may rename a shared category.",
+        "description": "Change the name and icon. Only the admin may change a shared category.",
         "operationId": "rename_category_api_v1_categories__category_id__patch",
         "parameters": [
           {
@@ -3216,7 +3443,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/_Name"
+                "$ref": "#/components/schemas/_CategoryUpdate"
               }
             }
           },
@@ -4171,6 +4398,43 @@
         ]
       }
     },
+    "/api/v1/icons": {
+      "get": {
+        "description": "Return the icons a category can show, with their search words.",
+        "operationId": "list_category_icons_api_v1_icons_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_Icon"
+                  },
+                  "title": "Response List Category Icons Api V1 Icons Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List icons",
+        "tags": [
+          "categories"
+        ]
+      }
+    },
     "/api/v1/institutions": {
       "get": {
         "description": "Return shipped and custom institutions, in name order.",
@@ -4436,6 +4700,39 @@
           }
         ],
         "summary": "Merge a pending name into a listed one",
+        "tags": [
+          "institutions"
+        ]
+      }
+    },
+    "/api/v1/institutions/plan": {
+      "get": {
+        "description": "Return how many custom institutions the plan allows. Null is no limit.",
+        "operationId": "institution_plan_api_v1_institutions_plan_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_InstitutionPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get the institution limits",
         "tags": [
           "institutions"
         ]

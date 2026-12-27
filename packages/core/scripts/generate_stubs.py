@@ -20,6 +20,7 @@ _ENUMS = {
         True,
     ),
     "Country": ("countries.penzo.toml", "countries", "countries/country", _SHARED, True),
+    "Icon": ("icons.penzo.toml", "icons", "icons/icon", ("_IconText", "._icon_text"), False),
     "Avatar": ("profiles.penzo.toml", "avatars", "profiles/avatar", _SHARED, False),
     "InstitutionKind": ("institutions.penzo.toml", "kinds", "institutions/kind", _SHARED, False),
     "NotificationKind": ("notification.penzo.toml", "kinds", "notifications/kind", _SHARED, False),
@@ -71,7 +72,9 @@ def _render(name: str) -> str:
     lines = []
     for start in range(0, len(codes), per_line):
         chunk = codes[start : start + per_line]
-        names = ", ".join(rows[code].get("member", code.upper()) for code in chunk)
+        names = ", ".join(
+            rows[code].get("member", code.upper().replace("-", "_")) for code in chunk
+        )
         field = _VALUE_FIELDS.get(name)
         values = ", ".join(f'"{rows[code][field] if field else code}"' for code in chunk)
         lines.append(f"    {names} = {values}\n")

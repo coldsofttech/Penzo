@@ -50,6 +50,7 @@ class _ProfileEditing(_ProfileStore):
         from ._model import TaxRegion
         from ._validate import (
             _check_avatar,
+            _check_avatar_plan,
             _check_choice,
             _check_date_of_birth,
             _clean_profile_name,
@@ -68,8 +69,11 @@ class _ProfileEditing(_ProfileStore):
             if name is not ...:
                 row.name = _clean_profile_name(name)
                 row.name_key = _name_key(row.name)
-            if avatar is not ...:
-                row.avatar = _check_avatar(avatar)
+            # The current one is kept as it is, even if its add-on has gone.
+            if avatar is not ... and str(avatar) != row.avatar:
+                chosen = _check_avatar(avatar, self._family._families._added_avatars())
+                _check_avatar_plan(chosen, self._family._families.locked_avatars())
+                row.avatar = chosen
             if tax_region is not ...:
                 row.tax_region = _check_choice(tax_region, TaxRegion, "Tax region")
             if become_adult:

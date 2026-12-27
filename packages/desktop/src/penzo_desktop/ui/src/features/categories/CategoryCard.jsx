@@ -1,8 +1,6 @@
 import CategoryMenu from './CategoryMenu.jsx';
-import CategoryToggle from './CategoryToggle.jsx';
-
-const Private = ({ category }) =>
-  category.shared ? null : <small className="muted">(only you, until approved)</small>;
+import CategoryToggle, { CategoryIcon } from './CategoryToggle.jsx';
+import PrivateNote from './PrivateNote.jsx';
 
 /** One category as a card that opens to its subcategories. */
 export default function CategoryCard({ category, open, onToggle, ...on }) {
@@ -14,7 +12,7 @@ export default function CategoryCard({ category, open, onToggle, ...on }) {
           <span className="category-count">
             {count === 1 ? '1 subcategory' : `${count} subcategories`}
           </span>
-          <Private category={category} />
+          <PrivateNote category={category} />
         </CategoryToggle>
         <CategoryMenu category={category} {...on} />
       </div>
@@ -23,7 +21,8 @@ export default function CategoryCard({ category, open, onToggle, ...on }) {
           {category.shown.map((child) => (
             <li key={child.id} className="category-row">
               <span className="category-name">
-                {child.name} <Private category={child} />
+                <CategoryIcon name={child.icon} />
+                {child.name} <PrivateNote category={child} />
               </span>
               <CategoryMenu category={child} {...on} />
             </li>

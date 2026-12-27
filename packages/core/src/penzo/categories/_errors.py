@@ -1,6 +1,11 @@
 from __future__ import annotations
 
-__all__ = ["CategoryError", "CategoryNotFoundError", "DuplicateCategoryError"]
+__all__ = [
+    "CategoryError",
+    "CategoryLimitError",
+    "CategoryNotFoundError",
+    "DuplicateCategoryError",
+]
 
 
 class CategoryError(ValueError):
@@ -13,3 +18,7 @@ class DuplicateCategoryError(CategoryError):
 
 class CategoryNotFoundError(CategoryError):
     """Raised when there is no such category, merchant or rule."""
+
+
+class CategoryLimitError(CategoryError):
+    """Raised when the plan does not allow the category or one more of them."""

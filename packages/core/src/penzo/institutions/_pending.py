@@ -52,10 +52,13 @@ class _PendingInstitutions(_InstitutionStore):
         Raises:
             InstitutionError: If the name is not pending or a detail is not allowed.
             DuplicateInstitutionError: If an institution already has this name.
+            InstitutionLimitError: If the plan allows no more custom institutions.
         """
         from ._errors import DuplicateInstitutionError
+        from ._plan import _custom_limit
         from ._rules import _check_country, _check_kind, _clean_institution_name
 
+        limit = _custom_limit(self._family)
         with self._write() as session:
             typed = self._waiting(session, pending)
             clean = _clean_institution_name(name)
@@ -64,7 +67,7 @@ class _PendingInstitutions(_InstitutionStore):
             renamed = "" if clean == typed else f" as {clean}"
             self._settle(session, typed, "Approved", f"{typed} was approved{renamed}")
             row = self._new_row(clean, _check_kind(kind), _check_country(country))
-            session.add(row)
+            self._add(session, row, limit)
             self._move_accounts(session, typed, clean)
         return self._to_info(row)
 
@@ -75,12 +78,15 @@ class _PendingInstitutions(_InstitutionStore):
             InstitutionError: If the name is not pending or ``into`` is not listed.
         """
         from ._errors import InstitutionError
+        from ._plan import _check_unlocked, _locked_names
 
+        locked = _locked_names(self._family)
         with self._write() as session:
             typed = self._waiting(session, pending)
             listed = self._names(session).get(into.strip().casefold())
             if listed is None:
                 raise InstitutionError("Choose a listed bank or company.")
+            _check_unlocked(listed, locked)
             self._settle(session, typed, f"Merged into {listed}", f"{typed} was merged")
             self._move_accounts(session, typed, listed)
 

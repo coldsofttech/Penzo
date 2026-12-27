@@ -1,23 +1,13 @@
-# Built-in profile avatars, in the order front ends offer them.
+# The free profile avatars, in the order front ends offer them.
 
 [avatars]
 bug = { name = "Bug" }
 bird = { name = "Bird" }
 piggy_bank = { name = "Piggy bank" }
 car = { name = "Car" }
-bicycle = { name = "Bicycle" }
-scooter = { name = "Scooter" }
-train = { name = "Train" }
-airplane = { name = "Airplane" }
-rocket = { name = "Rocket" }
 tree = { name = "Tree" }
-flower = { name = "Flower" }
 sun = { name = "Sun" }
 moon = { name = "Moon" }
-snowflake = { name = "Snowflake" }
-controller = { name = "Games" }
 music = { name = "Music" }
-palette = { name = "Art" }
 book = { name = "Books" }
-trophy = { name = "Sport" }
 star = { name = "Star" }

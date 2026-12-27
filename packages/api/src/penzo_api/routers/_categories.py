@@ -5,10 +5,12 @@ from fastapi import APIRouter, status
 from penzo_api._category_schemas import (
     _Category,
     _CategoryCreate,
+    _CategoryPlan,
+    _CategoryUpdate,
+    _Icon,
     _Merchant,
     _MerchantCreate,
     _MerchantUpdate,
-    _Name,
 )
 from penzo_api._deps import _SignedInDep
 from penzo_api._routing import _CoreRoute
@@ -20,23 +22,50 @@ _add_review_routes(router, "/categories", "categories", lambda session: session.
 _add_review_routes(router, "/merchants", "merchants", lambda session: session.merchants)
 
 
+@router.get("/icons", summary="List icons")
+def list_category_icons(signed_in: _SignedInDep) -> list[_Icon]:
+    """Return the icons a category can show, with their search words."""
+    locked = signed_in.session.categories.locked_icons()
+    return [
+        _Icon(
+            name=each.name,
+            categories=list(each.categories),
+            tags=list(each.tags),
+            premium=each.premium,
+            locked=each.name in locked,
+        )
+        for each in signed_in.session.categories.icons()
+    ]
+
+
 @router.get("/categories", summary="List categories")
 def list_categories(signed_in: _SignedInDep) -> list[_Category]:
     """Return the categories and subcategories the profile can use."""
     return [_Category.model_validate(each) for each in signed_in.session.categories.list()]
 
 
+@router.get("/categories/plan", summary="Get the category limits")
+def category_plan(signed_in: _SignedInDep) -> _CategoryPlan:
+    """Return the plan's limits. Null is no limit."""
+    categories = signed_in.session.categories
+    return _CategoryPlan(
+        custom_limit=categories.custom_limit(), subcategory_limit=categories.subcategory_limit()
+    )
+
+
 @router.post("/categories", summary="Add a category", status_code=status.HTTP_201_CREATED)
 def create_category(body: _CategoryCreate, signed_in: _SignedInDep) -> _Category:
     """Add a category, or a subcategory of ``parent_id``."""
-    info = signed_in.session.categories.create(body.name, parent_id=body.parent_id, type=body.type)
+    info = signed_in.session.categories.create(
+        body.name, parent_id=body.parent_id, type=body.type, icon=body.icon
+    )
     return _Category.model_validate(info)
 
 
 @router.patch("/categories/{category_id}", summary="Rename a category")
-def rename_category(category_id: str, body: _Name, signed_in: _SignedInDep) -> _Category:
-    """Only the admin may rename a shared category."""
-    info = signed_in.session.categories.rename(category_id, body.name)
+def rename_category(category_id: str, body: _CategoryUpdate, signed_in: _SignedInDep) -> _Category:
+    """Change the name and icon. Only the admin may change a shared category."""
+    info = signed_in.session.categories.rename(category_id, body.name, icon=body.icon)
     return _Category.model_validate(info)
 
 

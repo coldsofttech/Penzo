@@ -13,11 +13,16 @@ import './styles/intro.css';
 import './styles/calendar.css';
 import './styles/avatar.css';
 import './styles/categories.css';
+import './styles/icon-picker.css';
 import './styles/crash.css';
 import './styles/accounts.css';
 import './styles/confirm.css';
 import './styles/accounts-table.css';
 import './styles/skeleton.css';
+import './styles/tabs.css';
+import './styles/settings.css';
+import './styles/panels.css';
+import './styles/segmented.css';
 
 const root = document.getElementById('root');
 if (root) {

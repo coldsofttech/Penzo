@@ -13,7 +13,7 @@ def test_members_and_names() -> None:
         ("BUILDING_SOCIETY", "building_society", "Building society"),
         ("COMPANY", "company", "Company"),
     ]
-    assert Institution.NATIONWIDE.kind is InstitutionKind.BUILDING_SOCIETY
+    assert Institution.MONZO.kind is InstitutionKind.BANK
 
 
 def test_a_member_can_be_pickled() -> None:

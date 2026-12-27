@@ -22,15 +22,25 @@ def _bundled() -> tuple[tuple[re.Pattern[str], dict[str, Any]], ...]:
     """Return the shipped merchants with their patterns, compiled once."""
     from penzo._config import _MERCHANTS_FILE, _load_array
 
-    found = []
-    for merchant in _load_array(_MERCHANTS_FILE, "merchant"):
-        words = "|".join(re.escape(word) for word in merchant["match"])
-        found.append((re.compile(rf"(?<![a-z])(?:{words})(?![a-z])", re.IGNORECASE), merchant))
-    return tuple(found)
+    return tuple((_pattern(each), each) for each in _load_array(_MERCHANTS_FILE, "merchant"))
 
 
-def _find_bundled(description: str) -> dict[str, Any] | None:
-    return next((each for pattern, each in _bundled() if pattern.search(description)), None)
+def _pattern(merchant: dict[str, Any]) -> re.Pattern[str]:
+    words = "|".join(re.escape(word) for word in merchant["match"])
+    return re.compile(rf"(?<![a-z])(?:{words})(?![a-z])", re.IGNORECASE)
+
+
+def _find_bundled(
+    description: str, extra: list[dict[str, Any]] | None = None
+) -> dict[str, Any] | None:
+    """Find a merchant among Penzo's own and those an add-on brings."""
+    for pattern, merchant in _bundled():
+        if pattern.search(description):
+            return merchant
+    for merchant in extra or []:
+        if merchant.get("match") and _pattern(merchant).search(description):
+            return merchant
+    return None
 
 
 def _tidy(description: str) -> str:

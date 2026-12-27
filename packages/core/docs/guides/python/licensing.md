@@ -22,6 +22,9 @@ with penzo.client() as c:
 | `remove()` | `LicenseInfo` | `NoAddonsError` without add-ons |
 | `request(type)` | `LicenseRequest` for `"trial"` or `"pro"`; sends nothing | `LicenseError` for another type |
 
+`LicenseInfo.features` lists a `LicensedFeature` for each installed feature, with its `id`, `name`
+and whether it is `unlocked`.
+
 The errors are in `penzo.licensing`.
 
 The REST API has the same actions at `GET`, `PUT` and `DELETE /api/v1/license` and

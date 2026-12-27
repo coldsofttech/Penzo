@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from penzo._shared._review import _Reviewable
+from ._info import _check_icon, _to_info
+from ._limited import _Limited
 
 if TYPE_CHECKING:
     import builtins
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
 __all__ = ["Categories"]
 
 
-class Categories(_Reviewable):
+class Categories(_Limited):
     """Categories and subcategories. Get it from ``FamilySession.categories``.
 
     What the admin adds is for the whole family. What another profile adds is its own
@@ -34,26 +35,43 @@ class Categories(_Reviewable):
 
     def list(self) -> builtins.list[CategoryInfo]:
         """Return the categories and subcategories the signed-in profile can use."""
+        from ._plan import _hidden, _sync_plan
+
+        locked = _sync_plan(self._family)
         with self._family._sessions()() as session:
             rows = self._rows(session)
+            hidden = _hidden(session, rows, locked)
+        rows = [row for row in rows if row.id not in hidden]
         rows.sort(key=lambda row: (row.position, row.name.casefold()))
         return [self._to_info(row) for row in rows]
 
     def create(
-        self, name: str, *, parent_id: str | None = None, type: CategoryType | str = "spend"
+        self,
+        name: str,
+        *,
+        parent_id: str | None = None,
+        type: CategoryType | str = "spend",
+        icon: str = "tag",
     ) -> CategoryInfo:
         """Add a category, or a subcategory of ``parent_id``, which gives it its type.
 
         Raises:
             CategoryError: If a detail is not allowed.
             DuplicateCategoryError: If the name is already in use beside it.
+            CategoryLimitError: If the plan allows no more, or not that icon.
         """
         from penzo._shared._names import _check_unused, _clean
         from penzo.categories._errors import CategoryError
 
+        from ._plan import _check_room, _check_unlocked, _sync_plan
         from ._type_enum import CategoryType
 
-        clean = _clean(name, self._label)
+        clean, icon = (
+            _clean(name, self._label),
+            _check_icon(icon, self._family, self.locked_icons()),
+        )
+        locked = _sync_plan(self._family)
+        custom, subs = self.custom_limit(), self.subcategory_limit()
         with self._write() as session:
             if parent_id is None:
                 try:
@@ -65,38 +83,50 @@ class Categories(_Reviewable):
                 parent = self._row(session, parent_id)
                 if parent.parent_id is not None:
                     raise CategoryError("A subcategory cannot have subcategories.")
+                _check_unlocked(parent, locked)
                 parent_id, kind = parent.id, parent.type
             _check_unused(clean, self._siblings(session, parent_id), self._label)
-            row = self._new(name=clean, type=kind, parent_id=parent_id)
+            row = self._new(name=clean, type=kind, parent_id=parent_id, icon=icon)
             session.add(row)
+            session.flush()
+            if parent_id is None:
+                own = [r for r in self._children(session, None) if r.key is None]
+                _check_room(len(own), custom, "categories of your own")
+            else:
+                self._check_subcategories(session, parent_id, locked, subs)
         return self._to_info(row)
 
-    def rename(self, category_id: str, name: str) -> CategoryInfo:
-        """Rename a category. Only the admin may rename one the family shares."""
+    def rename(self, category_id: str, name: str, *, icon: str | None = None) -> CategoryInfo:
+        """Rename a category, and change its icon if ``icon`` is given.
+
+        Only the admin may change one the family shares.
+
+        Raises:
+            CategoryError: If it is one that cannot be changed, such as Cash.
+        """
         from penzo._shared._names import _check_unused, _clean
 
         clean = _clean(name, self._label)
         with self._write() as session:
-            row = self._changeable(session, category_id)
+            row = self._unlocked(session, category_id)
             siblings = self._siblings(session, row.parent_id)
             _check_unused(clean, siblings, self._label, excluding=row.id)
             row.name = clean
+            if icon is not None and icon != row.icon:
+                row.icon = _check_icon(icon, self._family, self.locked_icons())
         return self._to_info(row)
 
     def delete(self, category_id: str) -> None:
         """Remove a category, its subcategories and the rules that choose them.
 
         Raises:
-            CategoryError: If it is one that cannot be removed, such as Transfers.
+            CategoryError: If it is one that cannot be changed, such as Cash.
         """
         from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
-        from penzo.categories._errors import CategoryError
         from penzo.data import utc_now
 
         with self._write() as session:
-            row = self._changeable(session, category_id)
-            if row.system:
-                raise CategoryError(f"{row.name} cannot be removed. You can rename it.")
+            row = self._unlocked(session, category_id)
             gone = [row, *(each for each in self._rows(session) if each.parent_id == row.id)]
             ids = {each.id for each in gone}
             now = utc_now()
@@ -107,25 +137,43 @@ class Categories(_Reviewable):
             for merchant in self._linked(session, _MerchantRow, ids):
                 merchant.category_id = None
 
+    def _unlocked(self, session: Session, category_id: str) -> Any:
+        """Return a category the profile may rename or remove."""
+        from penzo.categories._errors import CategoryError
+
+        row = self._changeable(session, category_id)
+        if row.system:
+            raise CategoryError(f"{row.name} cannot be renamed or removed.")
+        return row
+
     def merge(self, item_id: str, into: str) -> None:
         """Replace a pending category with one the family has. Admin only."""
         from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
         from penzo.categories._errors import CategoryError
         from penzo.data import utc_now
 
+        from ._plan import _check_unlocked, _sync_plan
+
+        locked = _sync_plan(self._family)
+        limit = self.subcategory_limit()
         with self._write() as session:
             row = self._waiting(session, item_id)
             target = self._row(session, into)
             if target.owner_id is not None:
                 raise CategoryError("Choose a category the family shares.")
+            _check_unlocked(target, locked)
             if (row.parent_id is None) != (target.parent_id is None):
                 raise CategoryError("Merge a category into a category, or a subcategory into one.")
             self._settle(session, row, f"Merged into {target.name}", "was merged")
             for table in (_RuleRow, _MerchantRow):
                 for linked in self._linked(session, table, {row.id}):
                     linked.category_id = target.id
-            for child in self._children(session, row.id):
+            moved = self._children(session, row.id)
+            for child in moved:
                 child.parent_id, child.type = target.id, target.type
+            if moved:
+                session.flush()
+                self._check_subcategories(session, target.id, locked, limit)
             row.deleted_at = utc_now()
 
     def _siblings(self, session: Session, parent_id: str | None) -> builtins.list[Any]:
@@ -137,13 +185,6 @@ class Categories(_Reviewable):
         shared = [r for r in self._siblings(session, row.parent_id) if r.owner_id is None]
         _check_unused(row.name, shared, self._label)
 
-    def _children(self, session: Session, parent_id: str) -> builtins.list[Any]:
-        from sqlalchemy import select
-
-        table = self._table()
-        query = select(table).where(table.parent_id == parent_id, table.deleted_at.is_(None))
-        return list(session.scalars(query))
-
     @staticmethod
     def _linked(session: Session, table: Any, ids: set[str]) -> builtins.list[Any]:
         """Return every profile's rows that point at one of the categories."""
@@ -152,16 +193,4 @@ class Categories(_Reviewable):
         query = select(table).where(table.category_id.in_(ids), table.deleted_at.is_(None))
         return list(session.scalars(query))
 
-    @staticmethod
-    def _to_info(row: Any) -> CategoryInfo:
-        from ._model import CategoryInfo
-        from ._type_enum import CategoryType
-
-        return CategoryInfo(
-            id=row.id,
-            name=row.name,
-            type=CategoryType(row.type),
-            parent_id=row.parent_id,
-            system=row.system,
-            shared=row.owner_id is None,
-        )
+    _to_info = staticmethod(_to_info)

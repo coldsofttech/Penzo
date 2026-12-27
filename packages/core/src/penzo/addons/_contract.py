@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Protocol
+from typing import Any, Protocol
 
 __all__ = ["Addon"]
 
@@ -57,5 +57,95 @@ class Addon(Protocol):
 
         Returns:
             The maximum, or None for unlimited.
+        """
+        ...
+
+    def custom_institution_limit(self) -> int | None:
+        """Get the maximum number of custom institutions a family can add.
+
+        Optional: an add-on without it leaves the Free limit.
+
+        Returns:
+            The maximum, or None for unlimited.
+        """
+        ...
+
+    def institutions(self) -> list[dict[str, Any]]:
+        """Get the institutions this add-on adds to Penzo's own.
+
+        Optional. Return every entry whether or not the add-on is licensed, so that names already
+        in use stay recognised.
+
+        Returns:
+            Entries with ``name``, ``kind``, ``countries`` (may be empty) and ``available``,
+            which says whether it can be newly chosen.
+        """
+        ...
+
+    def premium_designs(self, kind: str) -> bool:
+        """Say whether the Pro designs of a kind can be chosen.
+
+        Optional: an add-on without it leaves only the Free ones.
+
+        Args:
+            kind: ``"icons"`` for category icons, or ``"avatars"``.
+        """
+        ...
+
+    def icons(self) -> list[dict[str, Any]]:
+        """Get the category icons this add-on adds to the free ones.
+
+        Optional. Return every entry whether or not the add-on is licensed;
+        ``premium_designs("icons")`` says whether they can be chosen.
+
+        Returns:
+            Entries with ``name`` (a Bootstrap icon), ``categories`` and ``tags`` (search words).
+        """
+        ...
+
+    def avatars(self) -> list[dict[str, Any]]:
+        """Get the profile avatars this add-on adds to the free ones.
+
+        Optional. Return every entry whether or not the add-on is licensed;
+        ``premium_designs("avatars")`` says whether they can be chosen.
+
+        Returns:
+            Entries with ``key`` (at most 20 characters) and ``name``.
+        """
+        ...
+
+    def category_limit(self, source: str) -> int | None:
+        """Get the maximum number of custom categories, or of subcategories.
+
+        Optional: an add-on without it leaves the Free limits.
+
+        Args:
+            source: ``"custom"`` for the family's own categories, or ``"subcategory"`` for the
+                number in any one category.
+
+        Returns:
+            The maximum, or None for unlimited.
+        """
+        ...
+
+    def categories(self) -> list[dict[str, Any]]:
+        """Get the categories this add-on adds to Penzo's own.
+
+        Optional. Return every entry whether or not the add-on is licensed.
+
+        Returns:
+            Entries with ``key``, ``name``, ``type``, ``subcategories`` (each with ``key`` and
+            ``name``) and ``available``. A ``key`` of Penzo's own adds subcategories to it.
+        """
+        ...
+
+    def merchants(self) -> list[dict[str, Any]]:
+        """Get the merchants this add-on recognises in statement descriptions.
+
+        Optional. Return only what is licensed.
+
+        Returns:
+            Entries with ``name``, ``match`` (words) and ``category``
+            (``"<category key>.<subcategory key>"``).
         """
         ...

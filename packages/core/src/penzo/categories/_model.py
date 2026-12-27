@@ -24,3 +24,5 @@ class CategoryInfo:
     parent_id: str | None
     system: bool
     shared: bool
+    custom: bool
+    icon: str

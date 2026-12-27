@@ -9,8 +9,12 @@ if TYPE_CHECKING:
 
 __all__: list[str] = []
 
-_ADULT_AGE = 18
-_EARLIEST_YEAR = 1900
+
+def _age_rules() -> dict[str, int]:
+    """Return ``adult_age`` and ``earliest_birth_year`` from the settings."""
+    from penzo._config import _SETTINGS_FILE, _load_table
+
+    return _load_table(_SETTINGS_FILE, "profiles")
 
 
 def _age(born: date, on: date) -> int:
@@ -50,15 +54,25 @@ def _check_choice(value: object, choices: type[ProfileType] | type[TaxRegion], l
         raise ProfileError(f"{label} must be one of: {allowed}.") from None
 
 
-def _check_avatar(avatar: object) -> str:
-    """Return the avatar when it is one of the built-in ones."""
+def _check_avatar(avatar: object, added: list[str]) -> str:
+    """Return the avatar when it is a built-in one, or one in ``added`` by the add-ons."""
     from ._errors import ProfileError
     from ._model import Avatar
 
+    if str(avatar) in added:
+        return str(avatar)
     try:
         return Avatar(str(avatar)).value
     except ValueError:
         raise ProfileError("Unknown avatar.") from None
+
+
+def _check_avatar_plan(avatar: str, locked: list[str]) -> None:
+    """Refuse a new choice of an avatar the plan leaves out."""
+    if avatar in locked:
+        from ._errors import ProfileLimitError
+
+        raise ProfileLimitError("This avatar needs Pro.")
 
 
 def _check_date_of_birth(born: object, profile_type: str) -> date:
@@ -77,8 +91,10 @@ def _check_date_of_birth(born: object, profile_type: str) -> date:
     if not isinstance(born, date) or isinstance(born, datetime):
         raise ProfileError("The date of birth must be a date.")
     today = date.today()
-    if born > today or born.year < _EARLIEST_YEAR:
+    rules = _age_rules()
+    adult_age = rules["adult_age"]
+    if born > today or born.year < rules["earliest_birth_year"]:
         raise ProfileError("The date of birth is not possible.")
-    if junior != (_age(born, today) < _ADULT_AGE):
-        raise ProfileError("A junior is under 18 and an adult is 18 or over.")
+    if junior != (_age(born, today) < adult_age):
+        raise ProfileError(f"A junior is under {adult_age} and an adult is {adult_age} or over.")
     return born

@@ -16,6 +16,7 @@ from penzo.accounts import (
 )
 from penzo.categories import (
     CategoryError,
+    CategoryLimitError,
     CategoryNotFoundError,
     DuplicateCategoryError,
 )
@@ -33,6 +34,7 @@ from penzo.family import (
 from penzo.institutions import (
     DuplicateInstitutionError,
     InstitutionError,
+    InstitutionLimitError,
     InstitutionNotFoundError,
 )
 from penzo.licensing import LicenseError, NoAddonsError
@@ -66,9 +68,11 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (InstitutionNotFoundError, 404),
     (NotificationNotFoundError, 404),
     (CategoryNotFoundError, 404),
+    (CategoryLimitError, 403),
     (NoAddonsError, 409),
     (DuplicateCategoryError, 409),
     (DuplicateInstitutionError, 409),
+    (InstitutionLimitError, 403),
     (DuplicateFamilyError, 409),
     (DuplicateProfileError, 409),
     (ProfileHasAccountsError, 409),

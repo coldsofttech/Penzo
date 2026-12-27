@@ -30,6 +30,7 @@ class _CategoryRow(_Shareable, _VaultBase):
     parent_id: Mapped[str | None] = mapped_column(String(36), default=None, index=True)
     key: Mapped[str | None] = mapped_column(String(80), default=None, unique=True)
     system: Mapped[bool] = mapped_column(default=False)
+    icon: Mapped[str] = mapped_column(String(64), default="tag")
     position: Mapped[int] = mapped_column(default=10_000)
 
 

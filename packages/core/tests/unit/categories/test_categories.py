@@ -6,8 +6,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from penzo.categories import CategoryError, CategoryNotFoundError, DuplicateCategoryError
+from penzo.categories import (
+    CategoryError,
+    CategoryNotFoundError,
+    DuplicateCategoryError,
+)
 from penzo.family import NotAllowedError
+from penzo.icons import list_icons, search_icons
 
 if TYPE_CHECKING:
     import penzo
@@ -23,8 +28,8 @@ def test_defaults_are_seeded(session: FamilySession) -> None:
     top = [each.name for each in found if each.parent_id is None]
     assert top[0] == "Income"
     assert top[-1] == "Other"
-    assert len(top) == 23
-    assert "Coffee, tea and snacks" in [each.name for each in found]
+    assert len(top) == 8
+    assert "Supermarket" in [each.name for each in found]
     assert all(each.shared for each in found)
 
 
@@ -44,10 +49,28 @@ def test_add_rename_and_remove(session: FamilySession) -> None:
         categories.rename(child.id, "Berth")
 
 
+def test_icons(session: FamilySession) -> None:
+    categories = session.categories
+    assert next(c for c in categories.list() if c.name == "Cash").icon == "cash"
+    made = categories.create("Sailing", icon="gift")
+    assert categories.rename(made.id, "Boats").icon == "gift"
+    assert categories.rename(made.id, "Boats", icon="airplane").icon == "airplane"
+    with pytest.raises(CategoryError):
+        categories.create("Skiing", icon="no-such-icon")
+    with pytest.raises(CategoryError):
+        categories.create("Skiing", icon="tsunami")
+    assert len(list_icons()) == 40
+    assert categories.icons() == list_icons()
+    assert "basket" in [icon.name for icon in search_icons("shopping bask")]
+
+
 def test_system_categories_stay(session: FamilySession) -> None:
-    for name in ("Transfers", "Other", "Uncategorised"):
+    locked = ("Cash", "Cash withdrawals", "Transfers", "Between my accounts", "Card payments")
+    for name in (*locked, "Other", "Uncategorised"):
         with pytest.raises(CategoryError):
             session.categories.delete(_find(session, name))
+        with pytest.raises(CategoryError):
+            session.categories.rename(_find(session, name), "Renamed")
 
 
 def test_categorise_in_order(session: FamilySession) -> None:

@@ -12,6 +12,7 @@ const REMOVES = {
   merchant: 'Penzo stops recognising this merchant.',
   rule: 'Descriptions are no longer categorised by this rule.',
 };
+const SUBCATEGORY = 'The rules that choose it are removed too.';
 
 /**
  * Whichever popup is open. `task` is `{ type, item, parent }`, where `type` is a kind to add or
@@ -49,10 +50,11 @@ export default function CategoryDialogs({ task, data, onDone, onRemove, onCancel
       subtitle="This can't be undone."
       icon="trash"
       confirmLabel="Remove"
+      phrase={item.kind === 'category' ? item.name : undefined}
       onConfirm={() => onRemove(() => APIS[item.kind].remove(item.id))}
       onCancel={onCancel}
     >
-      <p>{REMOVES[item.kind]}</p>
+      <p>{item.parent_id ? SUBCATEGORY : REMOVES[item.kind]}</p>
     </ConfirmDialog>
   );
 }

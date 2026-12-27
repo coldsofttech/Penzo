@@ -76,7 +76,7 @@ class _ProfileLifecycle(_ProfileStore):
         from sqlalchemy import select
 
         from ._table import _ProfileRow
-        from ._validate import _age
+        from ._validate import _age, _age_rules
 
         day = on or date_type.today()
         with self._family._sessions()() as session:
@@ -90,10 +90,13 @@ class _ProfileLifecycle(_ProfileStore):
                 .order_by(_ProfileRow.created_at)
             )
             profiles = [self._to_profile(row) for row in rows]
+        adult_age = _age_rules()["adult_age"]
         return [
             p
             for p in profiles
-            if p.date_of_birth and p.date_of_birth <= day and _age(p.date_of_birth, day) >= 18
+            if p.date_of_birth
+            and p.date_of_birth <= day
+            and _age(p.date_of_birth, day) >= adult_age
         ]
 
     def convert_to_adult(self, profile_id: str) -> Profile:
@@ -110,13 +113,14 @@ class _ProfileLifecycle(_ProfileStore):
         from penzo.data import utc_now
 
         from ._errors import ProfileError
-        from ._validate import _age
+        from ._validate import _age, _age_rules
 
         self._family.require_admin()
         with self._write() as session:
             row = self._row(session, profile_id)
             born = row.date_of_birth
-            if row.type != "junior" or born is None or _age(born, date.today()) < 18:
-                raise ProfileError("Only a junior who is 18 or over can become an adult.")
+            adult_age = _age_rules()["adult_age"]
+            if row.type != "junior" or born is None or _age(born, date.today()) < adult_age:
+                raise ProfileError(f"Only a junior who is {adult_age} or over can become an adult.")
             row.type, row.type_since = "adult", utc_now()
             return self._to_profile(row)

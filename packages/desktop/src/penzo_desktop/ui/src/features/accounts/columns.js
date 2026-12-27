@@ -1,6 +1,6 @@
 // The table's columns besides Name, which is always shown.
 export const COLUMNS = [
-  ['institution', 'Institution'],
+  ['institution', 'Bank or company'],
   ['country', 'Country'],
   ['type', 'Type'],
   ['currency', 'Currency'],

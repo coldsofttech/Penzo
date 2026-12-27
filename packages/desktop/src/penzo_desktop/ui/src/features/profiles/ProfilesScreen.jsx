@@ -33,9 +33,17 @@ export default function ProfilesScreen({ session, view = 'rows', pageSize = 10, 
       ) : (
         own && (
           <>
-            <ProfilesHeader title="My profile" summary="Your name, picture and details" />
+            <ProfilesHeader title="My profile" summary="Your name, picture, details and password" />
             {banner}
-            <MyProfile profile={own} profiles={data.profiles} avatars={data.avatars} load={load} />
+            <div className="my-profile">
+              <MyProfile
+                profile={own}
+                profiles={data.profiles}
+                avatars={data.avatars}
+                load={load}
+                admin={session.is_admin}
+              />
+            </div>
           </>
         )
       )}

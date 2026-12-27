@@ -19,3 +19,5 @@ const list = (path, changeMethod = 'PATCH') => {
 export const categoriesApi = list('categories');
 export const merchantsApi = list('merchants');
 export const rulesApi = list('category-rules', 'PUT');
+export const getIcons = () => request('/api/v1/icons');
+export const getCategoryPlan = () => request('/api/v1/categories/plan');

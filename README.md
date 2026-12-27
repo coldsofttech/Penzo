@@ -68,7 +68,7 @@ penzo-cli info
 penzo-desktop
 ```
 
-`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Accounts, Banks & companies (only the admin can change it), and, for the admin, Profiles; hover over an icon to see its name. Your avatar at the bottom opens a menu with your name and role, My profile, the light or dark theme (your choice is remembered), Settings and Log out. Home will show balances and spending once statements can be imported.
+`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Accounts, Banks & companies (only the admin can change it), and, for the admin, Profiles; hover over an icon to see its name. Settings is grouped into Family, Display, License and About tabs; Family (which holds the recovery key) and License are for the admin. About shows the version, your plan and the installed add-ons. Your avatar at the bottom opens a menu with your name and role, My profile, the light or dark theme (your choice is remembered), Settings and Log out. Home will show balances and spending once statements can be imported.
 
 To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up, including a UK current account and an India savings account (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
 
@@ -108,7 +108,7 @@ When you create a family you also give your own name and date of birth (you must
 
 To sign in, choose your family, pick your profile on the "Who's using Penzo?" screen and enter your password. Names and pictures of profiles are visible before signing in, to anyone who can reach Penzo; everything else is encrypted.
 
-The **Profiles** screen follows your rows or cards choice; each profile's actions are in its menu. The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Everyone can change their own name and avatar (chosen from 20 icons) on **My profile**, their avatar in **Settings** too, and their password. Adults can also change their date of birth and tax region. Only the admin sees the **Profiles** screen and manages profiles, family settings and the recovery key.
+The **Profiles** screen follows your rows or cards choice; each profile's actions are in its menu. The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Everyone can change their own name and avatar (10 to choose from on the free plan, 20 with Pro) on **My profile**, and their password, also there. Adults can also change their date of birth and tax region. Only the admin sees the **Profiles** screen and manages profiles, family settings and the recovery key.
 
 Profile passwords control who can do what in Penzo. They do not encrypt each person's data separately.
 
@@ -117,6 +117,8 @@ Profile passwords control who can do what in Penzo. They do not encrypt each per
 Each profile adds its own accounts on the **Accounts** screen: a type, a nickname, a country, a bank or company and a currency. Cash and other accounts can leave the country, bank and company out. An optional **Details** section holds numbers such as the account number and sort code, IFSC or routing number. The country starts as your tax region; choose another for an account held abroad. Numbers are checked as you type: UK, Indian and US account numbers follow their own rules, IBAN countries need a valid IBAN, and other countries accept 4 to 34 letters or digits. A preview of the account's card updates as you type, and an empty list offers quick starts for current, savings and cash accounts. In the account list, account and card numbers show only their ending while details are shown, and nothing while they are hidden. Accounts are private to their profile, except that the family admin can see them too, but not change them. For the admin, an **Own** / **All profiles** switch beside **Filters** chooses whose accounts are listed; it starts on **Own** and remembers the last choice. On **All profiles**, each account shows its owner's **User name**, which **Filters** can narrow.
 
 If your bank or company is not listed, you can still type its name. The family admin sees new names under **Pending approval**, reached from the count at the top of that screen, with their country and which profiles use them, and can approve each one, merge it into a listed bank or company, or dismiss it. A **Notifications** bell in the menu tells the admin when names are waiting, counting the unread ones; handled ones stay in the list as history. The full page is a table showing when each was added, which you can search, filter, sort, page through and choose columns for. The admin can also add it on the **Banks & companies** screen, and later rename it or delete it. That screen looks and works like Accounts: it follows your rows or cards choice, and you can search, filter by kind, country or source, sort and choose columns. Built-in entries are marked **System** and can only be viewed; yours are marked **User**.
+
+The free plan includes 15 built-in banks and companies, and 5 of your own for each family. Pro adds more built-in ones and has no limit on your own. Anything already in use keeps working, for example after a Pro licence ends.
 
 Both Accounts and Banks & companies show 10 entries to a page, in rows or cards. Pick 25, 50 or 100 under the list for now, or set your default in **Settings**.
 
@@ -132,7 +134,8 @@ Accounts over the limit, for example after a Pro licence ends, are read-only but
 
 ## Categories
 
-Penzo comes with a list of categories for household money. You can add, rename and remove them,
+Penzo comes with a list of categories for household money, each with an icon that you can choose
+for your own. You can add, rename and remove them,
 add your own merchants and write rules that choose a category. What a family member adds is theirs
 alone until the admin approves it for everyone.
 
@@ -140,10 +143,13 @@ In the desktop app, open **Categories** in the menu. The admin reviews what memb
 **Pending approval**, or from the notification. For code, see the
 [Python guide](packages/core/docs/guides/python/category.md).
 
+The free plan includes Income, Housing, Utilities, Groceries and Transport, plus Transfers, Cash and Other, with 5 categories of your own and up to 5 subcategories in each. Pro adds more categories and has no limit.
+The free plan can choose from 40 category icons and 10 profile avatars; Pro unlocks the rest. In Python, you can choose them by name or as `Icon` and `Avatar` members, with `ProIcon` and `ProAvatar` for the Pro ones. Banks and companies work the same way, as `Institution` and `ProInstitution`.
+
 ## Licenses and add-ons
 
-With add-ons installed, the family admin sees **License** under Settings. Paste your license key or
-choose the license file, then select **Activate**. One license covers the whole computer.
+The family admin sees **License** under Settings, on its own tab. With add-ons installed, paste your license key or
+choose the license file, then select **Activate**. Without them you can still request a license. One license covers the whole computer.
 
 To get one, select **Request a trial** or **Request Pro** and email the text shown. Nothing is sent
 for you. When a license is removed or expires, you go back to the Free plan.

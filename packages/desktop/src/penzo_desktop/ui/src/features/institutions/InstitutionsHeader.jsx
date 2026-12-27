@@ -3,7 +3,7 @@ import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 
 /** The top of the list of banks and companies, or of the names waiting to join it. */
 export default function InstitutionsHeader(props) {
-  const { reviewing, admin, institutions, waiting, onTab, children } = props;
+  const { reviewing, admin, institutions, limit, waiting, onTab, children } = props;
   if (reviewing) {
     return (
       <PageHeader
@@ -14,8 +14,9 @@ export default function InstitutionsHeader(props) {
     );
   }
   const added = institutions?.filter((institution) => institution.custom).length;
+  const used = limit === null ? added : `${added} of ${limit}`;
   const counts = institutions
-    ? `${institutions.length} listed · ${added} added by ${admin ? 'you' : 'your admin'} · `
+    ? `${institutions.length} listed · ${used} added by ${admin ? 'you' : 'your admin'} · `
     : '';
   return (
     <PageHeader icon="bank" title="Banks & companies" summary={`${counts}Shared with your family`}>

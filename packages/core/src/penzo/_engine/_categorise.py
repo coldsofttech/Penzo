@@ -52,7 +52,7 @@ def _categorise(
     categories = rules._rows(session, _CategoryRow)
     usable = {row.id for row in categories}
     keys = {row.key: row.id for row in categories if row.key}
-    bundled = _find_bundled(description)
+    bundled = _find_bundled(description, rules._family._families._addon_entries("merchants"))
     # A merchant the family added wins over a shipped one; the longest name is most exact.
     own = sorted(rules._rows(session, _MerchantRow), key=lambda row: -len(row.name))
     custom = next((row for row in own if row.name.casefold() in description.casefold()), None)

@@ -6,6 +6,7 @@ from decimal import Decimal
 from penzo.categories import CategoryType
 from pydantic import BaseModel, ConfigDict, Field
 
+_ICON = Field(default="tag", max_length=64, examples=["basket"])
 _NAME = Field(max_length=200, examples=["Farm shops"])
 _AMOUNT = Field(default=None, ge=0, examples=["50.00"])
 
@@ -21,6 +22,8 @@ class _Category(_Out):
     parent_id: str | None
     system: bool
     shared: bool
+    custom: bool
+    icon: str
 
 
 class _CategoryCreate(BaseModel):
@@ -29,6 +32,22 @@ class _CategoryCreate(BaseModel):
     name: str = _NAME
     parent_id: str | None = None
     type: CategoryType = CategoryType.SPEND
+    icon: str = _ICON
+
+
+class _CategoryUpdate(BaseModel):
+    """The icon stays as it is when left out."""
+
+    name: str = _NAME
+    icon: str | None = Field(default=None, max_length=64, examples=["basket"])
+
+
+class _Icon(_Out):
+    name: str
+    categories: list[str]
+    tags: list[str]
+    premium: bool = False
+    locked: bool = False
 
 
 class _Name(BaseModel):
@@ -97,3 +116,8 @@ class _Categorisation(_Out):
     merchant: str
     category_id: str
     reason: str
+
+
+class _CategoryPlan(BaseModel):
+    custom_limit: int | None
+    subcategory_limit: int | None

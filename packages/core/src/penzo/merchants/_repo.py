@@ -40,10 +40,13 @@ class Merchants(_Reviewable):
         """Add a merchant and the category it belongs to."""
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._shared._names import _check_unused, _clean
+        from penzo.categories._plan import _check_unlocked, _sync_plan
 
         clean = _clean(name, self._label)
+        locked = _sync_plan(self._family)
         with self._write() as session:
             category = self._row(session, category_id, _CategoryRow)
+            _check_unlocked(category, locked)
             _check_unused(clean, self._rows(session), self._label)
             row = self._new(name=clean, category_id=category.id)
             session.add(row)
@@ -59,7 +62,9 @@ class Merchants(_Reviewable):
         """Change a merchant. Details left out stay as they are."""
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._shared._names import _check_unused, _clean
+        from penzo.categories._plan import _check_unlocked, _sync_plan
 
+        locked = _sync_plan(self._family)
         with self._write() as session:
             row = self._changeable(session, merchant_id)
             if name is not ...:
@@ -67,7 +72,10 @@ class Merchants(_Reviewable):
                 _check_unused(clean, self._rows(session), self._label, excluding=row.id)
                 row.name = clean
             if category_id is not ...:
-                row.category_id = self._row(session, category_id, _CategoryRow).id
+                category = self._row(session, category_id, _CategoryRow)
+                if category.id != row.category_id:
+                    _check_unlocked(category, locked)
+                row.category_id = category.id
         return self._to_info(row)
 
     def delete(self, merchant_id: str) -> None:

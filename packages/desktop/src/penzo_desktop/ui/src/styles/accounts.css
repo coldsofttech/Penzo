@@ -219,12 +219,6 @@
   margin-top: 0.5rem;
 }
 
-.view-choice {
-  border: 0;
-  padding: 0;
-  margin: 0;
-}
-
 /* A soft card with no hard edge, as open as the sign-in screens. */
 .page form:has(.account-builder) {
   padding: 1.25rem 1.5rem;

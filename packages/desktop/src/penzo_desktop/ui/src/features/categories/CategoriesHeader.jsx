@@ -1,8 +1,10 @@
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
+import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 
 /** The top of the list of categories, or of what is waiting to join it. */
-export default function CategoriesHeader({ reviewing, categories, waiting, onReview, onAdd }) {
+export default function CategoriesHeader(props) {
+  const { reviewing, categories, waiting, full, onReview, onAdd } = props;
   if (reviewing) {
     return (
       <PageHeader
@@ -29,6 +31,7 @@ export default function CategoriesHeader({ reviewing, categories, waiting, onRev
           )}
           <button type="button" className="button-primary" onClick={onAdd}>
             <Icon name="plus-lg" /> Add a category
+            {full && <ProBadge />}
           </button>
         </div>
       )}

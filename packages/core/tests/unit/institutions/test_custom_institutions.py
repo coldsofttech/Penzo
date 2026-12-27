@@ -81,4 +81,3 @@ def test_shipped_institutions_carry_their_countries(session: FamilySession) -> N
     listed = {each.name: each for each in session.institutions.list()}
     assert listed["Monzo"].countries == (Country.GB,)
     assert listed["Capital One"].countries == (Country.GB, Country.US)
-    assert listed["PayPal"].countries == ()

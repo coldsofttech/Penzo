@@ -50,10 +50,12 @@ class Accounts(_AccountEditing):
             TypeError: If details are both passed in an ``AccountDetails`` and alongside it.
             AccountError: If a detail is not allowed.
             AccountLimitError: If the plan allows no more accounts of this type.
+            InstitutionLimitError: If the institution needs a higher plan.
             ReadOnlyAccountError: If the plan makes the family or profile read-only.
         """
         from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
         from penzo.data import new_id, utc_now
+        from penzo.institutions._plan import _check_unlocked, _locked_names
         from penzo.profiles import ProfileNotFoundError
 
         from ._details import AccountDetails
@@ -93,6 +95,7 @@ class Accounts(_AccountEditing):
             currency=_check_currency(details.currency),
         )
         _require_institution(row.type, row.institution)
+        _check_unlocked(row.institution, _locked_names(self._family))
         home = details.country
         if home is None:
             if _is_held(row.type):

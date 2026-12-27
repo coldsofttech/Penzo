@@ -39,6 +39,54 @@ def _account_limit(group: str, profile_type: str, addons: list[Addon]) -> int | 
     return _highest_limit(addons, "account_limit", free, group, profile_type)
 
 
+def _custom_institution_limit(addons: list[Addon]) -> int | None:
+    """Calculate how many custom institutions a family may add across all addons."""
+    free = _free_limits()["custom_institutions"]
+    return _highest_limit(addons, "custom_institution_limit", free)
+
+
+def _category_limit(source: str, addons: list[Addon]) -> int | None:
+    """Calculate the limit on custom categories or on a category's subcategories."""
+    free = _free_limits()["custom_categories" if source == "custom" else "subcategories"]
+    return _highest_limit(addons, "category_limit", free, source)
+
+
+def _premium_designs(kind: str, addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks the Pro icons and avatars."""
+    import logging
+
+    for addon in addons:
+        ask = getattr(addon, "premium_designs", None)
+        if ask is None:
+            continue
+        try:
+            if ask(kind) is True:
+                return True
+        except Exception:
+            logging.getLogger(__name__).warning(
+                "Addon %s raised during premium_designs()", addon.__class__.__name__
+            )
+    return False
+
+
+def _addon_entries(method: str, addons: list[Addon]) -> list[dict[str, Any]]:
+    """Return the entries the add-ons add. An add-on that fails adds none."""
+    import logging
+
+    entries: list[dict[str, Any]] = []
+    for addon in addons:
+        ask = getattr(addon, method, None)
+        if ask is None:
+            continue
+        try:
+            entries += [dict(entry) for entry in ask()]
+        except Exception:
+            logging.getLogger(__name__).warning(
+                "Addon %s raised during %s()", addon.__class__.__name__, method
+            )
+    return entries
+
+
 def _highest_limit(addons: list[Addon], method: str, free: int, *args: str) -> int | None:
     """Return the highest limit any add-on gives, None for no limit, never below Free.
 

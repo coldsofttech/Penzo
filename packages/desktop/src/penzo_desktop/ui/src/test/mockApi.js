@@ -63,5 +63,6 @@ export const signedInRoutes = (profiles = [PROFILE]) => ({
   'GET /api/v1/profiles?include_archived=true': profiles,
   'GET /api/v1/profiles/due-for-adulthood': [],
   'GET /api/v1/avatars': ['star', 'bird'],
+  'GET /api/v1/avatars/pro': [],
   'GET /api/v1/license': NO_ADDONS,
 });

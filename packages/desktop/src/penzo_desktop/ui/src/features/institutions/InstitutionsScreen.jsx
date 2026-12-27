@@ -10,6 +10,9 @@ import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import DeleteInstitution from './DeleteInstitution.jsx';
 import InstitutionForm from './InstitutionForm.jsx';
 import InstitutionList from './InstitutionList.jsx';
+import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
+import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
+import { INSTITUTION_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import InstitutionsHeader from './InstitutionsHeader.jsx';
 import PendingApproval from './PendingApproval.jsx';
 import { NO_FILTERS } from './filters.js';
@@ -23,7 +26,7 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
   const [tab, setTab] = useState(props.initialTab ?? 'all');
   // Held here so it outlasts a visit to the form.
   const list = useListState(NO_FILTERS, pageSize);
-  const { institutions, countries, pending, change, load, error } = useInstitutions(
+  const { institutions, countries, pending, customLimit, change, load, error } = useInstitutions(
     session.is_admin,
   );
   const admin = session.is_admin;
@@ -37,6 +40,7 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
         reviewing={tab === 'pending'}
         admin={admin}
         institutions={institutions}
+        limit={customLimit}
         waiting={pending.length}
         onTab={(next) => {
           setTask(null);
@@ -69,6 +73,17 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
     />
   );
 
+  const full =
+    customLimit !== null && institutions.filter((each) => each.custom).length >= customLimit;
+
+  if (task?.mode === 'add' && full) {
+    return page(
+      <UpgradePrompt title={INSTITUTION_LIMIT.title} onClose={cancel}>
+        {INSTITUTION_LIMIT.text}
+      </UpgradePrompt>,
+    );
+  }
+
   if (task) {
     const { mode, institution } = task;
     return page(
@@ -97,6 +112,7 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
   const add = admin && (
     <button type="button" className="button-primary" onClick={() => setTask({ mode: 'add' })}>
       <Icon name="plus-lg" /> Add a bank or company
+      {full && <ProBadge />}
     </button>
   );
   const actionsFor = (institution) => ({

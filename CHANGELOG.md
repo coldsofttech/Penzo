@@ -15,7 +15,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- Enter a license key or file under Settings to unlock installed add-ons, or prepare a trial or Pro request. Also in the library (`client.license`) and API (`/api/v1/license`).
+- Python code can choose a free category icon as `Icon.BASKET`, as well as by name.
+- A button copies a new recovery key to the clipboard.
+- A license request is shown as one email draft, with a copy button for the address, subject and message. Enter a license key or file under Settings to unlock installed add-ons, or prepare a trial or Pro request, even before add-ons are installed. Also in the library (`client.license`) and API (`/api/v1/license`).
+- The free plan now offers 15 built-in banks and companies (5 each for the UK, India and the US) and 5 of your own per family. Other built-in ones, and unlimited custom ones, come with Pro.
+- The free plan includes 5 categories (plus Transfers, Cash and Other), 5 of your own, and up to 5 subcategories in each. Pro adds more and has no limit.
+- Categories and subcategories have icons, chosen from a searchable dropdown. The free plan offers 40 category icons and 10 profile avatars; Pro unlocks the rest.
 - A **Categories** screen, API and Python support for categories, subcategories, merchants and category rules, with a default list for UK, India and US households. Members' additions wait for the admin's approval.
 - The desktop app is released as a Windows zip and setup with a licence agreement.
 - The family admin can see every member's accounts, view only, through an **Own** / **All profiles** switch, with a **User name** column and filter.
@@ -56,6 +61,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The License tab no longer lists each feature as locked or unlocked.
+- My profile no longer shows a divider line above its Save and Change buttons.
+- Profile cards on the sign-in screen keep the same size and stay centered, however many there are.
+- Removing a category or subcategory now asks you to type its name first.
+- Settings now matches the other pages, with its sections grouped into Family, Display, License and About tabs. About shows the version, your plan and the installed add-ons straight away. Your avatar and password are now changed only on My profile. The "primary" family is now called the default family there.
+- The accounts table's "Institution" column is now called "Bank or company".
 - The Categories screen has card and rows views, subcategories that open and close, search, filters and paging. Merchants and rules are hidden from the screen for now.
 - The profile form matches the Accounts form, the avatar is picked from a dropdown, and the buttons now read Archive and Delete.
 - Clicking a date box opens its calendar.
@@ -98,6 +109,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- A category still waiting for approval is now marked in the table, not only on cards.
+- The Approve button for categories is now green, as it is for institutions.
+- In the account menu, the hovered item no longer runs into the current page's highlight.
+- Licenses can be activated again; they were rejected with “the trusted time is unavailable”.
+- The recovery key cards under Settings show the required mark beside its label, with full-width fields and no divider line.
 - Buttons no longer get a highlighted border when you hover over them.
 - A thin dark line no longer shows down the left edge of the window on a second screen with different scaling.
 - The "Banks & companies" menu item fits on one line and has a bank icon; Accounts now has a wallet icon.

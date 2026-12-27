@@ -17,12 +17,14 @@ const category = (id, name, more) => ({
   ...more,
 });
 const click = async (name) => userEvent.click(await screen.findByRole('button', { name }));
-const show = (isAdmin = true, view = 'rows') => {
+const show = (isAdmin = true, view = 'rows', more = []) => {
   const calls = mockApi({
+    'GET /api/v1/categories/plan': { custom_limit: null, subcategory_limit: null },
     'GET /api/v1/categories': [
       category('1', 'Groceries'),
       category('2', 'Supermarket', { parent_id: '1' }),
       category('3', 'Transfers', { system: true }),
+      ...more,
     ],
     'GET /api/v1/merchants': [],
     'GET /api/v1/category-rules': [],
@@ -48,11 +50,26 @@ describe('CategoriesScreen', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it.each(['rows', 'cards'])('marks a category awaiting approval as %s', async (view) => {
+    show(true, view, [category('4', 'Hello', { shared: false })]);
+    expect(await screen.findByText('(only you, until approved)')).toBeTruthy();
+  });
+
   it('opens what a search finds', async () => {
     show();
     await userEvent.type(await screen.findByRole('searchbox'), 'super');
     expect(screen.getByText('Supermarket')).toBeTruthy();
     expect(screen.queryByText('Transfers')).toBeNull();
+  });
+
+  it('removes a category only once its name is typed', async () => {
+    show();
+    await click('Actions for Groceries');
+    await click('Remove');
+    const confirm = screen.getByRole('button', { name: 'Remove' });
+    expect(confirm.disabled).toBe(true);
+    await userEvent.type(screen.getByRole('textbox', { name: /to confirm/ }), 'Groceries');
+    expect(confirm.disabled).toBe(false);
   });
 
   it('never offers to remove a built-in category', async () => {
