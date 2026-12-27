@@ -6,8 +6,8 @@ from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from penzo._db._base import _VaultBase
-from penzo._db._ledger_tables import _Record
 from penzo._db._types import _UtcDateTime
+from penzo._db._vault_migrations._tables._ledger_tables import _Record
 
 __all__: list[str] = []
 

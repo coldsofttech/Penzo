@@ -13,10 +13,6 @@ if TYPE_CHECKING:
 
 __all__: list[str] = []
 
-_FREE_ATTEMPTS = 5
-_FIRST_DELAY_SECONDS = 30
-_MAX_DELAY_SECONDS = 15 * 60
-
 
 def _claim_attempt(
     sessions: sessionmaker[Session], table: type[Any], *where: ColumnElement[bool]
@@ -33,6 +29,7 @@ def _claim_attempt(
 
     from sqlalchemy import select, update
 
+    from penzo._config import _SETTINGS_FILE, _load_table
     from penzo.data import utc_now
 
     from ._errors import TooManyAttemptsError
@@ -48,9 +45,11 @@ def _claim_attempt(
         now = utc_now()
         if row.locked_until is not None and row.locked_until > now:
             raise TooManyAttemptsError((row.locked_until - now).total_seconds())
-        over = row.failed_attempts - _FREE_ATTEMPTS
+        limit = _load_table(_SETTINGS_FILE, "sign_in")
+        over = row.failed_attempts - limit["free_attempts"]
         if over >= 0:
-            delay = min(_FIRST_DELAY_SECONDS * 2 ** min(over, 10), _MAX_DELAY_SECONDS)
+            doubled = limit["first_delay_seconds"] * 2 ** min(over, 10)
+            delay = min(doubled, limit["max_delay_seconds"])
             row.locked_until = now + timedelta(seconds=delay)
         return row
 

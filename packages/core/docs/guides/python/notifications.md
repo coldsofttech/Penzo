@@ -2,7 +2,8 @@
 
 `session.notifications` tells the signed-in profile what it should know about. Today there is one
 kind, `NotificationKind.APPROVAL`: the admin is told when a name typed on an account is waiting for
-approval. Other profiles receive none.
+approval. Other profiles receive none. Each kind has a `.code` (`approval`) and a `.full_name`
+(`Approval`).
 
 ```python
 with penzo.client() as client:

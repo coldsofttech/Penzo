@@ -19,7 +19,7 @@ def _create_vault(path: Path, data_key: bytearray, admin: _ProfileRow) -> None:
     from sqlalchemy.orm import sessionmaker
 
     from penzo._db._vault import _open_vault
-    from penzo._db._vault_tables import _MetaRow
+    from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
 
     engine = _open_vault(path, data_key, create=True)
     try:

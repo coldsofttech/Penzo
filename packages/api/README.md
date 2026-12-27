@@ -42,7 +42,8 @@ password. Until the member changes it, most routes answer 403, as do admin route
 
 These checks are made by Penzo. Every profile's password opens the same family data.
 
-Turn on `PENZO_API_DOCS_ENABLED` to see every route.
+Turn on `PENZO_API_DOCS_ENABLED` to see every route, or read the
+[OpenAPI document](https://github.com/coldsofttech/Penzo/blob/main/packages/api/docs/openapi.json).
 
 ## Settings
 
@@ -67,7 +68,9 @@ Apache License 2.0. See [LICENSE](LICENSE).
 ## Accounts
 
 `/api/v1/accounts` lists, adds, changes, closes, reopens and deletes the signed-in profile's own
-accounts, and `/api/v1/currencies` lists the currencies they can use. Each account has a `country`
+accounts, and `/api/v1/currencies` lists the currencies they can use. The admin can add
+`?everyone=true` to the list to see every profile's accounts (others get `403`); each account's
+`profile_id` says whose it is. Only the owner can change an account. Each account has a `country`
 (an ISO code such as `GB`; `/api/v1/countries` lists them). Current, savings, credit and wallet accounts need it, and an `institution`; other
 accounts default to the profile's tax region.
 

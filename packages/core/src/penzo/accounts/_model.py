@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import StrEnum
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -9,18 +8,9 @@ if TYPE_CHECKING:
 
     from penzo.countries import Country
 
-__all__ = ["Account", "AccountContents", "AccountType"]
+    from ._account_type_enum import AccountType
 
-
-class AccountType(StrEnum):
-    """What kind of account it is. ``CREDIT`` is a credit card or finance account."""
-
-    CURRENT = "current"
-    SAVINGS = "savings"
-    CREDIT = "credit"
-    CASH = "cash"
-    WALLET = "wallet"
-    OTHER = "other"
+__all__ = ["Account", "AccountContents"]
 
 
 @dataclass(frozen=True)

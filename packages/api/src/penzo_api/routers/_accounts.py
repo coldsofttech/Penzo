@@ -1,4 +1,4 @@
-"""The signed-in profile's own accounts."""
+"""The signed-in profile's accounts, and the family's for the admin."""
 
 from typing import Any
 
@@ -33,9 +33,14 @@ def list_countries() -> list[str]:
 
 
 @router.get("/accounts", summary="List accounts")
-def list_accounts(signed_in: _SignedInDep, include_closed: bool = False) -> list[_Account]:
-    """Return the signed-in profile's accounts, oldest first."""
-    accounts = signed_in.session.accounts.list(include_closed=include_closed)
+def list_accounts(
+    signed_in: _SignedInDep, include_closed: bool = False, everyone: bool = False
+) -> list[_Account]:
+    """Return the signed-in profile's accounts, oldest first.
+
+    With ``everyone``, the admin gets every profile's accounts.
+    """
+    accounts = signed_in.session.accounts.list(include_closed=include_closed, everyone=everyone)
     return [_Account.model_validate(account) for account in accounts]
 
 

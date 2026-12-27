@@ -10,9 +10,9 @@ __all__: list[str] = []
 
 def _free_limits() -> dict[str, Any]:
     """Return what the Free plan allows, from the data file."""
-    from penzo._config._loader import _load_table
+    from penzo._config import _LIMITS_FILE, _load_table
 
-    return _load_table("limits.penzo.toml", "free")
+    return _load_table(_LIMITS_FILE, "free")
 
 
 def _family_limit(host: object | None, addons: list[Addon] | None = None) -> int | None:

@@ -1,4 +1,4 @@
-"""Smoke test of the built window program, started without a window. Needs ``ui.spec``."""
+"""Smoke test of the built window program, started without a window. Needs ``scripts/build.py``."""
 
 import json
 import subprocess
@@ -22,7 +22,7 @@ STARTUP_SECONDS = 30
 @pytest.fixture
 def address(tmp_path: Path) -> Iterator[str]:
     """Start ``penzo-desktop --no-window`` and return its first URL; stop it afterwards."""
-    exe = locate("penzo-desktop", "penzo-desktop")
+    exe = locate("penzo", "penzo")
     out = tmp_path / "out.txt"
     with out.open("w", encoding="utf-8") as stdout:
         try:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from ._model import AccountType
+from ._account_type_enum import AccountType
 
 if TYPE_CHECKING:
     from penzo.countries import Country

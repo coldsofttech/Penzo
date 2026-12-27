@@ -103,7 +103,7 @@ def test_full_card_numbers_and_wrong_types_are_refused(session: FamilySession) -
 
 
 def test_deleting_an_account_clears_its_identifiers(session: FamilySession) -> None:
-    from penzo._db._ledger_tables import _AccountRow
+    from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
 
     saved = session.accounts.create(
         CreditAccount("Amex", "GBP", "HSBC", card_ending="1005", country="GB")

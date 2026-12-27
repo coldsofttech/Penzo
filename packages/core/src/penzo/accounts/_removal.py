@@ -14,7 +14,7 @@ def _ids_of(session: Session, profile_id: str) -> list[str]:
     """Return a profile's accounts that have not been deleted, open or closed."""
     from sqlalchemy import select
 
-    from penzo._db._ledger_tables import _AccountRow
+    from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
 
     query = select(_AccountRow.id).where(
         _AccountRow.profile_id == profile_id, _AccountRow.deleted_at.is_(None)
@@ -30,7 +30,12 @@ def _delete(session: Session, account_ids: list[str]) -> None:
     """Soft delete accounts and everything imported into them, with one timestamp."""
     from sqlalchemy import update
 
-    from penzo._db._ledger_tables import _AccountRow, _ImportBatchRow, _StatementRow, _TxnRow
+    from penzo._db._vault_migrations._tables._ledger_tables import (
+        _AccountRow,
+        _ImportBatchRow,
+        _StatementRow,
+        _TxnRow,
+    )
     from penzo.data import utc_now
 
     from ._identifiers import _IDENTIFIERS
@@ -60,7 +65,7 @@ def _settle(session: Session, profile_id: str, transfer_to: str | None, delete: 
     """
     from sqlalchemy import update
 
-    from penzo._db._ledger_tables import _AccountRow
+    from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
     from penzo.data import parse_id, utc_now
     from penzo.profiles._errors import ProfileError, ProfileHasAccountsError
     from penzo.profiles._table import _ProfileRow

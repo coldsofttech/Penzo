@@ -6,6 +6,10 @@ The Windows desktop app of Penzo. It opens Penzo in its own window.
 
 It needs Windows and Python 3.11 or newer. The command line and the API work on other systems.
 
+## Install it
+
+Download the setup (or the portable zip) from the [releases page](https://github.com/coldsofttech/Penzo/releases). Setup asks you to accept the licence agreement and installs for you or for everyone. Uninstalling keeps your data unless you choose to remove it.
+
 ## Start it
 
 ```powershell

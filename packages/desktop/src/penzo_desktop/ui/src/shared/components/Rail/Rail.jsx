@@ -1,8 +1,7 @@
+import RailAccount from './RailAccount.jsx';
 import RailButton from './RailButton.jsx';
 import RailGroup from './RailGroup.jsx';
 import RailNotifications from './RailNotifications.jsx';
-import RailProfile from './RailProfile.jsx';
-import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx';
 import Logo from '../Logo/Logo.jsx';
 
 /** The left menu, as icons or icons with names: only what works today. */
@@ -57,7 +56,6 @@ export default function Rail(props) {
         unread={unread}
         onRead={onReadNotification}
       />
-      <ThemeToggle theme={theme} onToggle={onToggleTheme} expanded={expanded} />
       <RailButton
         label={revealed ? 'Hide account details' : 'Show account details'}
         text={revealed ? 'Hide details' : 'Show details'}
@@ -65,8 +63,6 @@ export default function Rail(props) {
         expanded={expanded}
         onClick={onToggleReveal}
       />
-      {page('settings', 'Settings', 'gear')}
-      <RailButton label="Log out" icon="lock" expanded={expanded} onClick={onLogout} />
       <RailButton
         label={expanded ? 'Collapse menu' : 'Expand menu'}
         text="Collapse"
@@ -74,7 +70,16 @@ export default function Rail(props) {
         expanded={expanded}
         onClick={onToggleExpanded}
       />
-      {profile && <RailProfile profile={profile} expanded={expanded} />}
+      <RailAccount
+        profile={profile}
+        admin={admin}
+        view={view}
+        expanded={expanded}
+        onView={onView}
+        onLogout={onLogout}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+      />
     </nav>
   );
 }

@@ -66,3 +66,10 @@ def test_identifier_rules_are_served(client: TestClient) -> None:
     rules = client.get("/api/v1/accounts/identifier-rules").json()
     assert rules["identifiers"]["sort_code"]["country"] == "GB"
     assert rules["countries"]["DE"]["iban"] == 22
+
+
+def test_admin_can_list_everyones_accounts(client: TestClient, auth: dict[str, str]) -> None:
+    made = client.post(URL, headers=auth, json={"name": "Pot", "type": "cash", "currency": "GBP"})
+
+    [seen] = client.get(f"{URL}?everyone=true", headers=auth).json()
+    assert seen["profile_id"] == made.json()["profile_id"]

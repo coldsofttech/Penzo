@@ -6,8 +6,6 @@ from typing import Any
 
 __all__: list[str] = []
 
-_FILE = "identifiers.penzo.toml"
-
 
 def identifier_rules() -> dict[str, dict[str, dict[str, Any]]]:
     """Return the rules for account identifiers, for a screen to check them while typing.
@@ -18,10 +16,10 @@ def identifier_rules() -> dict[str, dict[str, dict[str, Any]]]:
     """
     from copy import deepcopy
 
-    from .._config._loader import _load_table
+    from .._config import _IDENTIFIERS_FILE, _load_table
 
     tables = ("identifiers", "countries", "types")
-    return {table: deepcopy(_load_table(_FILE, table)) for table in tables}
+    return {table: deepcopy(_load_table(_IDENTIFIERS_FILE, table)) for table in tables}
 
 
 def _is_aba(number: str) -> bool:

@@ -22,7 +22,7 @@ _STUBS = Path("build/stubs")
 # The files the compiled package still reads from disk.
 _DATA_PATTERNS = ("*.toml",)
 # Folders copied whole: Alembic loads its scripts from disk, so they cannot be compiled in.
-_DATA_DIRS = ("_db/_migrations",)
+_DATA_DIRS = ("_db/_migrations", "_db/_vault_migrations")
 
 COMPILE = os.environ.get("PYD_BUILD") == "1"
 

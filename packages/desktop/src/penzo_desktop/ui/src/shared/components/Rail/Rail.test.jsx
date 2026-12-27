@@ -33,8 +33,50 @@ describe('Rail', () => {
 
   it('shows who is signed in at the bottom', async () => {
     const { container } = rail({ expanded: true, profile: { name: 'Alex', avatar: 'star' } });
-    expect(screen.getByRole('group', { name: 'Signed in as Alex' })).toHaveTextContent('Alex');
+    expect(screen.getByRole('button', { name: 'Account menu for Alex' })).toHaveTextContent('Alex');
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('opens the account menu from the avatar', async () => {
+    const onView = vi.fn();
+    const onLogout = vi.fn();
+    const onToggleTheme = vi.fn();
+    const { container } = rail({
+      profile: { name: 'Alex', avatar: 'star' },
+      onView,
+      onLogout,
+      onToggleTheme,
+    });
+    const avatar = screen.getByRole('button', { name: 'Account menu for Alex' });
+    expect(screen.queryByRole('button', { name: 'Settings' })).not.toBeInTheDocument();
+
+    await userEvent.click(avatar);
+    expect(screen.getByText('Admin')).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log out' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(onToggleTheme).toHaveBeenCalledOnce();
+    expect(onLogout).toHaveBeenCalledOnce();
+    expect(onView).toHaveBeenCalledWith('settings');
+    expect(screen.queryByRole('button', { name: 'Log out' })).not.toBeInTheDocument();
+
+    await userEvent.click(avatar);
+    await userEvent.click(screen.getByRole('button', { name: 'My profile' }));
+    expect(onView).toHaveBeenCalledWith('profiles');
+  });
+
+  it('closes the account menu with Escape, back to the avatar', async () => {
+    rail({ admin: false });
+    const avatar = screen.getByRole('button', { name: 'Account menu' });
+    await userEvent.click(avatar);
+    expect(screen.getByText('Member')).toBeInTheDocument();
+
+    await userEvent.keyboard('{Escape}');
+
+    expect(avatar).toHaveAttribute('aria-expanded', 'false');
+    expect(avatar).toHaveFocus();
   });
 
   it('offers to show or hide account details', async () => {
@@ -60,7 +102,6 @@ describe('Rail', () => {
       'Accounts',
       'Banks & companies',
       'Profiles',
-      'Dark theme',
     ]) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }

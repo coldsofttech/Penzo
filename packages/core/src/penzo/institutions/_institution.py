@@ -6,7 +6,7 @@ with ``scripts/generate_stubs.py``.
 
 from __future__ import annotations
 
-from penzo._config import _config_enum
+from penzo._config import _INSTITUTIONS_FILE, _config_enum
 
 from ._institution_data import _InstitutionText
 from ._kind_enum import InstitutionKind
@@ -15,7 +15,7 @@ __all__ = ["Institution", "InstitutionKind"]
 
 Institution = _config_enum(
     "Institution",
-    "institutions.penzo.toml",
+    _INSTITUTIONS_FILE,
     "institutions",
     module=__name__,
     base=_InstitutionText,

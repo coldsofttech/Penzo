@@ -4,8 +4,9 @@ Who can see an account, and what happens to accounts when a [profile](../profile
 
 ## Privacy
 
-A profile sees only its own accounts. The admin can ask how many another profile has, and nothing
-more.
+A profile sees only its own accounts. The admin can also read every profile's accounts with
+`session.accounts.list(everyone=True)`; each account's `profile_id` says whose it is. Changing,
+closing and deleting stay with the owner.
 
 ```python
 with penzo.client() as client:
@@ -23,6 +24,7 @@ with penzo.client() as client:
 
     with client.family.login("Smith", "green-lantern-evening") as session:
         print(session.accounts.count_for(ravi.id))  # 1
+        print([a.name for a in session.accounts.list(everyone=True)])  # ["Ravi's current"]
 ```
 
 ## Remove a profile that has accounts

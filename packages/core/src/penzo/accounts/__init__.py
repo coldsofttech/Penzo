@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ._account_type_enum import AccountType
 from ._details import (
     AccountDetails,
     CashAccount,
@@ -18,7 +19,7 @@ from ._errors import (
     ReadOnlyAccountError,
 )
 from ._identifier_rules import identifier_rules
-from ._model import Account, AccountContents, AccountType
+from ._model import Account, AccountContents
 from ._repo import Accounts
 
 __all__ = [

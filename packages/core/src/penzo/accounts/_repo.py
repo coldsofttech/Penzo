@@ -1,4 +1,4 @@
-"""The accounts of the signed-in profile."""
+"""The accounts of the signed-in profile, and the family's for the admin."""
 
 from __future__ import annotations
 
@@ -10,17 +10,18 @@ if TYPE_CHECKING:
     from penzo.countries import Country
     from penzo.money import Currency
 
+    from ._account_type_enum import AccountType
     from ._details import AccountDetails
-    from ._model import Account, AccountType
+    from ._model import Account
 
 __all__ = ["Accounts"]
 
 
 class Accounts(_AccountEditing):
-    """The signed-in profile's own accounts. Get it from ``FamilySession.accounts``.
+    """The signed-in profile's accounts. Get it from ``FamilySession.accounts``.
 
-    Other profiles' accounts are never returned, not even to the admin. Privacy is enforced by
-    Penzo, not by encryption: every profile's password opens the same database.
+    Only the admin can list other profiles' accounts, and nobody can change them. Privacy is
+    enforced by Penzo, not by encryption: every profile's password opens the same database.
     """
 
     def create(
@@ -51,7 +52,7 @@ class Accounts(_AccountEditing):
             AccountLimitError: If the plan allows no more accounts of this type.
             ReadOnlyAccountError: If the plan makes the family or profile read-only.
         """
-        from penzo._db._ledger_tables import _AccountRow
+        from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
         from penzo.data import new_id, utc_now
         from penzo.profiles import ProfileNotFoundError
 
@@ -59,13 +60,13 @@ class Accounts(_AccountEditing):
         from ._errors import AccountError
         from ._identifiers import _IDENTIFIERS, _check_allowed, _clean_identifier
         from ._rules import (
-            _HELD,
             _check_country,
             _check_currency,
             _check_type,
             _clean_institution,
             _clean_text,
             _group_of,
+            _is_held,
             _require_institution,
         )
 
@@ -94,7 +95,7 @@ class Accounts(_AccountEditing):
         _require_institution(row.type, row.institution)
         home = details.country
         if home is None:
-            if row.type in _HELD:
+            if _is_held(row.type):
                 raise AccountError("Country is required for this type of account.")
             profile = self._family.profiles.get(self._family.profile_id)
             if profile is None:
@@ -122,16 +123,25 @@ class Accounts(_AccountEditing):
             row = self._row(session, account_id)
         return self._to_accounts([row])[0]
 
-    def list(self, *, include_closed: bool = False) -> list[Account]:
-        """Return the accounts, oldest first."""
+    def list(self, *, include_closed: bool = False, everyone: bool = False) -> list[Account]:
+        """Return the accounts, oldest first.
+
+        Args:
+            include_closed: Also return closed accounts.
+            everyone: Return every profile's accounts, not only your own. Admin only.
+
+        Raises:
+            NotAllowedError: If ``everyone`` is asked for by someone other than the admin.
+        """
         from sqlalchemy import select
 
-        from penzo._db._ledger_tables import _AccountRow
+        from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
 
-        query = select(_AccountRow).where(
-            _AccountRow.profile_id == self._family.profile_id,
-            _AccountRow.deleted_at.is_(None),
-        )
+        query = select(_AccountRow).where(_AccountRow.deleted_at.is_(None))
+        if everyone:
+            self._family.require_admin()
+        else:
+            query = query.where(_AccountRow.profile_id == self._family.profile_id)
         if not include_closed:
             query = query.where(_AccountRow.closed_at.is_(None))
         with self._family._sessions()() as session:

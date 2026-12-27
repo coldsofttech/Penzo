@@ -97,7 +97,7 @@ class FamilySession(_SessionSecrets):
     @property
     def notifications(self) -> Notifications:
         """The signed-in profile's notifications."""
-        from penzo.notifications._model import NotificationKind
+        from penzo.notifications._kind_enum import NotificationKind
         from penzo.notifications._repo import Notifications
 
         sources = {NotificationKind.APPROVAL: self.institutions._approval_entries}
@@ -106,7 +106,7 @@ class FamilySession(_SessionSecrets):
     @property
     def tax_region(self) -> TaxRegion:
         """The family's main tax region, the default for new profiles."""
-        from penzo._db._vault_tables import _MetaRow
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
         from penzo.profiles._model import TaxRegion
 
         with self._sessions()() as session:
@@ -115,7 +115,7 @@ class FamilySession(_SessionSecrets):
 
     def set_tax_region(self, tax_region: TaxRegion | str) -> None:
         """Set the family's main tax region. Admin only."""
-        from penzo._db._vault_tables import _MetaRow
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
         from penzo.profiles._model import TaxRegion
         from penzo.profiles._validate import _check_choice
 
@@ -158,7 +158,7 @@ class FamilySession(_SessionSecrets):
 
     def _enter(self, profile_id: str | None, must_change: bool) -> None:
         """Record who signed in. The encrypted database says who the admin is."""
-        from penzo._db._vault_tables import _MetaRow
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
         from penzo.data import parse_id
 
         from ._setup import _ADMIN_KEY
@@ -175,7 +175,7 @@ class FamilySession(_SessionSecrets):
         """Bring the sign-in list up to date with the profiles."""
         from sqlalchemy import select
 
-        from penzo._db._vault_tables import _MetaRow
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
         from penzo.profiles._table import _ProfileRow
 
         from ._setup import _ADMIN_KEY

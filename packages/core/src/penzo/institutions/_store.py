@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Generator
 
     from sqlalchemy.orm import Session
 
@@ -25,7 +25,7 @@ class _InstitutionStore:
         self._family = family
 
     @contextmanager
-    def _write(self) -> Iterator[Session]:
+    def _write(self) -> Generator[Session]:
         """Open a transaction for a change. Only the admin may make one."""
         from penzo.family._errors import ReadOnlyFamilyError
 
@@ -68,7 +68,7 @@ class _InstitutionStore:
         """Give every profile's accounts at one institution its new name."""
         from sqlalchemy import select
 
-        from penzo._db._ledger_tables import _AccountRow
+        from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
 
         query = select(_AccountRow).where(_AccountRow.institution.is_not(None))
         for account in session.scalars(query):

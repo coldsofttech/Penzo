@@ -23,8 +23,11 @@ export default function AccountsTable({
   const revealed = useContext(RevealContext);
   const [chosen, choose] = useAccountColumns(profile);
   const shown = COLUMNS.filter(([column]) => chosen.includes(column));
+  // The admin's list names each owner, in a column that cannot be hidden.
+  const owned = accounts.some((account) => account.owner);
+  const columns = owned ? [['owner', 'User name'], ...shown] : shown;
   // A hidden column cannot be what the table is sorted by.
-  const visible = sort.column === 'name' || chosen.includes(sort.column);
+  const visible = sort.column === 'name' || columns.some(([column]) => column === sort.column);
   const order = visible ? sort : { column: 'name', descending: false };
   const rows = sortRows(
     accounts.map((account) => tableRow(account, revealed)),
@@ -48,7 +51,7 @@ export default function AccountsTable({
         <table className="accounts-table" aria-label="Accounts">
           <thead>
             <tr>
-              {[['name', 'Name'], ...shown].map(([column, label]) => (
+              {[['name', 'Name'], ...columns].map(([column, label]) => (
                 <SortHeader
                   key={column}
                   column={column}
@@ -67,7 +70,7 @@ export default function AccountsTable({
               <AccountTableRow
                 key={row.account.id}
                 row={row}
-                columns={shown}
+                columns={columns}
                 {...actionsFor(row.account)}
               />
             ))}

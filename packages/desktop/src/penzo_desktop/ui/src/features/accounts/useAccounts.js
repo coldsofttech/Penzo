@@ -7,25 +7,31 @@ import {
   listCurrencies,
 } from '../../api/accounts/index.js';
 import { listInstitutions } from '../../api/institutions/index.js';
+import { listProfiles } from '../../api/profiles/index.js';
 import { useAction } from '../../hooks/useAction.js';
+import { withOwners } from './owners.js';
 
-/** The profile's accounts, the types with room, the currencies, institutions, countries and rules. */
-export function useAccounts() {
+/**
+ * The profile's accounts (every profile's, named, when `admin` is its id), the types with room, the currencies, institutions, countries and rules.
+ */
+export function useAccounts(admin) {
   const [data, setData] = useState(null);
   const action = useAction();
   const { run } = action;
 
   const load = useCallback(async () => {
-    const [accounts, room, currencies, institutions, countries, rules] = await Promise.all([
-      listAccounts(),
+    const [listed, room, currencies, institutions, countries, rules, profiles] = await Promise.all([
+      listAccounts(Boolean(admin)),
       getAccountRoom(),
       listCurrencies(),
       listInstitutions(),
       listCountries(),
       getIdentifierRules(),
+      admin ? listProfiles() : null,
     ]);
-    setData({ accounts, room, currencies, institutions, countries, rules });
-  }, []);
+    const owned = profiles ? withOwners(listed, profiles, admin) : { accounts: listed };
+    setData({ ...owned, room, currencies, institutions, countries, rules });
+  }, [admin]);
 
   useEffect(() => {
     run(load);

@@ -2,16 +2,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-__all__: list[str] = []
+from ._settings import _settings
 
-# Argon2id floor (RFC 9106, second recommended option). The time cost is raised on fast computers.
-_TIME = 3
-_MEMORY_KIB = 64 * 1024
-_LANES = 4
-_TARGET_SECONDS = 0.5
-_MAX_TIME = 10
-_KEY_BYTES = 32
-_SALT_BYTES = 16
+__all__: list[str] = []
 
 
 @dataclass(frozen=True)
@@ -43,7 +36,7 @@ def _derive(password: str, salt: bytes, params: _KdfParams) -> bytes:
         time_cost=params.time,
         memory_cost=params.memory_kib,
         parallelism=params.lanes,
-        hash_len=_KEY_BYTES,
+        hash_len=_settings()["key_bytes"],
         type=Type.ID,
     )
 
@@ -54,9 +47,11 @@ def _calibrate() -> _KdfParams:
     import os
     import time
 
-    floor = _KdfParams(_TIME, _MEMORY_KIB, _LANES)
+    settings = _settings()
+    least, memory_kib, lanes = settings["time"], settings["memory_kib"], settings["lanes"]
+    floor = _KdfParams(least, memory_kib, lanes)
     start = time.perf_counter()
-    _derive("calibration", os.urandom(_SALT_BYTES), floor)
+    _derive("calibration", os.urandom(settings["salt_bytes"]), floor)
     elapsed = time.perf_counter() - start
-    wanted = math.ceil(_TIME * _TARGET_SECONDS / elapsed) if elapsed > 0 else _TIME
-    return _KdfParams(max(_TIME, min(wanted, _MAX_TIME)), _MEMORY_KIB, _LANES)
+    wanted = math.ceil(least * settings["target_seconds"] / elapsed) if elapsed > 0 else least
+    return _KdfParams(max(least, min(wanted, settings["max_time"])), memory_kib, lanes)

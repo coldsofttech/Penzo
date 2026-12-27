@@ -15,6 +15,7 @@ const details = (list) =>
 /** One account as a table row, with its actions. */
 export default function AccountTableRow({ row, columns, ...on }) {
   const { account, values, shownNumbers } = row;
+  const actions = accountActions(account, on);
   return (
     // A mouse shortcut: the name is the button that keyboard and screen reader users press.
     <tr
@@ -46,7 +47,9 @@ export default function AccountTableRow({ row, columns, ...on }) {
         ),
       )}
       <td>
-        <ActionsMenu label={`Actions for ${account.name}`} actions={accountActions(account, on)} />
+        {actions.length > 0 && (
+          <ActionsMenu label={`Actions for ${account.name}`} actions={actions} />
+        )}
       </td>
     </tr>
   );

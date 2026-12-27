@@ -10,6 +10,7 @@ _PACKAGE = Path(__file__).parents[1] / "src" / "penzo"
 # members are sorted.
 _SHARED = ("_ConfigEnum", "penzo._config")
 _ENUMS = {
+    "AccountType": ("accounts.penzo.toml", "types", "accounts/account_type", _SHARED, False),
     "Currency": (
         "currencies.penzo.toml",
         "currencies",
@@ -20,6 +21,7 @@ _ENUMS = {
     "Country": ("countries.penzo.toml", "countries", "countries/country", _SHARED, True),
     "Avatar": ("profiles.penzo.toml", "avatars", "profiles/avatar", _SHARED, False),
     "InstitutionKind": ("institutions.penzo.toml", "kinds", "institutions/kind", _SHARED, False),
+    "NotificationKind": ("notification.penzo.toml", "kinds", "notifications/kind", _SHARED, False),
     "Institution": (
         "institutions.penzo.toml",
         "institutions",

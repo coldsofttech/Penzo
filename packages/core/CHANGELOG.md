@@ -6,6 +6,8 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- `session.accounts.list(everyone=True)` lets the family admin read every profile's accounts.
+- `AccountType` members have `code` and `full_name`.
 - Per-country rules for account numbers and bank codes, checked on add and edit, and `identifier_rules()` to read them.
 - The family admin can add, change and delete custom institutions (`session.institutions`), and review names typed on accounts: list pending ones, then approve, merge or dismiss them.
 - Notifications for each profile (`session.notifications`), with read and resolved state.
@@ -13,6 +15,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 - `Currency` in `penzo.money` lists every supported currency, for use in place of code strings, with its short (`.code`) and full (`.full_name`) forms and default separators.
 - Each `Institution` has `.countries`, the countries it is offered in.
 - Each `InstitutionKind` has `.code` and `.full_name`.
+- Each `NotificationKind` has `.code` and `.full_name`.
 - Each `TaxRegion` has `.code`, `.full_name` and `.country`.
 - Each `Avatar` has a short (`.code`) and full (`.full_name`) form.
 - `Money.format()` shows an amount with its currency's separators, such as `1,250.00`.
@@ -40,6 +43,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Fixed
 
+- Compiled wheels can create and open families.
 - Opening a new data file from several programs at once no longer fails, and a failed update leaves it unchanged.
 - The data file is no longer created in the current folder when the system data folder setting is empty.
 - Family names and passwords with accented characters now match however they were typed.

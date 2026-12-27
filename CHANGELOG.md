@@ -10,10 +10,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Removed
 
+- The command line installers, Linux packages, Scoop and winget channels.
 - The example `penzo-cli hello` command.
 
 ### Added
 
+- The desktop app is released as a Windows zip and setup with a licence agreement.
+- The family admin can see every member's accounts, view only, with a **User name** column and filter.
 - Account numbers and bank codes are checked against each country's rules, including IBAN and US routing number checksums, with errors shown as you type.
 - The account list shows only the end of account and card numbers when details are shown, and hides them completely otherwise.
 - Every profile avatar now has a name, such as Piggy bank.
@@ -51,6 +54,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
 - Confirmation popups have a new design, and deleting an account now asks you to type its name, with the option to close it instead.
 - Screens now use the full window width on large displays.
 - In the row view, accounts are now a table with column headers that you can click to sort.

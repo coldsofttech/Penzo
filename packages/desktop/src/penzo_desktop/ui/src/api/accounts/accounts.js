@@ -6,7 +6,9 @@ const one = (id) => `${ACCOUNTS}/${encodeURIComponent(id)}`;
 export const listCurrencies = () => request('/api/v1/currencies');
 export const listCountries = () => request('/api/v1/countries');
 export const getIdentifierRules = () => request(`${ACCOUNTS}/identifier-rules`);
-export const listAccounts = () => request(`${ACCOUNTS}?include_closed=true`);
+// `everyone` adds the other profiles' accounts, which only the admin may ask for.
+export const listAccounts = (everyone = false) =>
+  request(`${ACCOUNTS}?include_closed=true${everyone ? '&everyone=true' : ''}`);
 export const getAccountRoom = () => request(`${ACCOUNTS}/availability`);
 export const createAccount = (details) => request(ACCOUNTS, 'POST', details);
 export const updateAccount = (id, changes) => request(one(id), 'PATCH', changes);

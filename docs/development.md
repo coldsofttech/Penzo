@@ -2,116 +2,46 @@
 
 ## Layout
 
+The repository is a [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/): one lock file and virtual environment for every package.
+
 ```text
-src/penzo_package/   library: all the logic, never prints or exits (typed)
-src/penzo_cli/       Typer + Rich command line: parses input, calls the library, shows output
-src/penzo_api/       FastAPI app: routers, schemas, errors, settings (see api.md)
-src/penzo_ui/        Cornea Shell wiring and the `penzo-desktop` command (see ui.md)
-src/penzo_ui/ui/     React + Vite frontend (JavaScript)
-tests/                 pytest tests, one folder per component: core/, cli/, api/, ui/ (each with integration/)
-installer/             PyInstaller specs, NSIS scripts, nfpm config, pinned tool versions (see packaging.md)
-scripts/               repository settings, OpenAPI export, installer build, release manifests
-docs/                  documentation, including the generated openapi.json and cli-reference.md
-pyproject.toml         metadata, dependencies and tool configuration
+packages/addon-api/    the contract with licensed add-ons (src, tests)
+packages/api/          the HTTP API (src, tests, scripts, docs)
+packages/cli/          the command line (src, tests, docs)
+packages/core/         the penzo package (src, tests, scripts, docs)
+packages/desktop/      the Windows app (src, tests, scripts, installer, docs)
+pyproject.toml         workspace members, dev dependencies and tool configuration
 uv.lock                locked dependencies (commit this file)
+.python-version        Python version used for development
 ```
 
-The example names are `penzo_package` (library), `penzo_cli` (command line package), `penzo_api`, `penzo_ui`, and the commands `penzo-cli` and `penzo-desktop`. After creating a repo from this template, run the **Init** workflow with a short lowercase `name` (for example `acme`) and a display `title` (for example "Acme Studio"). It opens a pull request that:
-
-- replaces the owner and repository name;
-- renames the packages (`acme_package`, `acme_cli`, `acme_api`, `acme_ui`), the commands (`acme-cli`, `acme-ui`), the settings prefix (`ACME_API_`) and the app id, and replaces "Penzo" with your title;
-- generates new product GUIDs for the Windows installers, then regenerates `uv.lock`, `docs/cli-reference.md` and `docs/openapi.json`.
-
-The rename is `scripts/init_template.py` (it replaces only those exact patterns, so prose such as "for example" is left alone, and it deletes itself afterwards, along with `TEMPLATE_CHANGELOG.md`, which records the template's own changes and is not meant for your repository). The workflows and the installer scripts read names from `pyproject.toml` (`[project.scripts]` and `[tool.installer]`, through `installer/projectinfo.py`), so they need no renaming. If you add a new place that uses an example name, keep it in one of the patterns the script knows.
-
-What is left for you:
-
-1. Replace the window icon (`src/<ui package>/ui/public/app.ico`).
-2. Set the description and URLs, and add an email to the author, in `pyproject.toml`.
-3. Review the pull request for lines that still say "example" (the script lists them).
-4. Replace the example React app, API routes and window action.
-
-See [packaging](packaging.md) and [releasing](releasing.md) for the installers and the first-release checklist.
-
-Commands, options and exit codes are documented in [CLI reference](cli.md).
+Each package's `pyproject.toml` holds its metadata and its own tool settings, so tools also work when run from that folder. To add a package, list it under `[tool.uv.workspace]`, extend the ruff, mypy and pytest paths in the root `pyproject.toml`, then add it to CI.
 
 ## Tooling
 
 | Purpose | Tool |
 | --- | --- |
-| Environment, dependencies, build | [uv](https://docs.astral.sh/uv/) with Hatchling |
+| Environment, dependencies, build | [uv](https://docs.astral.sh/uv/) with setuptools |
 | Lint and format | Ruff |
 | Type checking | mypy (strict) |
 | Tests and coverage | pytest with pytest-cov (80% minimum) |
-| API | FastAPI, uvicorn, pydantic-settings; Schemathesis for contract tests |
-| Window | `cornea-shell` (Windows only) |
-| Frontend | Node 22 or newer, Vite, React, Vitest, ESLint, Prettier |
 
 ```bash
-uv sync                    # create .venv and install dev dependencies
-uv run pytest              # unit tests with coverage (skips integration tests)
-uv run pytest -m integration --no-cov   # integration tests only
-uv run ruff check .        # lint
-uv run ruff format .       # format
-uv run mypy                # type check
-uv build                   # build the sdist and wheel (core library and command line only)
+uv sync                                  # create .venv and install dev dependencies
+uv run pre-commit install --hook-type pre-commit --hook-type post-commit
+uv run ruff check packages/<package>     # lint
+uv run ruff format packages/<package>    # format
+uv build --package penzo                 # build sdist and wheel
 ```
 
-Frontend, from `src/penzo_ui/ui` (or with `--prefix`):
+Run `mypy` and `pytest` from the package's folder, so its own settings apply. Integration tests live under `tests/integration/`; they are left out of the default run and run in CI.
 
-```bash
-npm ci                     # install exactly what package-lock.json says
-npm run dev                # Vite dev server; `uv run python -m penzo_ui --dev` wraps it in the window
-npm run build              # writes dist/, which the window serves and the Windows installer freezes in
-npm run lint && npm test   # ESLint, Vitest
-npm run format             # Prettier
-```
+## CI
 
-Other useful commands:
+[ci.yml](../.github/workflows/ci.yml) works out what changed and calls two reusable workflows. [ci-packages.yml](../.github/workflows/ci-packages.yml) runs lint, tests, integration tests, a build and a compiled build once per package; [ci-desktop.yml](../.github/workflows/ci-desktop.yml) runs the desktop jobs. The `repo lint` job checks everything outside `packages/`, and `ci` is the single required check.
 
-```bash
-uv run python -m penzo_api              # run the API on its own (see api.md)
-uv run python scripts/export_openapi.py   # regenerate docs/openapi.json
-uv run python -m penzo_ui --no-window   # serve the UI for a browser
-```
+## Releasing
 
-## Running a second instance
+Publishing a GitHub release tagged `v<version>` runs [release.yml](../.github/workflows/release.yml). Bump `__version__` in each package and move the changelog entries first. The packages share one tag, so their versions must match, except `penzo-addon-api`, which is versioned on its own.
 
-You may want to keep one `penzo-desktop` running (for example in Cloudflare mode) while you work on another. On Windows, `uv run` from the same folder then fails:
-
-```text
-error: failed to remove file `...\.venv\Scripts\penzo-desktop.exe`: The process cannot access the file
-because it is being used by another process. (os error 32)
-```
-
-`uv run` updates `.venv` before it starts the command, and the running instance has that file locked. Give the second instance its own environment, in a new PowerShell window:
-
-```powershell
-$env:UV_PROJECT_ENVIRONMENT = "$env:TEMP\penzo-dev-venv"
-uv run penzo-desktop --dev --demo data
-```
-
-The variable applies only to that window. The first run takes longer while the environment is created. `--demo data` keeps its data in a throwaway folder, so it does not touch the other instance's data. Both instances still run the same source code.
-
-### Repairing `.venv` after the error
-
-The failed run can leave `.venv` half-installed, with some Penzo packages removed. The instance already running may then fail with `ModuleNotFoundError`. Stop it, run `uv sync`, and start it again.
-
-## Integration tests
-
-Tests are grouped by component: `tests/core/`, `tests/cli/`, `tests/api/` and `tests/ui/`. Each has an `integration/` folder, and tests in any `integration/` folder are marked `integration` automatically by `tests/conftest.py`. Run one component with, for example, `uv run pytest tests/api --no-cov`. They are excluded from the default `pytest` run, and therefore from the pre-commit hook, and run as their own job in CI. Put slower or end-to-end tests there. They include a real API server, a Schemathesis contract test and, on Windows with a built frontend, a real Cornea server without a window.
-
-## Continuous integration
-
-The `ci` workflow runs six jobs: `lint` (pre-commit including Ruff, mypy, ESLint and Prettier, plus the generated-file checks), `ui` (frontend lint, tests and build), `test` (unit tests), `integration` (tests marked `integration`), `ui-windows` (the real Cornea test against the built frontend), and `build` (the wheel, `twine check`). The `test` and `integration` jobs run on Python 3.11 to 3.15 on Ubuntu, and on 3.11 on Windows and macOS. A final `ci` job gates on all of them and is the single required check in the branch ruleset.
-
-## Releasing to PyPI
-
-This section covers the PyPI side. Installers, signing and the package managers are in [releasing](releasing.md) and [packaging](packaging.md).
-
-Publishing uses [trusted publishing](https://docs.pypi.org/trusted-publishers/), so no API token is stored.
-
-1. On PyPI, add a trusted publisher for this repository: workflow `release.yml`, environment `pypi`.
-2. Create an environment named `pypi`. The settings script does this and restricts it to `v*` tags.
-3. Bump `__version__` in `src/<package>/__init__.py` and update `CHANGELOG.md`.
-4. Publish a GitHub release tagged `v<version>`. The workflow fails if the tag and version differ.
+For each package, see [core](../packages/core/docs/development.md), [cli](../packages/cli/docs/development.md), [api](../packages/api/docs/development.md) and [desktop](../packages/desktop/docs/development.md).

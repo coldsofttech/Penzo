@@ -45,6 +45,7 @@ class _Account(_Numbers):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
+    profile_id: str
     name: str
     institution: str | None
     type: AccountType

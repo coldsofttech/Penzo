@@ -33,6 +33,7 @@ export function tableRow(account, revealed) {
     codes: shownNumbers.code,
     values: {
       name: account.name,
+      owner: account.owner ?? '',
       institution: account.institution ?? '',
       country: countryLabel(account.country) ?? '',
       type: typeLabel(account.type),

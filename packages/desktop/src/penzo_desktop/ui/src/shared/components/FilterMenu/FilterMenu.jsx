@@ -2,22 +2,34 @@ import { useId, useState } from 'react';
 import Icon from '../Icon/Icon.jsx';
 import Dropdown from '../Dropdown/Dropdown.jsx';
 
+/** A group's picked values, whether it takes one or several. */
+const chosen = (value) => (Array.isArray(value) ? value : value ? [value] : []);
+
+/** `values` with one added or removed; the empty "any" option clears them all. */
+const toggled = (values, value) => {
+  if (!value) return [];
+  return values.includes(value) ? values.filter((one) => one !== value) : [...values, value];
+};
+
 /**
  * One button for every filter, each with a sub-menu of its values.
  *
  * @param {{ groups: [string, string, { value: string, label: string }[]][] }} props
  * Each group is its name in `filters`, its label and its options; the first option means any.
+ * A group whose value is an array takes several options at once.
  */
 export default function FilterMenu({ groups, filters, onChange, onClear }) {
   const id = useId();
   const [openGroup, setOpenGroup] = useState(null);
-  const inUse = groups.filter(([name]) => Reflect.get(filters, name)).length;
+  const inUse = groups.filter(([name]) => chosen(Reflect.get(filters, name)).length).length;
   return (
     <Dropdown label={inUse ? `Filters (${inUse})` : 'Filters'} icon="funnel">
       {(onKeyDown) => (
         <ul className="dropdown-list filter-menu" aria-label="Filters">
           {groups.map(([name, label, options]) => {
             const value = Reflect.get(filters, name);
+            const several = Array.isArray(value);
+            const picked = chosen(value);
             const open = openGroup === name;
             return (
               <li key={name}>
@@ -32,7 +44,12 @@ export default function FilterMenu({ groups, filters, onChange, onClear }) {
                   }}
                 >
                   <span>{label}</span>
-                  <small>{value && options.find((o) => o.value === value)?.label}</small>
+                  <small>
+                    {options
+                      .filter((option) => picked.includes(option.value))
+                      .map((option) => option.label)
+                      .join(', ')}
+                  </small>
                   <Icon name="chevron-right" />
                 </button>
                 {open && (
@@ -43,10 +60,12 @@ export default function FilterMenu({ groups, filters, onChange, onClear }) {
                         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
                         <label onMouseDown={(event) => event.preventDefault()}>
                           <input
-                            type="radio"
+                            type={several ? 'checkbox' : 'radio'}
                             name={`${id}-${name}`}
-                            checked={value === option.value}
-                            onChange={() => onChange(name, option.value)}
+                            checked={option.value ? picked.includes(option.value) : !picked.length}
+                            onChange={() =>
+                              onChange(name, several ? toggled(value, option.value) : option.value)
+                            }
                             onKeyDown={onKeyDown}
                           />
                           {option.label}

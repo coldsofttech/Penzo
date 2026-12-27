@@ -12,7 +12,8 @@ if TYPE_CHECKING:
 
     from penzo.family._session import FamilySession
 
-    from ._model import Notification, NotificationKind, _Entry
+    from ._kind_enum import NotificationKind
+    from ._model import Notification, _Entry
     from ._table import _NotificationRow
 
     # What is true now for the signed-in profile, or None if this kind is not for them.
@@ -77,7 +78,8 @@ class Notifications:
 
     @staticmethod
     def _to_info(row: _NotificationRow) -> Notification:
-        from ._model import Notification, NotificationKind
+        from ._kind_enum import NotificationKind
+        from ._model import Notification
 
         return Notification(
             id=row.id,

@@ -11,6 +11,7 @@ const STATUSES = [
 export default function AccountFilters({ filters, choices, onChange }) {
   const set = (name, value) => onChange({ ...filters, [name]: value });
   const groups = [
+    ...(choices.profile_id ? [['profile_id', 'User name', 'All users', choices.profile_id]] : []),
     ['type', 'Type', 'All types', ACCOUNT_TYPES],
     ['status', 'Status', 'Open and closed', STATUSES],
     ['institution', 'Institution', 'All institutions', choices.institution],

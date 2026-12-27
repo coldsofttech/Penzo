@@ -7,7 +7,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
 
-    from ._model import NotificationKind, _Entry
+    from ._kind_enum import NotificationKind
+    from ._model import _Entry
     from ._table import _NotificationRow
 
 __all__: list[str] = []

@@ -32,13 +32,13 @@ _ALLOWED = {
 
 def _clean_identifier(field: str, value: object) -> str | None:
     """Return the stored form of one identifier, None when it is blank."""
-    from .._config._loader import _load_table
+    from .._config import _IDENTIFIERS_FILE, _load_table
     from ._errors import AccountError
-    from ._identifier_rules import _FILE, _is_aba
+    from ._identifier_rules import _is_aba
 
     if value is None or (isinstance(value, str) and not value.strip()):
         return None
-    rule = _load_table(_FILE, "identifiers")[field]
+    rule = _load_table(_IDENTIFIERS_FILE, "identifiers")[field]
     text = value.strip() if isinstance(value, str) else ""
     if field != "email":
         text = re.sub(r"[ -]", "", text).upper()
@@ -50,15 +50,14 @@ def _clean_identifier(field: str, value: object) -> str | None:
 
 def _check_allowed(account_type: str, country: str, values: dict[str, str | None]) -> None:
     """Refuse numbers the type or country does not use, or that break the country's rules."""
-    from .._config._loader import _load_table
+    from .._config import _IDENTIFIERS_FILE, _load_table
     from ._errors import AccountError
-    from ._identifier_rules import _FILE
 
     extra = [f for f, value in values.items() if value and f not in _ALLOWED[account_type]]
     if extra:
         names = ", ".join(extra)
         raise AccountError(f"A {account_type} account cannot have: {names}.")
-    rules = _load_table(_FILE, "identifiers")
+    rules = _load_table(_IDENTIFIERS_FILE, "identifiers")
     foreign = [
         f for f, value in values.items() if value and rules[f].get("country", country) != country
     ]
@@ -68,7 +67,7 @@ def _check_allowed(account_type: str, country: str, values: dict[str, str | None
     number = values.get("account_number")
     if account_type == "credit" and number and _is_card_number(number):
         raise AccountError("Do not store a full card number. Use card_ending.")
-    narrower = _load_table(_FILE, "types").get(account_type, {})
+    narrower = _load_table(_IDENTIFIERS_FILE, "types").get(account_type, {})
     for field, rule in narrower.items():
         value = values.get(field)
         if value and not re.fullmatch(rule["pattern"], value):
@@ -79,11 +78,11 @@ def _check_allowed(account_type: str, country: str, values: dict[str, str | None
 
 def _check_account_number(number: str, country: str) -> None:
     """Refuse a bank account number that does not fit its country."""
-    from .._config._loader import _load_table
+    from .._config import _IDENTIFIERS_FILE, _load_table
     from ._errors import AccountError
-    from ._identifier_rules import _FILE, _is_iban
+    from ._identifier_rules import _is_iban
 
-    rule = _load_table(_FILE, "countries").get(country)
+    rule = _load_table(_IDENTIFIERS_FILE, "countries").get(country)
     if rule is None:
         return
     if "pattern" in rule and re.fullmatch(rule["pattern"], number):

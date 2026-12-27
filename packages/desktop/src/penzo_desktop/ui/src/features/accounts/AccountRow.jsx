@@ -6,6 +6,7 @@ import { storedNumbers } from './details.js';
 
 /** One account as a card, with its actions. */
 export default function AccountRow({ account, ...on }) {
+  const actions = accountActions(account, on);
   return (
     <li className={account.closed_at ? 'account account--closed' : 'account'}>
       {/* Covers the card, under the menu. */}
@@ -16,9 +17,16 @@ export default function AccountRow({ account, ...on }) {
         onClick={on.onView}
       />
       <AccountSummary {...account} numbers={storedNumbers(account)} endingsOnly>
+        {account.owner && (
+          <span className="tag" title="User name">
+            {account.owner}
+          </span>
+        )}
         <AccountTags account={account} />
       </AccountSummary>
-      <ActionsMenu label={`Actions for ${account.name}`} actions={accountActions(account, on)} />
+      {actions.length > 0 && (
+        <ActionsMenu label={`Actions for ${account.name}`} actions={actions} />
+      )}
     </li>
   );
 }

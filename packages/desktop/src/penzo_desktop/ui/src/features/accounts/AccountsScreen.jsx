@@ -16,14 +16,15 @@ import AccountForm from './AccountForm.jsx';
 import AccountList from './AccountList.jsx';
 import AccountsHeader from './AccountsHeader.jsx';
 import EmptyAccounts from './EmptyAccounts.jsx';
-import { NO_FILTERS } from './filters.js';
+import { NO_FILTERS, ownedBy } from './filters.js';
 import { useAccounts } from './useAccounts.js';
 import { useListState } from '../../hooks/useListState.js';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
-/** The signed-in profile's own accounts. */
+/** The signed-in profile's accounts; the admin can also look at everyone else's. */
 export default function AccountsScreen({ session, view = 'rows', pageSize = 10, onSaved }) {
-  const { data, change, load, error } = useAccounts();
+  const admin = session.is_admin ? session.profile_id : null;
+  const { data, change, load, error } = useAccounts(admin);
   // null: the list. 'new': adding. Otherwise the account being edited.
   const [editing, setEditing] = useState(null);
   // The id of the account being looked at; editing it returns there.
@@ -33,11 +34,15 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
   // The type a quick-start button asked for.
   const [startType, setStartType] = useState(undefined);
   // Held here so it outlasts a visit to the form.
-  const list = useListState(NO_FILTERS, pageSize);
+  // The admin starts with their own accounts.
+  const list = useListState({ ...NO_FILTERS, profile_id: admin ? [admin] : [] }, pageSize);
+  const inView = data?.accounts.filter((each) => ownedBy(each, list.filters.profile_id));
 
   const page = (content, action) => (
     <>
-      <AccountsHeader count={data?.accounts.length}>{action}</AccountsHeader>
+      <AccountsHeader count={inView?.length} others={inView?.some((each) => each.own === false)}>
+        {action}
+      </AccountsHeader>
       {content}
     </>
   );
@@ -152,6 +157,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
       {listed ? (
         <AccountList
           accounts={data.accounts}
+          me={data.me}
           view={view}
           actionsFor={actionsFor}
           profile={session.profile_id}

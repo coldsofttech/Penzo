@@ -4,16 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from penzo._config import _ConfigEnum, _load_table
+from penzo._config import _CURRENCIES_FILE, _ConfigEnum, _load_table
 
 __all__: list[str] = []
-
-_SOURCE = ("currencies.penzo.toml", "currencies")
 
 
 def _load() -> dict[str, Any]:
     """Return the currencies, by code."""
-    return _load_table(*_SOURCE)
+    return _load_table(_CURRENCIES_FILE, "currencies")
 
 
 class _CurrencyText(_ConfigEnum):

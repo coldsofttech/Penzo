@@ -120,7 +120,7 @@ class _PendingInstitutions(_InstitutionStore):
 
     def _settle(self, session: Session, name: str, outcome: str, title: str) -> None:
         """Close the admin's notification about a name, before the name stops waiting."""
-        from penzo.notifications._model import NotificationKind
+        from penzo.notifications._kind_enum import NotificationKind
         from penzo.notifications._store import _resolve, _sync
 
         admin, kind = self._family.profile_id, NotificationKind.APPROVAL
@@ -141,7 +141,7 @@ class _PendingInstitutions(_InstitutionStore):
     def _pending(self, session: Session) -> list[PendingInstitution]:
         from sqlalchemy import select
 
-        from penzo._db._ledger_tables import _AccountRow
+        from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
         from penzo.countries import Country
         from penzo.profiles._table import _ProfileRow
 

@@ -13,6 +13,7 @@ from penzo.accounts import (
     AccountNotFoundError,
     ReadOnlyAccountError,
 )
+from penzo.family import NotAllowedError
 from penzo.profiles import ProfileError, ProfileHasAccountsError
 
 if TYPE_CHECKING:
@@ -146,3 +147,18 @@ def test_cash_needs_an_institution_to_become_a_held_account(session: FamilySessi
         session.accounts.update(cash.id, account_type="savings")
     moved = session.accounts.update(cash.id, account_type="savings", institution="Acme")
     assert (moved.type, moved.institution) == ("savings", "Acme")
+
+
+def test_only_the_admin_reads_everyones_accounts(c: penzo.Client, session: FamilySession) -> None:
+    ravi, password = _member(c, session)
+    with c.family.login("Smith", password, ravi) as member:
+        member.change_password(password, "ravis-own-password")
+        theirs = member.accounts.create("Ravi's cash", "cash", "GBP")
+        with pytest.raises(NotAllowedError):
+            member.accounts.list(everyone=True)
+
+    assert session.accounts.list() == []
+    [seen] = session.accounts.list(everyone=True)
+    assert (seen.id, seen.profile_id, seen.read_only) == (theirs.id, ravi, False)
+    with pytest.raises(AccountNotFoundError):
+        session.accounts.close(theirs.id)

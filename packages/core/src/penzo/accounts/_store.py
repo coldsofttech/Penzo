@@ -6,11 +6,11 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Generator
 
     from sqlalchemy.orm import Session
 
-    from penzo._db._ledger_tables import _AccountRow
+    from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
     from penzo.family._session import FamilySession
 
     from ._model import Account
@@ -19,13 +19,13 @@ __all__: list[str] = []
 
 
 class _AccountStore:
-    """Every query is limited to the signed-in profile, so accounts stay private."""
+    """Changes are limited to the signed-in profile's accounts. Only the admin can list others'."""
 
     def __init__(self, family: FamilySession) -> None:
         self._family = family
 
     @contextmanager
-    def _write(self) -> Iterator[Session]:
+    def _write(self) -> Generator[Session]:
         """Open a transaction for a change.
 
         Raises:
@@ -40,7 +40,7 @@ class _AccountStore:
 
     def _row(self, session: Session, account_id: str) -> _AccountRow:
         """Return one of the signed-in profile's accounts that has not been deleted."""
-        from penzo._db._ledger_tables import _AccountRow
+        from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
         from penzo.data import parse_id
 
         from ._errors import AccountNotFoundError
@@ -50,27 +50,27 @@ class _AccountStore:
             raise AccountNotFoundError("Account not found.")
         return row
 
-    def _limit(self, group: str) -> int | None:
-        """Return the plan's limit for the signed-in profile, None for no limit."""
+    def _limit(self, group: str, profile_id: str | None = None) -> int | None:
+        """Return the plan's limit for a profile, by default the signed-in one. None is no limit."""
         from penzo.profiles._table import _ProfileRow
 
         with self._family._sessions()() as session:
-            profile = session.get_one(_ProfileRow, self._family.profile_id)
+            profile = session.get_one(_ProfileRow, profile_id or self._family.profile_id)
         return self._family._families._account_limit(group, profile.type)
 
-    def _active_ids(self, session: Session, group: str) -> list[str]:
+    def _active_ids(self, session: Session, group: str, profile_id: str | None = None) -> list[str]:
         """Return the profile's open accounts in a group, longest held first."""
         from sqlalchemy import func, select
 
-        from penzo._db._ledger_tables import _AccountRow
+        from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
 
-        from ._rules import _GROUPS
+        from ._rules import _types_in
 
         query = (
             select(_AccountRow.id)
             .where(
-                _AccountRow.profile_id == self._family.profile_id,
-                _AccountRow.type.in_(_GROUPS[group]),
+                _AccountRow.profile_id == (profile_id or self._family.profile_id),
+                _AccountRow.type.in_(_types_in(group)),
                 _AccountRow.closed_at.is_(None),
                 _AccountRow.deleted_at.is_(None),
             )
@@ -81,12 +81,12 @@ class _AccountStore:
     def _claim_slot(self, session: Session, group: str, limit: int | None) -> None:
         """Refuse a change that leaves more open accounts in a group than the plan allows."""
         from ._errors import AccountLimitError
-        from ._rules import _GROUP_NAMES
+        from ._rules import _groups
 
         session.flush()
         if limit is not None and len(self._active_ids(session, group)) > limit:
             raise AccountLimitError(
-                f"Free allows {limit} {_GROUP_NAMES[group]} accounts for this profile; "
+                f"Free allows {limit} {_groups()[group]['name']} accounts for this profile; "
                 "Pro allows more."
             )
 
@@ -94,24 +94,30 @@ class _AccountStore:
         """Convert rows, marking those beyond the plan's limits as read-only."""
         from penzo.countries import Country
 
+        from ._account_type_enum import AccountType
         from ._identifiers import _IDENTIFIERS
-        from ._model import Account, AccountType
-        from ._rules import _GROUPS, _group_of
+        from ._model import Account
+        from ._rules import _group_of, _groups
 
-        profile_read_only = self._family.profiles.is_read_only(self._family.profile_id)
-        limits = {group: self._limit(group) for group in _GROUPS}
+        read_only_profiles: set[str] = set()
+        limits: dict[str, dict[str, int | None]] = {}
+        for owner in {row.profile_id for row in rows}:
+            if self._family.profiles.is_read_only(owner):
+                read_only_profiles.add(owner)
+            limits[owner] = {group: self._limit(group, owner) for group in _groups()}
         with self._family._sessions()() as session:
             writable = {
                 account_id
-                for group, limit in limits.items()
+                for owner, groups in limits.items()
+                for group, limit in groups.items()
                 if limit is not None
-                for account_id in self._active_ids(session, group)[:limit]
+                for account_id in self._active_ids(session, group, owner)[:limit]
             }
 
         def _read_only(row: _AccountRow) -> bool:
-            unlimited = limits[_group_of(row.type)] is None
+            unlimited = limits[row.profile_id][_group_of(row.type)] is None
             over = row.closed_at is None and not unlimited and row.id not in writable
-            return profile_read_only or over
+            return row.profile_id in read_only_profiles or over
 
         return [
             Account(

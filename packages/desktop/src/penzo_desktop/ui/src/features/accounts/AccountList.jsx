@@ -7,9 +7,9 @@ import NoMatches from './NoMatches.jsx';
 import { filterAccounts, filterChoices, NO_FILTERS, usableFilters } from './filters.js';
 
 /** The accounts as rows or cards, with search, filters, sorting and pages. */
-export default function AccountList({ accounts, view, actionsFor, profile, state }) {
+export default function AccountList({ accounts, me, view, actionsFor, profile, state }) {
   const { sort, sortBy, filters, setFilters, paging } = state;
-  const choices = filterChoices(accounts);
+  const choices = filterChoices(accounts, me);
   const applied = usableFilters(filters, choices);
   const matches = filterAccounts(accounts, applied);
   const bar = <AccountFilters filters={applied} choices={choices} onChange={setFilters} />;
@@ -40,7 +40,7 @@ export default function AccountList({ accounts, view, actionsFor, profile, state
         </>
       )}
       {!matches.length && (
-        <NoMatches total={accounts.length} onClear={() => setFilters(NO_FILTERS)} />
+        <NoMatches total={accounts.length} family={!!me} onClear={() => setFilters(NO_FILTERS)} />
       )}
     </>
   );

@@ -2,35 +2,51 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 __all__: list[str] = []
 
-# Types always held with an institution, in a country whose rules apply, so neither is guessed.
-_HELD = ("current", "savings", "credit", "wallet")
 
-# Savings, cash, wallet and other accounts share one limit.
-_GROUPS = {
-    "current": ("current",),
-    "savings": ("savings", "cash", "wallet", "other"),
-    "credit": ("credit",),
-}
-_GROUP_NAMES = {
-    "current": "current",
-    "savings": "savings or other",
-    "credit": "credit card or finance",
-}
+def _type_row(account_type: str) -> dict[str, Any]:
+    """Return the data of an account type."""
+    from penzo._config import _ACCOUNTS_FILE, _load_table
+
+    row: dict[str, Any] = _load_table(_ACCOUNTS_FILE, "types")[account_type]
+    return row
+
+
+def _is_held(account_type: str) -> bool:
+    """Return whether an account of this type is always held with a bank or company."""
+    held: bool = _type_row(account_type)["held"]
+    return held
 
 
 def _require_institution(account_type: str, institution: str | None) -> None:
     """Refuse an account that must be held with an institution but has none."""
     from ._errors import AccountError
 
-    if account_type in _HELD and not institution:
+    if _is_held(account_type) and not institution:
         raise AccountError("A bank or company is required for this type of account.")
 
 
 def _group_of(account_type: str) -> str:
     """Return the limit group an account type belongs to."""
-    return next(group for group, types in _GROUPS.items() if account_type in types)
+    group: str = _type_row(account_type)["group"]
+    return group
+
+
+def _groups() -> dict[str, Any]:
+    """Return the data of the limit groups, by group."""
+    from penzo._config import _ACCOUNTS_FILE, _load_table
+
+    return _load_table(_ACCOUNTS_FILE, "groups")
+
+
+def _types_in(group: str) -> list[str]:
+    """Return the account types that share a group's limit."""
+    from ._account_type_enum import AccountType
+
+    return [kind.value for kind in AccountType if _group_of(kind) == group]
 
 
 def _clean_text(value: object, label: str) -> str:
@@ -55,8 +71,8 @@ def _clean_institution(value: object) -> str | None:
 
 def _check_type(value: object) -> str:
     """Return the stored form of an account type."""
+    from ._account_type_enum import AccountType
     from ._errors import AccountError
-    from ._model import AccountType
 
     try:
         return AccountType(str(value)).value

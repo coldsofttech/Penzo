@@ -1,5 +1,6 @@
-/** What an account's menu offers. */
+/** What an account's menu offers: nothing for another profile's. */
 export default function accountActions(account, { onEdit, onClose, onReopen, onDelete }) {
+  if (account.own === false) return [];
   const closed = Boolean(account.closed_at);
   return [
     !closed && !account.read_only && { label: 'Edit', icon: 'pencil', run: onEdit },

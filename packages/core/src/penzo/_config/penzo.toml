@@ -1,0 +1,28 @@
+# General settings of the package.
+
+# Sign-in rate limit. After free_attempts wrong tries the account locks for first_delay_seconds,
+# doubling with each further try, up to max_delay_seconds.
+[sign_in]
+free_attempts = 5
+first_delay_seconds = 30
+max_delay_seconds = 900
+
+# Argon2id key derivation. time, memory_kib and lanes are the floor (RFC 9106, second recommended
+# option); time is raised on fast computers, up to max_time, to take about target_seconds.
+[crypto]
+time = 3
+memory_kib = 65536
+lanes = 4
+target_seconds = 0.5
+max_time = 10
+key_bytes = 32
+salt_bytes = 16
+# Recovery keys: 20 random bytes (160 bits) are 32 base32 characters, shown as 8 groups of 4.
+recovery_bytes = 20
+recovery_group = 4
+# Temporary passwords: about 79 bits. No 0/O or 1/l/I, so one read off the screen is typed correctly.
+temporary_alphabet = "abcdefghjkmnpqrstuvwxyz23456789"
+temporary_groups = 4
+temporary_group = 4
+# AES-GCM nonce of a wrapped key. Part of the stored format: changing it locks existing families out.
+nonce_bytes = 12

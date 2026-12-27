@@ -11,10 +11,11 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session
 
-    from penzo._db._ledger_tables import _AccountRow
+    from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
     from penzo.countries import Country
 
-    from ._model import Account, AccountContents, AccountType
+    from ._account_type_enum import AccountType
+    from ._model import Account, AccountContents
 
 __all__: list[str] = []
 
@@ -146,7 +147,7 @@ class _AccountEditing(_AccountStore):
     def _contents(self, session: Session, row: _AccountRow) -> AccountContents:
         from sqlalchemy import func, select
 
-        from penzo._db._ledger_tables import _StatementRow, _TxnRow
+        from penzo._db._vault_migrations._tables._ledger_tables import _StatementRow, _TxnRow
 
         from ._model import AccountContents
 

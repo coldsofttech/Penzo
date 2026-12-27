@@ -10,6 +10,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Changed
 
+- My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
 - The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
 - Forms explain missing or short values in Penzo's own style instead of the browser's popup.
 - Dates are typed as dd/mm/yyyy or picked from Penzo's own calendar.
@@ -23,6 +24,8 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- A Windows zip and setup with a licence agreement.
+- The admin sees every member's accounts, view only, with a **User name** column and filter that starts on their own.
 - A Banks & companies screen for the admin, and name suggestions that filter as you type when adding an account.
 - An Accounts screen, and a choice to transfer or delete accounts when removing a profile.
 - `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
