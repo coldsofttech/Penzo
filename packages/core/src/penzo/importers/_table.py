@@ -29,3 +29,5 @@ class _FormatRow(_VaultBase):
     account_type: Mapped[str | None] = mapped_column(String(11), default=None)
     # The kind of file it reads: csv or pdf.
     file_type: Mapped[str] = mapped_column(String(5), server_default="csv")
+    # When its columns were last saved.
+    updated_at: Mapped[datetime | None] = mapped_column(_UtcDateTime(), default=None)

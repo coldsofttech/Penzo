@@ -87,6 +87,9 @@ class StagedImport:
     Attributes:
         sample: The first rows of the file as text, in the order of ``columns``.
         file_type: ``"csv"`` or ``"pdf"``.
+        layout: Where ``mapping`` came from: ``"saved"`` format, bank ``"profile"``,
+            ``"detected"`` from the headings, or ``"chosen"`` by the caller.
+        format_id: The saved format used, when ``layout`` is ``"saved"``.
     """
 
     account_id: str
@@ -98,6 +101,8 @@ class StagedImport:
     rows: tuple[ImportRow, ...]
     sample: tuple[tuple[str, ...], ...] = ()
     file_type: str = "csv"
+    layout: str = "chosen"
+    format_id: str | None = None
 
 
 @dataclass(frozen=True)

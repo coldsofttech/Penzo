@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .._model import ColumnMapping
@@ -20,13 +20,13 @@ def _profile_mapping(
     """
     from dataclasses import replace
 
+    from .._shared._columns import _renamed, _same_headings
     from ._load import _bank_key, _profiles
 
-    header = tuple(name.casefold() for name in columns)
     matches = [
         profile
         for profile in _profiles()
-        if tuple(name.casefold() for name in profile.header) == header
+        if _same_headings(profile.header, columns)
         and profile.country == country
         and profile.file_type == file_type
         and account_type in profile.account_types
@@ -39,13 +39,4 @@ def _profile_mapping(
     }
     if len(mappings) != 1:
         return None
-    found = mappings.pop()
-    # Name the columns as this file writes them.
-    written = dict(zip(header, columns, strict=True))
-    fields = ("date", "description", "amount", "debit", "credit", "balance", "transaction_id")
-    renamed: dict[str, Any] = {
-        field: written[value.casefold()]
-        for field in (*fields, "flag")
-        if (value := getattr(found, field)) is not None
-    }
-    return replace(found, **renamed)
+    return _renamed(mappings.pop(), columns)

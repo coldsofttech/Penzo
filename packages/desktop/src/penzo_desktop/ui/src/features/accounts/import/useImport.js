@@ -63,11 +63,15 @@ export function useImport(accounts, initial) {
       if (accounts.some((each) => each.id === found)) setAccountId(found);
     });
 
-  /** Read the file, with the columns Penzo detects when there is no `mapping`. */
+  /**
+   * Read the file, with the columns Penzo resolves when there is no `mapping`. Returns what was
+   * read, or null when it could not be.
+   */
   const read = async (mapping) => {
     let locked = false;
     let choosing = false;
     let undated = false;
+    let answer;
     const worked = await attempt(async () => {
       const details = {
         account_id: accountId,
@@ -78,7 +82,7 @@ export function useImport(accounts, initial) {
         year: year ? Number(year) : undefined,
         ...pdf.details,
       };
-      const answer = await track('Reading the file', (options) => readStatement(details, options));
+      answer = await track('Reading the file', (options) => readStatement(details, options));
       locked = Boolean(answer.password_problem);
       pdf.setProblem(answer.password_problem ?? '');
       if (locked) return;
@@ -95,7 +99,7 @@ export function useImport(accounts, initial) {
       setReadFrom(source);
       setRows(toReview(answer.rows, answer.exponent));
     });
-    return worked && !locked && !choosing && !undated;
+    return worked && !locked && !choosing && !undated ? answer : null;
   };
 
   const keepFormat = (format, mapping) =>

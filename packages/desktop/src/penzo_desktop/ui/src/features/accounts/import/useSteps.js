@@ -17,12 +17,18 @@ export function useSteps(flow, onDone) {
     JSON.stringify(rows) !== JSON.stringify(toReview(staged.rows, staged.exponent));
   const unlessEdited = (action) => (edited() ? setPending(() => action) : action());
 
+  // A saved format was confirmed when it was saved, so its rows go straight to review.
+  const showRead = ({ layout }) => {
+    const saved = layout === 'saved';
+    setApplied(saved);
+    setStep(saved ? 2 : 1);
+  };
+
   const readFile = () => {
-    if (!flow.stale) return setStep(1);
+    if (!flow.stale) return setStep(staged.layout === 'saved' ? 2 : 1);
     return unlessEdited(async () => {
-      if (!(await flow.read())) return;
-      setApplied(false);
-      setStep(1);
+      const read = await flow.read();
+      if (read) showRead(read);
     });
   };
 

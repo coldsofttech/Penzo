@@ -124,6 +124,7 @@ class StatementFormats:
                     file_type=file_type,
                 )
                 db.add(row)
+            row.updated_at = utc_now()
             row.name = name
             row.columns = json.dumps(headings)
             row.mapping = json.dumps(asdict(kept))
@@ -184,17 +185,6 @@ class StatementFormats:
         return db.scalars(query.order_by(_FormatRow.name)).all()
 
     def _format(self, row: _FormatRow) -> StatementFormat:
-        import json
+        from ._match import _to_format
 
-        from .._model import ColumnMapping, StatementFormat
-
-        return StatementFormat(
-            id=row.id,
-            name=row.name,
-            institution=row.institution,
-            account_type=row.account_type,
-            columns=tuple(json.loads(row.columns)),
-            mapping=ColumnMapping(**json.loads(row.mapping)),
-            editable=self._editable(row),
-            file_type=row.file_type,
-        )
+        return _to_format(row, self._editable(row))

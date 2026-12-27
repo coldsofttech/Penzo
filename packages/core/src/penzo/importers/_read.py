@@ -103,13 +103,11 @@ def _stage(
 
     from .._config import _IMPORTERS_FILE, _load_table
     from ._csv import _read
-    from ._detect import _detect
     from ._duplicates import _mark
-    from ._errors import MappingRequiredError
+    from ._layout import _resolve
     from ._model import StagedImport
     from ._normalise import _check_mapping, _complete, _inverted, _rows
     from ._pdf._open import _is_pdf
-    from ._profiles._match import _profile_mapping
 
     data, file_name = _source(source, file_name)
     file_type = "pdf" if _is_pdf(data) else "csv"
@@ -120,29 +118,15 @@ def _stage(
     else:
         table = _read(data)
     sample_rows = _load_table(_IMPORTERS_FILE, "rows")["sample_rows"]
-    chosen = mapping or _profile_mapping(
-        table.columns,
-        country=str(account.country),
-        account_type=account.type.value,
-        bank=account.institution,
-        file_type=file_type,
-    )
+    chosen, layout, format_id = mapping, "chosen", None
     if chosen is None:
-        chosen = _detect(table.columns)
-        # A PDF often prints a day's date once, above all its rows.
-        if chosen is not None and file_type == "pdf":
-            chosen = replace(chosen, fill_dates=True)
-    if chosen is None:
-        raise MappingRequiredError(
-            "Choose which columns hold the date, description and amount.",
-            table.columns,
-            [cells for _, cells in table.rows[:sample_rows]],
-        )
+        chosen, layout, format_id = _resolve(family, account, table, file_type, sample_rows)
     _check_mapping(chosen, table.columns)
     month_first = account.country == Country.US
     complete = _complete(chosen, table, month_first=month_first)
     is_card = account.type.value == "credit"
-    if mapping is None and is_card and complete.amount and not complete.flag:
+    # A saved format keeps the sign the person confirmed.
+    if layout in ("profile", "detected") and is_card and complete.amount and not complete.flag:
         complete = replace(complete, invert=_inverted(complete, table, account.currency))
     rows = _rows(table, complete, account.currency)
     with family._sessions()() as session:
@@ -157,4 +141,6 @@ def _stage(
         rows=tuple(rows),
         sample=tuple(tuple(cells) for _, cells in table.rows[:sample_rows]),
         file_type=file_type,
+        layout=layout,
+        format_id=format_id,
     )

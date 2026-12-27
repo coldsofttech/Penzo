@@ -91,6 +91,8 @@ class _Staged(BaseModel):
     file_name: str = ""
     file_sha256: str = ""
     file_type: str = "csv"
+    layout: str | None = None
+    format_id: str | None = None
     password_problem: str | None = None
     year_problem: str | None = None
     sections: list[str] = Field(default=[], description="The sections to choose from.")

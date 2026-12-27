@@ -21,6 +21,7 @@ def _create() -> None:
         sa.Column("mapping", sa.Text(), nullable=False),
         sa.Column("account_type", sa.String(11), nullable=True),
         sa.Column("file_type", sa.String(5), nullable=False, server_default="csv"),
+        sa.Column("updated_at", _UtcDateTime(), nullable=True),
     )
     op.create_index("ix_statement_format_institution", "statement_format", ["institution"])
 

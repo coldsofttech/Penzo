@@ -5,15 +5,9 @@ import FormatPicker from './FormatPicker.jsx';
 import FormatSave from './FormatSave.jsx';
 import IconButton from './IconButton.jsx';
 import ImportCard from './ImportCard.jsx';
+import LayoutNote from './LayoutNote.jsx';
 import StepActions from './StepActions.jsx';
-import {
-  cleanMapping,
-  defaultName,
-  isComplete,
-  isSplit,
-  matchingFormat,
-  sameMapping,
-} from './mapping.js';
+import { cleanMapping, defaultName, isComplete, isSplit, sameMapping } from './mapping.js';
 
 const MODES = [
   ['single', 'One amount column'],
@@ -21,15 +15,17 @@ const MODES = [
 ];
 
 /**
- * Says which column holds what. A saved format matching the headings is preselected, unless
- * `applied`: the rows already read keep the columns they were read with.
+ * Says which column holds what, starting from the columns the file was read with. They start
+ * open when `applied`: the person has come back to change them.
  */
 export default function MappingStep({ flow, account, institutions, applied, onBack, onNext }) {
   const { staged, formats } = flow;
   const [first] = useState(() => {
-    const match = matchingFormat(formats.formats, staged.columns);
-    const mapping = (!applied && match?.mapping) || staged.mapping || {};
-    return { mapping, id: sameMapping(mapping, match?.mapping) ? match.id : '' };
+    const mapping = staged.mapping || {};
+    const match =
+      formats.formats.find((each) => each.id === staged.format_id) ??
+      formats.formats.find((each) => sameMapping(mapping, each.mapping));
+    return { mapping, id: match?.id ?? '' };
   });
   const [mapping, setMapping] = useState(first.mapping);
   const [selected, setSelected] = useState(first.id);
@@ -37,10 +33,13 @@ export default function MappingStep({ flow, account, institutions, applied, onBa
   // What the person has changed about saving; the rest follows the chosen format.
   const [edits, setEdits] = useState({});
   // With saved formats to pick from, the columns start closed.
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(applied);
   const chosen = formats.formats.find((each) => each.id === selected);
   const current = cleanMapping(mapping, split);
-  const offer = formats.can_save && !sameMapping(current, chosen?.mapping);
+  // The format the file was read with may write the headings in another case.
+  const used = Boolean(staged.format_id) && selected === staged.format_id;
+  const kept = used ? staged.mapping : chosen?.mapping;
+  const offer = formats.can_save && !sameMapping(current, kept);
   // Saving is suggested for a new mapping, and asked for before a format is changed.
   const target = {
     institution: chosen ? chosen.institution : (account.institution ?? null),
@@ -60,8 +59,9 @@ export default function MappingStep({ flow, account, institutions, applied, onBa
     setEdits({});
     if (!format) setOpen(true);
     if (format) {
-      setMapping(format.mapping);
-      setSplit(isSplit(format.mapping));
+      const next = id === staged.format_id ? staged.mapping : format.mapping;
+      setMapping(next);
+      setSplit(isSplit(next));
     }
   };
 
@@ -74,6 +74,7 @@ export default function MappingStep({ flow, account, institutions, applied, onBa
         onNext(current, offer && saving ? format : null);
       }}
     >
+      <LayoutNote staged={staged} formats={formats.formats} />
       <FormatPicker formats={formats.formats} selected={selected} onSelect={select} />
       <ImportCard
         title="Match your columns"

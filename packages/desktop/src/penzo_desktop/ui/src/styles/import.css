@@ -627,3 +627,12 @@
 .import-saved-password {
   margin: 0;
 }
+
+/* Where the columns came from, with its button at the right. */
+.import-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}

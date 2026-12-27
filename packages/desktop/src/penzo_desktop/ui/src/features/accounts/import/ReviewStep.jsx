@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Pager from '../../../shared/components/Pager/Pager.jsx';
 import { paginate } from '../../../shared/paginate.js';
 import IconButton from './IconButton.jsx';
+import LayoutNote from './LayoutNote.jsx';
 import ReviewRow from './ReviewRow.jsx';
 import ReviewToolbar from './ReviewToolbar.jsx';
 import { matches } from './review.js';
@@ -41,6 +42,7 @@ export default function ReviewStep({ flow, onBack, onNext }) {
   };
   return (
     <>
+      <LayoutNote staged={staged} formats={flow.formats.formats} onChange={onBack} />
       <StatementSummary staged={staged} rows={rows} />
       <ReviewToolbar
         {...{ rows, filter, search }}

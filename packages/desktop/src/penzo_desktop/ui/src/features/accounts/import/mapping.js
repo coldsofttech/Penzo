@@ -20,14 +20,6 @@ export const sameMapping = (one, two) =>
   FORMAT_FIELDS.every((field) => (one[field] || null) === (two[field] || null)) &&
   Boolean(one.invert) === Boolean(two.invert);
 
-/** The first format set up with these headings. */
-export const matchingFormat = (formats, columns) =>
-  formats.find(
-    (format) =>
-      format.columns.length === columns.length &&
-      format.columns.every((name, index) => name === columns[index]),
-  );
-
 /** Whether the date, description and an amount all have a column. */
 export const isComplete = (mapping) =>
   Boolean(mapping.date && mapping.description) &&

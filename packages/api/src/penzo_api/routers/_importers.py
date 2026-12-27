@@ -109,6 +109,8 @@ def _read_staged(
             "file_name": staged.file_name,
             "file_sha256": staged.file_sha256,
             "file_type": staged.file_type,
+            "layout": staged.layout,
+            "format_id": staged.format_id,
         },
         from_attributes=True,
     )
