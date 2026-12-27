@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 from functools import cache
-from typing import Any
+from typing import Any, cast
 
 __all__: list[str] = []
 
@@ -44,6 +44,11 @@ class _ConfigEnum(StrEnum):
         return name
 
 
+def _load_array(filename: str, name: str) -> list[dict[str, Any]]:
+    """Return one array of tables of a data file."""
+    return cast("list[dict[str, Any]]", _load_table(filename, name))
+
+
 def _config_enum(
     name: str,
     filename: str,
@@ -55,7 +60,8 @@ def _config_enum(
 ) -> Any:
     """Return an enum with a member for each row of a table, in the order of the file.
 
-    A member is named after its code in capitals, unless the row has a ``member``.
+    A member is named after its code in capitals, with ``_`` for ``-``, unless the row has a
+    ``member``.
 
     Args:
         name: The name of the enum.
@@ -72,7 +78,7 @@ def _config_enum(
             return filename, table
 
     members = [
-        (row.get("member", code.upper()), row[value] if value else code)
+        (row.get("member", code.upper().replace("-", "_")), row[value] if value else code)
         for code, row in _load_table(filename, table).items()
     ]
     return _Bound(name, members, module=module, qualname=name)

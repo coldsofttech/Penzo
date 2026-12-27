@@ -59,10 +59,23 @@ class _InstitutionStore:
     def _names(self, session: Session, excluding: str | None = None) -> dict[str, str]:
         """Return every institution name in use, keyed without regard to case."""
         from ._institution import Institution
+        from ._plan import _added
 
         names = [member.value for member in Institution]
+        names += [info.name for info, _ in _added(self._family)]
         names += [row.name for row in self._rows(session) if row.id != excluding]
         return {name.casefold(): name for name in names}
+
+    def _add(self, session: Session, row: _InstitutionRow, limit: int | None) -> None:
+        """Add a custom institution, refusing one more than the plan allows."""
+        session.add(row)
+        session.flush()
+        if limit is not None and len(self._rows(session)) > limit:
+            from ._errors import InstitutionLimitError
+
+            raise InstitutionLimitError(
+                f"Free allows {limit} custom banks and companies; Pro allows more."
+            )
 
     def _move_accounts(self, session: Session, old: str, new: str) -> None:
         """Give every profile's accounts at one institution its new name."""

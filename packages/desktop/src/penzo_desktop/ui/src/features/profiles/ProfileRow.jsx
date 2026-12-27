@@ -1,57 +1,38 @@
-import { useState } from 'react';
+import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
+import AdminBadge from '../../shared/components/AdminBadge/AdminBadge.jsx';
 import Avatar from '../../shared/components/Avatar/Avatar.jsx';
+import profileActions from './profileActions.js';
 
-/** One profile in the manage list, with its actions. Removing asks for a second click. */
-export default function ProfileRow({
-  profile,
-  isAdmin,
-  onEdit,
-  onReset,
-  onArchive,
-  onRestore,
-  onRemove,
-}) {
-  const [removing, setRemoving] = useState(false);
-  const archived = Boolean(profile.archived_at);
-  const { name } = profile;
-
+/** One profile as a table row, with its actions. */
+export default function ProfileRow({ profile, values, columns, isAdmin, ...on }) {
+  const actions = profileActions(profile, isAdmin, on);
+  const name = <strong>{values.name}</strong>;
   return (
-    <li>
-      <Avatar name={profile.avatar} />
-      <span className="profile-name">
-        {name}
-        {isAdmin && <small> Admin</small>}
-        {archived && <small> Archived</small>}
-        {profile.read_only && <small> Read-only</small>}
-      </span>
-      {!archived && !profile.read_only && (
-        <button type="button" onClick={onEdit} aria-label={`Edit ${name}`}>
-          Edit
-        </button>
-      )}
-      {!isAdmin && !archived && (
-        <button type="button" onClick={onReset} aria-label={`Reset password for ${name}`}>
-          Reset password
-        </button>
-      )}
-      {!isAdmin && (
-        <>
-          <button
-            type="button"
-            onClick={archived ? onRestore : onArchive}
-            aria-label={`${archived ? 'Restore' : 'Archive'} ${name}`}
-          >
-            {archived ? 'Restore' : 'Archive'}
-          </button>
-          <button
-            type="button"
-            onClick={() => (removing ? onRemove() : setRemoving(true))}
-            aria-label={removing ? `Confirm removing ${name}` : `Remove ${name}`}
-          >
-            {removing ? 'Confirm remove' : 'Remove'}
-          </button>
-        </>
-      )}
-    </li>
+    // A mouse shortcut: the name is the button that keyboard and screen reader users press.
+    <tr
+      onClick={(event) => {
+        if (!event.target.closest('button, .menu')) on.onView();
+      }}
+    >
+      <th scope="row">
+        <div className="accounts-table-name">
+          <Avatar name={profile.avatar} />
+          <span className="account-text">
+            <button type="button" className="account-open" onClick={on.onView}>
+              {name}
+            </button>
+          </span>
+          {isAdmin && <AdminBadge />}
+        </div>
+      </th>
+      {columns.map(([column]) => (
+        <td key={column}>{Reflect.get(values, column)}</td>
+      ))}
+      <td>
+        {actions.length > 0 && (
+          <ActionsMenu label={`Actions for ${values.name}`} actions={actions} />
+        )}
+      </td>
+    </tr>
   );
 }

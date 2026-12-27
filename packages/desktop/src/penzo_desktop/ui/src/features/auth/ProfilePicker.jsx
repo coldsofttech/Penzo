@@ -1,3 +1,4 @@
+import AdminBadge from '../../shared/components/AdminBadge/AdminBadge.jsx';
 import Avatar from '../../shared/components/Avatar/Avatar.jsx';
 
 // Defined once, so React only calls it when the tile appears.
@@ -19,7 +20,7 @@ export default function ProfilePicker({ profiles, focusId, onChoose }) {
           >
             <Avatar name={profile.avatar} />
             <span>{profile.name}</span>
-            {profile.is_admin && <small>Admin</small>}
+            {profile.is_admin && <AdminBadge />}
           </button>
         </li>
       ))}

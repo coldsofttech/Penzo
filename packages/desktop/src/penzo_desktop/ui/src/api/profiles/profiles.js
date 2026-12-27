@@ -4,6 +4,8 @@ const PROFILES = '/api/v1/profiles';
 const one = (id) => `${PROFILES}/${encodeURIComponent(id)}`;
 
 export const listAvatars = () => request('/api/v1/avatars');
+export const listPremiumAvatars = () => request('/api/v1/avatars/pro');
+export const listLockedAvatars = () => request('/api/v1/avatars/locked');
 export const listProfiles = () => request(`${PROFILES}?include_archived=true`);
 export const getProfileRoom = () => request(`${PROFILES}/availability`);
 export const listDueForAdulthood = () => request(`${PROFILES}/due-for-adulthood`);

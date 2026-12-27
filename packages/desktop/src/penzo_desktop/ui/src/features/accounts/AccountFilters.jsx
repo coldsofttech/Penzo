@@ -8,7 +8,7 @@ const STATUSES = [
 ];
 
 /** A search box and a filter menu that narrow the list of accounts. */
-export default function AccountFilters({ filters, choices, onChange }) {
+export default function AccountFilters({ filters, choices, onChange, children }) {
   const set = (name, value) => onChange({ ...filters, [name]: value });
   const groups = [
     ...(choices.profile_id ? [['profile_id', 'User name', 'All users', choices.profile_id]] : []),
@@ -34,6 +34,7 @@ export default function AccountFilters({ filters, choices, onChange }) {
         // The search box keeps what was typed.
         onClear={() => onChange({ ...NO_FILTERS, search: filters.search })}
       />
+      {children}
     </div>
   );
 }

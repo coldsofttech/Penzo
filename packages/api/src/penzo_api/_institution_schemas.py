@@ -32,6 +32,10 @@ class _Institution(BaseModel):
     custom: bool
 
 
+class _InstitutionPlan(BaseModel):
+    custom_limit: int | None
+
+
 class _PendingInstitution(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

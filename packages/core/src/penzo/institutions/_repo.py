@@ -27,6 +27,7 @@ class Institutions(_PendingInstitutions):
         """Return every institution, shipped and custom, in name order."""
         from ._institution import Institution
         from ._model import InstitutionInfo
+        from ._plan import _added
 
         with self._family._sessions()() as session:
             custom = [self._to_info(row) for row in self._rows(session)]
@@ -34,7 +35,20 @@ class Institutions(_PendingInstitutions):
             InstitutionInfo(name=member.value, kind=member.kind, countries=member.countries)
             for member in Institution
         ]
+        # The family may have added one itself before the add-on brought it.
+        own = {info.name.casefold() for info in custom}
+        shipped += [
+            info
+            for info, available in _added(self._family)
+            if available and info.name.casefold() not in own
+        ]
         return sorted(shipped + custom, key=lambda info: info.name.casefold())
+
+    def custom_limit(self) -> int | None:
+        """Return how many custom institutions the plan allows. None is no limit."""
+        from ._plan import _custom_limit
+
+        return _custom_limit(self._family)
 
     def create(
         self, name: str, kind: InstitutionKind | str, *, country: Country | str | None = None
@@ -44,6 +58,7 @@ class Institutions(_PendingInstitutions):
         Raises:
             InstitutionError: If a detail is not allowed.
             DuplicateInstitutionError: If an institution already has this name.
+            InstitutionLimitError: If the plan allows no more custom institutions.
             NotAllowedError: If the signed-in profile is not the admin.
         """
         from ._errors import DuplicateInstitutionError
@@ -52,10 +67,11 @@ class Institutions(_PendingInstitutions):
         row = self._new_row(
             _clean_institution_name(name), _check_kind(kind), _check_country(country)
         )
+        limit = self.custom_limit()
         with self._write() as session:
             if row.name.casefold() in self._names(session):
                 raise DuplicateInstitutionError("A bank or company with this name already exists.")
-            session.add(row)
+            self._add(session, row, limit)
         return self._to_info(row)
 
     def update(

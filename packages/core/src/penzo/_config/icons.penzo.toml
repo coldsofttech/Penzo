@@ -1,0 +1,44 @@
+# The free icons with their search words, from Bootstrap Icons 1.13.2 (MIT licence).
+# Keep in step with the bootstrap-icons version the desktop app uses.
+
+[icons]
+"airplane" = { categories = ["Transportation"], tags = ["flight", "flying", "plane", "air", "airport", "aircraft", "aeroplane", "--"] }
+"arrow-left-right" = { categories = ["Arrows"], tags = ["arrow", "--"] }
+"arrow-repeat" = { categories = ["Arrows"], tags = ["arrow", "spin", "turn", "around", "round", "rotate", "sync", "--"] }
+"bag-check" = { categories = ["Commerce"], tags = ["shopping", "checkout", "check", "cart", "basket", "bag", "--"] }
+"bank" = { categories = ["Commerce"], tags = ["money", "finance", "banking", "market", "temple", "--"] }
+"basket" = { categories = ["Commerce"], tags = ["shopping", "checkout", "check", "cart", "basket", "bag", "--"] }
+"briefcase" = { categories = ["Real world"], tags = ["business", "bag", "baggage", "--"] }
+"building" = { categories = ["Buildings"], tags = ["company", "enterprise", "organization", "office", "business"] }
+"bus-front" = { categories = ["Transportation"], tags = ["public transit", "commute"] }
+"car-front" = { categories = ["Transportation"], tags = ["automobile", "automotive", "auto", "sedan", "drive", "driving", "vehicle", "--"] }
+"cart" = { categories = ["Commerce"], tags = ["shopping", "checkout", "check", "cart", "basket", "bag", "--"] }
+"cash" = { categories = ["Commerce"], tags = ["money", "bills", "funds", "wallet", "currency", "--"] }
+"cash-coin" = { categories = ["Commerce"], tags = ["money", "finance", "banking", "currency", "--"] }
+"cash-stack" = { categories = ["Commerce"], tags = ["money", "bills", "funds", "wallet", "currency", "--"] }
+"credit-card" = { categories = ["Real world"], tags = ["debit", "card", "payment", "--"] }
+"cup-straw" = { categories = ["Real world"], tags = ["mug", "glass", "drink", "--"] }
+"droplet" = { categories = ["Graphics"], tags = ["water-drop", "paint", "ink", "liquid", "--"] }
+"fire" = { categories = ["Real world"], tags = ["burning", "smoke", "--"] }
+"fuel-pump" = { categories = ["Transportation"], tags = ["gas", "petrol", "fuel", "gas station", "--"] }
+"gift" = { categories = ["Real world"], tags = ["present", "gift", "--"] }
+"heart" = { categories = ["Shapes"], tags = ["love", "favorite", "--"] }
+"heart-pulse" = { categories = ["Medical"], tags = ["heartbeat", "--"] }
+"house" = { categories = ["Real world"], tags = ["home", "--"] }
+"key" = { categories = ["Real world"], tags = ["lock", "secure", "--"] }
+"lightning-charge" = { categories = ["Weather"], tags = ["weather", "storm", "thunder", "bolt", "--"] }
+"p-square" = { categories = ["Shapes"], tags = ["parking", "--"] }
+"percent" = { categories = ["Typography"], tags = ["percentage", "math", "fraction", "--"] }
+"phone" = { categories = ["Devices"], tags = ["mobile", "telephone", "--"] }
+"piggy-bank" = { categories = ["Commerce"], tags = ["money", "finance", "banking", "savings", "--"] }
+"plug" = { categories = ["Real world"], tags = ["power", "outlet", "--"] }
+"plus-circle" = { categories = ["Alerts & Status"], tags = ["add", "new", "--"] }
+"question-circle" = { categories = ["Alerts & Status"], tags = ["help", "unknown", "--"] }
+"receipt" = { categories = ["Commerce"], tags = ["receipt", "invoice", "sale", "purchase", "bill", "--"] }
+"shop" = { categories = ["Commerce"], tags = ["shop", "store", "market", "marketplace", "shopping", "retail", "--"] }
+"tag" = { categories = ["Real world"], tags = ["price", "category", "taxonomy", "label", "--"] }
+"taxi-front" = { categories = ["Transportation"], tags = ["cab", "uber", "lyft"] }
+"three-dots" = { categories = ["UI & Keyboard"], tags = ["meatballs", "more", "ellipsis", "overflow", "menu", "--"] }
+"tools" = { categories = ["Tools"], tags = ["tool", "wrench", "screwdriver", "--"] }
+"wifi" = { categories = ["Communications"], tags = ["internet", "network", "wireless", "--"] }
+"wrench-adjustable" = { categories = ["Tools"], tags = ["tool", "--"] }

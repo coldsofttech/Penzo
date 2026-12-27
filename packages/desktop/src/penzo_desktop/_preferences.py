@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 _FILE_NAME = "desktop.json"
 _THEMES = ("light", "dark")
 _ACCOUNTS_VIEWS = ("rows", "cards")
+_ACCOUNTS_SCOPES = ("own", "all")
 # A profile id is a UUID. The limits stop the page from growing the file without end.
 _PROFILE_LIMIT = 500
 _PROFILE_ID_LENGTH = 36
@@ -126,3 +127,19 @@ def _save_accounts_view(view: str, profile: str | None = None) -> None:
     if view not in _ACCOUNTS_VIEWS:
         raise ValueError("Unknown accounts view")
     _save("accounts_view", view, profile)
+
+
+def _read_accounts_scope(profile: str | None = None) -> str:
+    """Return whose accounts the profile lists: its own unless all were chosen."""
+    return _one_of(_read("accounts_scope", profile), _ACCOUNTS_SCOPES) or _ACCOUNTS_SCOPES[0]
+
+
+def _save_accounts_scope(scope: str, profile: str | None = None) -> None:
+    """Save whose accounts are listed.
+
+    Raises:
+        ValueError: If the scope or the profile is not usable.
+    """
+    if scope not in _ACCOUNTS_SCOPES:
+        raise ValueError("Unknown accounts scope")
+    _save("accounts_scope", scope, profile)

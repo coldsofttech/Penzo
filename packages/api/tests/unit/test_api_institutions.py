@@ -39,4 +39,8 @@ def test_shipped_institutions_report_their_countries(
     listed = {each["name"]: each for each in client.get(URL, headers=auth).json()}
     assert listed["NatWest"]["countries"] == ["GB"]
     assert listed["SBI"]["countries"] == ["IN"]
-    assert listed["PayPal"]["countries"] == []
+    assert listed["Capital One"]["countries"] == ["GB", "US"]
+
+
+def test_free_plan_limits(client: TestClient, auth: dict[str, str]) -> None:
+    assert client.get(f"{URL}/plan", headers=auth).json() == {"custom_limit": 5}

@@ -103,3 +103,20 @@ def test_has_free_slot_is_per_type(session: FamilySession) -> None:
     session.profiles.create("Kid", "junior", date_of_birth=junior_born(10))
     assert not session.profiles.has_free_slot("junior")
     assert session.profiles.has_free_slot("adult")
+
+
+def test_an_update_can_make_a_grown_junior_an_adult(session: FamilySession) -> None:
+    kid = session.profiles.create("Kid", "junior", date_of_birth=junior_born(10)).id
+
+    grown = session.profiles.update(kid, date_of_birth=junior_born(19), become_adult=True)
+
+    assert grown.type is ProfileType.ADULT
+
+
+def test_an_update_cannot_add_an_adult_over_the_limit(session: FamilySession) -> None:
+    session.profiles.create("A", "adult", date_of_birth=date(1990, 1, 1))
+    kid = make_adult_junior(session)
+
+    with pytest.raises(ProfileLimitError):
+        session.profiles.update(kid, become_adult=True)
+    assert session.profiles.due_for_adulthood()[0].id == kid

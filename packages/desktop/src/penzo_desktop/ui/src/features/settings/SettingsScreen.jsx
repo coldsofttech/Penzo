@@ -1,10 +1,21 @@
-import SecurityNotice from '../../shared/components/SecurityNotice/SecurityNotice.jsx';
+import { useState } from 'react';
+import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
+import Tabs from '../../shared/components/Tabs/Tabs.jsx';
 import AboutSettings from './AboutSettings.jsx';
 import AccountsViewSettings from './AccountsViewSettings.jsx';
-import AvatarSettings from './AvatarSettings.jsx';
+import CheckRecoveryKey from './CheckRecoveryKey.jsx';
 import FamilySettings from './FamilySettings.jsx';
-import PasswordSettings from './PasswordSettings.jsx';
-import RecoverySettings from './RecoverySettings.jsx';
+import LicenseSettings from './license/LicenseSettings.jsx';
+import ReplaceRecoveryKey from './ReplaceRecoveryKey.jsx';
+
+const TABS = [
+  ['family', 'Family'],
+  ['display', 'Display'],
+  ['license', 'License'],
+  ['about', 'About'],
+];
+// The tabs holding only what the admin can do.
+const ADMIN_TABS = new Set(['family', 'license']);
 
 export default function SettingsScreen(props) {
   const {
@@ -16,20 +27,46 @@ export default function SettingsScreen(props) {
     onPageSize,
   } = props;
   const admin = session.is_admin;
+  const tabs = admin ? TABS : TABS.filter(([id]) => !ADMIN_TABS.has(id));
+  const [tab, setTab] = useState(tabs[0][0]);
+  // Panels are hidden, not removed, so switching tabs loses nothing typed or shown.
+  const panel = (id) => ({ className: 'settings-panel', hidden: tab !== id });
+
   return (
     <>
-      {admin && <FamilySettings taxRegion={session.tax_region} onSession={onSession} />}
-      <AvatarSettings profileId={session.profile_id} />
-      <AccountsViewSettings
-        view={accountsView}
-        onView={onAccountsView}
-        pageSize={pageSize}
-        onPageSize={onPageSize}
+      <PageHeader
+        icon="gear"
+        title="Settings"
+        tabbed
+        summary={admin ? 'Your family, display and app' : 'Your display and app'}
       />
-      <PasswordSettings admin={admin} />
-      {admin && <RecoverySettings familyName={session.family.name} />}
-      <AboutSettings />
-      <SecurityNotice />
+      <Tabs tabs={tabs} tab={tab} onTab={setTab} />
+      {admin && (
+        <div {...panel('family')}>
+          <FamilySettings taxRegion={session.tax_region} onSession={onSession} />
+          <div className="tiles recovery-tiles">
+            <CheckRecoveryKey familyName={session.family.name} />
+            <ReplaceRecoveryKey familyName={session.family.name} />
+          </div>
+        </div>
+      )}
+      <div {...panel('display')}>
+        <AccountsViewSettings
+          view={accountsView}
+          onView={onAccountsView}
+          pageSize={pageSize}
+          onPageSize={onPageSize}
+        />
+      </div>
+      {admin && (
+        <div {...panel('license')}>
+          <LicenseSettings />
+        </div>
+      )}
+      <div {...panel('about')}>
+        {/* Read afresh each visit, so a newly activated license shows. */}
+        {tab === 'about' && <AboutSettings />}
+      </div>
     </>
   );
 }

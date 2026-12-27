@@ -98,9 +98,14 @@
   grid-row: 2;
 }
 
-.accounts--cards .menu {
-  grid-column: 3;
-  grid-row: 1;
+/* Keeps a long name clear of the menu in the corner. */
+.accounts--cards .account-text {
+  padding-right: 0.75rem;
+}
+
+/* A person's picture takes the same room as an account's icon. */
+.accounts--cards .account > .avatar {
+  font-size: calc(2.5rem / 1.8);
 }
 
 .account--closed .account-icon,
@@ -174,8 +179,19 @@
 }
 
 .page .menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   width: 100%;
   text-align: left;
+  white-space: nowrap;
+}
+
+/* What cannot be undone sits apart. */
+.menu-list li:not(:has(.is-danger)) + li:has(.is-danger) {
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--border);
 }
 
 .page .menu-list button:hover {
@@ -201,12 +217,6 @@
   display: flex;
   flex-wrap: wrap;
   margin-top: 0.5rem;
-}
-
-.view-choice {
-  border: 0;
-  padding: 0;
-  margin: 0;
 }
 
 /* A soft card with no hard edge, as open as the sign-in screens. */
@@ -520,7 +530,11 @@
   cursor: pointer;
 }
 
+/* Out of the grid, in the top corner. */
 .accounts--cards .account .menu {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
   z-index: 1;
 }
 

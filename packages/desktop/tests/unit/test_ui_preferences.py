@@ -6,10 +6,12 @@ from pathlib import Path
 import pytest
 
 from penzo_desktop._actions import (
+    _get_accounts_scope,
     _get_accounts_view,
     _get_rail_expanded,
     _get_theme,
     _log_ui_error,
+    _set_accounts_scope,
     _set_accounts_view,
     _set_rail_expanded,
     _set_theme,
@@ -17,13 +19,17 @@ from penzo_desktop._actions import (
 from penzo_desktop._preferences import _preferences_file
 from penzo_desktop._table_preferences import (
     _read_account_columns,
+    _read_category_columns,
     _read_institution_columns,
     _read_notification_columns,
     _read_page_size,
+    _read_profile_columns,
     _save_account_columns,
+    _save_category_columns,
     _save_institution_columns,
     _save_notification_columns,
     _save_page_size,
+    _save_profile_columns,
 )
 
 
@@ -112,6 +118,15 @@ def test_account_columns_are_remembered_per_profile() -> None:
         _save_account_columns(["pin"], "alex")
 
 
+def test_category_columns_are_remembered_per_profile() -> None:
+    assert _read_category_columns("sam") == ["type", "source", "count"]
+    _save_category_columns(["source"], "alex")
+    assert _read_category_columns("alex") == ["source"]
+    assert _read_category_columns("sam") == ["type", "source", "count"]
+    with pytest.raises(ValueError, match="Unknown table column"):
+        _save_category_columns(["pin"], "alex")
+
+
 def test_institution_columns_are_remembered_per_profile() -> None:
     assert _read_institution_columns("sam") == ["kind", "country", "source"]
     _save_institution_columns(["country"], "alex")
@@ -137,3 +152,20 @@ def test_notification_columns_are_remembered_per_profile() -> None:
     assert _read_notification_columns("sam") == ["type", "details", "status", "added"]
     with pytest.raises(ValueError, match="column"):
         _save_notification_columns(["pin"], "alex")
+
+
+def test_profile_columns_are_remembered_per_profile() -> None:
+    assert _read_profile_columns("sam") == ["type", "status"]
+    _save_profile_columns(["status"], "alex")
+    assert _read_profile_columns("alex") == ["status"]
+    assert _read_profile_columns("sam") == ["type", "status"]
+    with pytest.raises(ValueError, match="column"):
+        _save_profile_columns(["pin"], "alex")
+
+
+def test_accounts_scope_is_own_until_all_is_chosen() -> None:
+    assert _get_accounts_scope("alex") == "own"
+    _set_accounts_scope("all", "alex")
+    assert _get_accounts_scope("alex") == "all"
+    with pytest.raises(ValueError, match="Unknown accounts scope"):
+        _set_accounts_scope("others", "alex")

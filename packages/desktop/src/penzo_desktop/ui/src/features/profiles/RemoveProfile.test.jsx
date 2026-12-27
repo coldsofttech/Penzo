@@ -17,10 +17,12 @@ describe('removing a profile with accounts', () => {
       'DELETE /api/v1/profiles/p2?transfer_accounts_to=p1': null,
     });
     render(<ProfilesScreen session={{ profile_id: 'p1', is_admin: true, tax_region: 'UK' }} />);
-    await click('Remove Ravi');
-    await click('Confirm removing Ravi');
+    await click('Actions for Ravi');
+    await click('Delete');
+    await userEvent.type(screen.getByLabelText(/to confirm/), 'Ravi');
+    await click('Delete profile');
     expect(await screen.findByText(/Ravi has 2 accounts/)).toBeInTheDocument();
-    await click('Remove profile');
+    await click('Delete profile');
 
     expect(calls.map(([key]) => key)).toContain(
       'DELETE /api/v1/profiles/p2?transfer_accounts_to=p1',

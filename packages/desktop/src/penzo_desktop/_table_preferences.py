@@ -17,8 +17,10 @@ _ACCOUNT_COLUMNS = (
     "added",
 )
 _DEFAULT_ACCOUNT_COLUMNS = _ACCOUNT_COLUMNS[:4]
+_CATEGORY_COLUMNS = ("type", "source", "count")
 _INSTITUTION_COLUMNS = ("kind", "country", "source")
 _NOTIFICATION_COLUMNS = ("type", "details", "status", "added")
+_PROFILE_COLUMNS = ("type", "status")
 # The first is used until one is chosen.
 _PAGE_SIZES = (10, 25, 50, 100)
 
@@ -54,6 +56,20 @@ def _save_account_columns(columns: list[str], profile: str | None = None) -> Non
     _save_columns("account_columns", _ACCOUNT_COLUMNS, columns, profile)
 
 
+def _read_category_columns(profile: str | None = None) -> list[str]:
+    """Return the columns the profile's categories table shows."""
+    return _read_columns("category_columns", _CATEGORY_COLUMNS, _CATEGORY_COLUMNS, profile)
+
+
+def _save_category_columns(columns: list[str], profile: str | None = None) -> None:
+    """Save which columns the categories table shows.
+
+    Raises:
+        ValueError: If a column or the profile is not usable.
+    """
+    _save_columns("category_columns", _CATEGORY_COLUMNS, columns, profile)
+
+
 def _read_institution_columns(profile: str | None = None) -> list[str]:
     """Return the columns the profile's banks and companies table shows."""
     return _read_columns("institution_columns", _INSTITUTION_COLUMNS, _INSTITUTION_COLUMNS, profile)
@@ -82,6 +98,20 @@ def _save_notification_columns(columns: list[str], profile: str | None = None) -
         ValueError: If a column or the profile is not usable.
     """
     _save_columns("notification_columns", _NOTIFICATION_COLUMNS, columns, profile)
+
+
+def _read_profile_columns(profile: str | None = None) -> list[str]:
+    """Return the columns the profile's profiles table shows."""
+    return _read_columns("profile_columns", _PROFILE_COLUMNS, _PROFILE_COLUMNS, profile)
+
+
+def _save_profile_columns(columns: list[str], profile: str | None = None) -> None:
+    """Save which columns the profiles table shows.
+
+    Raises:
+        ValueError: If a column or the profile is not usable.
+    """
+    _save_columns("profile_columns", _PROFILE_COLUMNS, columns, profile)
 
 
 def _read_page_size(profile: str | None = None) -> int:

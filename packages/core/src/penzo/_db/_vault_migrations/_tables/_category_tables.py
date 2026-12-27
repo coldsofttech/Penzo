@@ -1,0 +1,52 @@
+"""The category, merchant and rule tables."""
+
+from __future__ import annotations
+
+from sqlalchemy import String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from penzo._db._base import _VaultBase
+from penzo._db._vault_migrations._tables._ledger_tables import _Record
+
+__all__: list[str] = []
+
+
+class _Shareable(_Record):
+    """A row the whole family uses once ``owner_id`` is empty.
+
+    Until then only the profile that added it does. ``dismissed`` means the admin chose
+    to leave it that way.
+    """
+
+    owner_id: Mapped[str | None] = mapped_column(String(36), default=None, index=True)
+    dismissed: Mapped[bool] = mapped_column(default=False)
+
+
+class _CategoryRow(_Shareable, _VaultBase):
+    __tablename__ = "category"
+
+    name: Mapped[str] = mapped_column(String(60))
+    type: Mapped[str] = mapped_column(String(8))
+    parent_id: Mapped[str | None] = mapped_column(String(36), default=None, index=True)
+    key: Mapped[str | None] = mapped_column(String(80), default=None, unique=True)
+    system: Mapped[bool] = mapped_column(default=False)
+    icon: Mapped[str] = mapped_column(String(64), default="tag")
+    position: Mapped[int] = mapped_column(default=10_000)
+
+
+class _MerchantRow(_Shareable, _VaultBase):
+    __tablename__ = "merchant"
+
+    name: Mapped[str] = mapped_column(String(60))
+    category_id: Mapped[str | None] = mapped_column(String(36), default=None)
+
+
+class _RuleRow(_Shareable, _VaultBase):
+    __tablename__ = "category_rule"
+
+    category_id: Mapped[str] = mapped_column(String(36), index=True)
+    merchant: Mapped[str | None] = mapped_column(String(60), default=None)
+    text: Mapped[str | None] = mapped_column(String(100), default=None)
+    min_amount: Mapped[str | None] = mapped_column(String(24), default=None)
+    max_amount: Mapped[str | None] = mapped_column(String(24), default=None)
+    account_id: Mapped[str | None] = mapped_column(String(36), default=None)

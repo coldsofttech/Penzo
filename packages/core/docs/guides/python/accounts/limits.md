@@ -33,7 +33,11 @@ with penzo.client() as client:
     with client.family.login("Smith", "green-lantern-evening") as session:
         try:
             session.accounts.create(
-                "Holiday", AccountType.CURRENT, Currency.EUR, institution="Wise", country=Country.GB
+                "Holiday",
+                AccountType.CURRENT,
+                Currency.EUR,
+                institution="Monzo",
+                country=Country.GB,
             )
         except AccountLimitError as error:
             print(error)

@@ -69,3 +69,96 @@
 .avatar-star {
   background: #8a5a00;
 }
+
+/* The picker: a large avatar with an edit badge, over a dropdown grid. */
+.avatar-picker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-picker button {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.avatar-picker .avatar-trigger {
+  position: relative;
+}
+
+.avatar-trigger > .avatar {
+  font-size: 3.5rem;
+}
+
+.avatar-edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  padding: 0.35rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  line-height: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.avatar-trigger:disabled .avatar-edit {
+  display: none;
+}
+
+.avatar-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  padding: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  transform: translateX(-50%);
+}
+
+.avatar-menu[hidden] {
+  display: none;
+}
+
+.avatar-picker .avatar-option[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+/* Faded, not blocked: two profiles may share an avatar. */
+.avatar-option.is-used > .avatar {
+  opacity: 0.35;
+}
+
+.avatar-option:disabled {
+  cursor: not-allowed;
+}
+
+/* Disables its fields together without changing their layout. */
+.field-group {
+  display: contents;
+}
+
+/* Holds the corner badge of an avatar that needs Pro. */
+.avatar-option {
+  position: relative;
+}
+
+.avatar-note {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  margin: 0;
+}

@@ -110,9 +110,8 @@ class _ProfileStore:
 
         session.flush()
         if limit is not None and self._active_of_type(session, profile_type) > limit:
-            raise ProfileLimitError(
-                f"Free allows {limit} {profile_type} profiles; Pro allows more."
-            )
+            noun = "profile" if limit == 1 else "profiles"
+            raise ProfileLimitError(f"Free allows {limit} {profile_type} {noun}; Pro allows more.")
 
     @staticmethod
     def _to_profile(row: _ProfileRow) -> Profile:

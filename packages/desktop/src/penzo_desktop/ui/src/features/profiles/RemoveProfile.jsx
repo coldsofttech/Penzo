@@ -13,8 +13,8 @@ export default function RemoveProfile({ profile, count, others, onRemove, onCanc
   const accounts = count === 1 ? '1 account' : `${count} accounts`;
 
   return (
-    <section className="card" aria-label={`Remove ${profile.name}`}>
-      <h2>Remove {profile.name}</h2>
+    <section className="card" aria-label={`Delete ${profile.name}`}>
+      <h2>Delete {profile.name}</h2>
       <p>
         {profile.name} has {accounts}. Choose what happens to {count === 1 ? 'it' : 'them'}.
       </p>
@@ -26,7 +26,7 @@ export default function RemoveProfile({ profile, count, others, onRemove, onCanc
           onRemove(choice === DELETE ? { delete_accounts: true } : { transfer_accounts_to: choice })
         }
       >
-        Remove profile
+        Delete profile
       </button>
       <button type="button" onClick={onCancel}>
         Cancel

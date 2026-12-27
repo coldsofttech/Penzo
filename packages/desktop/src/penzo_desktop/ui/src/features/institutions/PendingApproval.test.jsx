@@ -16,6 +16,7 @@ const show = (initialTab = 'pending') => {
     'GET /api/v1/institutions': [
       { id: null, name: 'Monzo', kind: 'bank', country: null, custom: false },
     ],
+    'GET /api/v1/institutions/plan': { custom_limit: null },
     'GET /api/v1/institutions/pending': [PEN],
     'POST /api/v1/institutions/pending/approve': null,
     'POST /api/v1/institutions/pending/merge': null,

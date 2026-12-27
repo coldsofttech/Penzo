@@ -72,6 +72,7 @@ describe('App', () => {
     const calls = mockApi({
       ...signedInRoutes(),
       'PUT /api/v1/session/tax-region': null,
+      'GET /api/v1/license': { addons_installed: false, active: false, features: [] },
       'GET /api/v1/session': {
         family: FAMILY,
         read_only: false,
@@ -90,9 +91,10 @@ describe('App', () => {
     await fromAccountMenu('Settings');
     await userEvent.selectOptions(screen.getByLabelText('Main tax region'), 'IN');
     expect(await screen.findByText('Saved.')).toBeInTheDocument();
-    await click('About this app');
+    await click('About');
 
-    expect(await screen.findByText('Penzo 1.2.3')).toBeInTheDocument();
+    expect(await screen.findByText('Version 1.2.3')).toBeInTheDocument();
+    expect(screen.getByText('None installed')).toBeInTheDocument();
     expect(calls).toContainEqual(['PUT /api/v1/session/tax-region', { tax_region: 'IN' }]);
   });
 

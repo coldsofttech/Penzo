@@ -1,0 +1,242 @@
+/* A banner over cards, for About and License. The banner and cards are the cards here, so the section around them is not one. */
+.page .settings-panel section.plain {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.hero,
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 5%);
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 14%, var(--surface)),
+    var(--surface) 70%
+  );
+}
+
+.hero img {
+  width: 6rem;
+  height: 6rem;
+}
+
+.hero > div {
+  flex: 1;
+  min-width: 14rem;
+}
+
+.hero h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.hero p {
+  max-width: 34rem;
+  margin: 0.4rem 0 0;
+}
+
+.pill {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.9rem;
+  margin: 0.9rem 0;
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  column-gap: 0.9rem;
+  padding: 1.25rem;
+}
+
+.tile .account-icon {
+  grid-row: span 2;
+}
+
+.tile dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tile dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.tile small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.tile ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.tile li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Two cards side by side, each with its fields stacked. */
+.tiles > form,
+.tiles > .card {
+  margin: 0;
+  border-radius: 16px;
+}
+
+.settings-panel .tiles label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: none;
+  margin-bottom: 0.9rem;
+}
+
+/* A field's own label stays on one line, so its required mark sits beside it. */
+.settings-panel .tiles .field > label {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.tiles textarea,
+.tiles input[type='file'] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tiles textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  font-family: monospace;
+  resize: vertical;
+}
+
+/* A dashed area that reads as a place for a file: click it, or drop the file on it. */
+.settings-panel .tiles input[type='file'] {
+  max-width: none;
+  padding: 0.9rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.settings-panel .tiles input[type='file']:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.tiles input[type='file']::file-selector-button {
+  margin-right: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* A device ID is one long word, so it may break anywhere. */
+.tiles .copy-value code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  letter-spacing: normal;
+}
+
+.tiles .copy-value button {
+  flex: none;
+  margin: 0;
+}
+
+/* Two equal choices: the trial outlined, Pro filled as the main one. */
+.request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.page .request-actions button {
+  display: flex;
+  flex: 1 1 10rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding-block: 0.7rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.page .request-actions button:not(.button-primary) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.page .request-actions button:not(.button-primary):hover:enabled {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+/* Equal panels, with their buttons level at the bottom. */
+.recovery-tiles > form {
+  display: flex;
+  flex-direction: column;
+}
+
+.recovery-tiles > form > .form-actions {
+  margin-top: auto;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* The fields fill their card, so they end where the buttons do. */
+.settings-panel .recovery-tiles .field {
+  max-width: none;
+}
+
+.recovery-tiles > form > .form-actions button {
+  margin-right: 0;
+}
+
+.recovery-tiles > .recovery-fresh {
+  grid-column: 1 / -1;
+}

@@ -16,6 +16,7 @@ const show = (extra) => {
   const calls = mockApi({
     'GET /api/v1/countries': ['GB', 'IN', 'US'],
     'GET /api/v1/institutions': ALL,
+    'GET /api/v1/institutions/plan': { custom_limit: null },
     'GET /api/v1/institutions/pending': [],
     ...extra,
   });
@@ -90,6 +91,7 @@ describe('InstitutionsScreen', () => {
     const calls = mockApi({
       'GET /api/v1/countries': ['GB'],
       'GET /api/v1/institutions': ALL,
+      'GET /api/v1/institutions/plan': { custom_limit: null },
     });
     render(<InstitutionsScreen session={{ profile_id: 'sam', is_admin: false }} />);
     await screen.findByRole('button', { name: 'Both' });

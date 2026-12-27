@@ -41,7 +41,7 @@ def test_identifiers_are_tidied_saved_and_hidden_when_printed(session: FamilySes
         "HDFC0001234",
     )
     paypal = session.accounts.create(
-        WalletAccount("Online", "GBP", "PayPal", email="a@example.com", country="GB")
+        WalletAccount("Online", "GBP", "Monzo", email="a@example.com", country="GB")
     )
     assert paypal.email == "a@example.com"
 

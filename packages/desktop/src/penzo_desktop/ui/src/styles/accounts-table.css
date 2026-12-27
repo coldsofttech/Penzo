@@ -206,6 +206,7 @@
 }
 
 .accounts-toolbar .account-filters input[type='search'],
+.accounts-toolbar > button,
 .accounts-toolbar .dropdown > button {
   box-sizing: border-box;
   width: auto;

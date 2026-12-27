@@ -164,6 +164,11 @@
   width: calc(100% - 0.7rem);
 }
 
+/* Keeps the hovered row apart from the current page's. */
+.rail-popup.rail-menu .rail-item + .rail-item {
+  margin-top: 0.25rem;
+}
+
 .rail-popup.rail-menu .rail-item span {
   font-size: 0.95rem;
   white-space: nowrap;
@@ -181,13 +186,6 @@
   flex: 1;
   min-width: 0;
   padding: 1.75rem 2rem;
-}
-
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
 }
 
 .grid {

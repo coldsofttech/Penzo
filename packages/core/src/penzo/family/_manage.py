@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ._plan_limits import _PlanLimits
+
 if TYPE_CHECKING:
     from builtins import list as list_type
 
@@ -16,7 +18,7 @@ if TYPE_CHECKING:
 __all__: list[str] = []
 
 
-class _FamilyManagement:
+class _FamilyManagement(_PlanLimits):
     """Mixin for family management operations."""
 
     _sessions: sessionmaker[Session]
@@ -44,20 +46,6 @@ class _FamilyManagement:
         from penzo.addons._limits import _profile_limit
 
         return _profile_limit(profile_type, self._loaded_addons())
-
-    def _account_limit(self, group: str, profile_type: str) -> int | None:
-        """Return the plan's limit on a profile's accounts of a group."""
-        from penzo.addons._limits import _account_limit
-
-        return _account_limit(group, profile_type, self._loaded_addons())
-
-    def _loaded_addons(self) -> list_type[Addon]:
-        """Return the add-ons, loading them on first use."""
-        from penzo.addons._discover import _load_addons
-
-        if self._addons is None:
-            self._addons = _load_addons(self._host)
-        return self._addons
 
     @staticmethod
     def _to_family(row: _FamilyRow) -> Family:
@@ -102,7 +90,7 @@ class _FamilyManagement:
         from penzo.data import parse_id
 
         from ._model import SignInProfile
-        from ._sign_in_table import _SignInRow
+        from ._sign_in._table import _SignInRow
 
         query = (
             select(_SignInRow)

@@ -18,7 +18,7 @@ def test_every_row_is_its_own_member() -> None:
 
 def test_countries() -> None:
     assert Institution.CAPITAL_ONE.countries == (Country.GB, Country.US)
-    assert Institution.PAYPAL.countries == ()
+    assert Institution.MONZO.countries == (Country.GB,)
     assert all(p.countries is not None for p in Institution)
 
 

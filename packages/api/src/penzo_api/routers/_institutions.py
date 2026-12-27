@@ -6,6 +6,7 @@ from penzo_api._deps import _SignedInDep
 from penzo_api._institution_schemas import (
     _Institution,
     _InstitutionCreate,
+    _InstitutionPlan,
     _InstitutionUpdate,
     _PendingApproval,
     _PendingInstitution,
@@ -21,6 +22,12 @@ router = APIRouter(route_class=_CoreRoute, tags=["institutions"])
 def list_institutions(signed_in: _SignedInDep) -> list[_Institution]:
     """Return shipped and custom institutions, in name order."""
     return [_Institution.model_validate(info) for info in signed_in.session.institutions.list()]
+
+
+@router.get("/institutions/plan", summary="Get the institution limits")
+def institution_plan(signed_in: _SignedInDep) -> _InstitutionPlan:
+    """Return how many custom institutions the plan allows. Null is no limit."""
+    return _InstitutionPlan(custom_limit=signed_in.session.institutions.custom_limit())
 
 
 @router.post("/institutions", summary="Add an institution", status_code=status.HTTP_201_CREATED)

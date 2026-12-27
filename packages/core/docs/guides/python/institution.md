@@ -1,7 +1,7 @@
 # Institutions
 
 An **institution** is whoever holds your money or lends it to you: a bank, a building society or a
-company such as PayPal. `Institution`, imported from `penzo.institutions`, lists well known ones, so you
+company. `Institution`, imported from `penzo.institutions`, lists well known ones, so you
 don't have to type their names. An [account](accounts/README.md)'s institution is free text, so any other name
 works too.
 
@@ -15,11 +15,13 @@ works too.
 
 | Region or use | Members |
 | --- | --- |
-| UK | `MONZO`, `HSBC`, `IKANO`, `HALIFAX`, `LLOYDS`, `BARCLAYS`, `NATWEST`, `SANTANDER`, `NATIONWIDE`, `STARLING`, `REVOLUT`, `BARCLAYCARD`, `AMERICAN_EXPRESS`, `MBNA`, `FORD_MONEY`, `TRADING_212` |
-| India | `HDFC`, `ICICI`, `SBI`, `AXIS`, `KOTAK`, `SBI_CARD` |
+| UK | `MONZO`, `HSBC`, `BARCLAYS`, `LLOYDS`, `NATWEST` |
+| India | `HDFC`, `ICICI`, `SBI`, `AXIS`, `KOTAK` |
 | US | `CHASE`, `BANK_OF_AMERICA`, `WELLS_FARGO`, `CITI` |
 | UK and US | `CAPITAL_ONE` |
-| Wallets, e-money and pay-later | `PAYPAL`, `WISE`, `SKRILL`, `PAYTM`, `KLARNA` |
+
+Pro adds more. They have no `Institution` member: `session.institutions.list()` returns them by name
+when licensed.
 
 An institution being listed does not mean Penzo can read its statements.
 
@@ -31,20 +33,13 @@ Every member has a `kind`, an `InstitutionKind`. Each kind has a `.code` and a `
 `Institution.CAPITAL_ONE.countries` is `(Country.GB, Country.US)`. An empty result means the institution is
 offered everywhere.
 
-| Kind | Institutions |
-| --- | --- |
-| `InstitutionKind.BUILDING_SOCIETY` | Nationwide |
-| `InstitutionKind.COMPANY` | American Express, Trading 212, SBI Card, PayPal, Wise, Skrill, Paytm |
-| `InstitutionKind.BANK` | all the others |
+Every `Institution` member is a bank. Pro and your own institutions can be any kind.
 
 ```python
 from penzo.institutions import Institution, InstitutionKind
 
 print(Institution.HSBC.kind.value)  # bank
-print(Institution.PAYPAL.kind is InstitutionKind.COMPANY)  # True
-print(
-    [p.value for p in Institution if p.kind is InstitutionKind.BUILDING_SOCIETY]
-)  # ['Nationwide']
+print(Institution.MONZO.kind is InstitutionKind.BANK)  # True
 ```
 
 The kind is a general label. A firm's status can differ by country and change over time, so don't use
@@ -69,8 +64,8 @@ with penzo.client() as client:
     with client.family.login("Smith", "green-lantern-evening") as session:
         account = session.accounts.list()[0]
         print(
-            session.accounts.update(account.id, institution=Institution.REVOLUT).institution
-        )  # Revolut
+            session.accounts.update(account.id, institution=Institution.CAPITAL_ONE).institution
+        )  # Capital One
 ```
 
 ## Use any other institution
@@ -121,6 +116,7 @@ An account accepts any institution name. The admin can review the ones that are 
 its name, the countries of the accounts using it and the profiles' names.
 
 ```python
+# Inside the `with` block of the example above.
 for waiting in institutions.pending():
     print(waiting.name, waiting.countries, waiting.profiles)
 
@@ -139,3 +135,20 @@ from `penzo.institutions`.
 | `InstitutionError` | a name, kind or country is not allowed, or a change is not possible |
 | `DuplicateInstitutionError` | an institution with this name already exists |
 | `InstitutionNotFoundError` | the family has no such custom institution |
+
+`family.institutions.custom_limit()` returns how many institutions of its own the plan allows.
+`None` means there is no limit.
+
+Known institutions are returned as `InstitutionInfo`, and names waiting for approval as
+`PendingInstitution`. Adding more than the plan allows raises `InstitutionLimitError`.
+
+## Pro institutions
+
+With the Pro institutions add-on, `ProInstitution` has a member for each bank and company it adds.
+Use one where you would use `Institution` or the name.
+
+```python
+from penzo_addon_institutions import ProInstitution
+
+ProInstitution.HALIFAX  # "Halifax"
+```

@@ -24,9 +24,11 @@ describe('profile limits', () => {
   it('marks a full type and does not let it be picked', async () => {
     show({ adult: true, junior: false });
     await add();
-    await userEvent.selectOptions(screen.getByLabelText('Type'), 'junior');
+    await userEvent.click(screen.getByRole('combobox', { name: 'Type' }));
+    await userEvent.click(screen.getByRole('option', { name: /Junior/ }));
     expect(screen.getByRole('alert')).toHaveTextContent('Your family is growing!');
-    expect(screen.getByLabelText('Type')).toHaveValue('adult');
-    expect(screen.getByRole('option', { name: 'Junior (under 18) (Pro)' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Type' })).toHaveTextContent('Adult');
+    await userEvent.click(screen.getByRole('combobox', { name: 'Type' }));
+    expect(screen.getByRole('option', { name: /Junior \(under 18\) ?PRO/ })).toBeInTheDocument();
   });
 });

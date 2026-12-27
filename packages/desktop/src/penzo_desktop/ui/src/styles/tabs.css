@@ -1,0 +1,38 @@
+/* A bar of text tabs on a shared rule, so they do not read as buttons. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+  width: auto;
+  margin: 0 0 -1px;
+  padding: 0.5rem 0.15rem 0.65rem;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  background: none;
+  border-bottom-color: var(--border);
+  color: inherit;
+}
+
+.tabs button[aria-pressed='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.accounts-header.accounts-header--tabbed {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}

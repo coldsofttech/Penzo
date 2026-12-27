@@ -48,6 +48,19 @@ describe('DateField', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('opens from the text box, leaving it ready for typing', async () => {
+    setup('1990-05-17');
+    const input = screen.getByLabelText('Born');
+    await userEvent.click(input);
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(input).toHaveFocus();
+
+    await userEvent.keyboard('{Escape}');
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('jumps to another year and closes on Escape', async () => {
     setup('1990-05-17');
     await open();

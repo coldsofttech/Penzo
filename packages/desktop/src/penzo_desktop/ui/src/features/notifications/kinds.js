@@ -1,6 +1,10 @@
 // How each kind of notification looks and where acting on it leads.
 const KINDS = new Map([
   ['approval', { type: 'Approval', icon: 'bank', action: { label: 'Review', view: 'pending' } }],
+  [
+    'category_approval',
+    { type: 'Approval', icon: 'tags', action: { label: 'Review', view: 'category-pending' } },
+  ],
 ]);
 
 /** A notification from the server, ready to show. A resolved one has nothing left to do. */

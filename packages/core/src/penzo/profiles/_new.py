@@ -19,6 +19,7 @@ def _new_row(
     tax_region: str,
     avatar: str,
     date_of_birth: date,
+    added_avatars: list[str],
 ) -> _ProfileRow:
     """Return a new row, or raise ``ProfileError`` when a detail is not allowed."""
     from penzo.data import new_id, utc_now
@@ -41,7 +42,7 @@ def _new_row(
         name=clean,
         name_key=_name_key(clean),
         type=kind,
-        avatar=_check_avatar(avatar),
+        avatar=_check_avatar(avatar, added_avatars),
         tax_region=_check_choice(tax_region, TaxRegion, "Tax region"),
         date_of_birth=_check_date_of_birth(date_of_birth, kind),
         created_at=now,

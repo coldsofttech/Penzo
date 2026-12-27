@@ -1,0 +1,11 @@
+# Licences of the add-ons. A licence is bound to one device and issued on request.
+[contact]
+email = "2sho5cq97@mozmail.com"  # where users send their device ID to ask for a licence
+
+# The kinds of licence that can be asked for.
+[types]
+trial = "Trial"
+pro = "Pro"
+
+[device]
+slug = "penzo"  # salts the device ID; must match the licensing runtime

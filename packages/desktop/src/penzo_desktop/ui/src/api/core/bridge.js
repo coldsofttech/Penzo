@@ -21,13 +21,21 @@ export const setRailExpanded = (expanded, profile) =>
 export const logUiError = (name, where) => call('log_ui_error', { name, where });
 export const getAccountsView = (profile) => call('get_accounts_view', { profile });
 export const setAccountsView = (view, profile) => call('set_accounts_view', { view, profile });
+export const getAccountsScope = (profile) => call('get_accounts_scope', { profile });
+export const setAccountsScope = (scope, profile) => call('set_accounts_scope', { scope, profile });
 export const getAccountColumns = (profile) => call('get_account_columns', { profile });
 export const setAccountColumns = (columns, profile) =>
   call('set_account_columns', { columns, profile });
+export const getCategoryColumns = (profile) => call('get_category_columns', { profile });
+export const setCategoryColumns = (columns, profile) =>
+  call('set_category_columns', { columns, profile });
 export const getInstitutionColumns = (profile) => call('get_institution_columns', { profile });
 export const getNotificationColumns = (profile) => call('get_notification_columns', { profile });
 export const setNotificationColumns = (columns, profile) =>
   call('set_notification_columns', { columns, profile });
+export const getProfileColumns = (profile) => call('get_profile_columns', { profile });
+export const setProfileColumns = (columns, profile) =>
+  call('set_profile_columns', { columns, profile });
 export const getPageSize = (profile) => call('get_page_size', { profile });
 export const setPageSize = (size, profile) => call('set_page_size', { size, profile });
 export const setInstitutionColumns = (columns, profile) =>

@@ -25,10 +25,15 @@ const showAdmin = () => {
 };
 
 describe('AccountsScreen for the admin', () => {
-  it('starts on their own accounts and adds others through the User name filter', async () => {
+  it('starts on their own accounts and shows others on All profiles', async () => {
     showAdmin();
     expect(await screen.findByRole('button', { name: 'Main' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Pot' })).not.toBeInTheDocument();
+
+    await click('All profiles');
+    expect(screen.getByRole('button', { name: 'Pot' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Actions for Main' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Actions for Pot' })).not.toBeInTheDocument();
 
     await click(/Filters/);
     const filters = within(screen.getByRole('list', { name: 'Filters' }));
@@ -36,7 +41,6 @@ describe('AccountsScreen for the admin', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: 'Ravi' }));
 
     expect(screen.getByRole('button', { name: 'Pot' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Actions for Main' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Actions for Pot' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Main' })).not.toBeInTheDocument();
   });
 });

@@ -2,3 +2,4 @@
 
 [kinds]
 approval = { name = "Approval" }
+category_approval = { name = "Category approval" }

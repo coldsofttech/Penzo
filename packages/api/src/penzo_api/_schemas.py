@@ -108,6 +108,7 @@ class _ProfileUpdate(BaseModel):
     avatar: str | None = Field(default=None, max_length=20)
     tax_region: TaxRegion | None = None
     date_of_birth: date | None = None
+    become_adult: bool = False
 
 
 class _Profile(BaseModel):

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { checkRecoveryKey } from '../../../api/families/index.js';
 import { useAction } from '../../../hooks/useAction.js';
+import CopyValue from '../CopyValue/CopyValue.jsx';
 import Form from '../Form/Form.jsx';
 import RecoveryKeyField from '../RecoveryKeyField/RecoveryKeyField.jsx';
 
@@ -22,9 +23,9 @@ export default function RecoveryKey({ familyName, recoveryKey, onConfirmed }) {
         Write this down or print it, and keep it somewhere safe. It is shown only now. If you lose
         both your password and this key, your data cannot be recovered by anyone.
       </p>
-      <p>
-        <code className="recovery-key">{recoveryKey}</code>
-      </p>
+      <div className="key-card">
+        <CopyValue value={recoveryKey} noun="recovery key" />
+      </div>
       <RecoveryKeyField label="Type the recovery key" value={typed} onChange={setTyped} required />
     </Form>
   );

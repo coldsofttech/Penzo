@@ -52,5 +52,8 @@ Read the first three in order, as their examples follow on from each other.
 | [Profiles](python/profile.md) | Adults and juniors, member sign-in, archiving and removing | `penzo.profiles` |
 | [Accounts](python/accounts/README.md) | Account types and classes, account numbers and plan limits | `penzo.accounts` |
 | [Institutions](python/institution.md) | Known banks and companies, and adding your own | `penzo.institutions` |
+| [Categories](python/category.md) | Categories, icons, merchants and rules | `penzo.categories`, `penzo.merchants`, `penzo.rules`, `penzo.icons` |
+| [Notifications](python/notifications.md) | What needs the signed-in profile's attention | `penzo.notifications` |
+| [Licensing](python/licensing.md) | Unlocking installed add-ons | `penzo.licensing` |
 | [Countries](python/country.md) | Country codes and names. Needs no family | `penzo.countries` |
 | [Money](python/money.md) | Currencies, amounts and money in and out. Needs no family | `penzo.money` |

@@ -24,7 +24,7 @@ export default function RailAccount(props) {
         className="rail-profile"
         aria-label={profile ? `Account menu for ${name}` : 'Account menu'}
         aria-expanded={Boolean(place)}
-        aria-current={view === 'settings' ? 'page' : undefined}
+        aria-current={['settings', 'my-profile'].includes(view) ? 'page' : undefined}
         title={expanded ? undefined : name}
         onClick={toggle}
       >
@@ -46,7 +46,7 @@ export default function RailAccount(props) {
               <small>{role}</small>
             </span>
           </header>
-          {page('profiles', 'My profile', 'person')}
+          {page('my-profile', 'My profile', 'person')}
           <ThemeToggle theme={theme} onToggle={onToggleTheme} expanded />
           {page('settings', 'Settings', 'gear')}
           <RailButton label="Log out" icon="lock" expanded onClick={onLogout} />

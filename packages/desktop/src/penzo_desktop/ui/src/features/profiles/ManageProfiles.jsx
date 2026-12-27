@@ -8,29 +8,47 @@ import {
   updateProfile,
 } from '../../api/profiles/index.js';
 import { countProfileAccounts } from '../../api/accounts/index.js';
+import { useListState } from '../../hooks/useListState.js';
+import Icon from '../../shared/components/Icon/Icon.jsx';
 import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { PROFILE_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
-import ProfileForm from './ProfileForm.jsx';
-import ProfileRow from './ProfileRow.jsx';
+import ProfileDialogs from './ProfileDialogs.jsx';
+import ProfilePanel from './ProfilePanel.jsx';
+import { NO_FILTERS } from './filters.js';
+import ProfileList from './ProfileList.jsx';
+import ProfilesHeader from './ProfilesHeader.jsx';
 import RemoveProfile from './RemoveProfile.jsx';
-import TemporaryPassword from './TemporaryPassword.jsx';
 
-/** The admin's list of every profile. */
-export default function ManageProfiles({ data, change, load, taxRegion, adminId }) {
-  // null: the list. 'new': adding. Otherwise the profile being edited.
-  const [editing, setEditing] = useState(null);
+/** The admin's list of every profile. `children` are shown under the page's header. */
+export default function ManageProfiles(props) {
+  const { data, change, load, taxRegion, adminId, view = 'rows', pageSize = 10, children } = props;
+  // Held here so it outlasts a visit to the form.
+  const list = useListState(NO_FILTERS, pageSize);
+  // null: the list. Otherwise { mode: 'add' | 'view' | 'edit', profile }.
+  const [task, setTask] = useState(null);
   const [issued, setIssued] = useState(null);
   // Set while asking what happens to the accounts of a profile being removed.
   const [leaving, setLeaving] = useState(null);
+  // The question being asked:{ kind: 'archive' | 'remove' | 'reset', profile }.
+  const [asking, setAsking] = useState(null);
 
-  if (issued) {
-    return <TemporaryPassword {...issued} onDone={() => setIssued(null)} />;
-  }
+  const count = data.profiles.length;
+  const page = (content, action) => (
+    <>
+      <ProfilesHeader
+        summary={`${count === 1 ? '1 profile' : `${count} profiles`} · Shared with your family`}
+      >
+        {action}
+      </ProfilesHeader>
+      {children}
+      {content}
+    </>
+  );
 
   if (leaving) {
     const others = data.profiles.filter((p) => p.id !== leaving.profile.id && !p.archived_at);
-    return (
+    return page(
       <RemoveProfile
         {...leaving}
         others={others}
@@ -39,47 +57,31 @@ export default function ManageProfiles({ data, change, load, taxRegion, adminId 
           setLeaving(null);
           change(() => removeProfile(leaving.profile.id, accounts));
         }}
-      />
+      />,
     );
   }
 
   const full = !data.room.adult && !data.room.junior;
 
-  if (editing === 'new' && full) {
-    return (
-      <UpgradePrompt title={PROFILE_LIMIT.title} onClose={() => setEditing(null)}>
+  const close = () => setTask(null);
+  if (task?.mode === 'add' && full) {
+    return page(
+      <UpgradePrompt title={PROFILE_LIMIT.title} onClose={close}>
         {PROFILE_LIMIT.text}
-      </UpgradePrompt>
+      </UpgradePrompt>,
     );
   }
 
-  if (editing) {
-    const profile = editing === 'new' ? undefined : editing;
-    const save = async (details) => {
-      if (profile) {
-        await updateProfile(profile.id, details);
-      } else {
-        const added = await createProfile(details);
-        setIssued({ name: added.name, password: added.temporary_password });
-      }
-      await load();
-      setEditing(null);
-    };
-    return (
-      <>
-        <ProfileForm
-          profile={profile}
-          avatars={data.avatars}
-          room={data.room}
-          taxRegion={taxRegion}
-          onSave={save}
-        />
-        <button type="button" onClick={() => setEditing(null)}>
-          Cancel
-        </button>
-      </>
-    );
-  }
+  const save = async (details) => {
+    if (task.profile) {
+      await updateProfile(task.profile.id, details);
+    } else {
+      const added = await createProfile(details);
+      setIssued({ name: added.name, password: added.temporary_password });
+    }
+    await load();
+    close();
+  };
 
   const reset = (profile) =>
     change(async () => {
@@ -94,27 +96,78 @@ export default function ManageProfiles({ data, change, load, taxRegion, adminId 
       else await removeProfile(profile.id);
     });
 
-  return (
+  const dialogs = (
+    <ProfileDialogs
+      asking={asking}
+      issued={issued}
+      room={data.room}
+      onDone={() => setIssued(null)}
+      onReset={(profile) => {
+        setAsking(null);
+        reset(profile);
+      }}
+      onCancel={() => setAsking(null)}
+      onArchive={(profile) => {
+        const act = profile.archived_at ? unarchiveProfile : archiveProfile;
+        setAsking(null);
+        close();
+        change(() => act(profile.id));
+      }}
+      onRemove={(profile) => {
+        setAsking(null);
+        close();
+        remove(profile);
+      }}
+    />
+  );
+  const actionsFor = (profile) => {
+    const ask = (kind) => () => setAsking({ kind, profile });
+    return {
+      onView: () => setTask({ mode: 'view', profile }),
+      onEdit: () => setTask({ mode: 'edit', profile }),
+      onReset: ask('reset'),
+      onArchive: ask('archive'),
+      onRestore: ask('archive'),
+      onRemove: ask('remove'),
+    };
+  };
+
+  if (task) {
+    return page(
+      <>
+        <ProfilePanel
+          task={task}
+          isAdmin={task.profile?.id === adminId}
+          on={{ ...actionsFor(task.profile), onCancel: close }}
+          avatars={data.avatars}
+          profiles={data.profiles}
+          room={data.room}
+          taxRegion={taxRegion}
+          onSave={save}
+        />
+        {dialogs}
+      </>,
+    );
+  }
+
+  const add = (
+    <button type="button" className="button-primary" onClick={() => setTask({ mode: 'add' })}>
+      <Icon name="plus-lg" /> Add a profile
+      {full && <ProBadge />}
+    </button>
+  );
+
+  return page(
     <>
-      <h2>Manage profiles</h2>
-      <ul className="profile-list">
-        {data.profiles.map((profile) => (
-          <ProfileRow
-            key={profile.id}
-            profile={profile}
-            isAdmin={profile.id === adminId}
-            onEdit={() => setEditing(profile)}
-            onReset={() => reset(profile)}
-            onArchive={() => change(() => archiveProfile(profile.id))}
-            onRestore={() => change(() => unarchiveProfile(profile.id))}
-            onRemove={() => remove(profile)}
-          />
-        ))}
-      </ul>
-      <button type="button" onClick={() => setEditing('new')}>
-        Add a profile
-        {full && <ProBadge />}
-      </button>
-    </>
+      <ProfileList
+        profiles={data.profiles}
+        adminId={adminId}
+        view={view}
+        actionsFor={actionsFor}
+        state={list}
+      />
+      {dialogs}
+    </>,
+    add,
   );
 }

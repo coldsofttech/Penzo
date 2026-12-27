@@ -30,7 +30,7 @@ with penzo.client() as client:
             "Rainy day",
             AccountType.SAVINGS,
             Currency.GBP,
-            institution=Institution.NATIONWIDE,
+            institution=Institution.NATWEST,
             country=Country.GB,
         )
         accounts.create("Wallet", AccountType.CASH, Currency.GBP)
@@ -55,6 +55,7 @@ and other accounts use your profile's tax region when you leave it out. Change i
 does not choose the currency for you.
 
 ```python
+# Inside the `with` block of the example above.
 from penzo.countries import Country
 
 accounts.create(
@@ -117,17 +118,17 @@ examples = [
         account_number="000123456789",
     ),
     CreditAccount(
-        "Amex",
+        "Card",
         Currency.GBP,
-        Institution.AMERICAN_EXPRESS,
-        card_ending="31005",
+        Institution.BARCLAYS,
+        card_ending="1005",
         country=Country.GB,
     ),
     CashAccount("Wallet", Currency.GBP),
     WalletAccount(
         "Online shopping",
         Currency.GBP,
-        Institution.PAYPAL,
+        Institution.MONZO,
         email="asha@example.com",
         country=Country.GB,
     ),
@@ -145,10 +146,10 @@ examples = [
 
 with penzo.client() as client:
     with client.family.login("Smith", "green-lantern-evening") as session:
-        amex = session.accounts.create(examples[3])  # returns the saved Account
-        print(amex.name, amex.type, amex.institution)  # Amex credit American Express
-        print(amex.card_ending)  # 31005
-        session.accounts.delete(amex.id)  # keeps room for the examples below
+        card = session.accounts.create(examples[3])  # returns the saved Account
+        print(card.name, card.type, card.institution)  # Card credit Barclays
+        print(card.card_ending)  # 1005
+        session.accounts.delete(card.id)  # keeps room for the examples below
 ```
 
 Leaving the institution out of `CurrentAccount`, `SavingsAccount`, `CreditAccount` or `WalletAccount`

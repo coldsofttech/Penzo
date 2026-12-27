@@ -53,13 +53,13 @@ def test_other_types_set_their_type_and_institution() -> None:
 
 def test_create_takes_an_object(session: FamilySession) -> None:
     saved = session.accounts.create(
-        CreditAccount("Amex", Currency.GBP, Institution.AMERICAN_EXPRESS, country="GB")
+        CreditAccount("Card", Currency.GBP, Institution.BARCLAYS, country="GB")
     )
     assert (saved.name, saved.type, saved.currency, saved.institution) == (
-        "Amex",
+        "Card",
         AccountType.CREDIT,
         "GBP",
-        "American Express",
+        "Barclays",
     )
     with pytest.raises(TypeError):
         session.accounts.create(CashAccount("Wallet", "GBP"), institution="Acme")

@@ -14,6 +14,12 @@ from penzo.accounts import (
     AccountNotFoundError,
     ReadOnlyAccountError,
 )
+from penzo.categories import (
+    CategoryError,
+    CategoryLimitError,
+    CategoryNotFoundError,
+    DuplicateCategoryError,
+)
 from penzo.data import DataError
 from penzo.family import (
     DuplicateFamilyError,
@@ -28,8 +34,10 @@ from penzo.family import (
 from penzo.institutions import (
     DuplicateInstitutionError,
     InstitutionError,
+    InstitutionLimitError,
     InstitutionNotFoundError,
 )
+from penzo.licensing import LicenseError, NoAddonsError
 from penzo.notifications import NotificationNotFoundError
 from penzo.profiles import (
     DuplicateProfileError,
@@ -59,14 +67,21 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (AccountNotFoundError, 404),
     (InstitutionNotFoundError, 404),
     (NotificationNotFoundError, 404),
+    (CategoryNotFoundError, 404),
+    (CategoryLimitError, 403),
+    (NoAddonsError, 409),
+    (DuplicateCategoryError, 409),
     (DuplicateInstitutionError, 409),
+    (InstitutionLimitError, 403),
     (DuplicateFamilyError, 409),
     (DuplicateProfileError, 409),
     (ProfileHasAccountsError, 409),
+    (LicenseError, 422),
     (FamilyError, 422),
     (ProfileError, 422),
     (AccountError, 422),
     (InstitutionError, 422),
+    (CategoryError, 422),
     (DataError, 422),
     (UnicodeError, 422),
 )

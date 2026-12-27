@@ -14,10 +14,8 @@ def test_every_institution_has_a_kind_and_is_stored_as_its_name(institution: Ins
 
 def test_a_member_is_its_name_and_carries_its_kind() -> None:
     assert Institution("HSBC") is Institution.HSBC
-    assert Institution.PAYPAL == "PayPal"  # type: ignore[comparison-overlap]
+    assert Institution.CAPITAL_ONE == "Capital One"  # type: ignore[comparison-overlap]
     assert Institution.HSBC.kind is InstitutionKind.BANK
-    assert Institution.NATIONWIDE.kind is InstitutionKind.BUILDING_SOCIETY
-    assert Institution.PAYPAL.kind is InstitutionKind.COMPANY
 
 
 def test_other_institutions_can_still_be_typed() -> None:

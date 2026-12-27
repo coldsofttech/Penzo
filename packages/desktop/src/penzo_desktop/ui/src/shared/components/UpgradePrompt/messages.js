@@ -9,6 +9,21 @@ export const ACCOUNT_LIMIT = {
   text: 'For each adult, the free plan includes 1 current, 2 savings or other and 1 credit card or finance account. A junior has 1 savings or other account. Pro has no limit.',
 };
 
+export const ADULT_LIMIT = {
+  title: 'This is a Pro feature',
+  text: 'Your family already has 2 adults. For more, Pro is required.',
+};
+
+export const INSTITUTION_LIMIT = {
+  title: 'Another bank or company to add?',
+  text: 'The free plan includes 5 banks and companies of your own for each family. Pro has no limit, and adds more built-in ones.',
+};
+
+export const CATEGORY_LIMIT = {
+  title: 'Sorting your spending more finely?',
+  text: 'The free plan includes 5 categories of your own, and up to 5 subcategories in any category. Pro has no limit, and adds more built-in ones.',
+};
+
 export const PROFILE_LIMIT = {
   title: 'Your family is growing!',
   text: 'The free plan includes 2 adults and 1 junior. Pro gives everyone their own profile, with no limit.',

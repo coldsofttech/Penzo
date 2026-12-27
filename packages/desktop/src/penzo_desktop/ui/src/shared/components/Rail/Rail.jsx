@@ -42,10 +42,13 @@ export default function Rail(props) {
         {page('home', 'Overview', 'house-door')}
         {page('accounts', 'Accounts', 'wallet2')}
         {page('institutions', 'Banks & companies', 'bank')}
+        {page('categories', 'Categories', 'tags')}
       </RailGroup>
-      <RailGroup label="Family" expanded={expanded}>
-        {page('profiles', admin ? 'Profiles' : 'My profile', 'people')}
-      </RailGroup>
+      {admin && (
+        <RailGroup label="Family" expanded={expanded}>
+          {page('profiles', 'Profiles', 'people')}
+        </RailGroup>
+      )}
       <span className="rail-spacer" />
       <RailNotifications
         items={notifications}

@@ -65,3 +65,11 @@ export function monthDays(iso) {
   const days = Array.from({ length }, (_, i) => addDays(toIso(first), i));
   return [...Array(blanks).fill(null), ...days];
 }
+
+/** Whole years from `born` (`yyyy-mm-dd`) to today, or null without a date. */
+export function ageOn(born) {
+  if (!born) return null;
+  const today = todayIso();
+  const years = Number(today.slice(0, 4)) - Number(born.slice(0, 4));
+  return today.slice(5) < born.slice(5) ? years - 1 : years;
+}
