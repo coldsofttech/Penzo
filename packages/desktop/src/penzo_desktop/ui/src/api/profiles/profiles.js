@@ -8,9 +8,23 @@ export const listProfiles = () => request(`${PROFILES}?include_archived=true`);
 export const getProfileRoom = () => request(`${PROFILES}/availability`);
 export const listDueForAdulthood = () => request(`${PROFILES}/due-for-adulthood`);
 export const createProfile = (details) => request(PROFILES, 'POST', details);
-export const updateProfile = (id, changes) => request(one(id), 'PATCH', changes);
+let changed = () => {};
+/** Call `listener` after a profile is saved. Returns a function that stops it. */
+export const setProfileChangedListener = (listener) => {
+  changed = listener;
+  return () => {
+    changed = () => {};
+  };
+};
+export const updateProfile = async (id, changes) => {
+  const saved = await request(one(id), 'PATCH', changes);
+  changed();
+  return saved;
+};
 export const resetPassword = (id) => request(`${one(id)}/reset-password`, 'POST');
-export const removeProfile = (id) => request(one(id), 'DELETE');
+/** `accounts` says what happens to the profile's accounts, as query parameters. */
+export const removeProfile = (id, accounts) =>
+  request(accounts ? `${one(id)}?${new URLSearchParams(accounts)}` : one(id), 'DELETE');
 export const archiveProfile = (id) => request(`${one(id)}/archive`, 'POST');
 export const unarchiveProfile = (id) => request(`${one(id)}/unarchive`, 'POST');
 export const convertToAdult = (id) => request(`${one(id)}/convert-to-adult`, 'POST');

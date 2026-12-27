@@ -51,6 +51,7 @@ describe('ProfilesScreen', () => {
       'PATCH /api/v1/profiles/p1': PROFILE,
       'POST /api/v1/profiles/p1/archive': PROFILE,
       'DELETE /api/v1/profiles/p1': null,
+      'GET /api/v1/profiles/p1/accounts/count': { accounts: 0 },
     });
     show();
     await click('Edit Asha');

@@ -1,30 +1,22 @@
-import { useCallback, useEffect, useState } from 'react';
-import { getTheme, setTheme as saveTheme } from '../api/core/index.js';
+import { useCallback, useEffect } from 'react';
+import { getTheme, setTheme } from '../api/core/index.js';
+import { usePreference } from './usePreference.js';
+
+const CHOICES = ['light', 'dark'];
 
 /**
- * The light or dark theme, applied to the document and remembered by Python.
+ * The light or dark theme, applied to the document.
  *
+ * @param {string | null} profile
  * @returns {[string, () => void]} The theme and a function that switches it.
  */
-export function useTheme() {
-  const [theme, setTheme] = useState('light');
-
-  useEffect(() => {
-    getTheme()
-      .then(setTheme)
-      .catch(() => {});
-  }, []);
+export function useTheme(profile) {
+  const [theme, choose] = usePreference(getTheme, setTheme, CHOICES, profile);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  const toggle = useCallback(() => {
-    const next = theme === 'light' ? 'dark' : 'light';
-    setTheme(next);
-    // Not being able to save only means the choice lasts for this run.
-    saveTheme(next).catch(() => {});
-  }, [theme]);
-
+  const toggle = useCallback(() => choose(theme === 'light' ? 'dark' : 'light'), [choose, theme]);
   return [theme, toggle];
 }

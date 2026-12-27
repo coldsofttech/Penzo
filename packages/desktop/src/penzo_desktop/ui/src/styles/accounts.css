@@ -1,0 +1,591 @@
+.button-primary,
+.page button.button-primary {
+  color: var(--on-accent);
+  font-weight: 600;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.page button.button-danger {
+  color: var(--surface);
+  font-weight: 600;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.accounts-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.accounts-header h1,
+.accounts-header p {
+  margin: 0;
+}
+
+.page .accounts-header button {
+  margin: 0 0 0 auto;
+}
+
+.accounts-header p {
+  font-size: 0.85rem;
+}
+
+/* Two classes, so the list's smaller icon size further down does not win. */
+.account-icon.account-icon--header {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.75rem;
+  border-radius: 14px;
+}
+
+.accounts-empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.accounts-empty .empty {
+  padding: 0 0 0.5rem;
+}
+
+.accounts-empty .empty .bi {
+  display: inline-grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-radius: 50%;
+}
+
+.accounts-empty button {
+  margin: 1.25rem 0 0;
+}
+
+.accounts {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.account {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.accounts--cards {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.accounts--cards .account {
+  grid-template-columns: auto 1fr auto;
+}
+
+.accounts--cards .account-tags {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.accounts--cards .menu {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.account--closed .account-icon,
+.account--closed .account-text {
+  opacity: 0.6;
+}
+
+.account-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--accent);
+  font-size: 1.15rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-radius: 10px;
+}
+
+.account-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-text small {
+  color: var(--muted);
+}
+
+.account-tags {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag {
+  /* A long number wraps inside its card. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0.1rem 0.55rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.menu {
+  position: relative;
+}
+
+.page .menu button {
+  margin: 0;
+  background: none;
+  border: 0;
+}
+
+.menu-list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  min-width: 9rem;
+  padding: 0.3rem;
+  margin: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+.page .menu-list button {
+  width: 100%;
+  text-align: left;
+}
+
+.page .menu-list button:hover {
+  background: var(--bg);
+}
+
+/* Actions that take an account away, coloured as on the edit form. */
+.page .menu-list button.is-danger,
+.page .menu-list button.is-danger .bi {
+  color: var(--danger);
+}
+
+.page .menu-list button.is-danger:hover {
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+
+.account-panel input:not([type='radio']),
+.account-panel select {
+  max-width: none;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.view-choice {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* A soft card with no hard edge, as open as the sign-in screens. */
+.page form:has(.account-builder) {
+  padding: 1.25rem 1.5rem;
+  border-color: color-mix(in srgb, var(--border) 60%, transparent);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 5%);
+}
+
+.account-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  column-gap: 1.5rem;
+}
+
+/* Details sits in a row of its own, so opening it leaves the preview's height alone. */
+.account-builder > .account-details {
+  grid-column: 1;
+}
+
+.account-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(14rem, 40%), 1fr));
+  align-items: start;
+  column-gap: 0.75rem;
+}
+
+/* The same labels and controls as the sign-in screens: new family, forgot password. */
+.account-details {
+  margin-top: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.account-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem;
+  border-radius: 11px;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.account-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-details summary:hover {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+/* The same arrow as the dropdowns, turned over while the card is open. */
+.account-details summary::after {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.account-details[open] summary {
+  border-bottom: 1px solid var(--border);
+  border-radius: 11px 11px 0 0;
+}
+
+.account-details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.account-details .account-fields {
+  padding: 0.65rem 0.95rem 0.35rem;
+}
+
+.account-builder .field {
+  margin: 0 0 0.5rem;
+}
+
+.account-builder .field label {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.account-builder input,
+.account-builder select,
+.account-builder .type-select button {
+  width: 100%;
+  max-width: none;
+  height: 2.4rem;
+  border-radius: 12px;
+}
+
+/* Native dropdowns get the same arrow as the type and bank pickers. */
+.account-builder .field select {
+  appearance: none;
+  padding-right: 2.25rem;
+}
+
+.account-builder .field:has(> select) {
+  position: relative;
+}
+
+.account-builder .field:has(> select)::after {
+  content: '';
+  position: absolute;
+  right: 0.95rem;
+  bottom: 1.05rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  pointer-events: none;
+  transform: rotate(45deg);
+}
+
+.account-builder .type-select {
+  max-width: none;
+}
+
+.account-builder ~ .form-actions {
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.account-builder ~ .form-actions button {
+  margin-bottom: 0;
+  border-radius: 12px;
+}
+
+/* A tinted side panel; the card inside stays in view while the fields scroll. */
+.account-preview {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border-radius: 12px;
+}
+
+.account-preview figcaption {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.account-preview .account {
+  position: sticky;
+  top: 1rem;
+  grid-template-columns: auto 1fr;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+}
+
+.account-preview .account-tags {
+  grid-column: 1 / -1;
+}
+
+.type-select {
+  position: relative;
+  max-width: 24rem;
+}
+
+.type-select button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.type-select button span {
+  flex: 1;
+}
+
+.listbox {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 15rem;
+  overflow-y: auto;
+  margin: 0.25rem 0 0;
+  padding: 0.3rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+.listbox li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  list-style: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.type-select .bi {
+  color: var(--accent);
+}
+
+.listbox li[aria-selected='true'] {
+  font-weight: 600;
+}
+
+.combo-arrow {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  color: var(--accent);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.listbox li.is-active {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.account-builder ~ .form-actions .bi {
+  margin-right: 0.4rem;
+}
+
+.accounts-empty .quick-starts-label {
+  margin: 2rem 0 0.75rem;
+}
+
+.quick-starts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.page .quick-starts button {
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .account-builder {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .account-preview {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+/* Hidden details stay readable only in the box being typed in. */
+.account-details--masked input:not(:focus) {
+  -webkit-text-security: disc;
+}
+
+/* The actions that take an account away sit apart, at the left of the button row. */
+.account-builder ~ .form-actions .form-aside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-right: auto;
+}
+
+.account-builder ~ .form-actions .form-aside button {
+  margin: 0;
+}
+
+/* Closing can be undone, so it is outlined; deleting cannot, so it is filled. */
+.account-builder ~ .form-actions button.button-caution {
+  color: var(--danger);
+  background: var(--surface);
+  border: 1px solid var(--danger);
+}
+
+.account-builder ~ .form-actions button.button-destroy {
+  color: var(--surface);
+  background: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.account-builder ~ .form-actions button.button-caution:hover {
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+
+.account-builder ~ .form-actions button.button-destroy:hover {
+  background: color-mix(in srgb, var(--danger) 85%, var(--text));
+}
+
+/* The whole card opens the account; its menu stays above that. */
+.accounts--cards .account {
+  position: relative;
+}
+
+.page .accounts--cards .account button.account-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.accounts--cards .account .menu {
+  z-index: 1;
+}
+
+/* The open menu must also clear the cards after it. */
+.accounts--cards .account .menu:focus-within {
+  z-index: 2;
+}
+
+.accounts-table tbody tr {
+  cursor: pointer;
+}
+
+.page .accounts-table button.account-open {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+/* The fieldset only switches the fields off, so it takes no part in the layout. */
+.account-fieldset {
+  display: contents;
+}
+
+/* Looking at an account: the values stay readable, without what invites typing. */
+.account-fieldset:disabled :is(input, select, button) {
+  color: var(--text);
+  opacity: 1;
+  cursor: default;
+}
+
+.account-fieldset:disabled .field > label::after {
+  content: none;
+}
+
+.account-fieldset:disabled .field:has(> select)::after,
+.account-fieldset:disabled .bi-chevron-down {
+  display: none;
+}
+
+/* A closed account is greyed, as a card or a table row. Mixed from the theme, so dark mode too. */
+.accounts--cards .account.account--closed,
+.accounts-table tbody tr.account--closed > * {
+  background: color-mix(in srgb, var(--muted) 14%, var(--surface));
+}
+
+/* Nothing can be done with what is being viewed, so there is no button row or its line. */
+.account-builder ~ .form-actions:empty {
+  display: none;
+}
+
+/* Where a preview's card will go, before there is anything to show. */
+.preview-empty {
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* A line of explanation stands apart from the fields under it. */
+.account-builder p.muted {
+  margin: 0 0 1.1rem;
+}

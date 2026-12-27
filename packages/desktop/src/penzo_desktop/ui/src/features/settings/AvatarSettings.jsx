@@ -3,6 +3,7 @@ import { listAvatars, listProfiles, updateProfile } from '../../api/profiles/ind
 import { useAction } from '../../hooks/useAction.js';
 import AvatarChoice from '../../shared/components/Avatar/AvatarChoice.jsx';
 import Form from '../../shared/components/Form/Form.jsx';
+import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** The signed-in profile's own avatar. */
 export default function AvatarSettings({ profileId }) {
@@ -20,7 +21,7 @@ export default function AvatarSettings({ profileId }) {
     });
   }, [profileId, run]);
 
-  if (!avatars) return error ? <p role="alert">{error}</p> : <p>Loading…</p>;
+  if (!avatars) return error ? <p role="alert">{error}</p> : <Skeleton layout="rows" count={1} />;
 
   const choose = (value) => {
     setSaved(false);

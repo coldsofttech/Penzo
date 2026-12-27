@@ -1,10 +1,14 @@
-import Icon from '../Icon/Icon.jsx';
+import RailButton from '../Rail/RailButton.jsx';
 
-export default function ThemeToggle({ theme, onToggle }) {
-  const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+export default function ThemeToggle({ theme, onToggle, expanded }) {
+  const next = theme === 'light' ? 'dark' : 'light';
   return (
-    <button type="button" className="rail-item" aria-label={label} title={label} onClick={onToggle}>
-      <Icon name={theme === 'light' ? 'moon' : 'sun'} />
-    </button>
+    <RailButton
+      label={`Switch to ${next} theme`}
+      text={`${next === 'dark' ? 'Dark' : 'Light'} theme`}
+      icon={theme === 'light' ? 'moon' : 'sun'}
+      expanded={expanded}
+      onClick={onToggle}
+    />
   );
 }

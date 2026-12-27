@@ -40,7 +40,12 @@ version = { attr = "penzo.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-"*" = ["py.typed", "*.json"]
+"*" = ["py.typed"]
+"penzo" = ["py.typed", "_config/*.toml"]
+"penzo.money" = ["*.pyi"]
+"penzo.countries" = ["*.pyi"]
+"penzo.profiles" = ["*.pyi"]
+"penzo.institutions" = ["*.pyi"]
 # Alembic reads its scripts from disk, so they ship as data, also beside the compiled binary.
 "penzo._db" = [
   "_migrations/*.py",
@@ -55,6 +60,8 @@ where = ["src"]
 [tool.cibuildwheel]
 build = "cp311-* cp312-* cp313-* cp314-*"
 environment = { PYD_BUILD = "1" }
+# The unit tests run on the source in every pull request, so each wheel only gets a smoke test.
+test-command = "python {package}/scripts/wheel_smoke.py --compiled"
 
 [tool.cibuildwheel.windows]
 archs = ["AMD64"]
@@ -81,6 +88,7 @@ select = ["B", "C4", "E", "F", "I", "PT", "RUF", "S", "SIM", "T20", "UP", "W"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"] # assert is fine in tests
+"scripts/**" = ["T201"] # scripts print progress
 
 [tool.mypy]
 strict = true

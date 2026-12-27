@@ -84,8 +84,6 @@ jobs:
           configs: ${{ matrix.package == 'desktop' && 'p/python p/javascript p/react p/owasp-top-ten' || 'p/python p/owasp-top-ten' }}
           category: semgrep-${{ matrix.package }}
 
-  # The subprocess rule is left out: the only hit is SIGN_COMMAND, trusted build configuration that
-  # whoever runs the build sets on purpose (scripts/build_installer.py).
   repo-semgrep:
     name: repo semgrep
     needs: changes
@@ -104,5 +102,4 @@ jobs:
         with:
           configs: p/python p/owasp-top-ten p/github-actions
           exclude: packages
-          exclude-rules: python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
           category: semgrep-repo

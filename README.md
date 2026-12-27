@@ -11,9 +11,8 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Typer](https://img.shields.io/badge/Typer-CLI-black)](https://typer.tiangolo.com/)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
-[![PyInstaller](https://img.shields.io/badge/PyInstaller-installers-blue)](https://pyinstaller.org/)
+[![PyInstaller](https://img.shields.io/badge/PyInstaller-installer-blue)](https://pyinstaller.org/)
 [![NSIS](https://img.shields.io/badge/NSIS-Windows%20setup-blue)](https://nsis.sourceforge.io/)
-[![nfpm](https://img.shields.io/badge/nfpm-deb%20%26%20rpm-blue)](https://nfpm.goreleaser.com/)
 
 A ready-to-use starting point for public Python tools that come with a command line, an HTTP API and a desktop window. The window runs a React app on Windows, hosted by [Cornea Shell](https://github.com/coldsofttech/CorneaShell). It also includes automated testing, linting, one-step releases to PyPI, and the community and security files a public repository needs.
 
@@ -33,10 +32,10 @@ A ready-to-use starting point for public Python tools that come with a command l
 ## Getting started
 
 1. Click **Use this template** on GitHub and create your new repository.
-2. Run the **Init** workflow from the Actions tab, giving it a short lowercase name (for example `acme`) and a display title, and merge the pull request it opens. This fills in your owner and repository name and renames the example packages and commands to yours. See the [development guide](docs/development.md).
-3. Set the publisher name shown in Add/Remove Programs and the file properties with `publisher` under `[tool.installer]` in `pyproject.toml` (the first author is used if you leave it out). Then replace the example React app, API routes, window action and icon with your own, and the Penzo logo, installer icon and wizard images in `brand/`.
+2. Run the **Init** workflow from the Actions tab, giving it a short lowercase name (for example `acme`) and a display title, and merge the pull request it opens. This fills in your owner and repository name and renames the example packages and commands to yours.
+3. Set the publisher name of the desktop app in `packages/desktop/installer/build.toml`. Then replace the example React app, API routes, window action and icon with your own, and the Penzo logo, installer icon and wizard images in `brand/`.
 4. Add your contact details in `CODE_OF_CONDUCT.md`, delete `.github/workflows/init.yml`, and replace this description.
-5. Apply the repository protections by following the [setup guide](docs/repo-setup.md). Before your first release, work through the checklist in the [releasing guide](docs/releasing.md).
+5. Apply the repository protections to your repository.
 6. Install dependencies and commit checks:
 
    ```bash
@@ -58,13 +57,7 @@ Or with pipx:
 pipx install Penzo
 ```
 
-For the desktop window, use the Windows installer. The API and the window are not part of the Python package. Or use a ready-made installer from the [releases page](https://github.com/coldsofttech/Penzo/releases), where each file has a checksum in `SHA256SUMS.txt`:
-
-- **Windows:** the setup program installs for you or for everyone, and can add the command to your PATH. winget and Scoop are available once the maintainer enables them.
-- **Linux:** a `.deb` (Debian, Ubuntu) or `.rpm` (Fedora) package.
-- **macOS:** Homebrew, once the maintainer enables it.
-
-See the [releasing guide](docs/releasing.md) for the install commands of each.
+For the desktop window, download the Windows setup (or the portable zip) from the [releases page](https://github.com/coldsofttech/Penzo/releases), where each file has a checksum in `SHA256SUMS.txt`. Setup asks you to accept the licence agreement and installs for you or for everyone.
 
 The window needs Windows 10 or 11 with the Microsoft Edge WebView2 runtime, which is already installed on current versions. You do not need Node to use the installed tool.
 
@@ -75,9 +68,9 @@ penzo-cli info
 penzo-desktop
 ```
 
-`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Profiles and Settings, and logs you out; hover over an icon to see its name. The sun or moon button switches between light and dark, and your choice is remembered. Home will show balances and spending once money data can be added.
+`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Accounts, Banks & companies (only the admin can change it), and Profiles; hover over an icon to see its name. Your avatar at the bottom opens a menu with your name and role, My profile, the light or dark theme (your choice is remembered), Settings and Log out. Home will show balances and spending once statements can be imported.
 
-To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
+To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up, including a UK current account and an India savings account (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
 
 `penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
 
@@ -105,7 +98,7 @@ Money amounts are available straight from the package:
 from penzo import Money, MoneyError
 ```
 
-See the [CLI reference](docs/cli.md) for every command, option and exit code, and the [API guide](docs/api.md) to run the API on its own.
+See the [command line guide](packages/cli/docs/guides/cli.md) for every command, option and exit code, and the [API README](packages/api/README.md) to run the API on its own.
 
 > After renaming the commands, update the examples above. Once you have written your tool's real behavior, replace this example with a short walkthrough.
 
@@ -118,6 +111,24 @@ To sign in, choose your family, pick your profile on the "Who's using Penzo?" sc
 The admin adds profiles, each with a date of birth. Penzo shows a temporary password for each, and that person chooses their own the first time they sign in. The admin can reset a forgotten password the same way. Everyone can change their own avatar, chosen from 20 icons, in **Settings**. Members can also change their own name and password; only the admin manages profiles, family settings and the recovery key.
 
 Profile passwords control who can do what in Penzo. They do not encrypt each person's data separately.
+
+## Accounts
+
+Each profile adds its own accounts on the **Accounts** screen: a type, a nickname, a country, a bank or company and a currency. Cash and other accounts can leave the country, bank and company out. An optional **Details** section holds numbers such as the account number and sort code, IFSC or routing number. The country starts as your tax region; choose another for an account held abroad. Numbers are checked as you type: UK, Indian and US account numbers follow their own rules, IBAN countries need a valid IBAN, and other countries accept 4 to 34 letters or digits. A preview of the account's card updates as you type, and an empty list offers quick starts for current, savings and cash accounts. In the account list, account and card numbers show only their ending while details are shown, and nothing while they are hidden. Accounts are private to their profile, except that the family admin can see them too, but not change them. For the admin, each account shows its owner's **User name**, and the list starts with their own accounts; tick other members under **Filters**, **User name** to see theirs.
+
+If your bank or company is not listed, you can still type its name. The family admin sees new names under **Pending approval**, reached from the count at the top of that screen, with their country and which profiles use them, and can approve each one, merge it into a listed bank or company, or dismiss it. A **Notifications** bell in the menu tells the admin when names are waiting, counting the unread ones; handled ones stay in the list as history. The full page is a table showing when each was added, which you can search, filter, sort, page through and choose columns for. The admin can also add it on the **Banks & companies** screen, and later rename it or delete it. That screen looks and works like Accounts: it follows your rows or cards choice, and you can search, filter by kind, country or source, sort and choose columns. Built-in entries are marked **System** and can only be viewed; yours are marked **User**.
+
+Both Accounts and Banks & companies show 10 entries to a page, in rows or cards. Pick 25, 50 or 100 under the list for now, or set your default in **Settings**.
+
+Close an account to keep its history, or delete it to remove it with its statements and transactions. The free plan includes these open accounts per profile:
+
+| Type | Adult | Junior |
+|---|---|---|
+| Current | 1 | 0 |
+| Savings, cash, digital wallet and other (together) | 2 | 1 |
+| Credit card or finance | 1 | 0 |
+
+Accounts over the limit, for example after a Pro licence ends, are read-only but never hidden. When the admin removes a profile that has accounts, they choose to transfer them to another profile or delete them.
 
 ## Development
 

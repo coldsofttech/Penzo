@@ -4,16 +4,38 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Security
+
+- The certificate for `--mode lan` now uses a stronger encryption key.
+
 ### Removed
 
+- The command line installers, Linux packages, Scoop and winget channels.
 - The example `penzo-cli hello` command.
 
 ### Added
 
+- The desktop app is released as a Windows zip and setup with a licence agreement.
+- The family admin can see every member's accounts, view only, with a **User name** column and filter.
+- Account numbers and bank codes are checked against each country's rules, including IBAN and US routing number checksums, with errors shown as you type.
+- The account list shows only the end of account and card numbers when details are shown, and hides them completely otherwise.
+- Every profile avatar now has a name, such as Piggy bank.
+- Every country now has a full name, such as India, alongside its code.
+- Every currency now has a full name, such as Great British Pound, alongside its code, and amounts can be formatted with its separators.
+- Every profile can browse banks and companies. The family admin can add ones that are missing from the list, then rename or delete them. New names typed on accounts wait under Pending approval for the admin to approve, merge or dismiss.
+- A Notifications bell in the menu, with a drop-down and a full page, a table with date and time, search, filters, sorting, column choice and pages; the admin is told about names waiting for approval, with a pop-up at the bottom right when one arrives. Notifications can be marked as read and stay as history once handled. Deleting one asks you to type its name.
+- The Banks & companies screen now matches Accounts, with rows or cards, search, filters, sorting, a column picker and a preview while editing. It also lists the built-in ones, marked System or User.
+- Accounts and Banks & companies show 10 entries to a page, with a page size you can change on the list or set as your default in Settings.
+- Adding or editing an account now shows a live preview of its card, with an icon dropdown for the account type and quick starts on an empty list. The preview and saved cards also show the account details.
+- The account form now requires a bank or company and a country where the account type needs them, renames Main currency to Currency, and has an optional Details section for account numbers.
+- The account form has a slimmer, softer look, with matching dropdowns.
+- Each account has a country, which sets its usual currency and the banks and companies suggested.
+- Each profile can add private accounts, rename, close, reopen and delete them. Free limits apply per account type, and removing a profile asks what to do with its accounts.
 - Family databases can now hold accounts, statements and transactions, and imported values cannot be changed.
+- An eye button in the menu shows or hides account details, which start hidden at every sign-in.
 - Penzo has its own logo, app icon, tray icon and installer artwork, in light and dark.
 - `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
-- `penzo-desktop --demo` tries the app with temporary data, `--demo data` adds a sample family, and `--browser` is another name for `--no-window`.
+- `penzo-desktop --demo` tries the app with temporary data, `--demo data` adds a sample family with a UK current account and an India savings account, and `--browser` is another name for `--no-window`.
 - Profile avatars are now a set of 20 icons, and everyone can change their own from Settings.
 - `Money` and `MoneyError` can now be imported directly from `penzo`.
 - New helpers for UUID ids, UTC timestamps and statement dates kept exactly as read.
@@ -32,6 +54,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
+- Confirmation popups have a new design, and deleting an account now asks you to type its name, with the option to close it instead.
+- Screens now use the full window width on large displays.
+- In the row view, accounts are now a table with column headers that you can click to sort.
+- The menu on the left can be expanded to show names beside the icons, and stays as you left it.
+- The screen shown when something goes wrong now has the Penzo logo, a clearer message and a reload button.
+- The Accounts page has a new look. Accounts show as rows, or as cards if you choose that in Settings.
+- Selecting an account opens a read-only view of it, with an Edit button, or Reopen if it is closed.
+- An account can be closed or deleted from its edit form. Closing and reopening ask you to confirm.
+- Closed accounts have a grey background, as cards and as rows.
+- The accounts table has a Columns button to choose what it shows. Account numbers and sort codes are hidden until you tick them.
+- Accounts can be searched and filtered by type, status, institution, country and currency, as rows or cards.
+- Each profile now has its own theme, menu and account list choices.
+- Pages show placeholder shapes while they load, instead of "Loading…".
 - The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
 - Forms explain missing or short values in Penzo's own style instead of the browser's popup.
 - Dates are typed as dd/mm/yyyy or picked from Penzo's own calendar.
@@ -45,6 +81,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- A thin dark line no longer shows down the left edge of the window on a second screen with different scaling.
+- The "Banks & companies" menu item fits on one line and has a bank icon; Accounts now has a wallet icon.
 - Opening a new data file from several programs at once no longer fails, and a failed update leaves it unchanged.
 - The data file is no longer created in the current folder when the system data folder setting is empty.
 - Family names and passwords with accented characters now match however they were typed.

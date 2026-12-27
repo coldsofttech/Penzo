@@ -4,12 +4,13 @@ import AdulthoodOffer from './AdulthoodOffer.jsx';
 import ManageProfiles from './ManageProfiles.jsx';
 import MyProfile from './MyProfile.jsx';
 import { useProfiles } from './useProfiles.js';
+import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** The admin manages every profile; a member sees only their own. */
 export default function ProfilesScreen({ session }) {
   const { data, change, load, error } = useProfiles();
 
-  if (!data) return error ? <p role="alert">{error}</p> : <p>Loading…</p>;
+  if (!data) return error ? <p role="alert">{error}</p> : <Skeleton layout="rows" />;
 
   const own = data.profiles.find((profile) => profile.id === session.profile_id);
   return (

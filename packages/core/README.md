@@ -6,7 +6,10 @@ exits, so any front end can reuse it.
 ## What it does
 
 - **Money**: hold an amount in a currency exactly, without the rounding surprises of floating
-  point numbers.
+  point numbers. `Currency` (from `penzo.money`) lists every supported currency, and a code such as
+  `"GBP"` works too. Each one has a short form (`.code`, `GBP`) and a full name (`.full_name`,
+  `Great British Pound`). `Money.format()` shows an amount with the currency's usual
+  separators, such as `1,250.00`.
 - **One sign convention**: money out is negative and money in is positive. `direction_of`, `outflow`,
   `inflow` and `to_account_sign` (from `penzo.money`) tell you which way money moves and convert
   bank-style amounts, such as a credit-card purchase shown as positive.
@@ -29,8 +32,9 @@ It needs Python 3.11 or newer.
 
 ```python
 from penzo import Money
+from penzo.money import Currency
 
-price = Money.from_string("19.99", "GBP")
+price = Money.from_string("19.99", Currency.GBP)
 print(price.to_string())
 ```
 
@@ -101,8 +105,37 @@ Free allows one family on a computer. Pro allows more, each with its own data. I
 
 ## Learn more
 
-The [Python guide](docs/guides/python.md) shows how to open a client, and links to families and profiles.
+The [Python guide](docs/guides/python.md) shows how to open a client, and links to families, profiles,
+accounts and [money](docs/guides/python/money.md).
 
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+## Accounts
+
+`session.accounts` holds the signed-in profile's own accounts. Free limits apply per account type.
+Current, savings, credit and wallet accounts need a country. Each `Country` has a `.code` (`IN`) and
+a `.full_name` (`India`). Others default to the tax region.
+
+```python
+from penzo.accounts import AccountType
+from penzo.countries import Country
+from penzo.institutions import Institution
+from penzo.money import Currency
+
+account = session.accounts.create(
+    "Everyday",
+    AccountType.CURRENT,
+    Currency.GBP,
+    institution=Institution.MONZO,
+    country=Country.GB,
+)  # or any name, such as "Acme"
+session.accounts.close(account.id)
+```
+
+Each type also has a class, such as `CurrentAccount` or `CreditAccount`, that you can pass to
+`session.accounts.create`; see the [account guide](docs/guides/python/accounts/adding.md#account-classes).
+
+To remove a profile that has accounts, say what happens to them:
+`session.profiles.remove(profile_id, transfer_accounts_to=other_id)` or `delete_accounts=True`.

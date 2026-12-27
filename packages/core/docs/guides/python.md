@@ -42,7 +42,15 @@ with penzo.client("penzo-data") as client:  # keeps everything in ./penzo-data
 
 A problem with a database file can raise SQLAlchemy or operating system errors.
 
-## Next steps
+## Guides
 
-[Families, profiles and sign-in](python/family.md) covers creating a family, signing in, profiles,
-passwords, recovery and errors.
+Read the first three in order, as their examples follow on from each other.
+
+| Guide | What it covers | Import from |
+| --- | --- | --- |
+| [Families and sign-in](python/family.md) | Creating a family, signing in, passwords and recovery | `penzo.family` |
+| [Profiles](python/profile.md) | Adults and juniors, member sign-in, archiving and removing | `penzo.profiles` |
+| [Accounts](python/accounts/README.md) | Account types and classes, account numbers and plan limits | `penzo.accounts` |
+| [Institutions](python/institution.md) | Known banks and companies, and adding your own | `penzo.institutions` |
+| [Countries](python/country.md) | Country codes and names. Needs no family | `penzo.countries` |
+| [Money](python/money.md) | Currencies, amounts and money in and out. Needs no family | `penzo.money` |

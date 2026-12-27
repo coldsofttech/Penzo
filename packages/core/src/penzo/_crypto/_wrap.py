@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-__all__: list[str] = []
+from ._settings import _settings
 
-_NONCE_BYTES = 12
+__all__: list[str] = []
 
 
 def _wrap(wrapping_key: bytes, data_key: bytes | bytearray, context: str) -> bytes:
@@ -14,7 +14,7 @@ def _wrap(wrapping_key: bytes, data_key: bytes | bytearray, context: str) -> byt
 
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-    nonce = os.urandom(_NONCE_BYTES)
+    nonce = os.urandom(_settings()["nonce_bytes"])
     sealed = AESGCM(wrapping_key).encrypt(nonce, bytes(data_key), context.encode("utf-8"))
     return nonce + sealed
 
@@ -24,7 +24,8 @@ def _unwrap(wrapping_key: bytes, wrapped: bytes, context: str) -> bytearray | No
     from cryptography.exceptions import InvalidTag
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-    nonce, sealed = wrapped[:_NONCE_BYTES], wrapped[_NONCE_BYTES:]
+    size = _settings()["nonce_bytes"]
+    nonce, sealed = wrapped[:size], wrapped[size:]
     try:
         return bytearray(AESGCM(wrapping_key).decrypt(nonce, sealed, context.encode("utf-8")))
     except (InvalidTag, ValueError):

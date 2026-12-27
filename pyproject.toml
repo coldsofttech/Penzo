@@ -36,21 +36,6 @@ dev = [
   "ruff>=0.17.4",
   "schemathesis>=4.32.7",
 ]
-installer = [
-  "hatchling>=1.33.0",
-  "pyinstaller>=6.22.3",
-]
-
-# Read by installer/projectinfo.py, so the installer scripts and the workflows need no names of
-# their own. cli is the [project.scripts] key of the command line. The window is not published, so
-# it has no script: ui is its executable name and ui-target the function it runs. api is the API
-# package. publisher is optional: the name shown in Add/Remove Programs and the file properties.
-[tool.installer]
-publisher = "Penzo"
-cli = "penzo-cli"
-ui = "penzo-desktop"
-ui-target = "penzo_desktop.__main__:main"
-api = "penzo_api"
 
 [tool.ruff]
 line-length = 100

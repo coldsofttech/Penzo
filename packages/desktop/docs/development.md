@@ -1,0 +1,49 @@
+# Development
+
+How to work on the `penzo-desktop` package (`packages/desktop`). For how it is built, see
+[architecture](architecture.md).
+
+## Layout
+
+```text
+src/penzo_desktop/      the Python host
+src/penzo_desktop/ui/   the front end, with its tests beside the sources
+tests/                  unit/ and integration/ tests of the host
+scripts/                build.py and its helpers
+installer/              PyInstaller and NSIS files
+setup.py                compiles the package with Nuitka when PYD_BUILD=1
+CHANGELOG.md            what changed in each release
+```
+
+## Requirements
+
+- Windows 10 or 11, to open the window
+- [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer
+- Node.js (the version in `ui/.nvmrc`)
+
+## Set up and run
+
+```bash
+uv sync --locked                                  # from the repository root
+npm ci --prefix packages/desktop/src/penzo_desktop/ui
+npm run build --prefix packages/desktop/src/penzo_desktop/ui
+uv run penzo-desktop                              # open the window
+```
+
+For hot reload while working on the front end, no build is needed: `uv run penzo-desktop --dev`.
+
+## Checks
+
+Run only what your change touches. See [Testing](testing.md).
+
+## Rules to keep
+
+- Business logic stays in `penzo` and `penzo-api`; the host only opens the window and serves.
+- Import modules inside the function or under `TYPE_CHECKING`.
+- Aim for source files of 200 lines or fewer; 300 is the limit.
+- Record changes in the `[Unreleased]` section of `CHANGELOG.md`.
+
+## Building and releasing
+
+See [Desktop installer](installer.md) to build the app and [Packaging and releasing](packaging.md)
+for the release steps. See also [Security](security.md).

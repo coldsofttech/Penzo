@@ -9,6 +9,11 @@ import { chooseProfile, signIn } from './test/signIn.js';
 afterEach(() => vi.unstubAllGlobals());
 
 const click = (name) => userEvent.click(screen.getByRole('button', { name }));
+/** Chooses an action from the drop-down behind the avatar. */
+const fromAccountMenu = async (name) => {
+  await click(/^Account menu/);
+  await click(name);
+};
 
 describe('App', () => {
   it('logs in as a profile and logs out', async () => {
@@ -17,10 +22,32 @@ describe('App', () => {
     await signIn();
     expect(screen.getByText(/Hello, Asha/)).toBeInTheDocument();
 
-    await click('Log out');
+    await fromAccountMenu('Log out');
 
     expect(await screen.findByRole('heading', { name: "Who's using Penzo?" })).toBeInTheDocument();
     expect(calls.map(([key]) => key)).toContain('DELETE /api/v1/session');
+  });
+
+  it('goes back to the list when the open page is chosen again', async () => {
+    mockApi({
+      ...signedInRoutes(),
+      'GET /api/v1/accounts?include_closed=true&everyone=true': [],
+      'GET /api/v1/accounts/availability': { current: true },
+      'GET /api/v1/accounts/identifier-rules': { identifiers: {}, countries: {} },
+      'GET /api/v1/currencies': ['GBP'],
+      'GET /api/v1/countries': ['GB'],
+      'GET /api/v1/institutions': [],
+    });
+    render(<App />);
+    await signIn();
+    await click('Accounts');
+    await userEvent.click(await screen.findByRole('button', { name: 'Add an account' }));
+    expect(screen.getByLabelText('Nickname')).toBeInTheDocument();
+
+    await click('Accounts');
+
+    expect(await screen.findByText('No accounts yet.')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Nickname')).not.toBeInTheDocument();
   });
 
   it('returns to sign in when the server has logged out the family', async () => {
@@ -60,7 +87,7 @@ describe('App', () => {
     });
     render(<App />);
     await signIn();
-    await click('Settings');
+    await fromAccountMenu('Settings');
     await userEvent.selectOptions(screen.getByLabelText('Main tax region'), 'IN');
     expect(await screen.findByText('Saved.')).toBeInTheDocument();
     await click('About this app');
@@ -86,7 +113,7 @@ describe('App', () => {
     await userEvent.type(screen.getByLabelText('Repeat the new password'), 'new-password-12');
     await click('Save');
     await screen.findByRole('heading', { name: /Hello,/ });
-    await click('Settings');
+    await fromAccountMenu('Settings');
 
     expect(screen.queryByLabelText('Main tax region')).not.toBeInTheDocument();
     expect(screen.queryByRole('form', { name: 'Replace the recovery key' })).toBeNull();
@@ -98,7 +125,7 @@ describe('App', () => {
     const { container } = render(<App />);
     await signIn();
     expect(await axe(container)).toHaveNoViolations();
-    await click('Settings');
+    await fromAccountMenu('Settings');
     expect(await axe(container)).toHaveNoViolations();
   });
 });

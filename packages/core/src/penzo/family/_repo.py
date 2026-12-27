@@ -11,8 +11,8 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session, sessionmaker
 
-    from penzo.family.profiles import Avatar
-    from penzo.family.profiles._table import _ProfileRow
+    from penzo.profiles import Avatar
+    from penzo.profiles._table import _ProfileRow
 
     from ._model import Family, NewFamily
     from ._table import _FamilyRow
@@ -69,7 +69,7 @@ class Families(_FamilyManagement, _FamilyAccess):
         import os
 
         from penzo.data import new_id, utc_now
-        from penzo.family.profiles._new import _new_row
+        from penzo.profiles._new import _new_row
 
         from ._model import NewFamily
         from ._seal import _seal_password, _seal_recovery

@@ -8,6 +8,12 @@ from typing import Any
 
 from fastapi.exceptions import RequestValidationError
 from fastapi.routing import APIRoute
+from penzo.accounts import (
+    AccountError,
+    AccountLimitError,
+    AccountNotFoundError,
+    ReadOnlyAccountError,
+)
 from penzo.data import DataError
 from penzo.family import (
     DuplicateFamilyError,
@@ -19,9 +25,16 @@ from penzo.family import (
     ReadOnlyFamilyError,
     TooManyAttemptsError,
 )
-from penzo.family.profiles import (
+from penzo.institutions import (
+    DuplicateInstitutionError,
+    InstitutionError,
+    InstitutionNotFoundError,
+)
+from penzo.notifications import NotificationNotFoundError
+from penzo.profiles import (
     DuplicateProfileError,
     ProfileError,
+    ProfileHasAccountsError,
     ProfileLimitError,
     ProfileNotFoundError,
     ReadOnlyProfileError,
@@ -40,11 +53,20 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (ReadOnlyProfileError, 403),
     (FamilyLimitError, 403),
     (ProfileLimitError, 403),
+    (ReadOnlyAccountError, 403),
+    (AccountLimitError, 403),
     (ProfileNotFoundError, 404),
+    (AccountNotFoundError, 404),
+    (InstitutionNotFoundError, 404),
+    (NotificationNotFoundError, 404),
+    (DuplicateInstitutionError, 409),
     (DuplicateFamilyError, 409),
     (DuplicateProfileError, 409),
+    (ProfileHasAccountsError, 409),
     (FamilyError, 422),
     (ProfileError, 422),
+    (AccountError, 422),
+    (InstitutionError, 422),
     (DataError, 422),
     (UnicodeError, 422),
 )

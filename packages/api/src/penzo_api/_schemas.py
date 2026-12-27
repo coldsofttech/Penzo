@@ -5,7 +5,7 @@ Passwords and recovery keys are ``SecretStr`` so they cannot be printed by accid
 
 from datetime import date, datetime
 
-from penzo.family.profiles import ProfileType, TaxRegion
+from penzo.profiles import ProfileType, TaxRegion
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 _NAME = Field(max_length=200, examples=["Smith"])

@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-__all__: list[str] = []
+from ._settings import _settings
 
-_RAW_BYTES = 20  # 160 bits: 32 base32 characters, shown as 8 groups of 4.
-_GROUP = 4
+__all__: list[str] = []
 
 
 def _new_recovery_key() -> str:
@@ -11,8 +10,10 @@ def _new_recovery_key() -> str:
     import base64
     import os
 
-    text = base64.b32encode(os.urandom(_RAW_BYTES)).decode("ascii")
-    return "-".join(text[start : start + _GROUP] for start in range(0, len(text), _GROUP))
+    settings = _settings()
+    group = settings["recovery_group"]
+    text = base64.b32encode(os.urandom(settings["recovery_bytes"])).decode("ascii")
+    return "-".join(text[start : start + group] for start in range(0, len(text), group))
 
 
 def _parse_recovery_key(recovery_key: object) -> bytes | None:
@@ -27,7 +28,7 @@ def _parse_recovery_key(recovery_key: object) -> bytes | None:
         raw = base64.b32decode(text)
     except (binascii.Error, ValueError):
         return None
-    return raw if len(raw) == _RAW_BYTES else None
+    return raw if len(raw) == _settings()["recovery_bytes"] else None
 
 
 def _derive_from_recovery(raw: bytes, salt: bytes) -> bytes:

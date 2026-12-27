@@ -2,6 +2,7 @@
 
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import cornea
@@ -38,23 +39,28 @@ class FakeShell:
         self.run_kwargs = kwargs
 
 
+def _fake_platform(monkeypatch: pytest.MonkeyPatch, platform: str) -> None:
+    """Change the platform the app sees, not the interpreter's: libraries load by the real one."""
+    monkeypatch.setattr(ui_app, "sys", SimpleNamespace(platform=platform))
+
+
 @pytest.fixture
 def shell_on_windows(monkeypatch: pytest.MonkeyPatch) -> type[FakeShell]:
     FakeShell.instances = []
-    monkeypatch.setattr(sys, "platform", "win32")
+    _fake_platform(monkeypatch, "win32")
     monkeypatch.setattr(cornea, "Shell", FakeShell)
     return FakeShell
 
 
 def test_other_systems_get_a_clear_error(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "platform", "linux")
+    _fake_platform(monkeypatch, "linux")
 
     with pytest.raises(_UiUnavailableError, match="Windows"):
         ui_app._build_shell()
 
 
 def test_missing_cornea_gets_a_clear_error(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "platform", "win32")
+    _fake_platform(monkeypatch, "win32")
     monkeypatch.setitem(sys.modules, "cornea", None)
 
     with pytest.raises(_UiUnavailableError, match="cornea-shell"):

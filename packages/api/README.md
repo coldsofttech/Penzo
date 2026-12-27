@@ -42,7 +42,8 @@ password. Until the member changes it, most routes answer 403, as do admin route
 
 These checks are made by Penzo. Every profile's password opens the same family data.
 
-Turn on `PENZO_API_DOCS_ENABLED` to see every route.
+Turn on `PENZO_API_DOCS_ENABLED` to see every route, or read the
+[OpenAPI document](https://github.com/coldsofttech/Penzo/blob/main/packages/api/docs/openapi.json).
 
 ## Settings
 
@@ -63,3 +64,31 @@ Set these as environment variables, or in a `.env` file in the folder you start 
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+## Accounts
+
+`/api/v1/accounts` lists, adds, changes, closes, reopens and deletes the signed-in profile's own
+accounts, and `/api/v1/currencies` lists the currencies they can use. The admin can add
+`?everyone=true` to the list to see every profile's accounts (others get `403`); each account's
+`profile_id` says whose it is. Only the owner can change an account. Each account has a `country`
+(an ISO code such as `GB`; `/api/v1/countries` lists them). Current, savings, credit and wallet accounts need it, and an `institution`; other
+accounts default to the profile's tax region.
+
+An account can also hold `account_number`, `sort_code` (UK), `ifsc` (India), `routing_number` (US),
+`card_ending` and `email`, depending on its type and country. Send `null` to clear one.
+
+To remove a profile that has
+accounts, send `transfer_accounts_to=<profile id>` or `delete_accounts=true`.
+
+## Institutions
+
+`GET /api/v1/institutions` lists the shipped institutions and the family's own. The admin can also:
+
+- `GET /api/v1/institutions/pending`, and `POST` to `/pending/approve`, `/pending/merge` and `/pending/dismiss` (admin only)
+- `POST /api/v1/institutions` with `name`, `kind` (`bank`, `building_society` or `company`) and an
+  optional `country` (`UK`, `IN` or `US`)
+- `PATCH /api/v1/institutions/{id}` to change one; accounts follow a new name
+- `DELETE /api/v1/institutions/{id}`; accounts keep the name
+
+`GET /api/v1/notifications` lists your notifications; `POST /api/v1/notifications/{id}/read` and
+`POST /api/v1/notifications/read` mark one or all of them as read.

@@ -55,7 +55,7 @@ fieldset {
 }
 
 /* Marks a mandatory field. Screen readers already hear "required" from the input. */
-.field:has(input:required) > label::after {
+.field:has(input:required, select:required) > label::after {
   content: ' *' / '';
   color: var(--danger);
 }
@@ -67,6 +67,12 @@ fieldset {
 
 .field input[aria-invalid='true'] {
   border-color: var(--danger);
+}
+
+/* One red ring, not the accent ring around a red border. */
+.field input[aria-invalid='true']:focus-visible {
+  outline-color: var(--danger);
+  outline-offset: -1px;
 }
 
 /* A bubble that points up at its input and pushes the rest down, so it covers nothing. */
@@ -158,4 +164,18 @@ fieldset {
 /* Edge's own eye would sit on top of ours. */
 .has-control input::-ms-reveal {
   display: none;
+}
+
+/* Why a form could not be saved. */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0.7rem 0.9rem;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--surface));
+  border-left-width: 4px;
+  border-radius: 12px;
 }

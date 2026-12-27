@@ -1,17 +1,17 @@
 from __future__ import annotations
 
-__all__: list[str] = []
+from ._settings import _settings
 
-# No 0/O, 1/l/I, so a password read off the screen is typed correctly.
-_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"
-_GROUPS = 4
-_GROUP = 4
+__all__: list[str] = []
 
 
 def _new_temporary_password() -> str:
     """Return a random password of about 79 bits, grouped so it can be typed."""
     import secrets
 
+    settings = _settings()
+    alphabet, size = settings["temporary_alphabet"], settings["temporary_group"]
     return "-".join(
-        "".join(secrets.choice(_ALPHABET) for _ in range(_GROUP)) for _ in range(_GROUPS)
+        "".join(secrets.choice(alphabet) for _ in range(size))
+        for _ in range(settings["temporary_groups"])
     )

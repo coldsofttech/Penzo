@@ -4,7 +4,7 @@ from datetime import date
 
 from fastapi import APIRouter, status
 from penzo.family import FamilySession
-from penzo.family.profiles import Avatar, Profile, ProfileNotFoundError
+from penzo.profiles import Avatar, Profile, ProfileNotFoundError
 
 from penzo_api._deps import _RegistryDep, _SignedInDep
 from penzo_api._routing import _CoreRoute
@@ -116,11 +116,22 @@ def update_profile(profile_id: str, body: _ProfileUpdate, signed_in: _SignedInDe
 @router.delete(
     "/profiles/{profile_id}", summary="Remove a profile", status_code=status.HTTP_204_NO_CONTENT
 )
-def remove_profile(profile_id: str, signed_in: _SignedInDep, registry: _RegistryDep) -> None:
-    """Remove a profile and log out its sessions."""
+def remove_profile(
+    profile_id: str,
+    signed_in: _SignedInDep,
+    registry: _RegistryDep,
+    transfer_accounts_to: str | None = None,
+    delete_accounts: bool = False,
+) -> None:
+    """Remove a profile and log out its sessions.
+
+    A profile with accounts needs one of the two choices for them.
+    """
     session = signed_in.session
     found = _find(session, profile_id)
-    session.profiles.remove(found.id)
+    session.profiles.remove(
+        found.id, transfer_accounts_to=transfer_accounts_to, delete_accounts=delete_accounts
+    )
     registry._close_profile(session.family.id, found.id)
 
 

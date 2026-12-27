@@ -18,7 +18,7 @@ One uv workspace holds the packages under `packages/`, each with its own `src/`,
 | `addon-api` | The `penzo-addon-api` package that licensed add-ons are built against |
 | `desktop` | The `penzo-desktop` Windows app: window and React front end |
 
-The installers are built from `installer/` and `scripts/`, repository docs are in `docs/`, and the changelog is the root `CHANGELOG.md`.
+The desktop installer is built from `packages/desktop/`, repository docs are in `docs/`, and the changelog is the root `CHANGELOG.md`.
 
 ## Submitting changes
 
@@ -36,10 +36,10 @@ Run these from the repository root, only for what you changed.
 | You changed | Run |
 | --- | --- |
 | Any Python | `uv run ruff check packages/<package>`, `uv run ruff format --check packages/<package>`, `uv run mypy` from `packages/<package>` and `uv run pytest packages/<package>/tests --no-cov` |
-| The command line (`packages/cli`) | The Python checks above; if commands or options changed, regenerate `docs/cli-reference.md` (the command is in `docs/cli.md`) |
-| The API (`packages/api`) | The Python checks above, then `uv run python scripts/export_openapi.py` and commit `docs/openapi.json` |
+| The command line (`packages/cli`) | The Python checks above; if commands or options changed, run `uv run python packages/cli/scripts/update_cli_guide.py` |
+| The API (`packages/api`) | The Python checks above, then `uv run python packages/api/scripts/export_openapi.py` and commit `packages/api/docs/openapi.json` |
 | The front end (`packages/desktop/src/penzo_desktop/ui`) | `npm ci`, `npm run lint`, `npm run format:check`, `npm test` and `npm run build` in that folder |
-| The installers (`installer/`) | `uv sync --group installer`, then `uv run python scripts/build_installer.py --smoke` |
+| The desktop installer (`packages/desktop/installer`, `scripts`) | `python packages/desktop/scripts/build.py --setup` |
 | A workflow | `actionlint` passes (it runs in pre-commit) |
 | Docs or the repository files | `uv run pre-commit run --files <files>` |
 

@@ -1,0 +1,42 @@
+# What sort of firm an institution is. A general label, not a statement about its licences.
+
+[kinds]
+bank = { name = "Bank" }
+building_society = { name = "Building society" }
+company = { name = "Company" }
+
+# Well known institutions. `name` is what accounts save. An institution with no `countries` is offered
+# everywhere. Country codes are those of `Country`.
+[institutions]
+MONZO = { name = "Monzo", kind = "bank", countries = ["GB"] }
+HSBC = { name = "HSBC", kind = "bank", countries = ["GB"] }
+IKANO = { name = "Ikano", kind = "bank", countries = ["GB"] }
+HALIFAX = { name = "Halifax", kind = "bank", countries = ["GB"] }
+LLOYDS = { name = "Lloyds", kind = "bank", countries = ["GB"] }
+BARCLAYS = { name = "Barclays", kind = "bank", countries = ["GB"] }
+NATWEST = { name = "NatWest", kind = "bank", countries = ["GB"] }
+SANTANDER = { name = "Santander", kind = "bank", countries = ["GB"] }
+NATIONWIDE = { name = "Nationwide", kind = "building_society", countries = ["GB"] }
+STARLING = { name = "Starling", kind = "bank", countries = ["GB"] }
+REVOLUT = { name = "Revolut", kind = "bank", countries = ["GB"] }
+BARCLAYCARD = { name = "Barclaycard", kind = "bank", countries = ["GB"] }
+AMERICAN_EXPRESS = { name = "American Express", kind = "company", countries = ["GB"] }
+MBNA = { name = "MBNA", kind = "bank", countries = ["GB"] }
+FORD_MONEY = { name = "Ford Money", kind = "bank", countries = ["GB"] }
+TRADING_212 = { name = "Trading 212", kind = "company", countries = ["GB"] }
+HDFC = { name = "HDFC", kind = "bank", countries = ["IN"] }
+ICICI = { name = "ICICI", kind = "bank", countries = ["IN"] }
+SBI = { name = "SBI", kind = "bank", countries = ["IN"] }
+AXIS = { name = "Axis", kind = "bank", countries = ["IN"] }
+KOTAK = { name = "Kotak", kind = "bank", countries = ["IN"] }
+SBI_CARD = { name = "SBI Card", kind = "company", countries = ["IN"] }
+CHASE = { name = "Chase", kind = "bank", countries = ["US"] }
+BANK_OF_AMERICA = { name = "Bank of America", kind = "bank", countries = ["US"] }
+WELLS_FARGO = { name = "Wells Fargo", kind = "bank", countries = ["US"] }
+CITI = { name = "Citi", kind = "bank", countries = ["US"] }
+CAPITAL_ONE = { name = "Capital One", kind = "bank", countries = ["GB", "US"] }
+PAYPAL = { name = "PayPal", kind = "company" }
+WISE = { name = "Wise", kind = "company" }
+SKRILL = { name = "Skrill", kind = "company" }
+PAYTM = { name = "Paytm", kind = "company", countries = ["IN"] }
+KLARNA = { name = "Klarna", kind = "bank" }

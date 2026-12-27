@@ -1,32 +1,58 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { setLoggedOutListener, setToken } from './api/core/index.js';
 import { logoutFamily } from './api/families/index.js';
+import { usePageSize } from './hooks/usePageSize.js';
+import { useAccountsView } from './hooks/useAccountsView.js';
 import { useAction } from './hooks/useAction.js';
+import { useRail } from './hooks/useRail.js';
 import { useTheme } from './hooks/useTheme.js';
+import { RevealContext } from './shared/privacy.js';
 import Rail from './shared/components/Rail/Rail.jsx';
 import ThemeToggle from './shared/components/ThemeToggle/ThemeToggle.jsx';
+import AccountsScreen from './features/accounts/AccountsScreen.jsx';
 import AuthScreen from './features/auth/AuthScreen.jsx';
 import ChoosePassword from './features/auth/ChoosePassword.jsx';
 import Home from './features/home/Home.jsx';
+import NotificationToast from './features/notifications/NotificationToast.jsx';
+import NotificationsScreen from './features/notifications/NotificationsScreen.jsx';
+import { useNotifications } from './features/notifications/useNotifications.js';
+import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import { useOwnProfile } from './features/profiles/useOwnProfile.js';
 import SettingsScreen from './features/settings/SettingsScreen.jsx';
 import Logo from './shared/components/Logo/Logo.jsx';
+import Skeleton from './shared/components/Skeleton/Skeleton.jsx';
 
 export default function App() {
   const [session, setSession] = useState(null);
   const [view, setView] = useState('home');
-  const [theme, toggleTheme] = useTheme();
+  // Counts menu clicks, so choosing a page again starts it afresh.
+  const [visit, setVisit] = useState(0);
+  // Never remembered: every sign-in starts with account details hidden.
+  const [revealed, setRevealed] = useState(false);
+  // Window choices belong to the profile once it is fully signed in.
+  const profileId = session && !session.must_change_password ? session.profile_id : null;
+  const [theme, toggleTheme] = useTheme(profileId);
+  const [railExpanded, toggleRail] = useRail(profileId);
+  const [accountsView, setAccountsView] = useAccountsView(profileId);
+  const [pageSize, setPageSize] = usePageSize(profileId);
   const { run, error } = useAction();
+  const notices = useNotifications(profileId, visit);
   const own = useOwnProfile(session, view);
 
   const signedOut = useCallback(() => {
     setToken(null);
     setSession(null);
     setView('home');
+    setRevealed(false);
   }, []);
 
   useEffect(() => setLoggedOutListener(signedOut), [signedOut]);
+
+  const openPage = (id) => {
+    setView(id);
+    setVisit((count) => count + 1);
+  };
 
   const logout = () =>
     run(async () => {
@@ -59,7 +85,47 @@ export default function App() {
 
   let screen;
   if (view === 'settings') {
-    screen = <SettingsScreen session={session} onSession={setSession} />;
+    screen = (
+      <SettingsScreen
+        session={session}
+        onSession={setSession}
+        accountsView={accountsView}
+        onAccountsView={setAccountsView}
+        pageSize={pageSize}
+        onPageSize={setPageSize}
+      />
+    );
+  } else if (view === 'accounts') {
+    screen = (
+      <AccountsScreen
+        session={session}
+        view={accountsView}
+        pageSize={pageSize}
+        onSaved={notices.refresh}
+      />
+    );
+  } else if (view === 'notifications') {
+    screen = (
+      <NotificationsScreen
+        items={notices.items}
+        unread={notices.unread}
+        profile={session.profile_id}
+        pageSize={pageSize}
+        onOpen={openPage}
+        onRead={notices.read}
+        onReadAll={notices.readAll}
+      />
+    );
+  } else if (view === 'institutions' || (view === 'pending' && session.is_admin)) {
+    screen = (
+      <InstitutionsScreen
+        session={session}
+        view={accountsView}
+        pageSize={pageSize}
+        initialTab={view === 'pending' ? 'pending' : 'all'}
+        onReviewed={notices.refresh}
+      />
+    );
   } else if (view === 'profiles') {
     screen = <ProfilesScreen session={session} />;
   } else if (own.profile) {
@@ -67,7 +133,7 @@ export default function App() {
       <Home profile={own.profile} familyName={session.family.name} admin={session.is_admin} />
     );
   } else {
-    screen = own.error ? <p role="alert">{own.error}</p> : <p>Loading…</p>;
+    screen = own.error ? <p role="alert">{own.error}</p> : <Skeleton />;
   }
 
   const title = new Map([
@@ -78,12 +144,21 @@ export default function App() {
   return (
     <div className="shell">
       <Rail
-        view={view}
+        profile={own.profile}
+        view={view === 'pending' ? 'institutions' : view}
+        notifications={notices.items}
+        onRefreshNotifications={notices.refresh}
+        unread={notices.unread}
+        onReadNotification={notices.read}
         admin={session.is_admin}
-        onView={setView}
+        onView={openPage}
         onLogout={logout}
         theme={theme}
         onToggleTheme={toggleTheme}
+        revealed={revealed}
+        onToggleReveal={() => setRevealed((shown) => !shown)}
+        expanded={railExpanded}
+        onToggleExpanded={toggleRail}
       />
       <main className="page">
         {session.read_only && (
@@ -95,8 +170,16 @@ export default function App() {
             <h1>{title}</h1>
           </header>
         )}
-        {screen}
+        <RevealContext value={revealed}>
+          <Fragment key={visit}>{screen}</Fragment>
+        </RevealContext>
       </main>
+      <NotificationToast
+        arrived={notices.arrived}
+        onOpen={openPage}
+        onRead={notices.read}
+        onClose={notices.dismiss}
+      />
     </div>
   );
 }

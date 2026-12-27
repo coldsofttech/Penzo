@@ -13,6 +13,22 @@ async function call(action, args = {}) {
 }
 
 export const appInfo = () => call('app_info');
-export const getTheme = () => call('get_theme');
-export const setTheme = (theme) => call('set_theme', { theme });
+export const getTheme = (profile) => call('get_theme', { profile });
+export const setTheme = (theme, profile) => call('set_theme', { theme, profile });
+export const getRailExpanded = (profile) => call('get_rail_expanded', { profile });
+export const setRailExpanded = (expanded, profile) =>
+  call('set_rail_expanded', { expanded, profile });
 export const logUiError = (name, where) => call('log_ui_error', { name, where });
+export const getAccountsView = (profile) => call('get_accounts_view', { profile });
+export const setAccountsView = (view, profile) => call('set_accounts_view', { view, profile });
+export const getAccountColumns = (profile) => call('get_account_columns', { profile });
+export const setAccountColumns = (columns, profile) =>
+  call('set_account_columns', { columns, profile });
+export const getInstitutionColumns = (profile) => call('get_institution_columns', { profile });
+export const getNotificationColumns = (profile) => call('get_notification_columns', { profile });
+export const setNotificationColumns = (columns, profile) =>
+  call('set_notification_columns', { columns, profile });
+export const getPageSize = (profile) => call('get_page_size', { profile });
+export const setPageSize = (size, profile) => call('set_page_size', { size, profile });
+export const setInstitutionColumns = (columns, profile) =>
+  call('set_institution_columns', { columns, profile });

@@ -17,6 +17,12 @@ button:has(> .pro-badge) {
   border-radius: 6px;
 }
 
+/* In a list the tag sits inside its row: a corner tag would be clipped by the scrolling list. */
+.listbox .pro-badge {
+  position: static;
+  margin-left: auto;
+}
+
 .upgrade {
   box-sizing: border-box;
   width: 100%;

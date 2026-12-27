@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ._currency import _exponent
+from ._currency_data import _load
 from ._errors import MoneyError
 
 if TYPE_CHECKING:
@@ -60,6 +61,20 @@ class Money:
             return sign + digits
         digits = digits.rjust(exp + 1, "0")
         return f"{sign}{digits[:-exp]}.{digits[-exp:]}"
+
+    def format(self) -> str:
+        """Return the amount for display, with the currency's default separators.
+
+        ``to_string`` is the form to store or send; ``from_string`` does not read this one.
+        """
+        info = _load()[self.currency]
+        whole, _, fraction = self.to_string().removeprefix("-").partition(".")
+        head = len(whole) % 3 or 3
+        groups = [whole[:head], *(whole[i : i + 3] for i in range(head, len(whole), 3))]
+        text = info["thousands_separator"].join(groups)
+        if fraction:
+            text += info["decimal_separator"] + fraction
+        return f"-{text}" if self.minor_units < 0 else text
 
     def _check(self, other: object) -> tuple[int, int]:
         if not isinstance(other, Money):

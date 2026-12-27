@@ -1,0 +1,4 @@
+# What a notification is about.
+
+[kinds]
+approval = { name = "Approval" }

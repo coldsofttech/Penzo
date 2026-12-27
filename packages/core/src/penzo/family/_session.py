@@ -10,7 +10,10 @@ if TYPE_CHECKING:
     from sqlalchemy.engine import Engine
     from sqlalchemy.orm import Session, sessionmaker
 
-    from penzo.family.profiles import Profiles, TaxRegion
+    from penzo.accounts import Accounts
+    from penzo.institutions import Institutions
+    from penzo.notifications._repo import Notifications
+    from penzo.profiles import Profiles, TaxRegion
 
     from ._model import Family
     from ._repo import Families
@@ -21,8 +24,7 @@ __all__ = ["FamilySession"]
 class FamilySession(_SessionSecrets):
     """A family logged in to by one of its profiles.
 
-    The data key is held in memory until the session is logged out. Get one from ``Families.login``.
-    Use it as a context manager to log out on exit.
+    The data key is held until logout. Get one from ``Families.login``; use it with ``with``.
     """
 
     def __init__(
@@ -71,16 +73,41 @@ class FamilySession(_SessionSecrets):
     @property
     def profiles(self) -> Profiles:
         """The family's profiles."""
-        from penzo.family.profiles._repo import Profiles
+        from penzo.profiles._repo import Profiles
 
         self._check_ready()
         return Profiles(self)
 
     @property
+    def accounts(self) -> Accounts:
+        """The signed-in profile's accounts."""
+        from penzo.accounts._repo import Accounts
+
+        self._check_ready()
+        return Accounts(self)
+
+    @property
+    def institutions(self) -> Institutions:
+        """The shipped institutions and the family's own."""
+        from penzo.institutions._repo import Institutions
+
+        self._check_ready()
+        return Institutions(self)
+
+    @property
+    def notifications(self) -> Notifications:
+        """The signed-in profile's notifications."""
+        from penzo.notifications._kind_enum import NotificationKind
+        from penzo.notifications._repo import Notifications
+
+        sources = {NotificationKind.APPROVAL: self.institutions._approval_entries}
+        return Notifications(self, sources)
+
+    @property
     def tax_region(self) -> TaxRegion:
         """The family's main tax region, the default for new profiles."""
-        from penzo._db._vault_tables import _MetaRow
-        from penzo.family.profiles._model import TaxRegion
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
+        from penzo.profiles._model import TaxRegion
 
         with self._sessions()() as session:
             row = session.get(_MetaRow, "tax_region")
@@ -88,9 +115,9 @@ class FamilySession(_SessionSecrets):
 
     def set_tax_region(self, tax_region: TaxRegion | str) -> None:
         """Set the family's main tax region. Admin only."""
-        from penzo._db._vault_tables import _MetaRow
-        from penzo.family.profiles._model import TaxRegion
-        from penzo.family.profiles._validate import _check_choice
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
+        from penzo.profiles._model import TaxRegion
+        from penzo.profiles._validate import _check_choice
 
         from ._errors import ReadOnlyFamilyError
 
@@ -131,7 +158,7 @@ class FamilySession(_SessionSecrets):
 
     def _enter(self, profile_id: str | None, must_change: bool) -> None:
         """Record who signed in. The encrypted database says who the admin is."""
-        from penzo._db._vault_tables import _MetaRow
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
         from penzo.data import parse_id
 
         from ._setup import _ADMIN_KEY
@@ -148,8 +175,8 @@ class FamilySession(_SessionSecrets):
         """Bring the sign-in list up to date with the profiles."""
         from sqlalchemy import select
 
-        from penzo._db._vault_tables import _MetaRow
-        from penzo.family.profiles._table import _ProfileRow
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
+        from penzo.profiles._table import _ProfileRow
 
         from ._setup import _ADMIN_KEY
         from ._sign_ins import _publish

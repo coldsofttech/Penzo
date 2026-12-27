@@ -17,12 +17,12 @@ if TYPE_CHECKING:
 @pytest.fixture(autouse=True)
 def _fast_kdf(monkeypatch: pytest.MonkeyPatch) -> None:
     """Use the smallest safe Argon2id settings so tests stay quick."""
-    from penzo._crypto import _kdf
+    from penzo._crypto._settings import _settings
 
-    monkeypatch.setattr(_kdf, "_TIME", 1)
-    monkeypatch.setattr(_kdf, "_MEMORY_KIB", 8 * 1024)
-    monkeypatch.setattr(_kdf, "_LANES", 1)
-    monkeypatch.setattr(_kdf, "_TARGET_SECONDS", 0.0)
+    monkeypatch.setitem(_settings(), "time", 1)
+    monkeypatch.setitem(_settings(), "memory_kib", 8 * 1024)
+    monkeypatch.setitem(_settings(), "lanes", 1)
+    monkeypatch.setitem(_settings(), "target_seconds", 0.0)
 
 
 @pytest.fixture
