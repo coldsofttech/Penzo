@@ -14,6 +14,10 @@ export default function FormatSave({ account, institutions, value, onChange }) {
   const kinds = new Map(institutions.map((each) => [each.name, each.kind]));
   // The account's bank, and the one already chosen, may not be in the list.
   const banks = new Set([...kinds.keys(), account.institution, value.institution].filter(Boolean));
+  // The same test the lookup makes: a format for another bank or type is never used here.
+  const unused =
+    (value.institution && value.institution.toLowerCase() !== account.institution?.toLowerCase()) ||
+    (value.account_type && value.account_type !== account.type);
   return (
     <div className={`import-keep${value.saving ? ' is-on' : ''}`}>
       <label className="import-switch">
@@ -63,6 +67,11 @@ export default function FormatSave({ account, institutions, value, onChange }) {
             options={TYPES}
             onChoose={(next) => set('account_type', next || null)}
           />
+          {unused && (
+            <p className="notice" role="status">
+              This format won&apos;t apply to the account you&apos;re importing into.
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -56,3 +56,12 @@ def test_a_saved_sign_is_kept_on_a_card(session: FamilySession) -> None:
     staged = session.importers.read(account, data, file_name="a.csv")
 
     assert staged.mapping.invert is False
+
+
+def test_a_saved_format_serves_another_account_at_the_same_bank(session: FamilySession) -> None:
+    formats = session.importers.formats
+    own = formats.save(_account(session), "Own", _MAPPING, _COLUMNS, institution="Monzo")
+
+    staged = session.importers.read(_account(session, "current"), _DATA, file_name="b.csv")
+
+    assert (staged.layout, staged.format_id) == ("saved", own.id)

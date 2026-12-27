@@ -148,7 +148,7 @@ def test_suggests_no_account_for_a_locked_file(
     assert session.importers.suggest_account(make_statement()) is None
 
 
-def test_a_format_keeps_its_file_type(
+def test_a_saved_format_reads_the_next_pdf(
     session: FamilySession,
     account: Account,
     make_statement: Callable[..., bytes],
@@ -160,3 +160,5 @@ def test_a_format_keeps_its_file_type(
     )
 
     assert saved.file_type == "pdf"
+    again = _read(session, account, make_statement())
+    assert (again.layout, again.format_id) == ("saved", saved.id)
