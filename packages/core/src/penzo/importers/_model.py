@@ -5,8 +5,16 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from datetime import date
+    from typing import Literal
 
-__all__ = ["ColumnMapping", "ImportRow", "ImportSummary", "StagedImport", "StatementFormat"]
+__all__ = [
+    "BalanceCheck",
+    "ColumnMapping",
+    "ImportRow",
+    "ImportSummary",
+    "StagedImport",
+    "StatementFormat",
+]
 
 
 @dataclass(frozen=True)
@@ -93,6 +101,22 @@ class StagedImport:
 
 
 @dataclass(frozen=True)
+class BalanceCheck:
+    """Whether a statement's running balance agrees with its amounts.
+
+    Attributes:
+        status: ``"passed"``, ``"failed"``, ``"incomplete"`` when an amount could not be read
+            between two balances, or ``"not_checked"`` when the file has too few balances.
+        line: The first line that does not add up, when failed.
+        difference_minor: How far that line's balance is from the expected one.
+    """
+
+    status: Literal["passed", "failed", "incomplete", "not_checked"]
+    line: int | None = None
+    difference_minor: int | None = None
+
+
+@dataclass(frozen=True)
 class ImportSummary:
     """What happened to a statement.
 
@@ -101,12 +125,14 @@ class ImportSummary:
         needing_attention: Rows that could not be read as they were.
         duplicates: Rows the account already had.
         saved: Transactions added.
+        balance_check: The running balance over every row read.
     """
 
     rows_read: int
     needing_attention: int
     duplicates: int
     saved: int
+    balance_check: BalanceCheck
 
 
 @dataclass(frozen=True)

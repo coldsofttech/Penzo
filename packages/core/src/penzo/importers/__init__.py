@@ -11,10 +11,18 @@ from ._errors import (
     YearRequiredError,
 )
 from ._format import StatementFormats
-from ._model import ColumnMapping, ImportRow, ImportSummary, StagedImport, StatementFormat
+from ._model import (
+    BalanceCheck,
+    ColumnMapping,
+    ImportRow,
+    ImportSummary,
+    StagedImport,
+    StatementFormat,
+)
 from ._repo import Importers
 
 __all__ = [
+    "BalanceCheck",
     "ColumnMapping",
     "ImportCancelledError",
     "ImportRow",

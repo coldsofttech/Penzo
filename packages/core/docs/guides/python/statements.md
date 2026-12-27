@@ -176,7 +176,9 @@ staged = replace(staged, rows=tuple(rows))
 ## Saving
 
 `commit` saves the rows marked `include`, all of them or none, and returns an `ImportSummary`:
-`rows_read`, `needing_attention`, `duplicates` and `saved`. The imported date, description and
+`rows_read`, `needing_attention`, `duplicates`, `saved` and `balance_check`. The balance check
+compares each running balance in the file with the one before it and the amounts between them; its
+`status` is `passed`, `failed` (with `line` and `difference_minor`), `incomplete` or `not_checked`. The imported date, description and
 amount cannot be changed afterwards.
 
 For a progress bar or a Cancel button, pass `progress`, called with the rows saved and the total,

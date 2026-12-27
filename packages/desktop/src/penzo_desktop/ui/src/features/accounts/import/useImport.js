@@ -115,6 +115,7 @@ export function useImport(accounts, initial) {
         file_name: staged.file_name,
         file_sha256: staged.file_sha256,
         rows: toSave(kept, staged.exponent),
+        invert: Boolean(staged.mapping?.invert),
       };
       setSummary(await track('Importing', (options) => saveStatement(details, options)));
     });

@@ -9,7 +9,7 @@ import { formatMoney, totals } from './review.js';
 export default function ConfirmStep({ flow, account, onBack, onDone }) {
   const { staged, rows, summary } = flow;
   const [asking, setAsking] = useState(false);
-  if (summary) return <ImportResult summary={summary} account={account} onDone={onDone} />;
+  if (summary) return <ImportResult {...{ summary, account, onDone }} currency={staged} />;
   const sum = totals(rows, staged.exponent);
   const repeats = rows.filter((row) => row.include && row.duplicate).length;
   const onlyRepeats = repeats === sum.count;

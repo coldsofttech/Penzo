@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- The import result shows a balance check, naming the first line where a statement does not add up.
 - A PDF covering several accounts, such as Monzo's with its Pots, asks which section to import.
 - A PDF whose dates have no year asks which year the statement ends in.
 - Import digital PDF statements, including password-protected ones, with the option to remember the password for the account. Scanned PDFs are refused.

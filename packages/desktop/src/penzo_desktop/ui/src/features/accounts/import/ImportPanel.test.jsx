@@ -44,7 +44,13 @@ test('goes through each step, saving the format and then the rows', async () => 
     file_name: 'jan.csv',
     file_sha256: 'hash',
   });
-  saveStatement.mockResolvedValue({ saved: 1, rows_read: 1, needing_attention: 0, duplicates: 0 });
+  saveStatement.mockResolvedValue({
+    saved: 1,
+    rows_read: 1,
+    needing_attention: 0,
+    duplicates: 0,
+    balance_check: { status: 'passed' },
+  });
   const user = userEvent.setup();
   const onDone = vi.fn();
   render(<ImportPanel accounts={accounts} onDone={onDone} />);

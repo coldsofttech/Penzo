@@ -878,6 +878,48 @@
         "title": "_Age",
         "type": "object"
       },
+      "_BalanceCheck": {
+        "description": "``line`` and ``difference_minor`` are set when the check failed.",
+        "properties": {
+          "difference_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difference Minor"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "incomplete",
+              "not_checked"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "_BalanceCheck",
+        "type": "object"
+      },
       "_Categorisation": {
         "properties": {
           "category_id": {
@@ -1091,6 +1133,12 @@
             "pattern": "^[0-9a-f]{64}$",
             "title": "File Sha256",
             "type": "string"
+          },
+          "invert": {
+            "default": false,
+            "description": "The mapping's invert, for the balance check.",
+            "title": "Invert",
+            "type": "boolean"
           },
           "rows": {
             "items": {
@@ -3442,6 +3490,9 @@
       },
       "_Summary": {
         "properties": {
+          "balance_check": {
+            "$ref": "#/components/schemas/_BalanceCheck"
+          },
           "duplicates": {
             "title": "Duplicates",
             "type": "integer"
@@ -3463,7 +3514,8 @@
           "rows_read",
           "needing_attention",
           "duplicates",
-          "saved"
+          "saved",
+          "balance_check"
         ],
         "title": "_Summary",
         "type": "object"

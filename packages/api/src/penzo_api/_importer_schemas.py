@@ -101,6 +101,17 @@ class _Commit(BaseModel):
     file_name: str = Field(min_length=1, max_length=255)
     file_sha256: str = Field(pattern="^[0-9a-f]{64}$")
     rows: list[_Row] = Field(max_length=20_000)
+    invert: bool = Field(default=False, description="The mapping's invert, for the balance check.")
+
+
+class _BalanceCheck(BaseModel):
+    """``line`` and ``difference_minor`` are set when the check failed."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    status: Literal["passed", "failed", "incomplete", "not_checked"]
+    line: int | None = None
+    difference_minor: int | None = None
 
 
 class _Summary(BaseModel):
@@ -110,6 +121,7 @@ class _Summary(BaseModel):
     needing_attention: int
     duplicates: int
     saved: int
+    balance_check: _BalanceCheck
 
 
 class _JobStatus(BaseModel):

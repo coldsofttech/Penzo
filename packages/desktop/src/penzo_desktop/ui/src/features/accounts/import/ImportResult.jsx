@@ -1,12 +1,22 @@
 import Icon from '../../../shared/components/Icon/Icon.jsx';
+import { formatMoney } from './review.js';
 import StepActions from './StepActions.jsx';
 
+function balanceText({ status, line, difference_minor: difference }, currency) {
+  if (status === 'failed') {
+    return `Does not add up at line ${line}, out by ${formatMoney(Math.abs(difference), currency)}`;
+  }
+  if (status === 'incomplete') return 'Could not check: an amount was not read';
+  return status === 'passed' ? 'Passed' : 'Not checked: the file has no balances';
+}
+
 /** What the import did, and the way to the account it went into. */
-export default function ImportResult({ summary, account, onDone }) {
+export default function ImportResult({ summary, account, currency, onDone }) {
   const counts = [
     ['Rows reviewed', summary.rows_read],
     ['Could not be read', summary.needing_attention],
     ['Already saved before', summary.duplicates],
+    ['Balance check', balanceText(summary.balance_check, currency)],
   ];
   return (
     <>

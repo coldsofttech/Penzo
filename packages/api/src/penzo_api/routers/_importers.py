@@ -126,14 +126,14 @@ def _save_rows(
     progress: Callable[[int, int], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> _Summary:
-    # Saving reads only the account, file and rows; the currency comes from the account.
+    # Saving reads only the account, file, rows and invert; the currency comes from the account.
     staged = StagedImport(
         account_id=body.account_id,
         file_name=body.file_name,
         file_sha256=body.file_sha256,
         currency="",
         columns=(),
-        mapping=ColumnMapping(date="", description=""),
+        mapping=ColumnMapping(date="", description="", invert=body.invert),
         rows=tuple(ImportRow(**row.model_dump()) for row in body.rows),
     )
     summary = session.importers.commit(staged, progress=progress, cancelled=cancelled)

@@ -149,6 +149,7 @@ class Importers:
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
+        from ._balances import _check_balances
         from ._commit import _checked, _save
         from ._duplicates import _refuse_repeats
         from ._model import ImportSummary
@@ -165,6 +166,7 @@ class Importers:
             needing_attention=sum(row.problem is not None for row in staged.rows),
             duplicates=sum(row.duplicate for row in staged.rows),
             saved=len(rows),
+            balance_check=_check_balances(staged.rows, staged.mapping.invert),
         )
 
     def _account(self, account_id: str) -> Account:

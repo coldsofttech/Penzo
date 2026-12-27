@@ -402,7 +402,7 @@
 }
 
 .import-result .import-confirm {
-  grid-template-columns: repeat(3, minmax(8rem, 1fr));
+  grid-template-columns: repeat(2, minmax(10rem, 1fr));
 }
 
 .import-result-icon {
