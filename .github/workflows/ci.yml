@@ -43,14 +43,14 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           if [ "$EVENT" != "pull_request" ] || [ "$RUN_ALL" = true ]; then
-            { echo 'packages=["core","cli","api","addon-api"]'; echo "desktop=true"; echo "repo=true"; } >> "$GITHUB_OUTPUT"
+            { echo 'packages=["core","api","addon-api"]'; echo "desktop=true"; echo "repo=true"; } >> "$GITHUB_OUTPUT"
             exit 0
           fi
           files=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
           has() { echo "$files" | grep -Eq "$1"; }
           shared='^(\.github/(actions|workflows/ci(-[a-z]+)?\.yml)|uv\.lock$|pyproject\.toml$|\.python-version$)'
           packages=()
-          for name in core cli api addon-api; do
+          for name in core api addon-api; do
             if has "^packages/$name/|$shared"; then packages+=("\"$name\""); fi
           done
           echo "packages=[$(IFS=,; echo "${packages[*]}")]" >> "$GITHUB_OUTPUT"

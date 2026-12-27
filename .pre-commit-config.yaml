@@ -53,12 +53,6 @@ repos:
         language: system
         files: ^packages/((api|core)/src/|api/(scripts/export_openapi\.py|docs/openapi\.json)$)
         pass_filenames: false
-      - id: cli-guide
-        name: cli guide
-        entry: uv run python packages/cli/scripts/update_cli_guide.py
-        language: system
-        files: ^packages/cli/(src/|scripts/update_cli_guide\.py$|docs/guides/cli\.md$)
-        pass_filenames: false
       - id: mypy
         name: mypy
         entry: uv run mypy

@@ -18,6 +18,12 @@ class _CurrencyText(_ConfigEnum):
     """The forms of a currency. It has no members, so ``Currency`` can extend it."""
 
     @property
+    def symbol(self) -> str:
+        """The symbol, such as ``£`` for GBP, or the code where there is no common one."""
+        symbol: str = self._row()["symbol"]
+        return symbol
+
+    @property
     def decimal_separator(self) -> str:
         """The default mark before the decimal places, such as ``.`` for GBP."""
         mark: str = self._row()["decimal_separator"]

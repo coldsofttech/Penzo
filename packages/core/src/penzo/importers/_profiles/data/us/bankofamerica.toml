@@ -1,0 +1,25 @@
+schema = 1
+banks = ["Bank of America", "BofA"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Posted Date", "Reference Number", "Payee", "Address", "Amount"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Posted Date"
+description = "Payee"
+amount = "Amount"
+transaction_id = "Reference Number"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Amount", "Running Bal."]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+balance = "Running Bal."

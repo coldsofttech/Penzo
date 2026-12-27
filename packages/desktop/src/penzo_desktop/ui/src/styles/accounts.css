@@ -424,6 +424,29 @@
   cursor: pointer;
 }
 
+.listbox--search {
+  max-height: none;
+  overflow: visible;
+}
+
+.type-select .listbox--search input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 0.3rem;
+}
+
+.listbox-options {
+  max-height: 12rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.listbox--search p {
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+}
+
 .type-select .bi {
   color: var(--accent);
 }

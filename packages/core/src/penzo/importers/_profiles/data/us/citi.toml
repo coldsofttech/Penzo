@@ -1,0 +1,14 @@
+schema = 1
+banks = ["Citi", "Citibank"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["current", "savings", "credit"]
+header = ["Status", "Date", "Description", "Debit", "Credit"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+debit = "Debit"
+credit = "Credit"

@@ -7,7 +7,6 @@ The repository is a [uv workspace](https://docs.astral.sh/uv/concepts/projects/w
 ```text
 packages/addon-api/    the contract with licensed add-ons (src, tests)
 packages/api/          the HTTP API (src, tests, scripts, docs)
-packages/cli/          the command line (src, tests, docs)
 packages/core/         the penzo package (src, tests, scripts, docs)
 packages/desktop/      the Windows app (src, tests, scripts, installer, docs)
 pyproject.toml         workspace members, dev dependencies and tool configuration
@@ -44,4 +43,4 @@ Run `mypy` and `pytest` from the package's folder, so its own settings apply. In
 
 Publishing a GitHub release tagged `v<version>` runs [release.yml](../.github/workflows/release.yml). Bump `__version__` in each package and move the changelog entries first. The packages share one tag, so their versions must match, except `penzo-addon-api`, which is versioned on its own.
 
-For each package, see [core](../packages/core/docs/development.md), [cli](../packages/cli/docs/development.md), [api](../packages/api/docs/development.md) and [desktop](../packages/desktop/docs/development.md).
+For each package, see [core](../packages/core/docs/development.md), [api](../packages/api/docs/development.md) and [desktop](../packages/desktop/docs/development.md).

@@ -1,0 +1,24 @@
+schema = 1
+banks = ["Barclays"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Description", "Amount"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Number", "Date", "Account", "Description", "Amount", "Balance"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+balance = "Balance"

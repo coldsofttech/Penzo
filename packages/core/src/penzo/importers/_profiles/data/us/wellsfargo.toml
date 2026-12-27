@@ -1,0 +1,15 @@
+schema = 1
+banks = ["Wells Fargo"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["current", "savings", "credit"]
+header = ["Date", "Amount", "Marker", "Check number", "Description"]
+date_format = "%m/%d/%Y"
+headerless = true
+fixed = { Marker = "*" }
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"

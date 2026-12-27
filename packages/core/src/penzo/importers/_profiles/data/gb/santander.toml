@@ -1,0 +1,25 @@
+schema = 1
+banks = ["Santander", "Santander UK"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Card no.", "Description", "Money in", "Money out"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+debit = "Money out"
+credit = "Money in"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Date", "Type", "Merchant/Description", "Debit/Credit", "Balance"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Merchant/Description"
+amount = "Debit/Credit"
+balance = "Balance"

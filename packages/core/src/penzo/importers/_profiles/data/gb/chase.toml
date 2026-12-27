@@ -1,0 +1,26 @@
+# Guessed: Chase UK documents no CSV export. Replace with the columns of a real one.
+schema = 1
+banks = ["Chase"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Description", "Amount"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Paid out", "Paid in", "Balance"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+debit = "Paid out"
+credit = "Paid in"
+balance = "Balance"

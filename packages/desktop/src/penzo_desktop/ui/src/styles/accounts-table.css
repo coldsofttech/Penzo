@@ -414,3 +414,38 @@
 .page .pending-table .approve-menu button:hover {
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
+
+/* Saved statement formats: rows are not clickable, and the actions sit side by side. */
+.accounts-table.formats-table tbody tr {
+  cursor: default;
+}
+
+.formats-table .row-actions {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.page .formats-table .row-actions button {
+  margin: 0 0 0 0.35rem;
+}
+
+.page .formats-table .row-actions button.is-danger {
+  color: var(--danger);
+}
+
+.column-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column-chips li {
+  padding: 0 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}

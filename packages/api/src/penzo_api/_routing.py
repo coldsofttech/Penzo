@@ -31,6 +31,7 @@ from penzo.family import (
     ReadOnlyFamilyError,
     TooManyAttemptsError,
 )
+from penzo.importers import StatementError
 from penzo.institutions import (
     DuplicateInstitutionError,
     InstitutionError,
@@ -83,6 +84,7 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (InstitutionError, 422),
     (CategoryError, 422),
     (DataError, 422),
+    (StatementError, 422),
     (UnicodeError, 422),
 )
 

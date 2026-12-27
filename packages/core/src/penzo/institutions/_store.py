@@ -78,11 +78,15 @@ class _InstitutionStore:
             )
 
     def _move_accounts(self, session: Session, old: str, new: str) -> None:
-        """Give every profile's accounts at one institution its new name."""
+        """Give the accounts and statement formats at one institution its new name."""
         from sqlalchemy import select
 
         from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
+        from penzo.importers._table import _FormatRow
 
+        for saved in session.scalars(select(_FormatRow).where(_FormatRow.institution.is_not(None))):
+            if saved.institution and saved.institution.casefold() == old.casefold():
+                saved.institution = new
         query = select(_AccountRow).where(_AccountRow.institution.is_not(None))
         for account in session.scalars(query):
             if account.institution and account.institution.casefold() == old.casefold():

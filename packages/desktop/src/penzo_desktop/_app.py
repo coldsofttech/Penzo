@@ -1,7 +1,7 @@
 """Wire Cornea Shell to ``penzo_api``. It holds no business logic.
 
 Cornea serves the built frontend, gates every mounted router behind its session cookie and
-registers the native actions. It never prints or exits; the CLI shows errors and picks exit codes.
+registers the native actions. It never prints or exits; the entry point does both.
 """
 
 import os
@@ -48,7 +48,7 @@ def _build_shell(*, dev: bool = False, window: bool = True, shared: bool = False
         _UiUnavailableError: If the UI needs Windows, or Cornea is not installed.
     """
     if sys.platform != "win32":
-        raise _UiUnavailableError("The UI needs Windows. The CLI and API work on every system.")
+        raise _UiUnavailableError("The UI needs Windows. The library and API work on every system.")
     try:
         from cornea import (
             DEV_CSP,

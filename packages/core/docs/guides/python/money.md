@@ -51,12 +51,13 @@ exponent notation and more decimal places than the currency has.
 
 ## Show an amount
 
-`format` groups the digits with the currency's default separators, for display only. Store and send
+`format` adds the currency's symbol and groups the digits with its default separators, for display
+only. `symbol` gives the symbol alone, or the code where there is no common one. Store and send
 `to_string`, which `from_string` can read back.
 
 ```python
-print(Money(125000000, Currency.GBP).format())  # 1,250,000.00
-print(Money(125000000, Currency.EUR).format())  # 1.250.000,00
+print(Money(125000000, Currency.GBP).format())  # £1,250,000.00
+print(Money(125000000, Currency.EUR).format())  # €1.250.000,00
 print(Currency.EUR.decimal_separator, Currency.EUR.thousands_separator)  # , .
 ```
 

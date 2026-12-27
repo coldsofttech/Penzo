@@ -1,0 +1,24 @@
+schema = 1
+banks = ["Chase"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Transaction Date", "Post Date", "Description", "Category", "Type", "Amount", "Memo"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Transaction Date"
+description = "Description"
+amount = "Amount"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Details", "Posting Date", "Description", "Amount", "Type", "Balance", "Check or Slip #"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Posting Date"
+description = "Description"
+amount = "Amount"
+balance = "Balance"

@@ -1,0 +1,13 @@
+schema = 1
+banks = ["Capital One"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Description", "Amount"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"

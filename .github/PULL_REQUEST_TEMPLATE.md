@@ -5,7 +5,6 @@
 ## Which part is affected?
 
 - [ ] Core package (`packages/core`)
-- [ ] Command line package (`packages/cli`)
 - [ ] API package (`packages/api`)
 - [ ] Add-on API package (`packages/addon-api`)
 - [ ] Desktop package (`packages/desktop`)

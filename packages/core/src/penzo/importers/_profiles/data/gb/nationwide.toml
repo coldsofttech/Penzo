@@ -1,0 +1,26 @@
+schema = 1
+banks = ["Nationwide"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Transactions", "Location", "Paid out", "Paid in"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Transactions"
+debit = "Paid out"
+credit = "Paid in"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Date", "Transaction type", "Description", "Paid out", "Paid in", "Balance"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+debit = "Paid out"
+credit = "Paid in"
+balance = "Balance"

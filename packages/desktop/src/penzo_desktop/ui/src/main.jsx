@@ -11,6 +11,7 @@ import './styles/pro.css';
 import './styles/picker.css';
 import './styles/intro.css';
 import './styles/calendar.css';
+import './styles/file-picker.css';
 import './styles/avatar.css';
 import './styles/categories.css';
 import './styles/icon-picker.css';
@@ -22,6 +23,7 @@ import './styles/skeleton.css';
 import './styles/tabs.css';
 import './styles/settings.css';
 import './styles/panels.css';
+import './styles/import.css';
 import './styles/segmented.css';
 
 const root = document.getElementById('root');

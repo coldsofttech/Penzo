@@ -1,0 +1,44 @@
+schema = 1
+banks = ["ICICI", "ICICI Bank"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = [
+    "Date",
+    "Sr.No.",
+    "Transaction Details",
+    "Reward Point Header",
+    "Intl.Amount",
+    "Amount(in Rs)",
+    "BillingAmountSign",
+]
+date_format = "%d/%m/%Y"
+credit_values = ["CR"]
+
+[profile.columns]
+date = "Date"
+description = "Transaction Details"
+amount = "Amount(in Rs)"
+flag = "BillingAmountSign"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = [
+    "S No.",
+    "Value Date",
+    "Transaction Date",
+    "Cheque Number",
+    "Transaction Remarks",
+    "Withdrawal Amount (INR )",
+    "Deposit Amount (INR )",
+    "Balance (INR )",
+]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Transaction Date"
+description = "Transaction Remarks"
+debit = "Withdrawal Amount (INR )"
+credit = "Deposit Amount (INR )"
+balance = "Balance (INR )"

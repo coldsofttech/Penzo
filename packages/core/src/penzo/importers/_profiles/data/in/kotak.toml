@@ -1,0 +1,37 @@
+schema = 1
+banks = ["Kotak", "Kotak Mahindra Bank"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Transaction Details", "Spends Area", "Amount (Rs.)", "Dr/Cr"]
+date_format = "%d/%m/%Y"
+credit_values = ["Cr"]
+
+[profile.columns]
+date = "Date"
+description = "Transaction Details"
+amount = "Amount (Rs.)"
+flag = "Dr/Cr"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = [
+    "Sl. No.",
+    "Date",
+    "Description",
+    "Chq / Ref number",
+    "Amount",
+    "Dr / Cr",
+    "Balance",
+    "Dr / Cr (8)",
+]
+date_format = "%d-%m-%Y"
+credit_values = ["CR"]
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+flag = "Dr / Cr"
+balance = "Balance"

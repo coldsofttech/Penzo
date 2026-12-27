@@ -13,6 +13,7 @@ import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.j
 import { ACCOUNT_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import AccountDialogs from './AccountDialogs.jsx';
 import AccountForm from './AccountForm.jsx';
+import { rowActions } from './accountActions.js';
 import AccountList from './AccountList.jsx';
 import AccountsHeader from './AccountsHeader.jsx';
 import EmptyAccounts from './EmptyAccounts.jsx';
@@ -22,6 +23,9 @@ import ScopeToggle from './ScopeToggle.jsx';
 import { useAccounts } from './useAccounts.js';
 import { useListState } from '../../hooks/useListState.js';
 import { useAccountsScope } from '../../hooks/useAccountsScope.js';
+import ImportButton from './import/ImportButton.jsx';
+import ImportPanel from './import/ImportPanel.jsx';
+import { useImporting } from './import/useImporting.js';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** The signed-in profile's accounts; the admin can also look at everyone else's. */
@@ -34,6 +38,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
   const [viewing, setViewing] = useState(null);
   const [deleting, setDeleting] = useState(null);
   const [closing, setClosing] = useState(null);
+  const { importing, start, done } = useImporting(setViewing);
   // The type a quick-start button asked for.
   const [startType, setStartType] = useState(undefined);
   // Held here so it outlasts a visit to the form.
@@ -54,6 +59,10 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
 
   if (!data) return page(error ? <p role="alert">{error}</p> : <Skeleton layout={view} />);
 
+  if (importing) {
+    const { accounts, institutions } = data;
+    return <ImportPanel {...{ accounts, institutions }} initial={importing} onDone={done} />;
+  }
   const full = !Object.values(data.room).some(Boolean);
 
   if (editing === 'new' && full) {
@@ -128,6 +137,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
         />
         {dialogs}
       </div>,
+      !editing && <ImportButton accounts={[viewed]} onClick={() => start(viewed.id)} />,
     );
   }
 
@@ -142,13 +152,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
       {full && <ProBadge />}
     </button>
   );
-  const actionsFor = (account) => ({
-    onView: () => setViewing(account.id),
-    onEdit: () => setEditing(account),
-    onClose: () => setClosing(account),
-    onReopen: () => setClosing(account),
-    onDelete: () => askDelete(account),
-  });
+  const actionsFor = rowActions(setViewing, setEditing, setClosing, askDelete);
   const empty = (
     <EmptyAccounts room={data.room} onStart={startNew}>
       {add}
@@ -185,6 +189,10 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
       {dialogs}
     </>,
     // The empty list has its own button.
-    scoped.length > 0 && add,
+    scoped.length > 0 && (
+      <ImportButton accounts={data.accounts} onClick={start}>
+        {add}
+      </ImportButton>
+    ),
   );
 }

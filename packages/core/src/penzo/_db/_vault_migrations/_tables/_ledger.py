@@ -93,6 +93,8 @@ def _create() -> None:
         sa.Column("description", sa.String(500), nullable=True),
         sa.Column("amount_minor", sa.BigInteger(), nullable=False),
         sa.Column("currency", sa.String(3), nullable=False),
+        # The bank's own ID for the transaction, to find duplicates by.
+        sa.Column("external_id", sa.String(100), nullable=True),
         _link("txn", "account_id", "account"),
         _link("txn", "statement_id", "statement"),
     )

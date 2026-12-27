@@ -41,7 +41,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "*" = ["py.typed"]
-"penzo" = ["py.typed", "_config/*.toml"]
+"penzo" = ["py.typed", "_config/*.toml", "importers/_profiles/data/*/*.toml"]
 "penzo.money" = ["*.pyi"]
 "penzo.countries" = ["*.pyi"]
 "penzo.profiles" = ["*.pyi"]

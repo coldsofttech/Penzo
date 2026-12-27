@@ -18,7 +18,6 @@ members = [
     "penzo",
     "penzo-addon-api",
     "penzo-api",
-    "penzo-cli",
     "penzo-desktop",
 ]
 
@@ -31,7 +30,6 @@ dev = [
     { name = "penzo", editable = "packages/core" },
     { name = "penzo-addon-api", editable = "packages/addon-api" },
     { name = "penzo-api", editable = "packages/api" },
-    { name = "penzo-cli", editable = "packages/cli" },
     { name = "penzo-desktop", editable = "packages/desktop" },
     { name = "pre-commit", specifier = ">=4.0" },
     { name = "pytest", specifier = ">=8.3" },
@@ -1578,42 +1576,6 @@ dev = [
     { name = "pytest-xdist", specifier = ">=3.6" },
     { name = "ruff", specifier = ">=0.17.4" },
     { name = "schemathesis", specifier = ">=4.32.7" },
-]
-
-[[package]]
-name = "penzo-cli"
-source = { editable = "packages/cli" }
-dependencies = [
-    { name = "rich" },
-    { name = "typer" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "pytest-html" },
-    { name = "pytest-split" },
-    { name = "pytest-xdist" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "rich", specifier = ">=13.9" },
-    { name = "typer", specifier = ">=0.15" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mypy", specifier = ">=1.13" },
-    { name = "pytest", specifier = ">=8.3" },
-    { name = "pytest-cov", specifier = ">=6.0" },
-    { name = "pytest-html", specifier = ">=4.1" },
-    { name = "pytest-split", specifier = ">=0.10" },
-    { name = "pytest-xdist", specifier = ">=3.6" },
-    { name = "ruff", specifier = ">=0.17.4" },
 ]
 
 [[package]]

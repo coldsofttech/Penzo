@@ -1,0 +1,22 @@
+schema = 1
+banks = ["Starling", "Starling Bank"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["current", "savings", "credit"]
+header = [
+    "Date",
+    "Counter Party",
+    "Reference",
+    "Type",
+    "Amount (GBP)",
+    "Balance (GBP)",
+    "Spending Category",
+]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Counter Party"
+amount = "Amount (GBP)"
+balance = "Balance (GBP)"

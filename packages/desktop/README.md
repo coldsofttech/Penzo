@@ -4,7 +4,7 @@ The Windows desktop app of Penzo. It opens Penzo in its own window.
 
 ## Requirements
 
-It needs Windows and Python 3.11 or newer. The command line and the API work on other systems.
+It needs Windows and Python 3.11 or newer. The library and the API work on other systems.
 
 ## Install it
 

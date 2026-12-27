@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Files can be dropped onto the app, for a statement or a license.
+- Statements from the main UK, India and US banks are read without choosing columns, including files with a separate Dr/Cr column.
+- Bank of America current and savings statements now show their running and closing balances.
+- Import CSV bank statements from the **Accounts** screen, the API or Python: review the rows, skip ones already saved and save the rest in one go. It takes four steps: file, columns, review and import. Column choices can be saved as statement formats, optionally for a bank and account type, and reused by the family, from the app, API or Python. Duplicates are found by the bank's transaction ID when the file has one.
+- The Statement formats page has a tidier table, search and filters, and a format count.
 - Merchants can have an optional type, such as Shop, Utility or Company (Pro adds more), in the desktop app, API and Python. Each type has its own icon.
 - The merchants Penzo ships with are available in Python as `Merchant`: ten each for the UK, India and US, and ten global ones. Pro adds the rest as `ProMerchant`.
 - Free allows 5 merchants of your own for each family; Pro has no limit.
@@ -26,7 +31,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - The account list shows only the end of account and card numbers when details are shown, and hides them completely otherwise.
 - Every profile avatar now has a name, such as Piggy bank.
 - Every country now has a full name, such as India, alongside its code.
-- Every currency now has a full name, such as Great British Pound, alongside its code, and amounts can be formatted with its separators.
+- Every currency now has a full name, such as Great British Pound, alongside its code, and amounts can be formatted with its symbol and separators.
 - Every profile can browse banks and companies. The family admin can add ones that are missing from the list, then rename or delete them. New names typed on accounts wait under Pending approval for the admin to approve, merge or dismiss.
 - A Notifications bell in the menu, with a drop-down and a full page, a table with date and time, search, filters, sorting, column choice and pages; the admin is told about names waiting for approval, with a pop-up at the bottom right when one arrives. Notifications can be marked as read and stay as history once handled. Deleting one asks you to type its name.
 - The Banks & companies screen now matches Accounts, with rows or cards, search, filters, sorting, a column picker and a preview while editing. It also lists the built-in ones, marked System or User.
@@ -108,7 +113,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Removed
 
 - The command line installers, Linux packages, Scoop and winget channels.
-- The example `penzo-cli hello` command.
+- The `penzo-cli` command line. Use the desktop app, the HTTP API or the Python library.
 
 ### Fixed
 

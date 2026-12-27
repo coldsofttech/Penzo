@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
-import EditDialog from './EditDialog.jsx';
+import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 
 /** Replace what a member added with one the family already shares. */
 export default function MergeDialog({ item, choices, onSave, onCancel }) {

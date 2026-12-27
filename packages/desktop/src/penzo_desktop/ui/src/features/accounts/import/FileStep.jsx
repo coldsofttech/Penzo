@@ -1,0 +1,57 @@
+import FilePicker from '../../../shared/components/FilePicker/FilePicker.jsx';
+import SelectField from '../../../shared/components/SelectField/SelectField.jsx';
+import IconButton from './IconButton.jsx';
+import StepActions from './StepActions.jsx';
+
+/** Picks the file and the account it belongs to. */
+export default function FileStep({ accounts, flow, onCancel, onNext }) {
+  return (
+    <form
+      className="import-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onNext();
+      }}
+    >
+      <div className="import-card">
+        <div className="import-card-head">
+          <div>
+            <h2>Choose your statement</h2>
+            <p>Pick the file from your bank, and the account it belongs to.</p>
+          </div>
+        </div>
+        <FilePicker
+          label="CSV statement"
+          hint="Drop it here or click to browse. Up to 700 KB."
+          accept=".csv,.txt,text/csv"
+          fileName={flow.file?.name}
+          onFile={flow.chooseFile}
+        />
+        <div className="import-fields">
+          <SelectField
+            label="Account"
+            value={flow.accountId}
+            options={accounts.map((each) => ({
+              value: each.id,
+              label: `${each.name} (${each.currency})`,
+            }))}
+            onChange={flow.setAccountId}
+            required
+          />
+        </div>
+      </div>
+      <StepActions>
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
+        <IconButton
+          type="submit"
+          icon="arrow-right"
+          label="Next"
+          className="button-primary"
+          disabled={!flow.file || flow.busy}
+        />
+      </StepActions>
+    </form>
+  );
+}

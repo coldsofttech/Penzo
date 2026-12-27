@@ -18,13 +18,14 @@ works too.
 | --- | --- |
 | UK | `MONZO`, `HSBC`, `BARCLAYS`, `LLOYDS`, `NATWEST` |
 | India | `HDFC`, `ICICI`, `SBI`, `AXIS`, `KOTAK` |
-| US | `CHASE`, `BANK_OF_AMERICA`, `WELLS_FARGO`, `CITI` |
-| UK and US | `CAPITAL_ONE` |
+| US | `BANK_OF_AMERICA`, `WELLS_FARGO`, `CITI` |
+| UK and US | `CAPITAL_ONE`, `CHASE` |
 
 Pro adds more. They have no `Institution` member: `session.institutions.list()` returns them by name
 when licensed.
 
-An institution being listed does not mean Penzo can read its statements.
+An institution being listed does not mean Penzo knows how its statements are laid out; see
+[Import statements](../statements.md#banks-with-a-known-layout).
 
 ## Kind of institution
 

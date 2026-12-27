@@ -13,7 +13,6 @@ One uv workspace holds the packages under `packages/`, each with its own `src/`,
 | Package | What it is |
 | --- | --- |
 | `core` | The `penzo` library |
-| `cli` | The `penzo-cli` command line |
 | `api` | The `penzo-api` HTTP API |
 | `addon-api` | The `penzo-addon-api` package that licensed add-ons are built against |
 | `desktop` | The `penzo-desktop` Windows app: window and React front end |
@@ -36,7 +35,6 @@ Run these from the repository root, only for what you changed.
 | You changed | Run |
 | --- | --- |
 | Any Python | `uv run ruff check packages/<package>`, `uv run ruff format --check packages/<package>`, `uv run mypy` from `packages/<package>` and `uv run pytest packages/<package>/tests --no-cov` |
-| The command line (`packages/cli`) | The Python checks above; if commands or options changed, run `uv run python packages/cli/scripts/update_cli_guide.py` |
 | The API (`packages/api`) | The Python checks above, then `uv run python packages/api/scripts/export_openapi.py` and commit `packages/api/docs/openapi.json` |
 | The front end (`packages/desktop/src/penzo_desktop/ui`) | `npm ci`, `npm run lint`, `npm run format:check`, `npm test` and `npm run build` in that folder |
 | The desktop installer (`packages/desktop/installer`, `scripts`) | `python packages/desktop/scripts/build.py --setup` |

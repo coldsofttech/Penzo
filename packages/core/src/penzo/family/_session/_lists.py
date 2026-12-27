@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
     from penzo.accounts import Accounts
     from penzo.categories import Categories
+    from penzo.importers import Importers
     from penzo.institutions import Institutions
     from penzo.merchants import Merchants
     from penzo.notifications._model import _Entry
@@ -39,6 +40,14 @@ class _SessionLists(_SessionSecrets):
 
         self._check_ready()
         return Accounts(self._session())
+
+    @property
+    def importers(self) -> Importers:
+        """Statement import into the signed-in profile's accounts."""
+        from penzo.importers._repo import Importers
+
+        self._check_ready()
+        return Importers(self._session())
 
     @property
     def institutions(self) -> Institutions:

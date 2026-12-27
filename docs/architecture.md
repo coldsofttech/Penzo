@@ -10,20 +10,18 @@ Penzo is a [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces
 | --- | --- |
 | `packages/addon-api` | The contract between Penzo and licensed add-ons. |
 | `packages/api` | The HTTP API: a thin FastAPI layer that checks input, signs callers in and calls `penzo`. It holds no business logic. See its [architecture](../packages/api/docs/architecture.md). |
-| `packages/cli` | The `penzo-cli` command line. See [architecture](../packages/cli/docs/architecture.md). |
 | `packages/core` | The application core: families, profiles, accounts and money, stored in local encrypted databases. See its [architecture](../packages/core/docs/architecture.md). |
 | `packages/desktop` | The Windows app: a native window serving the React front end and the API from one local server. It holds no business logic. See its [architecture](../packages/desktop/docs/architecture.md). |
 
 ## How the packages fit together
 
-Dependencies run one way: `desktop` uses `api`, and `api` and `cli` use `core` (the `penzo` distribution). `core` never imports any of them.
+Dependencies run one way: `desktop` uses `api`, and `api` uses `core` (the `penzo` distribution). `core` never imports any of them.
 
 ```mermaid
 flowchart LR
     W[desktop window] -->|HTTP| P[penzo-api]
     A[other application] -->|HTTP| P
-    T[penzo-cli] -->|calls| C[penzo core]
-    P -->|calls| C
+    P -->|calls| C[penzo core]
     A2[Python code] --> C
     C <--> D[(family databases)]
 ```

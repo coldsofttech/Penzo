@@ -1,0 +1,25 @@
+schema = 1
+banks = ["Revolut"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["current", "savings", "credit"]
+header = [
+    "Type",
+    "Product",
+    "Started Date",
+    "Completed Date",
+    "Description",
+    "Amount",
+    "Fee",
+    "Currency",
+    "State",
+    "Balance",
+]
+date_format = "%Y-%m-%d %H:%M:%S"
+
+[profile.columns]
+date = "Completed Date"
+description = "Description"
+amount = "Amount"
+balance = "Balance"

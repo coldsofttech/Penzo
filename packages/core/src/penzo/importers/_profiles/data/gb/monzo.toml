@@ -1,0 +1,33 @@
+schema = 1
+banks = ["Monzo"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["current", "savings", "credit"]
+header = [
+    "Transaction ID",
+    "Date",
+    "Time",
+    "Type",
+    "Name",
+    "Emoji",
+    "Category",
+    "Amount",
+    "Currency",
+    "Local amount",
+    "Local currency",
+    "Notes and #tags",
+    "Address",
+    "Receipt",
+    "Description",
+    "Category split",
+    "Money Out",
+    "Money In",
+]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+transaction_id = "Transaction ID"

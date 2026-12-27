@@ -63,7 +63,7 @@ class Money:
         return f"{sign}{digits[:-exp]}.{digits[-exp:]}"
 
     def format(self) -> str:
-        """Return the amount for display, with the currency's default separators.
+        """Return the amount for display, with the currency's symbol and default separators.
 
         ``to_string`` is the form to store or send; ``from_string`` does not read this one.
         """
@@ -74,6 +74,10 @@ class Money:
         text = info["thousands_separator"].join(groups)
         if fraction:
             text += info["decimal_separator"] + fraction
+        symbol = info["symbol"]
+        # A symbol ending in a letter or full stop would run into the digits.
+        gap = " " if symbol[-1].isalpha() or symbol[-1] == "." else ""
+        text = f"{symbol}{gap}{text}"
         return f"-{text}" if self.minor_units < 0 else text
 
     def _check(self, other: object) -> tuple[int, int]:

@@ -1,0 +1,27 @@
+schema = 1
+banks = ["Axis", "Axis Bank"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Transaction Details", "Merchant Category", "Amount (INR)", "Debit/Credit"]
+date_format = "%d/%m/%Y"
+credit_values = ["Credit"]
+
+[profile.columns]
+date = "Date"
+description = "Transaction Details"
+amount = "Amount (INR)"
+flag = "Debit/Credit"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Tran Date", "CHQNO", "PARTICULARS", "DR", "CR", "BAL", "SOL"]
+date_format = "%d-%m-%Y"
+
+[profile.columns]
+date = "Tran Date"
+description = "PARTICULARS"
+debit = "DR"
+credit = "CR"
+balance = "BAL"

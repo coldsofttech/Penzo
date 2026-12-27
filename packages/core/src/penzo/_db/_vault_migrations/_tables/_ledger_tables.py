@@ -71,6 +71,8 @@ class _TxnRow(_Record, _VaultBase):
     currency: Mapped[str] = mapped_column(String(3))
 
     __table_args__ = (Index("ix_txn_account_id_date", "account_id", "date"),)
+    # The bank's own ID for the transaction, when the statement has one.
+    external_id: Mapped[str | None] = mapped_column(String(100), default=None)
 
 
 class _TxnLineRow(_VaultBase):
