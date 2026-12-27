@@ -107,6 +107,7 @@ describe('Rail', () => {
       'Overview',
       'Accounts',
       'Banks & companies',
+      'Merchants',
       'Profiles',
     ]) {
       expect(screen.getByText(name)).toBeInTheDocument();

@@ -43,3 +43,10 @@ export function filterCategories(groups, { search, type, source }) {
     ];
   });
 }
+
+export const REGIONS = [
+  { value: 'uk', label: 'UK' },
+  { value: 'india', label: 'India' },
+  { value: 'us', label: 'US' },
+  { value: 'global', label: 'Global' },
+];

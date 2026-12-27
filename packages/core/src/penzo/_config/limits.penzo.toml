@@ -4,6 +4,8 @@
 families = 1
 # Custom institutions per family.
 custom_institutions = 5
+# Custom merchants per family.
+custom_merchants = 5
 # Custom categories per family, and subcategories in any one category.
 custom_categories = 5
 subcategories = 5

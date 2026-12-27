@@ -55,6 +55,7 @@ def _sync_plan(family: FamilySession) -> frozenset[str]:
     A removed one is not added again, nor one whose name the family already uses beside it.
     """
     from sqlalchemy import select
+    from sqlalchemy.dialects.sqlite import insert
 
     from penzo._config import _CATEGORIES_FILE, _load_array
     from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
@@ -81,7 +82,9 @@ def _sync_plan(family: FamilySession) -> frozenset[str]:
                 if values["id"] in known or beside in names:
                     continue
                 if values["parent_id"] is None or values["parent_id"] in live:
-                    session.add(_CategoryRow(**values, created_at=now))
+                    # Requests that run at once each find it missing: only one may add it.
+                    row = insert(_CategoryRow).values(**values, created_at=now)
+                    session.execute(row.on_conflict_do_nothing())
                     live.add(values["id"])
     return locked
 
@@ -94,7 +97,10 @@ def _hidden(session: Session, rows: list[Any], locked: frozenset[str]) -> set[st
 
     used: set[str | None] = set()
     for table in (_RuleRow, _MerchantRow):
-        used.update(session.scalars(select(table.category_id).where(table.deleted_at.is_(None))))
+        query = select(table.category_id).where(table.deleted_at.is_(None))
+        if table is _MerchantRow:
+            query = query.where(table.system.is_(False))
+        used.update(session.scalars(query))
     used.update(row.parent_id for row in rows if row.id not in locked or row.id in used)
     return {row_id for row_id in locked if row_id not in used}
 

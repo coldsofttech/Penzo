@@ -42,6 +42,7 @@ export default function Rail(props) {
         {page('home', 'Overview', 'house-door')}
         {page('accounts', 'Accounts', 'wallet2')}
         {page('institutions', 'Banks & companies', 'bank')}
+        {page('merchants', 'Merchants', 'shop')}
         {page('categories', 'Categories', 'tags')}
       </RailGroup>
       {admin && (

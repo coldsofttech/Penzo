@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   categoriesApi,
   getCategoryPlan,
+  getMerchantPlan,
+  getMerchantTypes,
   merchantsApi,
   rulesApi,
 } from '../../api/categories/index.js';
@@ -16,10 +18,12 @@ export function useCategories(admin) {
   const { run } = action;
 
   const load = useCallback(async () => {
-    const [categories, merchants, plan] = await Promise.all([
+    const [categories, merchants, types, plan, merchantPlan] = await Promise.all([
       categoriesApi.list(),
       merchantsApi.list(),
+      getMerchantTypes(),
       getCategoryPlan(),
+      getMerchantPlan(),
     ]);
     // Only the admin may read what is waiting.
     const waiting = admin
@@ -29,7 +33,7 @@ export function useCategories(admin) {
           ),
         )
       : [];
-    setData({ categories, merchants, plan, pending: waiting.flat() });
+    setData({ categories, merchants, types, plan, merchantPlan, pending: waiting.flat() });
   }, [admin]);
 
   useEffect(() => {

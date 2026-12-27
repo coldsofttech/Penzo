@@ -30,6 +30,12 @@ class _PlanLimits:
 
         return _custom_institution_limit(self._loaded_addons())
 
+    def _custom_merchant_limit(self) -> int | None:
+        """Return the plan's limit on a family's custom merchants."""
+        from penzo.addons._limits import _custom_merchant_limit
+
+        return _custom_merchant_limit(self._loaded_addons())
+
     def _category_limit(self, source: str) -> int | None:
         """Return the plan's limit on custom categories or on subcategories."""
         from penzo.addons._limits import _category_limit

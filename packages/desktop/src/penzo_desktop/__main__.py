@@ -31,12 +31,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     import argparse
     from contextlib import nullcontext
 
+    from penzo_desktop._addons_folder import _add_addons_folder
     from penzo_desktop._app import _run_ui
     from penzo_desktop._demo import _demo_data, _sign_in_hint
     from penzo_desktop._errors import _UiUnavailableError
 
     parser = argparse.ArgumentParser(prog="penzo-desktop", description="Open the app.")
     parser.add_argument("--version", action="version", version=f"penzo-desktop {__version__}")
+    parser.add_argument(
+        "--activate-license", metavar="FILE", help="install a licence file and exit"
+    )
     parser.add_argument(
         "--dev", action="store_true", help="run the Vite dev server for hot reload (needs Node)"
     )
@@ -69,6 +73,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--port", type=int, default=None, help="network port for --mode lan (default 8765)"
     )
     args = parser.parse_args(argv)
+    _add_addons_folder()
+    if args.activate_license is not None:
+        from penzo_desktop._activate import _activate_license
+
+        activated, message = _activate_license(args.activate_license)
+        stream = sys.stdout if activated else sys.stderr
+        # The windowed app has no streams unless the caller supplies them.
+        if stream is not None:
+            stream.write(message + "\n")
+            stream.flush()
+        return 0 if activated else 1
     remote = args.mode != "none"
     if args.qr and not remote:
         parser.error("--qr needs --mode lan, tailscale or cloudflared")

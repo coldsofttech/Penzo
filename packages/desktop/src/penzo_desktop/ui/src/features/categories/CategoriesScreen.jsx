@@ -4,9 +4,9 @@ import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { CATEGORY_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import CategoriesHeader from './CategoriesHeader.jsx';
-import CategoryDialogs from './CategoryDialogs.jsx';
 import CategoryList from './CategoryList.jsx';
 import PendingApproval from './PendingApproval.jsx';
+import TaskDialogs from './TaskDialogs.jsx';
 import { NO_FILTERS } from './filters.js';
 import { isFull } from './limits.js';
 import { useCategories } from './useCategories.js';
@@ -75,24 +75,7 @@ export default function CategoriesScreen(props) {
           {CATEGORY_LIMIT.text}
         </UpgradePrompt>
       )}
-      {task && !refused && (
-        <CategoryDialogs
-          task={task}
-          data={data}
-          onCancel={() => setTask(null)}
-          // A form shows its own error, so it closes only once the change is made.
-          onDone={async (work) => {
-            await work();
-            setTask(null);
-            await load();
-            onReviewed?.();
-          }}
-          onRemove={(work) => {
-            setTask(null);
-            change(work);
-          }}
-        />
-      )}
+      {task && !refused && <TaskDialogs {...{ task, data, setTask, load, run, onReviewed }} />}
     </>
   );
 }

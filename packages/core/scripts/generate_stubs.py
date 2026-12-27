@@ -12,6 +12,21 @@ _SHARED = ("_ConfigEnum", "penzo._config")
 _ENUMS = {
     "AccountType": ("accounts.penzo.toml", "types", "accounts/account_type", _SHARED, False),
     "CategoryType": ("categories.penzo.toml", "types", "categories/type", _SHARED, False),
+    "MerchantType": ("merchants.penzo.toml", "merchant_type", "merchants/type", _SHARED, False),
+    "MerchantRegion": (
+        "merchants.penzo.toml",
+        "merchant_region",
+        "merchants/region",
+        _SHARED,
+        False,
+    ),
+    "Merchant": (
+        "merchants.penzo.toml",
+        "merchant",
+        "merchants/merchant",
+        ("_MerchantText", "._merchant_data"),
+        False,
+    ),
     "Currency": (
         "currencies.penzo.toml",
         "currencies",
@@ -40,7 +55,7 @@ _ENUMS = {
     ),
 }
 # Enums whose values are a field of the row, not its key.
-_VALUE_FIELDS = {"Institution": "name"}
+_VALUE_FIELDS = {"Institution": "name", "Merchant": "name"}
 # Other names a stub re-exports, because its module offers them too.
 _REEXPORTS = {"Institution": ("InstitutionKind", "._kind_enum")}
 # Codes on one line, which keeps a long list within the file size limit.
@@ -66,6 +81,10 @@ def _render(name: str) -> str:
     filename, table, _, (base, base_module), is_sorted = _ENUMS[name]
     with (_PACKAGE / "_config" / filename).open("rb") as f:
         rows = tomllib.load(f)[table]
+    if isinstance(rows, list):
+        from penzo._config import _keyed_rows
+
+        rows = _keyed_rows(rows)
     codes = sorted(rows) if is_sorted else list(rows)
     # Unsorted enums have short lists of long values: one to a line.
     per_line = _PER_LINE if is_sorted else 1

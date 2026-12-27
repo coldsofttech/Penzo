@@ -10,6 +10,8 @@ from penzo_api._category_schemas import (
     _Icon,
     _Merchant,
     _MerchantCreate,
+    _MerchantPlan,
+    _MerchantType,
     _MerchantUpdate,
 )
 from penzo_api._deps import _SignedInDep
@@ -79,16 +81,30 @@ def delete_category(category_id: str, signed_in: _SignedInDep) -> None:
     signed_in.session.categories.delete(category_id)
 
 
+@router.get("/merchant-types", summary="List merchant types")
+def list_merchant_types(signed_in: _SignedInDep) -> list[_MerchantType]:
+    """Return the types a merchant can have, and whether each can be chosen."""
+    return [_MerchantType.model_validate(each) for each in signed_in.session.merchants.types()]
+
+
 @router.get("/merchants", summary="List merchants")
 def list_merchants(signed_in: _SignedInDep) -> list[_Merchant]:
     """Return the merchants the family added."""
     return [_Merchant.model_validate(each) for each in signed_in.session.merchants.list()]
 
 
+@router.get("/merchants/plan", summary="Get the merchant limit")
+def merchant_plan(signed_in: _SignedInDep) -> _MerchantPlan:
+    """Return the plan's limit on the family's own merchants. Null is no limit."""
+    return _MerchantPlan(custom_limit=signed_in.session.merchants.custom_limit())
+
+
 @router.post("/merchants", summary="Add a merchant", status_code=status.HTTP_201_CREATED)
 def create_merchant(body: _MerchantCreate, signed_in: _SignedInDep) -> _Merchant:
     """Add a merchant and its category."""
-    info = signed_in.session.merchants.create(body.name, body.category_id)
+    info = signed_in.session.merchants.create(
+        body.name, body.category_id, type=body.type, region=body.region
+    )
     return _Merchant.model_validate(info)
 
 
@@ -96,6 +112,10 @@ def create_merchant(body: _MerchantCreate, signed_in: _SignedInDep) -> _Merchant
 def update_merchant(merchant_id: str, body: _MerchantUpdate, signed_in: _SignedInDep) -> _Merchant:
     """Only the admin may change a shared merchant."""
     changes = body.model_dump(exclude_unset=True, exclude_none=True)
+    # A null clears these.
+    for field in ("type", "region"):
+        if field in body.model_fields_set:
+            changes[field] = getattr(body, field)
     info = signed_in.session.merchants.update(merchant_id, **changes)
     return _Merchant.model_validate(info)
 

@@ -45,6 +45,12 @@ def _custom_institution_limit(addons: list[Addon]) -> int | None:
     return _highest_limit(addons, "custom_institution_limit", free)
 
 
+def _custom_merchant_limit(addons: list[Addon]) -> int | None:
+    """Calculate how many custom merchants a family may add across all addons."""
+    free = _free_limits()["custom_merchants"]
+    return _highest_limit(addons, "custom_merchant_limit", free)
+
+
 def _category_limit(source: str, addons: list[Addon]) -> int | None:
     """Calculate the limit on custom categories or on a category's subcategories."""
     free = _free_limits()["custom_categories" if source == "custom" else "subcategories"]

@@ -19,6 +19,8 @@ describe('CategoriesScreen at the plan limit', () => {
     mockApi({
       'GET /api/v1/categories': [BOATS],
       'GET /api/v1/categories/plan': { custom_limit: 1, subcategory_limit: 5 },
+      'GET /api/v1/merchants/plan': { custom_limit: null },
+      'GET /api/v1/merchant-types': [{ key: 'shop', name: 'Shop', available: true }],
       'GET /api/v1/merchants': [],
       'GET /api/v1/category-rules': [],
       'GET /api/v1/accounts?include_closed=true': [],

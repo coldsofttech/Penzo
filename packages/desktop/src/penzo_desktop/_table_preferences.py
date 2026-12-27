@@ -19,6 +19,8 @@ _ACCOUNT_COLUMNS = (
 _DEFAULT_ACCOUNT_COLUMNS = _ACCOUNT_COLUMNS[:4]
 _CATEGORY_COLUMNS = ("type", "source", "count")
 _INSTITUTION_COLUMNS = ("kind", "country", "source")
+_MERCHANT_COLUMNS = ("category", "type", "region", "source")
+_DEFAULT_MERCHANT_COLUMNS = ("category", "type", "source")
 _NOTIFICATION_COLUMNS = ("type", "details", "status", "added")
 _PROFILE_COLUMNS = ("type", "status")
 # The first is used until one is chosen.
@@ -68,6 +70,20 @@ def _save_category_columns(columns: list[str], profile: str | None = None) -> No
         ValueError: If a column or the profile is not usable.
     """
     _save_columns("category_columns", _CATEGORY_COLUMNS, columns, profile)
+
+
+def _read_merchant_columns(profile: str | None = None) -> list[str]:
+    """Return the columns the profile's merchants table shows."""
+    return _read_columns("merchant_columns", _MERCHANT_COLUMNS, _DEFAULT_MERCHANT_COLUMNS, profile)
+
+
+def _save_merchant_columns(columns: list[str], profile: str | None = None) -> None:
+    """Save which columns the merchants table shows.
+
+    Raises:
+        ValueError: If a column or the profile is not usable.
+    """
+    _save_columns("merchant_columns", _MERCHANT_COLUMNS, columns, profile)
 
 
 def _read_institution_columns(profile: str | None = None) -> list[str]:

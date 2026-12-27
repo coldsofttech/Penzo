@@ -2,9 +2,9 @@ import ItemTable from './ItemTable.jsx';
 import { canChange, categoryName } from './options.js';
 import { ruleName, ruleSummary } from './rules.js';
 
-/** The merchants or rules table. Not on the screen for now. */
-export default function TabContent({ tab, data, admin, onTask }) {
-  const { categories, merchants, rules, accounts } = data;
+/** The rules table. Rules are not on the screen for now. */
+export default function TabContent({ data, admin, onTask }) {
+  const { categories, rules, accounts } = data;
   const actions = (kind, name) => (item) =>
     canChange(item, admin)
       ? [
@@ -17,18 +17,6 @@ export default function TabContent({ tab, data, admin, onTask }) {
         ]
       : [];
 
-  if (tab === 'merchants') {
-    return (
-      <ItemTable
-        label="Merchants"
-        headings={['Merchant', 'Category']}
-        items={merchants}
-        cells={(each) => [each.name, categoryName(categories, each.category_id)]}
-        actions={actions('merchant', () => ({}))}
-        empty="No merchants of your own yet. Penzo already knows many common ones."
-      />
-    );
-  }
   return (
     <ItemTable
       label="Rules"

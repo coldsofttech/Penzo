@@ -128,6 +128,16 @@ class Addon(Protocol):
         """
         ...
 
+    def custom_merchant_limit(self) -> int | None:
+        """Get the maximum number of custom merchants a family may add.
+
+        Optional: an add-on without it leaves the Free limit.
+
+        Returns:
+            The maximum, or None for unlimited.
+        """
+        ...
+
     def categories(self) -> list[dict[str, Any]]:
         """Get the categories this add-on adds to Penzo's own.
 
@@ -139,13 +149,22 @@ class Addon(Protocol):
         """
         ...
 
+    def merchant_types(self) -> list[dict[str, Any]]:
+        """Get the merchant types this add-on adds to Penzo's own.
+
+        Returns:
+            Entries with ``key``, ``name``, ``available`` and ``icon`` (a Bootstrap icon).
+        """
+        ...
+
     def merchants(self) -> list[dict[str, Any]]:
         """Get the merchants this add-on recognises in statement descriptions.
 
         Optional. Return only what is licensed.
 
         Returns:
-            Entries with ``name``, ``match`` (words) and ``category``
-            (``"<category key>.<subcategory key>"``).
+            Entries with ``name``, ``match`` (words), ``category``
+            (``"<category key>.<subcategory key>"``) and optionally ``type``, a merchant type, and
+            ``region``, one of ``uk``, ``india``, ``us`` or ``global``.
         """
         ...

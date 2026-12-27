@@ -48,12 +48,14 @@ Read the first three in order, as their examples follow on from each other.
 
 | Guide | What it covers | Import from |
 | --- | --- | --- |
-| [Families and sign-in](python/family.md) | Creating a family, signing in, passwords and recovery | `penzo.family` |
-| [Profiles](python/profile.md) | Adults and juniors, member sign-in, archiving and removing | `penzo.profiles` |
+| [Families and sign-in](python/family/README.md) | Creating a family, signing in, passwords and recovery | `penzo.family` |
+| [Profiles](python/profiles/README.md) | Adults and juniors, member sign-in, archiving and removing | `penzo.profiles` |
 | [Accounts](python/accounts/README.md) | Account types and classes, account numbers and plan limits | `penzo.accounts` |
-| [Institutions](python/institution.md) | Known banks and companies, and adding your own | `penzo.institutions` |
-| [Categories](python/category.md) | Categories, icons, merchants and rules | `penzo.categories`, `penzo.merchants`, `penzo.rules`, `penzo.icons` |
+| [Institutions](python/institutions/README.md) | Known banks and companies, and adding your own | `penzo.institutions` |
+| [Categories](python/categories.md) | Categories and icons | `penzo.categories`, `penzo.icons` |
+| [Merchants](python/merchants.md) | Shipped merchants and your own, types and regions | `penzo.merchants` |
+| [Rules](python/rules.md) | Rules and how a category is chosen | `penzo.rules` |
 | [Notifications](python/notifications.md) | What needs the signed-in profile's attention | `penzo.notifications` |
 | [Licensing](python/licensing.md) | Unlocking installed add-ons | `penzo.licensing` |
-| [Countries](python/country.md) | Country codes and names. Needs no family | `penzo.countries` |
+| [Countries](python/countries.md) | Country codes and names. Needs no family | `penzo.countries` |
 | [Money](python/money.md) | Currencies, amounts and money in and out. Needs no family | `penzo.money` |

@@ -106,8 +106,10 @@ class CategoryRules(_Reviewable):
         """Choose a category: the family's rules, then its merchants, then the shipped ones."""
         from penzo._engine._categorise import _categorise
         from penzo.categories._plan import _sync_plan
+        from penzo.merchants._seed import _sync_merchants
 
         _sync_plan(self._family)
+        _sync_merchants(self._family)
         with self._family._sessions()() as session:
             return _categorise(self, session, description, amount, account_id)
 

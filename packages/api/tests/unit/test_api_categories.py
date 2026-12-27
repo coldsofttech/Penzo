@@ -23,6 +23,13 @@ def test_categories_merchants_and_rules(client: TestClient, auth: dict[str, str]
     changes = {"category_id": listed["Beverages"]}
     changed = client.patch(f"{MERCHANTS}/{merchant['id']}", headers=auth, json=changes)
     assert changed.json()["category_id"] == listed["Beverages"]
+    assert changed.json()["type"] is None
+
+    one = f"{MERCHANTS}/{merchant['id']}"
+    assert client.patch(one, headers=auth, json={"type": "shop"}).json()["type"] == "shop"
+    assert client.patch(one, headers=auth, json={"name": "Corner"}).json()["type"] == "shop"
+    assert client.patch(one, headers=auth, json={"type": None}).json()["type"] is None
+    assert client.patch(one, headers=auth, json={"type": "castle"}).status_code == 422
 
     rule = {"category_id": listed["Beverages"], "text": "tesco", "max_amount": "5"}
     created = client.post(RULES, headers=auth, json=rule)
@@ -33,3 +40,9 @@ def test_categories_merchants_and_rules(client: TestClient, auth: dict[str, str]
     assert client.delete(f"{RULES}/{created.json()['id']}", headers=auth).status_code == 204
     assert client.get(f"{URL}/pending", headers=auth).json() == []
     assert client.get(f"{RULES}/pending", headers=auth).json() == []
+
+
+def test_the_merchant_plan_gives_the_free_limit(client: TestClient, auth: dict[str, str]) -> None:
+    response = client.get("/api/v1/merchants/plan", headers=auth)
+
+    assert response.json() == {"custom_limit": 5}

@@ -37,7 +37,7 @@ print(len(country_codes()) == len(Country))  # True
 ## Where countries are used
 
 - [Accounts](accounts/adding.md#country): the country an account is held in.
-- [Institutions](institution.md): where a shipped institution operates, and the country of one you
+- [Institutions](institutions/README.md): where a shipped institution operates, and the country of one you
   add.
-- [Profiles](profile.md): a tax region belongs to a country, so `TaxRegion.UK.country` is
+- [Profiles](profiles/README.md): a tax region belongs to a country, so `TaxRegion.UK.country` is
   `Country.GB`.
