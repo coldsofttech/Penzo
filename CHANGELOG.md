@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Reading and saving a statement shows progress and can be cancelled, saving nothing. The API can run both as background jobs.
 - Files can be dropped onto the app, for a statement or a license.
 - Statements from the main UK, India and US banks are read without choosing columns, including files with a separate Dr/Cr column.
 - Bank of America current and savings statements now show their running and closing balances.

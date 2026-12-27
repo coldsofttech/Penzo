@@ -89,6 +89,11 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
 )
 
 
+def _status_of(exc: Exception) -> int | None:
+    """Return the HTTP status of a penzo error, or None if it is not one."""
+    return next((code for kind, code in _STATUS if isinstance(exc, kind)), None)
+
+
 class _CoreRoute(APIRoute):
     """A route that reports penzo's errors and never lets its responses be cached."""
 
@@ -104,7 +109,7 @@ class _CoreRoute(APIRoute):
             except TooManyAttemptsError as exc:
                 response = problem(429, str(exc), headers={"Retry-After": str(exc.retry_after)})
             except Exception as exc:
-                status = next((code for kind, code in _STATUS if isinstance(exc, kind)), None)
+                status = _status_of(exc)
                 if status is None:
                     raise
                 detail = "Invalid text." if isinstance(exc, UnicodeError) else str(exc)

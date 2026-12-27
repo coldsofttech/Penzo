@@ -1,6 +1,9 @@
 """Statement import: read a file, review the rows, then save them."""
 
+from collections.abc import Callable
+
 from fastapi import APIRouter
+from penzo.family import FamilySession
 from penzo.importers import ColumnMapping, ImportRow, MappingRequiredError, StagedImport
 
 from penzo_api._deps import _SignedInDep
@@ -43,12 +46,16 @@ def suggest_account(body: _File, signed_in: _SignedInDep) -> _Suggestion:
 @router.post("/importers/read", summary="Read a statement for review")
 def read_statement(body: _Read, signed_in: _SignedInDep) -> _Staged:
     """Nothing is saved. A null ``mapping`` means the columns have to be chosen."""
+    return _read_staged(signed_in.session, body, _bytes(body.content))
+
+
+def _read_staged(session: FamilySession, body: _Read, data: bytes) -> _Staged:
     from penzo.money import Currency, Money
 
     mapping = ColumnMapping(**body.mapping.model_dump()) if body.mapping else None
     try:
-        staged = signed_in.session.importers.read(
-            body.account_id, _bytes(body.content), file_name=body.file_name, mapping=mapping
+        staged = session.importers.read(
+            body.account_id, data, file_name=body.file_name, mapping=mapping
         )
     except MappingRequiredError as exc:
         return _Staged(columns=exc.columns, sample=exc.sample)
@@ -74,6 +81,15 @@ def read_statement(body: _Read, signed_in: _SignedInDep) -> _Staged:
 @router.post("/importers/commit", summary="Save reviewed rows")
 def commit_statement(body: _Commit, signed_in: _SignedInDep) -> _Summary:
     """Save every row marked ``include``, or none of them."""
+    return _save_rows(signed_in.session, body)
+
+
+def _save_rows(
+    session: FamilySession,
+    body: _Commit,
+    progress: Callable[[int, int], None] | None = None,
+    cancelled: Callable[[], bool] | None = None,
+) -> _Summary:
     # Saving reads only the account, file and rows; the currency comes from the account.
     staged = StagedImport(
         account_id=body.account_id,
@@ -84,7 +100,8 @@ def commit_statement(body: _Commit, signed_in: _SignedInDep) -> _Summary:
         mapping=ColumnMapping(date="", description=""),
         rows=tuple(ImportRow(**row.model_dump()) for row in body.rows),
     )
-    return _Summary.model_validate(signed_in.session.importers.commit(staged))
+    summary = session.importers.commit(staged, progress=progress, cancelled=cancelled)
+    return _Summary.model_validate(summary)
 
 
 @router.get("/importers/formats", summary="List the statement formats for an account")

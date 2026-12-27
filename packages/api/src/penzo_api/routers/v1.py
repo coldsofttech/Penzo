@@ -10,6 +10,7 @@ from penzo_api.routers import (
     _categories,
     _category_rules,
     _families,
+    _import_jobs,
     _importers,
     _institutions,
     _license,
@@ -29,6 +30,7 @@ router.include_router(_session.router)
 router.include_router(_profiles.router)
 router.include_router(_accounts.router)
 router.include_router(_importers.router)
+router.include_router(_import_jobs.router)
 router.include_router(_institutions.router)
 router.include_router(_categories.router)
 router.include_router(_category_rules.router)

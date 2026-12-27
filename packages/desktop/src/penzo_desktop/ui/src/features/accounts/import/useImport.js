@@ -8,6 +8,7 @@ import {
 } from '../../../api/importers/index.js';
 import { useAction } from '../../../hooks/useAction.js';
 import { encodeFile, toReview, toSave } from './rows.js';
+import { useJob } from './useJob.js';
 
 /**
  * One statement from choosing its file to saving it. `staged` is what was read: without a
@@ -24,6 +25,7 @@ export function useImport(accounts, initial) {
   const [formats, setFormats] = useState({ can_save: false, formats: [] });
   const [summary, setSummary] = useState(null);
   const action = useAction();
+  const { job, track, cancel } = useJob();
   const source = `${accountId}:${file?.content}`;
 
   /** Run `task`, saying whether it worked. */
@@ -51,12 +53,13 @@ export function useImport(accounts, initial) {
   /** Read the file, with the columns Penzo detects when there is no `mapping`. */
   const read = (mapping) =>
     attempt(async () => {
-      const answer = await readStatement({
+      const details = {
         account_id: accountId,
         file_name: file.name,
         content: file.content,
         mapping,
-      });
+      };
+      const answer = await track('Reading the file', (options) => readStatement(details, options));
       if (!mapping) setFormats(await listFormats(accountId));
       setStaged(answer);
       setReadFrom(source);
@@ -74,21 +77,28 @@ export function useImport(accounts, initial) {
       const kept = skipDuplicates
         ? rows.map((row) => (row.duplicate ? { ...row, include: false } : row))
         : rows;
-      setSummary(
-        await saveStatement({
-          account_id: accountId,
-          file_name: staged.file_name,
-          file_sha256: staged.file_sha256,
-          rows: toSave(kept, staged.exponent),
-        }),
-      );
+      const details = {
+        account_id: accountId,
+        file_name: staged.file_name,
+        file_sha256: staged.file_sha256,
+        rows: toSave(kept, staged.exponent),
+      };
+      setSummary(await track('Importing', (options) => saveStatement(details, options)));
     });
 
   return {
     ...{ accountId, setAccountId, file, chooseFile, read, staged },
     // Whether the chosen account and file are not the ones `staged` came from.
     stale: !staged || source !== readFrom,
-    ...{ formats, keepFormat },
-    ...{ rows, setRows, save, summary, busy: action.busy, error: action.error },
+    ...{ formats, keepFormat, job, cancel },
+    ...{
+      rows,
+      setRows,
+      save,
+      summary,
+      busy: action.busy,
+      error: action.error,
+      clearError: action.clear,
+    },
   };
 }

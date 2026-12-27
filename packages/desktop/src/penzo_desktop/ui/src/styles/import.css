@@ -591,3 +591,22 @@
 .page .import-form .import-switch input:checked::after {
   translate: 1.15rem 0;
 }
+
+.import-step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.import-job {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.import-job progress {
+  flex: 1;
+  accent-color: var(--accent);
+}

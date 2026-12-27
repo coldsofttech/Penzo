@@ -1,7 +1,7 @@
 """Request and response models for statement import."""
 
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -89,6 +89,19 @@ class _Summary(BaseModel):
     needing_attention: int
     duplicates: int
     saved: int
+
+
+class _JobStatus(BaseModel):
+    """A background import. ``total`` is 0 until the number of rows to save is known."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    state: Literal["running", "done", "failed", "cancelled"]
+    done: int
+    total: int
+    result: _Staged | _Summary | None = None
+    error: str | None = None
 
 
 class _Suggestion(BaseModel):

@@ -1,10 +1,11 @@
 import { request } from '../core/index.js';
+import { runJob } from './jobs.js';
 
 const IMPORTERS = '/api/v1/importers';
 
 export const suggestAccount = (content) => request(`${IMPORTERS}/suggest`, 'POST', { content });
-export const readStatement = (details) => request(`${IMPORTERS}/read`, 'POST', details);
-export const saveStatement = (details) => request(`${IMPORTERS}/commit`, 'POST', details);
+export const readStatement = (details, options) => runJob('read', details, options);
+export const saveStatement = (details, options) => runJob('commit', details, options);
 export const listFormats = (accountId) =>
   request(`${IMPORTERS}/formats?account_id=${encodeURIComponent(accountId)}`);
 export const saveFormat = (details) => request(`${IMPORTERS}/formats`, 'POST', details);

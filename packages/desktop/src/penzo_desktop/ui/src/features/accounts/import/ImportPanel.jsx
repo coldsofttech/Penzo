@@ -1,7 +1,9 @@
 import ConfirmDialog from '../../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
+import ErrorBanner from '../../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import ConfirmStep from './ConfirmStep.jsx';
 import FileStep from './FileStep.jsx';
 import ImportHeader from './ImportHeader.jsx';
+import JobProgress from './JobProgress.jsx';
 import MappingStep from './MappingStep.jsx';
 import ReviewStep from './ReviewStep.jsx';
 import StepBar from './StepBar.jsx';
@@ -43,13 +45,17 @@ export default function ImportPanel({ accounts: all, institutions = [], initial,
         {/* Only earlier steps can be clicked, and none once the statement is saved. */}
         <StepBar
           current={current}
-          reachable={(index) => !flow.summary && index < current}
+          reachable={(index) => !flow.busy && !flow.summary && index < current}
           onStep={steps.goTo}
         />
       </ImportHeader>
       <div className="account-panel import-panel">
-        {flow.error && <p role="alert">{flow.error}</p>}
-        {views[current]()}
+        <ErrorBanner message={flow.error} onClose={flow.clearError} />
+        {flow.job && <JobProgress job={flow.job} onCancel={flow.cancel} />}
+        {/* Nothing can be changed while a file is being read or saved. */}
+        <fieldset className="import-step" disabled={Boolean(flow.job)}>
+          {views[current]()}
+        </fieldset>
       </div>
       {steps.pending && (
         <ConfirmDialog
