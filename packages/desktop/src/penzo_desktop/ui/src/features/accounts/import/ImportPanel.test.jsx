@@ -18,6 +18,7 @@ import { toMinor, toText } from './rows.js';
 vi.mock('../../../api/importers/index.js', () => ({
   readStatement: vi.fn(),
   checkBalances: vi.fn(),
+  importOptions: vi.fn(),
   saveStatement: vi.fn(),
   suggestAccount: vi.fn(),
   listFormats: vi.fn(),

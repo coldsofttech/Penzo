@@ -2362,6 +2362,20 @@
         "title": "_Notification",
         "type": "object"
       },
+      "_Options": {
+        "description": "What the plan lets an import do.",
+        "properties": {
+          "several_files": {
+            "title": "Several Files",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "several_files"
+        ],
+        "title": "_Options",
+        "type": "object"
+      },
       "_Password-Input": {
         "properties": {
           "password": {
@@ -6015,6 +6029,38 @@
           }
         ],
         "summary": "Follow an import",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/options": {
+      "get": {
+        "operationId": "get_options_api_v1_importers_options_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Options"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "What the plan lets an import do",
         "tags": [
           "importers"
         ]

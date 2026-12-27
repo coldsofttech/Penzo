@@ -6,10 +6,12 @@ import StepActions from './StepActions.jsx';
 import { formatMoney, totals } from './review.js';
 
 /** What is about to be imported, then what was. */
-export default function ConfirmStep({ flow, account, onBack, onDone }) {
+export default function ConfirmStep({ flow, account, onBack, onDone, onNext }) {
   const { staged, rows, summary } = flow;
   const [asking, setAsking] = useState(false);
-  if (summary) return <ImportResult {...{ summary, account, onDone }} currency={staged} />;
+  if (summary) {
+    return <ImportResult {...{ summary, account, onDone, onNext }} currency={staged} />;
+  }
   const sum = totals(rows, staged.exponent);
   const repeats = rows.filter((row) => row.include && row.duplicate).length;
   const onlyRepeats = repeats === sum.count;

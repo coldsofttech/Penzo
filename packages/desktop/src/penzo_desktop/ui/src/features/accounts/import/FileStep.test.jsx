@@ -16,7 +16,13 @@ const flow = {
   setYear: vi.fn(),
 };
 const step = (changes) => (
-  <FileStep accounts={[]} flow={{ ...flow, ...changes }} onCancel={vi.fn()} onNext={vi.fn()} />
+  <FileStep
+    accounts={[]}
+    flow={{ ...flow, ...changes }}
+    queue={{}}
+    onCancel={vi.fn()}
+    onNext={vi.fn()}
+  />
 );
 
 describe('FileStep', () => {

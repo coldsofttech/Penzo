@@ -32,6 +32,10 @@ class Importers:
 
         return StatementFormats(self._family)
 
+    def can_import_several(self) -> bool:
+        """Say whether the plan lets several files be chosen at once."""
+        return self._family._families._multi_file_import()
+
     def read(
         self,
         account_id: str,
@@ -113,21 +117,9 @@ class Importers:
         Raises:
             StatementError: If the file cannot be read.
         """
-        from ._csv import _decode
-        from ._errors import PasswordRequiredError
-        from ._pdf._open import _is_pdf
-        from ._pdf._read import _pdf_text
-        from ._suggest import _suggest
+        from ._suggest import _suggest_from_file
 
-        if not _is_pdf(data):
-            text = _decode(data)
-        else:
-            try:
-                text = _pdf_text(data)
-            except PasswordRequiredError:
-                # Which account's password to use is what is being asked.
-                return None
-        return _suggest(self._family.accounts.list(), text)
+        return _suggest_from_file(self._family.accounts.list(), data)
 
     def check_balances(self, rows: Sequence[ImportRow], *, invert: bool = False) -> BalanceCheck:
         """Check the running balance of rows under review. Nothing is saved.

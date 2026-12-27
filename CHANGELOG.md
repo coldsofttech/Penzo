@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Saving a statement format now warns when it won't apply to the account you're importing into.
 - A file matching a saved statement format is read with it and opens at review, and the import says where its columns came from.
+- Pro: import several statement files at once.
 - Pro: statement import warns at review and in the result when the running balance does not add up.
 - A PDF covering several accounts, such as Monzo's with its Pots, asks which section to import.
 - A PDF whose dates have no year asks which year the statement ends in.

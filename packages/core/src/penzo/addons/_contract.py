@@ -99,6 +99,13 @@ class Addon(Protocol):
         """
         ...
 
+    def multi_file_import(self) -> bool:
+        """Say whether several statement files can be chosen at once.
+
+        Optional: an add-on without it leaves one file at a time.
+        """
+        ...
+
     def icons(self) -> list[dict[str, Any]]:
         """Get the category icons this add-on adds to the free ones.
 

@@ -21,6 +21,7 @@ from penzo_api._importer_schemas import (
     _FormatName,
     _Formats,
     _FormatSave,
+    _Options,
     _Password,
     _Read,
     _Row,
@@ -43,6 +44,11 @@ def _bytes(content: str) -> bytes:
         return base64.b64decode(content, validate=True)
     except (binascii.Error, ValueError):
         raise StatementError("The file was not sent correctly.") from None
+
+
+@router.get("/importers/options", summary="What the plan lets an import do")
+def get_options(signed_in: _SignedInDep) -> _Options:
+    return _Options(several_files=signed_in.session.importers.can_import_several())
 
 
 @router.post("/importers/suggest", summary="Suggest the account for a statement")

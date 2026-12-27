@@ -21,6 +21,7 @@ def test_read_then_save(client: TestClient, auth: dict[str, str]) -> None:
         "content": _content("Date,Description,Amount\n02/01/2026,Shop,-4.00\n"),
     }
 
+    assert client.get(f"{URL}/options", headers=auth).json() == {"several_files": False}
     staged = client.post(f"{URL}/read", headers=auth, json=body).json()
     assert (staged["rows"][0]["amount_minor"], staged["exponent"]) == (-400, 2)
     saved = client.post(

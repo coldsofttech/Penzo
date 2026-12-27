@@ -106,6 +106,12 @@ class _Commit(BaseModel):
     invert: bool = Field(default=False, description="The mapping's invert, for the balance check.")
 
 
+class _Options(BaseModel):
+    """What the plan lets an import do."""
+
+    several_files: bool
+
+
 class _BalanceRows(BaseModel):
     rows: list[_Row] = Field(max_length=20_000)
     invert: bool = Field(default=False, description="The mapping's invert.")

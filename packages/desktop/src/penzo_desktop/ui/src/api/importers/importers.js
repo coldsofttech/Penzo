@@ -6,6 +6,7 @@ const IMPORTERS = '/api/v1/importers';
 export const suggestAccount = (content) => request(`${IMPORTERS}/suggest`, 'POST', { content });
 export const readStatement = (details, options) => runJob('read', details, options);
 export const saveStatement = (details, options) => runJob('commit', details, options);
+export const importOptions = () => request(`${IMPORTERS}/options`);
 export const checkBalances = (details) => request(`${IMPORTERS}/balance-check`, 'POST', details);
 export const listFormats = (accountId) =>
   request(`${IMPORTERS}/formats?account_id=${encodeURIComponent(accountId)}`);

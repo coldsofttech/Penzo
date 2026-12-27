@@ -1,4 +1,5 @@
 import FilePicker from '../../../shared/components/FilePicker/FilePicker.jsx';
+import ProBadge from '../../../shared/components/ProBadge/ProBadge.jsx';
 import SelectField from '../../../shared/components/SelectField/SelectField.jsx';
 import IconButton from './IconButton.jsx';
 import PdfPassword from './PdfPassword.jsx';
@@ -6,7 +7,12 @@ import StepActions from './StepActions.jsx';
 import YearField from './YearField.jsx';
 
 /** Picks the file and the account it belongs to. */
-export default function FileStep({ accounts, flow, onCancel, onNext }) {
+export default function FileStep({ accounts, flow, queue, onCancel, onNext }) {
+  const take = (chosen) => {
+    const list = [chosen].flat();
+    queue.choose(list);
+    flow.chooseFile(list[0]);
+  };
   return (
     <form
       className="import-form"
@@ -27,8 +33,14 @@ export default function FileStep({ accounts, flow, onCancel, onNext }) {
           hint="Drop it here or click to browse. Up to 10 MB."
           accept=".csv,.txt,.pdf,text/csv,application/pdf"
           fileName={flow.file?.name}
-          onFile={flow.chooseFile}
+          multiple={Boolean(queue.several)}
+          onFile={take}
         />
+        {queue.several === false && (
+          <p className="import-balance">
+            Several files at once <ProBadge />
+          </p>
+        )}
         <div className="import-fields">
           <SelectField
             label="Account"

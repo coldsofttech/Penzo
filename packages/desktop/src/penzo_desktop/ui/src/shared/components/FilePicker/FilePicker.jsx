@@ -3,12 +3,13 @@ import Icon from '../Icon/Icon.jsx';
 
 /**
  * The app's file box: click it, or drop a file on it. `label` names it, `fileName` is what has
- * been chosen and `hint` says what is accepted. `onFile` gets the file.
+ * been chosen and `hint` says what is accepted. `onFile` gets the file, or with `multiple` the
+ * list of them.
  */
-export default function FilePicker({ label, hint, accept, fileName, onFile }) {
+export default function FilePicker({ label, hint, accept, fileName, multiple, onFile }) {
   const [over, setOver] = useState(false);
   const take = (files) => {
-    if (files[0]) onFile(files[0]);
+    if (files[0]) onFile(multiple ? [...files] : files[0]);
   };
   return (
     // Dropping is extra: the input inside does the same by click and keyboard.
@@ -29,6 +30,7 @@ export default function FilePicker({ label, hint, accept, fileName, onFile }) {
         type="file"
         aria-label={label}
         accept={accept}
+        multiple={multiple}
         onChange={(event) => {
           take([...event.target.files]);
           // So that choosing the same file again is noticed.

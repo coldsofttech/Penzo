@@ -180,7 +180,11 @@ staged = replace(staged, rows=tuple(rows))
 compares each running balance in the file with the one before it and the amounts between them; its
 `status` is `passed`, `failed` (with `line` and `difference_minor`), `incomplete` or `not_checked`.
 Warning about it needs Pro: without it the status is `locked`. To check rows under review before
-saving, call `family.importers.check_balances(rows, invert=...)`. The imported date, description and
+saving, call `family.importers.check_balances(rows, invert=...)`.
+Choosing several files at once also needs Pro; `family.importers.can_import_several()` says whether
+the plan includes it. Read and save them one at a time, so rows repeated across files are flagged.
+Choosing several files at once also needs Pro; `family.importers.can_import_several()` says whether
+the plan includes it. Read and save them one at a time, so rows repeated across files are flagged. The imported date, description and
 amount cannot be changed afterwards.
 
 For a progress bar or a Cancel button, pass `progress`, called with the rows saved and the total,

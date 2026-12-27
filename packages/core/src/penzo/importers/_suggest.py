@@ -27,3 +27,20 @@ def _suggest(accounts: list[Account], text: str) -> str | None:
     """Return the id of the only account the text mentions, or None."""
     found = [a.id for a in accounts if not a.read_only and _mentions(a, text)]
     return found[0] if len(found) == 1 else None
+
+
+def _suggest_from_file(accounts: list[Account], data: bytes) -> str | None:
+    """Return the id of the only account a CSV or PDF statement mentions, or None."""
+    from ._csv import _decode
+    from ._errors import PasswordRequiredError
+    from ._pdf._open import _is_pdf
+    from ._pdf._read import _pdf_text
+
+    if not _is_pdf(data):
+        return _suggest(accounts, _decode(data))
+    try:
+        text = _pdf_text(data)
+    except PasswordRequiredError:
+        # Which account's password to use is what is being asked.
+        return None
+    return _suggest(accounts, text)

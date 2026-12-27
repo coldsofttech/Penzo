@@ -7,9 +7,10 @@ from pydantic import BaseModel
 
 from penzo_api._deps import _SignedInDep
 from penzo_api._import_jobs import _get_jobs, _Job, _Jobs
+from penzo_api._importer_read import _read_staged
 from penzo_api._importer_schemas import _Commit, _JobStatus, _Read
 from penzo_api._routing import _CoreRoute
-from penzo_api.routers._importers import _bytes, _read_staged, _save_rows
+from penzo_api.routers._importers import _bytes, _save_rows
 
 router = APIRouter(route_class=_CoreRoute, prefix="/importers/jobs", tags=["importers"])
 

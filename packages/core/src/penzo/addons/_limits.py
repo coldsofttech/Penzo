@@ -67,6 +67,11 @@ def _balance_warnings(addons: list[Addon]) -> bool:
     return _unlocked(addons, "balance_warnings")
 
 
+def _multi_file_import(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks choosing several statement files."""
+    return _unlocked(addons, "multi_file_import")
+
+
 def _unlocked(addons: list[Addon], method: str, *args: str) -> bool:
     """Say whether any add-on answers True. One without the method, or that fails, does not."""
     import logging

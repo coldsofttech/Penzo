@@ -651,3 +651,21 @@
 .import-table tr.is-mismatch {
   background: color-mix(in srgb, var(--danger) 10%, var(--surface));
 }
+
+.import-queue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.import-queue p {
+  margin: 0;
+}
+
+/* The Pro tag is made for a button's corner; in text it stays beside the words. */
+.import-panel :not(button) > .pro-badge {
+  position: static;
+}
