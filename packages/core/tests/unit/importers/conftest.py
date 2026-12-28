@@ -12,8 +12,22 @@ from cryptography.hazmat.primitives.ciphers import Cipher
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-_PAD = bytes.fromhex("28bf4e5e4e758a4164004e56fffa01082e2e00b6d0683e802f0ca9fe6453697a")
 _ID = bytes(16)
+
+# The file key, /O and /U of the standard 40-bit PDF encryption (ISO 32000, algorithms 2 to 4) for
+# each password a test locks a file with. They are worked out once, so no code here hashes one.
+_LOCKS = {
+    "secret": (
+        "773b323c0c",
+        "e5a8d2687bd9d0cff946b7ac55f51081dcf0d116554c4bfcb0a5e446f69ea48a",
+        "cc47d063bad276d607098f4e0c59370705e6b1bb3ccfc3792bb2bde08e6dc675",
+    ),
+    "changed": (
+        "a47146a789",
+        "cc4ceb75da76fa41e8c34d2f48e4a4c9c141f179e2a585e2437ea0ad9a8f3a9c",
+        "981494c6999f8f19560fe6e68a80cac49ad225913781fa388a5db8cb5991e053",
+    ),
+}
 
 
 def _rc4(key: bytes, data: bytes) -> bytes:
@@ -25,14 +39,10 @@ def _md5(data: bytes) -> bytes:
 
 
 def _locking(password: str) -> tuple[bytes, bytes]:
-    """Return the key and dictionary of the standard 40-bit PDF encryption."""
-    padded = (password.encode() + _PAD)[:32]
-    owner = _rc4(_md5(padded)[:5], padded)
-    key = _md5(padded + owner + (-4).to_bytes(4, "little", signed=True) + _ID)[:5]
-    entry = (
-        f"<< /Filter /Standard /V 1 /R 2 /P -4 /O <{owner.hex()}> /U <{_rc4(key, _PAD).hex()}> >>"
-    )
-    return key, entry.encode()
+    """Return the key and encryption dictionary that lock a file with ``password``."""
+    key, owner, user = _LOCKS[password]
+    entry = f"<< /Filter /Standard /V 1 /R 2 /P -4 /O <{owner}> /U <{user}> >>"
+    return bytes.fromhex(key), entry.encode()
 
 
 def pdf(*pages: list[tuple[float, float, str]], password: str | None = None) -> bytes:
