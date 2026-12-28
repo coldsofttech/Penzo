@@ -89,6 +89,16 @@ class _CategorySpending(BaseModel):
     spent_minor: int
 
 
+class _MoneyFlow(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    currency: str
+    key: str
+    label: str
+    money_in_minor: int
+    money_out_minor: int
+
+
 class _BulkCategory(BaseModel):
     ids: list[str] = Field(min_length=1, max_length=10_000)
     category_id: str = _ID

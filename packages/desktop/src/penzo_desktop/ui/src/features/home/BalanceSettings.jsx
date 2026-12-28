@@ -3,7 +3,7 @@ import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
-import Choice from './Choice.jsx';
+import { CurrencyField, ScopeChoice } from './settingsFields.jsx';
 import { SIZES } from './sizes.js';
 import { useAccounts } from './useAccounts.js';
 
@@ -23,7 +23,7 @@ export default function BalanceSettings({ settings, admin, onChange, onClose }) 
   // Follows the choice in the dialog, which may not be saved yet.
   const { accounts, error } = useAccounts(admin && draft.scope === 'family');
   const open = (accounts ?? []).filter((each) => !each.closed_at);
-  const codes = [...new Set([settings.currency, ...open.map((each) => each.currency)])];
+  const codes = open.map((each) => each.currency);
   const count = (id, counted) =>
     set('excluded')(
       counted ? draft.excluded.filter((each) => each !== id) : [...draft.excluded, id],
@@ -45,27 +45,9 @@ export default function BalanceSettings({ settings, admin, onChange, onClose }) 
       <SelectField label="Size" value={draft.size} options={SIZES} onChange={set('size')} />
       <div className="setting-pair">
         <SelectField label="Show" value={draft.show} options={SHOWS} onChange={set('show')} />
-        <SelectField
-          label="Currency"
-          value={draft.currency}
-          options={[
-            { value: '', label: 'Automatic' },
-            ...codes.filter(Boolean).map((code) => ({ value: code, label: code })),
-          ]}
-          onChange={set('currency')}
-        />
+        <CurrencyField value={draft.currency} codes={codes} onChange={set('currency')} />
       </div>
-      {admin && (
-        <Choice
-          label="Whose accounts"
-          options={[
-            ['own', 'Mine'],
-            ['family', 'Family'],
-          ]}
-          value={draft.scope}
-          onChange={set('scope')}
-        />
-      )}
+      {admin && <ScopeChoice label="Whose accounts" value={draft.scope} onChange={set('scope')} />}
       <fieldset className="account-picks">
         <legend>Which accounts</legend>
         {error && <ErrorBanner message={error} />}

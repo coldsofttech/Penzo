@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
-import { PERIOD_OPTIONS } from '../transactions/periods.js';
+import { periodLabel } from '../transactions/periods.js';
 import Donut from './Donut.jsx';
 import SpendingList from './SpendingList.jsx';
 import SpendingSettings from './SpendingSettings.jsx';
@@ -45,7 +45,7 @@ export default function SpendingWidget({ period: pagePeriod, settings, admin, on
   };
   const choose = (id) =>
     show({ id, name: rows.find((row) => row.category_id === id).category_name });
-  const when = PERIOD_OPTIONS.find((each) => each.value === period)?.label;
+  const when = periodLabel(period);
 
   let body;
   if (error) body = <ErrorBanner message={error} />;
@@ -57,14 +57,21 @@ export default function SpendingWidget({ period: pagePeriod, settings, admin, on
       rows.filter((row) => row.currency === currency),
       settings.count,
     );
+    const { parts } = settings;
+    const onCategory = parent ? undefined : choose;
     body = (
-      <div className="spending">
-        <Donut {...{ slices, total, money, active }} onActive={setActive} />
-        <SpendingList
-          {...{ slices, icons, money, active }}
-          onCategory={parent ? undefined : choose}
-          onActive={setActive}
-        />
+      <div className={`spending only-${parts}`}>
+        {parts !== 'details' && (
+          <Donut
+            {...{ slices, total, money, active, onCategory }}
+            // Without the list, the slices are how a category is read and chosen.
+            alone={parts === 'chart'}
+            onActive={setActive}
+          />
+        )}
+        {parts !== 'chart' && (
+          <SpendingList {...{ slices, icons, money, active, onCategory }} onActive={setActive} />
+        )}
       </div>
     );
   }

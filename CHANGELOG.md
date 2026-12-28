@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A **Custom** home page period, with From and To dates.
+- Pro: Money in / Money out is compared with the period before.
+- **Spending by category** can show its chart, its details or both.
+- A **Money in / Money out** home page widget, with breakdowns by account or bank; a monthly trend, top categories and merchants are Pro. Also in Python and the API.
+- Widgets are added to the home page from a searchable list.
 - A **Total balance** home page widget, by account type, bank & company or account, with a total for each currency.
 - Add many transactions to an account in one step from Python.
 - The home banner shows a drawing and lines suited to a junior’s age, and a birthday drawing for juniors and adults.

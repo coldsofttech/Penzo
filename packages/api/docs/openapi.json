@@ -979,6 +979,53 @@
         "title": "_AccountUpdate",
         "type": "object"
       },
+      "_AddonScreen": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "script": {
+            "title": "Script",
+            "type": "string"
+          },
+          "slots": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "style": {
+            "title": "Style",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "script",
+          "style",
+          "slots"
+        ],
+        "title": "_AddonScreen",
+        "type": "object"
+      },
+      "_AddonScreens": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/_AddonScreen"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "_AddonScreens",
+        "type": "object"
+      },
       "_Age": {
         "properties": {
           "age": {
@@ -2649,6 +2696,39 @@
           "into"
         ],
         "title": "_Merge",
+        "type": "object"
+      },
+      "_MoneyFlow": {
+        "properties": {
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "money_in_minor": {
+            "title": "Money In Minor",
+            "type": "integer"
+          },
+          "money_out_minor": {
+            "title": "Money Out Minor",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "key",
+          "label",
+          "money_in_minor",
+          "money_out_minor"
+        ],
+        "title": "_MoneyFlow",
         "type": "object"
       },
       "_NewFamily": {
@@ -5054,6 +5134,97 @@
         "summary": "Reopen a closed account",
         "tags": [
           "accounts"
+        ]
+      }
+    },
+    "/api/v1/addons/ui": {
+      "get": {
+        "operationId": "list_addon_ui_api_v1_addons_ui_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_AddonScreens"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the screens of the licensed add-ons",
+        "tags": [
+          "addons"
+        ]
+      }
+    },
+    "/api/v1/addons/{name}/files/{path}": {
+      "get": {
+        "operationId": "get_addon_file_api_v1_addons__name__files__path__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Get a file of an add-on's screen",
+        "tags": [
+          "addons"
         ]
       }
     },
@@ -9947,6 +10118,122 @@
           }
         ],
         "summary": "Merchants that transactions name",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/money": {
+      "get": {
+        "description": "Totals by currency, or a breakdown. By month, category and merchant needs Pro.",
+        "operationId": "transaction_money_api_v1_transactions_money_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "by",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "month",
+                    "account",
+                    "institution",
+                    "category",
+                    "merchant"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "By"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_MoneyFlow"
+                  },
+                  "title": "Response Transaction Money Api V1 Transactions Money Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Money in and out",
         "tags": [
           "transactions"
         ]

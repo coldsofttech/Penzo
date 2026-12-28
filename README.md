@@ -137,11 +137,13 @@ Accounts over the limit, for example after a Pro licence ends, are read-only but
 
 ## Home
 
+**Money in / Money out** shows what came in, went out and was left over the period, as totals, or by account or bank; Pro adds a monthly trend, top categories and merchants, and compares each figure with the period before. Set a card to money in, money out or both, and add a second one if you like. To add a widget, use the gear and then **+**.
+
 **Total balance** adds up your open accounts, one total for each currency, broken down by account type; choose a type to see its accounts. Its **⋮** button can show just the total, your top 3 or 5 accounts or all of them, choose which accounts count, and set the size and currency; the admin can include the whole family. Accounts without an opening balance are left out, and credit card debt is subtracted.
 
 A banner greets you by name, with a picture and a short line that follow the time of day, the season (worked out from your device's time zone), weekends and month ends, a few fixed holidays such as New Year and Christmas, and your birthday.
 
-The home page shows **Spending by category**: money out from your own accounts as a chart and a list, for the period you choose (the last 30 days to start). Choose a category to see the same chart for its subcategories. The back arrow returns you. The **⋮** button sets the widget's size, period, currency and whether it lists the top 3 or 5 categories, or removes it; the admin can also show the whole family's spending. Each profile's choices are remembered. Use the gear beside **Period** to arrange the page: remove widgets, add them back, and drag them into place (or focus a widget's move button and use the arrow keys). Transfers between your own accounts are not counted. Amounts show as •••• until you turn on **Show details**.
+The home page shows **Spending by category**: money out from your own accounts as a chart and a list, for the period you choose (the last 30 days to start). Choose **Custom**, last in **Period**, to pick your own **From** and **To** dates. Choose a category to see the same chart for its subcategories. The back arrow returns you. The **⋮** button sets the widget's size, period, currency, whether it shows the chart, the details or both, and whether it lists the top 3 or 5 categories, or removes it; with the chart alone, choose a slice to open its subcategories. the admin can also show the whole family's spending. Each profile's choices are remembered. Use the gear beside **Period** to arrange the page: remove widgets, add them back, and drag them into place (or focus a widget's move button and use the arrow keys). Transfers between your own accounts are not counted. Amounts show as •••• until you turn on **Show details**.
 
 ## Transactions
 

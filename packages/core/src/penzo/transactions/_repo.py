@@ -11,7 +11,7 @@ from ._changes import _TransactionChanges
 if TYPE_CHECKING:
     import datetime as dt
 
-    from ._model import CategorySpending, Transaction, TransactionFilter, TransactionPage
+    from ._model import CategorySpending, MoneyFlow, Transaction, TransactionFilter, TransactionPage
 
 __all__ = ["Transactions"]
 
@@ -127,6 +127,29 @@ class Transactions(_TransactionAdd, _TransactionChanges, _TransactionBulk):
         from ._spending import _spending
 
         return _spending(self._family, date_from, date_to, everyone, category_id)
+
+    def money(
+        self,
+        *,
+        date_from: dt.date | None = None,
+        date_to: dt.date | None = None,
+        everyone: bool = False,
+        by: str | None = None,
+    ) -> tuple[MoneyFlow, ...]:
+        """Return money in and out by currency, in total or broken down.
+
+        Args:
+            by: ``"account"``, ``"institution"``, or with Pro ``"month"``, ``"category"``
+                or ``"merchant"``. Totals only when None.
+
+        Raises:
+            TransactionError: If ``by`` is none of these.
+            TransactionLimitError: If the plan does not include the breakdown.
+            NotAllowedError: If ``everyone`` is asked for by someone other than the admin.
+        """
+        from ._money import _money
+
+        return _money(self._family, date_from, date_to, everyone, by)
 
     def merchant_names(self, *, everyone: bool = False) -> tuple[str, ...]:
         """Return the merchants that transactions name, to filter by."""

@@ -91,7 +91,17 @@
 .donut .slice.dim {
   opacity: 0.3;
 }
+.donut .slice[role='button'] {
+  cursor: pointer;
+}
+/* The thicker slice and faded others show focus; an outline would box the whole ring. */
+.donut .slice:focus-visible {
+  outline: none;
+  stroke-width: 5;
+}
 .donut p {
+  /* Its corners lie over the ring, which must stay clickable. */
+  pointer-events: none;
   position: absolute;
   inset: 18%;
   display: flex;
@@ -276,7 +286,8 @@ button.balance-row:hover {
   font-size: 0.85rem;
 }
 
-.size-square .balance-list {
+/* A square money widget keeps its rows. */
+.size-square:not(.money-widget) .balance-list {
   display: none;
 }
 

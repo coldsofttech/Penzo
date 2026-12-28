@@ -17,7 +17,7 @@
 .size-square .spending {
   grid-template-columns: 1fr;
 }
-.size-square .spending-list {
+.size-square .spending:not(.only-details) .spending-list {
   display: none;
 }
 .size-square .donut {
@@ -31,6 +31,26 @@
 .size-large .donut {
   justify-self: center;
   width: min(100%, 19rem);
+}
+
+/* One part alone takes the card: the chart centred, or the list across it. */
+.spending.only-chart,
+.spending.only-details {
+  grid-template-columns: minmax(0, 1fr);
+}
+.spending.only-chart .donut {
+  justify-self: center;
+  width: min(100%, 16rem);
+}
+/* In a narrow card the amount takes only what it needs, and long names wrap. */
+@container (max-width: 30rem) {
+  .spending-row {
+    grid-template-columns: auto minmax(0, 1fr) auto 0.9rem;
+  }
+  .spending-row .name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 60rem) {
@@ -62,6 +82,11 @@
 
 .widget-settings .field {
   margin: 0 0 1rem;
+}
+
+/* The icon dropdown is otherwise capped short of the dialog's edge; its list follows its width. */
+.widget-settings .type-select {
+  max-width: none;
 }
 
 .setting-pair {
@@ -99,7 +124,8 @@
   min-width: 0;
 }
 
-.page .home-toolbar .field select {
+/* The Period dropdown only, not the calendar's month and year. */
+.page .home-toolbar .field > select {
   min-width: 12rem;
 }
 .page .home-toolbar button {
@@ -107,6 +133,33 @@
 }
 .home-gear {
   align-self: stretch;
+}
+
+/* The chosen range's two dates, which wrap together. */
+.home-range {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+.page .home-toolbar .home-range .field-control {
+  width: 10rem;
+}
+.home-range input {
+  width: 100%;
+}
+/* Wider than its box, and opening towards the other date so it stays on the page. */
+.home-range .calendar {
+  width: 19rem;
+}
+.home-range .field:last-child .calendar {
+  right: 0;
+  left: auto;
+}
+.home-range-hint {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: right;
 }
 
 .widget-tray {

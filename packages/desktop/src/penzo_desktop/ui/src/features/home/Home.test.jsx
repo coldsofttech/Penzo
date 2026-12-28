@@ -15,7 +15,11 @@ vi.mock('../../api/accounts/index.js', () => ({ listAccounts: () => Promise.reso
 vi.mock('../../api/categories/index.js', () => ({
   categoriesApi: { list: () => Promise.resolve([]) },
 }));
-vi.mock('../../api/transactions/index.js', () => ({ getSpending: vi.fn() }));
+vi.mock('../../api/transactions/index.js', () => ({
+  getSpending: vi.fn(),
+  getMoney: () => Promise.resolve([]),
+}));
+vi.mock('../../api/license/index.js', () => ({ getLicense: () => Promise.resolve({}) }));
 
 const row = (id, spent_minor, currency = 'GBP') => ({
   currency,
@@ -108,7 +112,8 @@ it('saves what the widget menu is set to', async () => {
     undefined,
   );
   await userEvent.click(screen.getByRole('button', { name: 'Customise home page' }));
-  await userEvent.click(screen.getByRole('button', { name: 'Add Spending by category' }));
+  await userEvent.click(screen.getByRole('combobox', { name: 'Add widget' }));
+  await userEvent.click(screen.getByRole('option', { name: 'Spending by category' }));
   expect(container.querySelector('.widget[aria-label="Spending by category"]')).toBeTruthy();
 });
 
@@ -118,9 +123,21 @@ it('removes and reorders widgets while customising', async () => {
     [...container.querySelectorAll('[data-widget]')].map((el) => el.dataset.widget);
   expect(screen.queryByRole('button', { name: 'Remove Total balance' })).toBeNull();
   await userEvent.click(screen.getByRole('button', { name: 'Customise home page' }));
-  screen.getByRole('button', { name: 'Move Money in with the arrow keys' }).focus();
+  screen.getByRole('button', { name: 'Move Money in / out with the arrow keys' }).focus();
   await userEvent.keyboard('{ArrowLeft}');
-  expect(setHomeWidgets.mock.lastCall[0].money_in).toEqual({ column: 0 });
+  expect(setHomeWidgets.mock.lastCall[0].money).toEqual({ column: 0 });
   await userEvent.click(screen.getByRole('button', { name: 'Remove Total balance' }));
   expect(places()).not.toContain('balance');
+});
+
+it('adds a second money widget, and no third', async () => {
+  const { container } = show(true);
+  const count = () => container.querySelectorAll('[data-widget^="money"]').length;
+  await userEvent.click(screen.getByRole('button', { name: 'Customise home page' }));
+  await userEvent.click(screen.getByRole('combobox', { name: 'Add widget' }));
+  await userEvent.type(screen.getByRole('searchbox'), 'money');
+  await userEvent.click(screen.getByRole('option', { name: 'Money in / Money out' }));
+  expect(count()).toBe(2);
+  await userEvent.click(screen.getByRole('combobox', { name: 'Add widget' }));
+  expect(screen.queryByRole('option', { name: 'Money in / Money out' })).toBeNull();
 });

@@ -109,10 +109,11 @@ class Addon(_CategorisingAddon, Protocol):
         ...
 
     def bulk_category_change(self) -> bool:
-        """Say whether many transactions can be given a category at once.
+        """Say whether many transactions can be given a category at once. Optional."""
+        ...
 
-        Optional: an add-on without it leaves one at a time.
-        """
+    def money_breakdowns(self) -> bool:
+        """Say whether money can be broken down by month, category and merchant. Optional."""
         ...
 
     def icons(self) -> list[dict[str, Any]]:

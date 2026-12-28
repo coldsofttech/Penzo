@@ -1,25 +1,27 @@
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
-import { PERIOD_OPTIONS } from '../transactions/periods.js';
+import AddWidget from './AddWidget.jsx';
+import CustomRange from './CustomRange.jsx';
+import { PERIOD_OPTIONS, customPeriod, isCustom, periodFilters } from '../transactions/periods.js';
 
-/** The page's period and, behind the gear, what can be added back. */
-export default function HomeToolbar({ period, onPeriod, editing, onEditing, removed, onAdd }) {
+const OPTIONS = [...PERIOD_OPTIONS, { value: 'custom', label: 'Custom' }];
+
+/** The page's period and the gear; while customising, a button to add widgets. */
+export default function HomeToolbar({ period, onPeriod, editing, onEditing, addable, onAdd }) {
   return (
     <div className="home-toolbar">
-      {editing && (
-        <div className="widget-tray" role="group" aria-label="Add widgets">
-          {removed.length ? (
-            removed.map(({ id, title }) => (
-              <button key={id} type="button" aria-label={`Add ${title}`} onClick={() => onAdd(id)}>
-                <Icon name="plus-lg" /> {title}
-              </button>
-            ))
-          ) : (
-            <span className="muted">Drag widgets to move them.</span>
-          )}
-        </div>
-      )}
-      <SelectField label="Period" value={period} options={PERIOD_OPTIONS} onChange={onPeriod} />
+      {editing && <span className="muted widget-hint">Drag widgets to move them.</span>}
+      <SelectField
+        label="Period"
+        value={isCustom(period) ? 'custom' : period}
+        options={OPTIONS}
+        // A range starts as the one on show.
+        onChange={(value) =>
+          onPeriod(value === 'custom' ? customPeriod(periodFilters(period)) : value)
+        }
+      />
+      {isCustom(period) && <CustomRange {...{ period, onPeriod }} />}
+      {editing && <AddWidget options={addable} onAdd={onAdd} />}
       <button
         type="button"
         className={`home-gear${editing ? ' button-primary' : ''}`}

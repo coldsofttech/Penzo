@@ -4,7 +4,9 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     import os
+    from pathlib import Path
 
+    from penzo.addons._ui import _AddonUi
     from penzo.family import Families
     from penzo.feed import Feed
     from penzo.licensing import Licensing
@@ -43,6 +45,7 @@ class Client:
         self._sessions = sessionmaker(self._engine, expire_on_commit=False)
         host = _host_for(folder)
         self._family = Families(self._sessions, folder, host)
+        self._host = host
         self._license = Licensing(host)
         self._feed = Feed(folder)
         self._feed._load()
@@ -61,6 +64,18 @@ class Client:
     def feed(self) -> Feed:
         """Get the feed of bank profiles and releases."""
         return self._feed
+
+    def addon_ui(self) -> tuple[_AddonUi, ...]:
+        """Get the screens that the licensed add-ons bring with them."""
+        from penzo.addons._ui import _addon_ui
+
+        return _addon_ui(self._host)
+
+    def addon_ui_file(self, name: str, path: str) -> Path | None:
+        """Get a script or stylesheet of a licensed add-on's screen, or ``None``."""
+        from penzo.addons._ui import _addon_ui_file
+
+        return _addon_ui_file(self._host, name, path)
 
     def close(self) -> None:
         """Log out every family and close the database connections."""

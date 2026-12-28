@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, status
 from penzo_api.auth import Principal, authenticate
 from penzo_api.routers import (
     _accounts,
+    _addons,
     _categories,
     _category_rules,
     _families,
@@ -27,6 +28,7 @@ router = APIRouter(
     dependencies=[Depends(authenticate)],
     responses={status.HTTP_401_UNAUTHORIZED: {"description": "Authentication failed."}},
 )
+router.include_router(_addons.router)
 router.include_router(_families.router)
 router.include_router(_session.router)
 router.include_router(_profiles.router)

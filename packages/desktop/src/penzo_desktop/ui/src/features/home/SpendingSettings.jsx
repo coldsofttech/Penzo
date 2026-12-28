@@ -3,13 +3,13 @@ import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import { PERIOD_OPTIONS } from '../transactions/periods.js';
 import Choice from './Choice.jsx';
+import { CurrencyField, ScopeChoice } from './settingsFields.jsx';
 import { SIZES } from './sizes.js';
 
 /** What the spending widget can be set to. Nothing changes until it is saved. */
 export default function SpendingSettings({ settings, currencies, admin, onChange, onClose }) {
   const [draft, setDraft] = useState(settings);
   const set = (name) => (value) => setDraft((last) => ({ ...last, [name]: value }));
-  const codes = [...new Set([settings.currency, ...currencies].filter(Boolean))];
   const done = (changes) => {
     onChange(changes);
     onClose();
@@ -32,16 +32,18 @@ export default function SpendingSettings({ settings, currencies, admin, onChange
           options={[{ value: '', label: 'Same as the page' }, ...PERIOD_OPTIONS]}
           onChange={set('period')}
         />
-        <SelectField
-          label="Currency"
-          value={draft.currency}
-          options={[
-            { value: '', label: 'Automatic' },
-            ...codes.map((code) => ({ value: code, label: code })),
-          ]}
-          onChange={set('currency')}
-        />
+        <CurrencyField value={draft.currency} codes={currencies} onChange={set('currency')} />
       </div>
+      <Choice
+        label="Show"
+        options={[
+          ['chart', 'Chart'],
+          ['details', 'Details'],
+          ['both', 'Both'],
+        ]}
+        value={draft.parts}
+        onChange={set('parts')}
+      />
       <div className="setting-pair">
         <Choice
           label="Categories listed"
@@ -53,15 +55,7 @@ export default function SpendingSettings({ settings, currencies, admin, onChange
           onChange={set('count')}
         />
         {admin && (
-          <Choice
-            label="Whose spending"
-            options={[
-              ['own', 'Mine'],
-              ['family', 'Family'],
-            ]}
-            value={draft.scope}
-            onChange={set('scope')}
-          />
+          <ScopeChoice label="Whose spending" value={draft.scope} onChange={set('scope')} />
         )}
       </div>
     </EditDialog>

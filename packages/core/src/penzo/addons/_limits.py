@@ -82,6 +82,11 @@ def _bulk_category_change(addons: list[Addon]) -> bool:
     return _unlocked(addons, "bulk_category_change")
 
 
+def _money_breakdowns(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks money by month, category and merchant."""
+    return _unlocked(addons, "money_breakdowns")
+
+
 def _learns_categories(addons: list[Addon]) -> bool:
     """Say whether any add-on unlocks learning from changed categories."""
     return _unlocked(addons, "learns_categories")

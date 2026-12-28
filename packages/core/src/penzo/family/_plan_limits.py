@@ -106,6 +106,12 @@ class _PlanLimits:
 
         return _bulk_category_change(self._loaded_addons())
 
+    def _money_breakdowns(self) -> bool:
+        """Say whether the plan breaks money down by month, category and merchant."""
+        from penzo.addons._limits import _money_breakdowns
+
+        return _money_breakdowns(self._loaded_addons())
+
     def _addon_entries(self, method: str) -> list_type[dict[str, Any]]:
         """Return the entries the add-ons add, such as their institutions."""
         from penzo.addons._limits import _addon_entries

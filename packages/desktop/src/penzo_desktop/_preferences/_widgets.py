@@ -11,7 +11,9 @@ from ._window import _read, _save
 _NAME = "home_widgets"
 _PATTERNS = {
     "size": re.compile("square|tall|wide|large|full"),
-    "show": re.compile("total|type|bank|top3|top5|all"),
+    "show": re.compile("total|type|bank|top3|top5|all|trend|account|institution|category|merchant"),
+    "view": re.compile("in|out|both"),
+    "parts": re.compile("chart|details|both"),
     "period": re.compile("[a-z0-9_]{0,32}"),
     "currency": re.compile("([A-Z]{3})?"),
     "scope": re.compile("own|family"),
@@ -19,7 +21,8 @@ _PATTERNS = {
 _COLUMNS = (0, 1, 2)
 _COUNTS = (3, 5)
 _EXCLUDED_LIMIT = 500
-_WIDGETS = ("balance", "money_in", "money_out", "recent", "spending")
+# `money_in` and `money_out` were cards of their own; a saved layout may still name them.
+_WIDGETS = ("balance", "money", "money_2", "money_in", "money_out", "recent", "spending")
 
 
 def _ids(value: object) -> bool:

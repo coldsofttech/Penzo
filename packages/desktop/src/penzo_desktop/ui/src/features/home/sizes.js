@@ -9,6 +9,7 @@ export const SIZES = [
 
 export const SPENDING_DEFAULTS = {
   size: 'tall',
+  parts: 'both',
   count: 5,
   period: '',
   currency: '',
@@ -20,6 +21,16 @@ export const BALANCE_DEFAULTS = {
   size: 'tall',
   show: 'type',
   excluded: [],
+  currency: '',
+  scope: 'own',
+  hidden: false,
+};
+
+export const MONEY_DEFAULTS = {
+  size: 'tall',
+  view: 'both',
+  show: 'total',
+  period: '',
   currency: '',
   scope: 'own',
   hidden: false,

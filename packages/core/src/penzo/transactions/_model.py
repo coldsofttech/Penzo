@@ -128,6 +128,22 @@ class CategorySpending:
 
 
 @dataclass(frozen=True)
+class MoneyFlow:
+    """Money in and out in one currency, both as positive amounts.
+
+    ``key`` and ``label`` name the month, account, bank, category or merchant;
+    both are empty for a total. By bank, cash held with none is labelled ``Cash`` and has
+    its own key; other accounts with none have both empty.
+    """
+
+    currency: str
+    key: str
+    label: str
+    money_in_minor: int
+    money_out_minor: int
+
+
+@dataclass(frozen=True)
 class TransactionPage:
     """One page of the filtered transactions, with the count and totals of all of them."""
 

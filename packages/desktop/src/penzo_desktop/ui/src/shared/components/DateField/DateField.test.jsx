@@ -84,4 +84,17 @@ describe('DateField', () => {
     expect(screen.getByRole('dialog')).toHaveStyle({ top: 'auto', bottom: 'calc(100% + 4px)' });
     vi.restoreAllMocks();
   });
+
+  it('slides a calendar that sticks out of the window back inside it', async () => {
+    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(400);
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 200,
+      right: 504,
+    });
+    setup();
+    await open();
+
+    expect(screen.getByRole('dialog').style.translate).toBe('-104px');
+    vi.restoreAllMocks();
+  });
 });

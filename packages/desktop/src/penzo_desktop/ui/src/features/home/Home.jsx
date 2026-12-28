@@ -4,7 +4,7 @@ import GreetingBanner from './greeting/GreetingBanner.jsx';
 import HomeGrid from './HomeGrid.jsx';
 import HomeToolbar from './HomeToolbar.jsx';
 import { useHomeWidgets } from './useHomeWidgets.js';
-import { settingsFor, WIDGETS } from './widgets.js';
+import { addable, added } from './widgets.js';
 
 /** The dashboard: widgets the profile can arrange. */
 export default function Home({ profile, familyName, admin, profileId }) {
@@ -29,8 +29,8 @@ export default function Home({ profile, familyName, admin, profileId }) {
         {...{ period, editing }}
         onPeriod={setPeriod}
         onEditing={setEditing}
-        removed={WIDGETS.filter(({ id }) => settingsFor(saved, id).hidden)}
-        onAdd={(id) => change(id, { hidden: false })}
+        addable={addable(saved)}
+        onAdd={(id) => replace(added(saved, id))}
       />
       <HomeGrid {...{ saved, editing, period, admin }} onChange={change} onLayout={replace} />
     </>

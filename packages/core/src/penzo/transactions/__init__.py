@@ -11,6 +11,7 @@ from ._errors import (
 from ._model import (
     CategorySpending,
     CurrencyTotals,
+    MoneyFlow,
     NewTransaction,
     Transaction,
     TransactionFilter,
@@ -22,6 +23,7 @@ __all__ = [
     "CategorySpending",
     "CurrencyTotals",
     "LockedValueError",
+    "MoneyFlow",
     "NewTransaction",
     "Transaction",
     "TransactionError",

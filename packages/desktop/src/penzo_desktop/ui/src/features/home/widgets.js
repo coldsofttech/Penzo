@@ -1,16 +1,42 @@
-import { BALANCE_DEFAULTS, SIZES, SPENDING_DEFAULTS } from './sizes.js';
+import { BALANCE_DEFAULTS, MONEY_DEFAULTS, SIZES, SPENDING_DEFAULTS } from './sizes.js';
 
-/** Every home page widget, in the order a new profile sees them. `height` is a guess until drawn. */
+const MONEY = { type: 'money', icon: 'arrow-down-up', height: 200 };
+const MONEY_TITLES = new Map([
+  ['in', 'Money in'],
+  ['out', 'Money out'],
+  ['both', 'Money in / out'],
+]);
+
+/**
+ * Every widget that can be on the page, in the order a new profile sees them. Those of one
+ * `type` are copies of it. `height` is a guess until drawn.
+ */
 export const WIDGETS = [
-  { id: 'balance', title: 'Total balance', icon: 'wallet2', height: 300 },
-  { id: 'money_in', title: 'Money in', icon: 'arrow-down-left-circle', columns: 1, height: 100 },
-  { id: 'money_out', title: 'Money out', icon: 'arrow-up-right-circle', columns: 1, height: 100 },
-  { id: 'recent', title: 'Recent activity', icon: 'receipt', columns: 2, height: 300 },
-  { id: 'spending', title: 'Spending by category', icon: 'pie-chart', height: 460 },
+  { id: 'balance', type: 'balance', title: 'Total balance', icon: 'wallet2', height: 300 },
+  { id: 'money', ...MONEY },
+  {
+    id: 'spending',
+    type: 'spending',
+    title: 'Spending by category',
+    icon: 'pie-chart',
+    height: 460,
+  },
+  { id: 'money_2', ...MONEY },
+  {
+    id: 'recent',
+    type: 'recent',
+    title: 'Recent activity',
+    icon: 'receipt',
+    columns: 2,
+    height: 300,
+  },
 ];
 
 const DEFAULTS = new Map([
   ['balance', BALANCE_DEFAULTS],
+  ['money', MONEY_DEFAULTS],
+  // The second copy waits to be added.
+  ['money_2', { ...MONEY_DEFAULTS, hidden: true }],
   ['spending', SPENDING_DEFAULTS],
 ]);
 
@@ -19,11 +45,38 @@ export const settingsFor = (saved, id) => ({
   ...saved[id],
 });
 
+const titled = (widget, saved) =>
+  widget.type === 'money'
+    ? { ...widget, title: MONEY_TITLES.get(settingsFor(saved, widget.id).view) }
+    : widget;
+
 /** All widgets in the saved order; any it does not name come last. */
 export function ordered(saved) {
   const names = saved.order ?? [];
   const rank = ({ id }) => (names.includes(id) ? names.indexOf(id) : names.length);
-  return [...WIDGETS].sort((a, b) => rank(a) - rank(b));
+  return [...WIDGETS].sort((a, b) => rank(a) - rank(b)).map((widget) => titled(widget, saved));
+}
+
+/** What can still be added: each type with a copy that is not on the page. */
+export function addable(saved) {
+  const hidden = WIDGETS.filter(({ id }) => settingsFor(saved, id).hidden);
+  const first = hidden.filter(
+    (widget, at) => hidden.findIndex((w) => w.type === widget.type) === at,
+  );
+  return first.map(({ id, type, icon, title }) => ({
+    value: id,
+    label: type === 'money' ? 'Money in / Money out' : title,
+    icon,
+  }));
+}
+
+/** The layout with a widget put back, at the end and wherever there is room. */
+export function added(saved, id) {
+  const others = ordered(saved)
+    .map((widget) => widget.id)
+    .filter((each) => each !== id);
+  const settings = { ...saved[id], hidden: false, column: undefined };
+  return { ...saved, [id]: settings, order: [...others, id] };
 }
 
 export const columnsOf = (widget, saved) =>

@@ -12,6 +12,7 @@ from penzo_api._transaction_schemas import (
     _BulkCategory,
     _BulkChanged,
     _CategorySpending,
+    _MoneyFlow,
     _Transaction,
     _TransactionCreate,
     _TransactionPage,
@@ -113,6 +114,21 @@ def transaction_spending(
         date_from=date_from, date_to=date_to, everyone=everyone, category_id=category_id
     )
     return [_CategorySpending.model_validate(each) for each in found]
+
+
+@router.get("/transactions/money", summary="Money in and out")
+def transaction_money(
+    signed_in: _SignedInDep,
+    date_from: dt.date | None = None,
+    date_to: dt.date | None = None,
+    everyone: bool = False,
+    by: Literal["month", "account", "institution", "category", "merchant"] | None = None,
+) -> list[_MoneyFlow]:
+    """Totals by currency, or a breakdown. By month, category and merchant needs Pro."""
+    found = signed_in.session.transactions.money(
+        date_from=date_from, date_to=date_to, everyone=everyone, by=by
+    )
+    return [_MoneyFlow.model_validate(each) for each in found]
 
 
 @router.post("/transactions/category", summary="Change the category of many transactions")

@@ -1,14 +1,12 @@
 import { TYPE_ICONS } from '../../shared/accountIcons.js';
 import { ACCOUNT_TYPES } from '../accounts/types.js';
+import { bankIcon, bankKey, bankName } from './banks.js';
 
 const TYPE_LABELS = new Map(ACCOUNT_TYPES.map(({ value, label }) => [value, label]));
 const TOP = new Map([
   ['top3', 3],
   ['top5', 5],
 ]);
-
-// Cash needs no bank; the null character keeps this apart from any bank's name.
-const CASH = '\0cash';
 
 // The ways accounts can be added up into rows that open.
 const GROUPS = new Map([
@@ -20,14 +18,7 @@ const GROUPS = new Map([
       icon: (type) => TYPE_ICONS.get(type) ?? 'folder',
     },
   ],
-  [
-    'bank',
-    {
-      of: (account) => account.institution || (account.type === 'cash' ? CASH : ''),
-      name: (key) => (key === CASH ? TYPE_LABELS.get('cash') : key || 'No bank or company'),
-      icon: (key) => (key === CASH ? TYPE_ICONS.get('cash') : 'bank'),
-    },
-  ],
+  ['bank', { of: bankKey, name: bankName, icon: bankIcon }],
 ]);
 
 const sum = (accounts) => accounts.reduce((total, each) => total + each.balance_minor, 0);
