@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ._lists import _SessionLists
+from ._settings import _SessionSettings
 
 if TYPE_CHECKING:
     from sqlalchemy.engine import Engine
@@ -18,7 +19,7 @@ if TYPE_CHECKING:
 __all__ = ["FamilySession"]
 
 
-class FamilySession(_SessionLists):
+class FamilySession(_SessionLists, _SessionSettings):
     """A family logged in to by one of its profiles.
 
     The data key is held until logout. Get one from ``Families.login``; use it with ``with``.

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
+import { axe } from 'vitest-axe';
 import BalanceWarning from './BalanceWarning.jsx';
 
 const currency = { symbol: '£', exponent: 2, decimal_separator: '.', thousands_separator: ',' };
@@ -11,16 +12,23 @@ test('warns with the first line that does not add up', () => {
   expect(screen.getByRole('alert')).toHaveTextContent('at line 3, out by £5.00');
 });
 
-test('shows only a Pro badge without Pro', () => {
-  show({ status: 'locked' });
+test('says what the check does, with a Pro badge, without Pro', async () => {
+  const { container } = show({ status: 'locked' });
   expect(screen.getByText('PRO')).toBeInTheDocument();
-  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('Checks every row');
+  expect(await axe(container)).toHaveNoViolations();
 });
 
-test.each([null, { status: 'passed' }, { status: 'not_checked' }])(
-  'says nothing for %o',
-  (check) => {
-    const { container } = show(check);
-    expect(container).toBeEmptyDOMElement();
-  },
-);
+test.each([
+  ['passed', 'The balances add up.'],
+  ['incomplete', 'an amount was not read'],
+  ['unavailable', 'no balance to check'],
+])('reports a %s check', (status, text) => {
+  show({ status });
+  expect(screen.getByRole('status')).toHaveTextContent(text);
+});
+
+test('shows nothing until the result is known', () => {
+  const { container } = show(null);
+  expect(container).toBeEmptyDOMElement();
+});

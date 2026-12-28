@@ -23,6 +23,8 @@ def _clean_name(name: object) -> str:
         FamilyError: If the name is not a string, is empty, too long,
             or contains control characters.
     """
+    from penzo._config import _SETTINGS_FILE, _load_table
+
     from ._errors import FamilyError
 
     if not isinstance(name, str):
@@ -32,7 +34,7 @@ def _clean_name(name: object) -> str:
     if not name:
         raise FamilyError("Name cannot be empty.")
 
-    if len(name) > 60:
+    if len(name) > _load_table(_SETTINGS_FILE, "lengths")["name"]:
         raise FamilyError("Name is too long.")
 
     if not name.isprintable():
@@ -63,14 +65,17 @@ def _check_password(password: object) -> None:
         FamilyError: If the password is not a string, too short,
             or too long.
     """
+    from penzo._config import _SETTINGS_FILE, _load_table
+
     from ._errors import FamilyError
 
     if not isinstance(password, str):
         raise FamilyError("Password must be a string.")
 
     password = _nfc(password)
-    if len(password) < 12:
+    limits = _load_table(_SETTINGS_FILE, "passwords")
+    if len(password) < limits["min_length"]:
         raise FamilyError("Password is too short.")
 
-    if len(password) > 60:
+    if len(password) > limits["max_length"]:
         raise FamilyError("Password is too long.")

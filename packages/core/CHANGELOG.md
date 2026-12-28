@@ -6,6 +6,15 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- Accounts with no opening balance report the net of their transactions.
+- Filter transactions by money in or out, uncategorised or no merchant.
+- Transfers between profiles, once the admin allows them: `set_family_transfers` and `accounts.transfer_targets`.
+- Transfers between accounts: `add` and `update` record and link both sides, and totals leave them out.
+- Licensed add-ons can supply their own categorisation rules, and have changed categories remembered for later transactions, and repeating payments filed as subscriptions.
+- A free Refunds income category.
+- Transaction search matches category, account, bank, types, profile, currency, amount and date, and every word of the search.
+- `session.transactions`: list with search, filters and totals, add, edit and delete by hand, and Pro's bulk category change. Add-ons unlock it with `bulk_category_change()`.
+- Imports fill in category and merchant; accounts take an opening balance and report a current one.
 - Signed feed of bank profile updates and new releases (`client.feed`).
 - `session.accounts.list(everyone=True)` lets the family admin read every profile's accounts.
 - `AccountType` members have `code` and `full_name`.

@@ -11,13 +11,19 @@ if TYPE_CHECKING:
 
 __all__: list[str] = []
 
-_PREFIX = re.compile(
-    r"^(?:(?:card (?:payment|purchase)(?: to)?|contactless|pos|upi|neft|imps|rtgs|ach"
-    r"|direct debit|standing order|faster payment|dd|so|fpi|fpo|bgc)\b[\s\-/:*]*)+",
-    re.IGNORECASE,
-)
 # A word with digits in it, or a card masked with stars: a reference, not part of a name.
 _REFERENCE = re.compile(r"\S*(?:\d|\*{2})\S*")
+
+
+@cache
+def _prefix() -> re.Pattern[str]:
+    """Return the pattern of the payment prefixes, compiled once."""
+    from penzo._config import _IMPORTERS_FILE, _load_table
+
+    prefixes = _load_table(_IMPORTERS_FILE, "descriptions")["payment_prefixes"]
+    # The longest first, so "card payment to" is not cut short at "card payment".
+    words = "|".join(re.escape(each) for each in sorted(prefixes, key=len, reverse=True))
+    return re.compile(rf"^(?:(?:{words})\b[\s\-/:*]*)+", re.IGNORECASE)
 
 
 @cache
@@ -59,6 +65,6 @@ def _first_match(
 
 def _tidy(description: str) -> str:
     """Drop payment prefixes and references, for a merchant nothing recognises."""
-    text = _PREFIX.sub("", description.strip())
+    text = _prefix().sub("", description.strip())
     text = " ".join(_REFERENCE.sub(" ", text).split()).strip(" -/:*,.")
     return (text.title() if text.isupper() or text.islower() else text) or description.strip()

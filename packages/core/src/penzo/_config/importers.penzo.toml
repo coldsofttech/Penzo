@@ -82,3 +82,11 @@ not_transactions = [
 ]
 # How many of a file's first rows are returned to check the columns against.
 sample_rows = 20
+
+# Words a bank puts before the merchant's name, dropped to tidy a description.
+[descriptions]
+payment_prefixes = [
+    "card payment to", "card purchase to", "card payment", "card purchase",
+    "contactless", "pos", "upi", "neft", "imps", "rtgs", "ach", "direct debit",
+    "standing order", "faster payment", "dd", "so", "fpi", "fpo", "bgc",
+]

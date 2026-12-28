@@ -13,6 +13,7 @@ from penzo_api._account_schemas import (
     _AccountCount,
     _AccountCreate,
     _AccountUpdate,
+    _TransferTarget,
 )
 from penzo_api._deps import _SignedInDep
 from penzo_api._routing import _CoreRoute
@@ -61,6 +62,13 @@ def account_availability(signed_in: _SignedInDep) -> dict[AccountType, bool]:
     """Lets a screen show the plan limit before asking for any details."""
     accounts = signed_in.session.accounts
     return {kind: accounts.has_free_slot(kind) for kind in AccountType}
+
+
+@router.get("/accounts/transfer-targets", summary="Family accounts to transfer to")
+def account_transfer_targets(signed_in: _SignedInDep) -> list[_TransferTarget]:
+    """Other profiles' names and account names only. Empty unless the admin allows transfers."""
+    targets = signed_in.session.accounts.transfer_targets()
+    return [_TransferTarget.model_validate(target) for target in targets]
 
 
 @router.get("/accounts/identifier-rules", summary="Rules for account numbers and bank codes")

@@ -19,7 +19,7 @@ from ._errors import (
     ReadOnlyAccountError,
 )
 from ._identifier_rules import identifier_rules
-from ._model import Account, AccountContents
+from ._model import Account, AccountContents, TransferTarget
 from ._repo import Accounts
 
 __all__ = [
@@ -37,6 +37,7 @@ __all__ = [
     "OtherAccount",
     "ReadOnlyAccountError",
     "SavingsAccount",
+    "TransferTarget",
     "WalletAccount",
     "identifier_rules",
 ]

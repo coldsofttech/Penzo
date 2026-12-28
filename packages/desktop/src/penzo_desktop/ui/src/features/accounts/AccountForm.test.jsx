@@ -29,10 +29,12 @@ describe('AccountForm', () => {
     expect(screen.getByRole('combobox', { name: 'Currency' })).toBeRequired();
   });
 
-  it('leaves the institution and country of cash optional, with no details', async () => {
+  it('leaves the institution and country of cash optional, with no account numbers', async () => {
     const onSave = show({ startType: 'cash' });
     expect(screen.getByRole('combobox', { name: 'Held with' })).not.toBeRequired();
-    expect(screen.queryByText('Details')).not.toBeInTheDocument();
+    expect(screen.getByText('Details').closest('details')).toContainElement(
+      screen.getByLabelText('Opening balance'),
+    );
     await userEvent.selectOptions(country(), '');
     await userEvent.type(screen.getByLabelText('Nickname'), 'Jar');
     await userEvent.click(screen.getByRole('button', { name: 'Add account' }));

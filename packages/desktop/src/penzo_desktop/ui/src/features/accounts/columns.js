@@ -4,6 +4,7 @@ export const COLUMNS = [
   ['country', 'Country'],
   ['type', 'Type'],
   ['currency', 'Currency'],
+  ['balance', 'Balance'],
   ['number', 'Account number'],
   ['code', 'Sort code'],
   ['card', 'Card ending'],
@@ -12,7 +13,7 @@ export const COLUMNS = [
 ];
 
 /** What the table shows until the profile chooses otherwise. */
-export const DEFAULT_COLUMNS = ['institution', 'country', 'type', 'currency'];
+export const DEFAULT_COLUMNS = ['institution', 'country', 'type', 'currency', 'balance'];
 
 /** The columns that hold account details, which are masked. */
 export const DETAIL_COLUMNS = new Set(['number', 'code', 'card', 'email']);

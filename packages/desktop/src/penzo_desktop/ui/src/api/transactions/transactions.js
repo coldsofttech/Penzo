@@ -1,0 +1,17 @@
+import { request } from '../core/index.js';
+
+const TRANSACTIONS = '/api/v1/transactions';
+const one = (id) => `${TRANSACTIONS}/${encodeURIComponent(id)}`;
+
+/** `query` holds the filters, page and sort; empty values are left out. */
+export function listTransactions(query) {
+  const set = Object.entries(query).filter(([, value]) => value !== '' && value !== false);
+  return request(`${TRANSACTIONS}?${new URLSearchParams(set)}`);
+}
+export const listTransactionMerchants = (everyone = false) =>
+  request(`${TRANSACTIONS}/merchants${everyone ? '?everyone=true' : ''}`);
+export const addTransaction = (details) => request(TRANSACTIONS, 'POST', details);
+export const updateTransaction = (id, changes) => request(one(id), 'PATCH', changes);
+export const deleteTransaction = (id) => request(one(id), 'DELETE');
+export const setTransactionCategories = (ids, categoryId) =>
+  request(`${TRANSACTIONS}/category`, 'POST', { ids, category_id: categoryId });

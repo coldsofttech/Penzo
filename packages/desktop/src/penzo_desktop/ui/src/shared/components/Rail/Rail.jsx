@@ -41,6 +41,7 @@ export default function Rail(props) {
       <RailGroup label="Money" expanded={expanded}>
         {page('home', 'Overview', 'house-door')}
         {page('accounts', 'Accounts', 'wallet2')}
+        {page('transactions', 'Transactions', 'receipt')}
         {page('institutions', 'Banks & companies', 'bank')}
         {page('merchants', 'Merchants', 'shop')}
         {page('categories', 'Categories', 'tags')}

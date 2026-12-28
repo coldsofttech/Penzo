@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from penzo_desktop._money_colours import _read_money_colours, _save_money_colours
 from penzo_desktop._preferences import (
     _read_accounts_scope,
     _read_accounts_view,
@@ -23,6 +24,7 @@ from penzo_desktop._table_preferences import (
     _read_notification_columns,
     _read_page_size,
     _read_profile_columns,
+    _read_transaction_columns,
     _save_account_columns,
     _save_category_columns,
     _save_institution_columns,
@@ -30,6 +32,7 @@ from penzo_desktop._table_preferences import (
     _save_notification_columns,
     _save_page_size,
     _save_profile_columns,
+    _save_transaction_columns,
 )
 
 if TYPE_CHECKING:
@@ -68,6 +71,14 @@ def _set_accounts_view(view: str, profile: str | None = None) -> None:
     _save_accounts_view(view, profile)
 
 
+def _get_money_colours(profile: str | None = None) -> dict[str, str]:
+    return _read_money_colours(profile)
+
+
+def _set_money_colours(colours: dict[str, str], profile: str | None = None) -> None:
+    _save_money_colours(colours, profile)
+
+
 def _get_accounts_scope(profile: str | None = None) -> str:
     return _read_accounts_scope(profile)
 
@@ -98,6 +109,14 @@ def _get_merchant_columns(profile: str | None = None) -> list[str]:
 
 def _set_merchant_columns(columns: list[str], profile: str | None = None) -> None:
     _save_merchant_columns(columns, profile)
+
+
+def _get_transaction_columns(profile: str | None = None) -> list[str]:
+    return _read_transaction_columns(profile)
+
+
+def _set_transaction_columns(columns: list[str], profile: str | None = None) -> None:
+    _save_transaction_columns(columns, profile)
 
 
 def _get_institution_columns(profile: str | None = None) -> list[str]:
@@ -157,12 +176,16 @@ _ACTIONS: dict[str, Callable[..., Any]] = {
     "set_category_columns": _set_category_columns,
     "get_merchant_columns": _get_merchant_columns,
     "set_merchant_columns": _set_merchant_columns,
+    "get_transaction_columns": _get_transaction_columns,
+    "set_transaction_columns": _set_transaction_columns,
     "get_institution_columns": _get_institution_columns,
     "set_institution_columns": _set_institution_columns,
     "get_notification_columns": _get_notification_columns,
     "set_notification_columns": _set_notification_columns,
     "get_profile_columns": _get_profile_columns,
     "set_profile_columns": _set_profile_columns,
+    "get_money_colours": _get_money_colours,
+    "set_money_colours": _set_money_colours,
     "get_page_size": _get_page_size,
     "set_page_size": _set_page_size,
     "log_ui_error": _log_ui_error,

@@ -1,4 +1,8 @@
-const compare = (first, second) => first.localeCompare(second, undefined, { numeric: true });
+const compare = (first, second) =>
+  typeof first === 'number' && typeof second === 'number'
+    ? first - second
+    : String(first).localeCompare(String(second), undefined, { numeric: true });
+const missing = (value) => !value && value !== 0;
 
 /** Table rows ordered by one of their `values`, empty values last and ties by name. */
 export function sortRows(rows, { column, descending }) {
@@ -6,7 +10,7 @@ export function sortRows(rows, { column, descending }) {
   return [...rows].sort((first, second) => {
     const a = Reflect.get(first.values, column);
     const b = Reflect.get(second.values, column);
-    if (!a !== !b) return a ? -1 : 1;
+    if (missing(a) !== missing(b)) return missing(a) ? 1 : -1;
     return direction * compare(a, b) || compare(first.values.name, second.values.name);
   });
 }

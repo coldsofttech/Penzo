@@ -49,6 +49,12 @@ from penzo.profiles import (
     ProfileNotFoundError,
     ReadOnlyProfileError,
 )
+from penzo.transactions import (
+    LockedValueError,
+    TransactionError,
+    TransactionLimitError,
+    TransactionNotFoundError,
+)
 from starlette.requests import Request
 from starlette.responses import Response
 
@@ -65,6 +71,9 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (ProfileLimitError, 403),
     (ReadOnlyAccountError, 403),
     (AccountLimitError, 403),
+    (TransactionLimitError, 403),
+    (TransactionNotFoundError, 404),
+    (LockedValueError, 409),
     (ProfileNotFoundError, 404),
     (AccountNotFoundError, 404),
     (InstitutionNotFoundError, 404),
@@ -84,6 +93,7 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (FamilyError, 422),
     (ProfileError, 422),
     (AccountError, 422),
+    (TransactionError, 422),
     (InstitutionError, 422),
     (CategoryError, 422),
     (DataError, 422),

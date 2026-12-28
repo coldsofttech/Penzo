@@ -1,25 +1,36 @@
-import { useId, useState } from 'react';
+import { Fragment, useId, useRef, useState } from 'react';
+import { useFitPopup } from '../../../hooks/useFitPopup.js';
 import Icon from '../Icon/Icon.jsx';
 import ProBadge from '../ProBadge/ProBadge.jsx';
 import { moveIn } from './listKeys.js';
 
 /**
  * A dropdown that can show an icon and the Pro badge beside an option, which a native select
- * cannot do. `options` are `{ value, label, icon?, pro? }`. When `searchable`, the list opens
+ * cannot do. `options` are `{ value, label, icon?, pro?, group? }`; a heading starts each group. When `searchable`, the list opens
  * with a box that narrows it, and typing on the closed dropdown starts the search.
+ * When `addable`, what is typed can be chosen although no option has that name.
  */
 export default function ListSelect(props) {
-  const { label, value, options, onChoose, placeholder, searchable } = props;
+  const { label, value, options, onChoose, placeholder, searchable, addable } = props;
   const id = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [query, setQuery] = useState('');
+  const root = useRef(null);
+  useFitPopup(open, () => [
+    root.current.querySelector('[role="combobox"]'),
+    root.current.querySelector('.listbox'),
+  ]);
   const optionId = (choice) => `${id}-${choice}`;
   const chosen = options.find((option) => option.value === value);
   const sought = query.trim().toLowerCase();
-  const shown = sought
+  const found = sought
     ? options.filter((option) => option.label.toLowerCase().includes(sought))
     : options;
+  const shown =
+    addable && sought && !options.some((option) => option.label.toLowerCase() === sought)
+      ? [...found, { value: query.trim(), label: `Use "${query.trim()}"`, icon: 'plus-lg' }]
+      : found;
   const current = shown.at(active);
   const activeId = open && current ? optionId(current.value) : undefined;
 
@@ -75,27 +86,34 @@ export default function ListSelect(props) {
       hidden={!searchable && !open}
     >
       {shown.map((option, index) => (
-        <li
-          key={option.value}
-          id={optionId(option.value)}
-          role="option"
-          aria-selected={value === option.value}
-          className={index === active ? 'is-active' : undefined}
-          onMouseEnter={() => setActive(index)}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => pick(option.value)}
-          onKeyDown={onKeyDown}
-        >
-          {option.icon && <Icon name={option.icon} />}
-          <span>{option.label}</span>
-          {option.pro && <ProBadge />}
-        </li>
+        <Fragment key={option.value}>
+          {option.group && option.group !== shown[index - 1]?.group && (
+            <li role="presentation" className="listbox-group">
+              {option.group}
+            </li>
+          )}
+          <li
+            id={optionId(option.value)}
+            role="option"
+            aria-selected={value === option.value}
+            className={index === active ? 'is-active' : undefined}
+            onMouseEnter={() => setActive(index)}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => pick(option.value)}
+            onKeyDown={onKeyDown}
+          >
+            {option.icon && <Icon name={option.icon} />}
+            <span>{option.label}</span>
+            {option.pro && <ProBadge />}
+          </li>
+        </Fragment>
       ))}
     </ul>
   );
 
   return (
     <div
+      ref={root}
       className="field type-select"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);

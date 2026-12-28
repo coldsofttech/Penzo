@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ._store import _AccountStore
 
 if TYPE_CHECKING:
+    from datetime import date
     from types import EllipsisType
 
     from sqlalchemy.orm import Session
@@ -38,6 +39,8 @@ class _AccountEditing(_AccountStore):
         routing_number: str | EllipsisType | None = ...,
         card_ending: str | EllipsisType | None = ...,
         email: str | EllipsisType | None = ...,
+        opening_balance_minor: int | EllipsisType | None = ...,
+        opening_date: date | EllipsisType | None = ...,
     ) -> Account:
         """Change several details at once. Details left out stay as they are.
 
@@ -53,6 +56,7 @@ class _AccountEditing(_AccountStore):
         """
         from penzo.institutions._plan import _check_unlocked, _locked_names
 
+        from ._balance import _set_opening
         from ._errors import AccountError, ReadOnlyAccountError
         from ._identifiers import _check_allowed, _clean_identifier, _identifiers
         from ._rules import (
@@ -105,6 +109,7 @@ class _AccountEditing(_AccountStore):
                 _require_institution(row.type, row.institution)
             for field, value in changes.items():
                 setattr(row, field, value)
+            _set_opening(row, opening_balance_minor, opening_date)
             if changes or kind is not None or country is not ...:
                 _check_allowed(row.type, row.country, {f: getattr(row, f) for f in _identifiers()})
         return self._to_accounts([row])[0]

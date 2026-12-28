@@ -3,6 +3,7 @@ import accountActions from './accountActions.js';
 import AccountTags from './AccountTags.jsx';
 import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
 import { DETAIL_COLUMNS } from './columns.js';
+import { moneyTone } from '../../shared/moneyColours.js';
 import { TYPE_ICONS } from './types.js';
 
 const details = (list) =>
@@ -14,7 +15,7 @@ const details = (list) =>
 
 /** One account as a table row, with its actions. */
 export default function AccountTableRow({ row, columns, ...on }) {
-  const { account, values, shownNumbers } = row;
+  const { account, values, shownNumbers, figure } = row;
   const actions = accountActions(account, on);
   return (
     // A mouse shortcut: the name is the button that keyboard and screen reader users press.
@@ -41,6 +42,12 @@ export default function AccountTableRow({ row, columns, ...on }) {
         DETAIL_COLUMNS.has(column) ? (
           <td key={column} className="accounts-table-details">
             {details(Reflect.get(shownNumbers, column))}
+          </td>
+        ) : column === 'balance' ? (
+          <td key={column}>
+            {figure && <span className={moneyTone(figure.minor)}>{figure.amount}</span>}
+            {/* The column says Balance, so only other wordings need saying. */}
+            {figure && figure.label !== 'Balance' && <small> {figure.label}</small>}
           </td>
         ) : (
           <td key={column}>{Reflect.get(values, column)}</td>

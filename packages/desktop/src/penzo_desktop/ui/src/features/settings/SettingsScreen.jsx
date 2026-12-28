@@ -6,6 +6,8 @@ import AccountsViewSettings from './AccountsViewSettings.jsx';
 import CheckRecoveryKey from './CheckRecoveryKey.jsx';
 import FamilySettings from './FamilySettings.jsx';
 import LicenseSettings from './license/LicenseSettings.jsx';
+import MoneyColourSettings from './MoneyColourSettings.jsx';
+import { DEFAULT_COLOURS } from '../../shared/moneyColours.js';
 import ReplaceRecoveryKey from './ReplaceRecoveryKey.jsx';
 import UpdateSettings from './UpdateSettings.jsx';
 
@@ -26,6 +28,8 @@ export default function SettingsScreen(props) {
     onAccountsView,
     pageSize = 10,
     onPageSize,
+    moneyColours = DEFAULT_COLOURS,
+    onMoneyColours,
     initialTab,
   } = props;
   const admin = session.is_admin;
@@ -45,7 +49,11 @@ export default function SettingsScreen(props) {
       <Tabs tabs={tabs} tab={tab} onTab={setTab} />
       {admin && (
         <div {...panel('family')}>
-          <FamilySettings taxRegion={session.tax_region} onSession={onSession} />
+          <FamilySettings
+            taxRegion={session.tax_region}
+            familyTransfers={session.family_transfers}
+            onSession={onSession}
+          />
           <div className="tiles recovery-tiles">
             <CheckRecoveryKey familyName={session.family.name} />
             <ReplaceRecoveryKey familyName={session.family.name} />
@@ -59,6 +67,7 @@ export default function SettingsScreen(props) {
           pageSize={pageSize}
           onPageSize={onPageSize}
         />
+        <MoneyColourSettings colours={moneyColours} onColours={onMoneyColours} />
       </div>
       {admin && (
         <div {...panel('license')}>

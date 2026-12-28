@@ -26,6 +26,7 @@ def _conditions(
     merchant: str | None, text: str | None, min_amount: object, max_amount: object
 ) -> dict[str, str | None]:
     """Return the stored conditions of a rule, which needs a merchant or some text."""
+    from penzo._config import _SETTINGS_FILE, _load_table
     from penzo.categories._errors import CategoryError
 
     values = {
@@ -36,7 +37,9 @@ def _conditions(
     }
     if values["merchant"] is None and values["text"] is None:
         raise CategoryError("A rule needs a merchant or some text to look for.")
-    if len(values["merchant"] or "") > 60 or len(values["text"] or "") > 100:
+    longest = _load_table(_SETTINGS_FILE, "lengths")
+    too_long = len(values["merchant"] or "") > longest["rule_merchant"]
+    if too_long or len(values["text"] or "") > longest["rule_text"]:
         raise CategoryError("The merchant or text is too long.")
     low, high = values["min_amount"], values["max_amount"]
     if low is not None and high is not None and Decimal(low) > Decimal(high):

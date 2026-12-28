@@ -21,11 +21,17 @@ export const setRailExpanded = (expanded, profile) =>
 export const logUiError = (name, where) => call('log_ui_error', { name, where });
 export const getAccountsView = (profile) => call('get_accounts_view', { profile });
 export const setAccountsView = (view, profile) => call('set_accounts_view', { view, profile });
+export const getMoneyColours = (profile) => call('get_money_colours', { profile });
+export const setMoneyColours = (colours, profile) =>
+  call('set_money_colours', { colours, profile });
 export const getAccountsScope = (profile) => call('get_accounts_scope', { profile });
 export const setAccountsScope = (scope, profile) => call('set_accounts_scope', { scope, profile });
 export const getAccountColumns = (profile) => call('get_account_columns', { profile });
 export const setAccountColumns = (columns, profile) =>
   call('set_account_columns', { columns, profile });
+export const getTransactionColumns = (profile) => call('get_transaction_columns', { profile });
+export const setTransactionColumns = (columns, profile) =>
+  call('set_transaction_columns', { columns, profile });
 export const getMerchantColumns = (profile) => call('get_merchant_columns', { profile });
 export const setMerchantColumns = (columns, profile) =>
   call('set_merchant_columns', { columns, profile });

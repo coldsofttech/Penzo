@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from penzo.notifications._model import _Entry
     from penzo.notifications._repo import Notifications
     from penzo.rules import CategoryRules
+    from penzo.transactions import Transactions
 
     from ._core import FamilySession
 
@@ -48,6 +49,14 @@ class _SessionLists(_SessionSecrets):
 
         self._check_ready()
         return Importers(self._session())
+
+    @property
+    def transactions(self) -> Transactions:
+        """The transactions of the signed-in profile's accounts."""
+        from penzo.transactions._repo import Transactions
+
+        self._check_ready()
+        return Transactions(self._session())
 
     @property
     def institutions(self) -> Institutions:

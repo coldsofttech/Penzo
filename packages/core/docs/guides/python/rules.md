@@ -26,12 +26,28 @@ A rule needs a merchant or some text, and can also set `min_amount`, `max_amount
 
 ## How a category is chosen
 
+The first of these that applies wins:
+
 1. The profile's own rules, then the family's, newest first. Every condition of a rule must match.
-2. Merchants the family added.
-3. The merchants shipped with Penzo, and those Pro adds.
-4. Otherwise, Uncategorised.
+2. An earlier choice of yours for the same name, when an add-on remembers them.
+3. A merchant the family added.
+4. Penzo's rules for words that settle it, such as a tax refund or interest paid in.
+5. The merchants shipped with Penzo, and those Pro adds.
+6. Penzo's other rules for common words.
+7. Otherwise, **Uncategorised** for money out and **Other income** for money in.
 
 `reason` says which of these applied.
+
+## With licensed add-ons
+
+A [licensed](licensing.md) add-on can also:
+
+- supply its own rules for common words, which work alongside Penzo's;
+- remember the category you give a transaction, and use it for later ones of the same name, in the
+  same direction. Choosing Uncategorised forgets it;
+- file payments that repeat under **Other subscriptions**: money out, with the same name and amount,
+  at least three times about a month apart. Only newly added transactions that nothing else placed
+  are filed.
 
 ## Who can change what
 

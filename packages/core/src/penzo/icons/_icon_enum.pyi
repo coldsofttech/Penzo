@@ -8,6 +8,7 @@ class Icon(_IconText):
     AIRPLANE = "airplane"
     ARROW_LEFT_RIGHT = "arrow-left-right"
     ARROW_REPEAT = "arrow-repeat"
+    ARROW_RETURN_LEFT = "arrow-return-left"
     BAG_CHECK = "bag-check"
     BANK = "bank"
     BASKET = "basket"

@@ -1,0 +1,79 @@
+import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
+import { show } from '../../shared/components/DateField/dates.js';
+import Icon from '../../shared/components/Icon/Icon.jsx';
+import { formatAmount } from '../../shared/money.js';
+import { moneyTone } from '../../shared/moneyColours.js';
+import { transferTitle } from './transfer.js';
+import DetailsCells from './DetailsCells.jsx';
+
+/** One transaction. Another profile's, or one on a read-only account, can only be looked at. */
+export default function TransactionRow(props) {
+  const { row, transfer, icons, parts, shows, selected, onSelect, onEdit, onDelete } = props;
+  const other = transferTitle(row.amount_minor > 0, row.transfer_account_name);
+  const title = other || row.merchant || row.description || 'Transaction';
+  const actions = row.editable
+    ? [
+        { label: 'Edit', icon: 'pencil', run: () => onEdit(row) },
+        !row.imported &&
+          !row.transfer_received && {
+            label: 'Delete',
+            icon: 'trash',
+            danger: true,
+            run: () => onDelete(row),
+          },
+      ].filter(Boolean)
+    : [];
+  return (
+    <tr>
+      <td>
+        {row.editable && (
+          <input
+            type="checkbox"
+            aria-label={`Select ${title} on ${show(row.date)}`}
+            checked={selected}
+            onChange={() => onSelect(row.id)}
+          />
+        )}
+      </td>
+      {shows('date') && <td>{show(row.date)}</td>}
+      <DetailsCells row={row} title={title} other={other} icon={icons.merchant} shows={shows} />
+      {shows('category') && (
+        <td>
+          <span className="transaction-tag">
+            {/* With its own column, the subcategory leaves only the category here. */}
+            <Icon name={shows('subcategory') ? parts.icon : icons.category} />{' '}
+            {shows('subcategory') ? parts.name : row.category_name}
+          </span>
+        </td>
+      )}
+      {shows('subcategory') && (
+        <td>
+          {parts.sub && (
+            <span className="transaction-tag">
+              <Icon name={parts.subIcon} /> {parts.sub}
+            </span>
+          )}
+        </td>
+      )}
+      {shows('account') && (
+        <td>
+          <span className="transaction-tag">
+            <Icon name={icons.account} /> {row.account_name}
+          </span>
+        </td>
+      )}
+      {shows('note') && <td className="transaction-text-cell">{row.note}</td>}
+      {shows('currency') && <td>{row.currency}</td>}
+      {shows('amount') && (
+        <td className={`amount ${moneyTone(row.amount_minor, transfer)}`}>
+          {formatAmount(row.amount_minor, row.currency)}
+        </td>
+      )}
+      <td>
+        {actions.length > 0 && (
+          <ActionsMenu label={`Actions for ${title} on ${show(row.date)}`} actions={actions} />
+        )}
+      </td>
+    </tr>
+  );
+}

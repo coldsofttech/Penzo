@@ -42,7 +42,7 @@ export default function MergePending({ pending, institutions, onMerge, onCancel 
         <figure className="account-preview">
           <figcaption>{pending.name} will become</figcaption>
           {target ? (
-            <div className="account">
+            <div className="account account--bank">
               <InstitutionSummary {...target} />
             </div>
           ) : (

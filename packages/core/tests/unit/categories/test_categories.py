@@ -59,7 +59,7 @@ def test_icons(session: FamilySession) -> None:
         categories.create("Skiing", icon="no-such-icon")
     with pytest.raises(CategoryError):
         categories.create("Skiing", icon="tsunami")
-    assert len(list_icons()) == 40
+    assert len(list_icons()) == 41
     assert categories.icons() == list_icons()
     assert "basket" in [icon.name for icon in search_icons("shopping bask")]
 

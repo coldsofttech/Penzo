@@ -22,3 +22,9 @@ junior = 1
 [free.accounts]
 adult = { current = 1, savings = 2, credit = 1 }
 junior = { current = 0, savings = 1, credit = 0 }
+
+# The most at once, on any plan.
+[most]
+page_size = 500
+bulk_change = 10000
+search_words = 12

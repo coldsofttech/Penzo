@@ -5,6 +5,7 @@ from fastapi import APIRouter, status
 from penzo_api._deps import _ClientDep, _RegistryDep, _SignedInDep
 from penzo_api._routing import _CoreRoute
 from penzo_api._schemas import (
+    _FamilyTransfers,
     _Password,
     _PasswordChange,
     _RecoveryKey,
@@ -51,6 +52,12 @@ def new_recovery_key(body: _Password, signed_in: _SignedInDep) -> _RecoveryKey:
 def set_tax_region(body: _Region, signed_in: _SignedInDep) -> None:
     """Set the region new profiles start with."""
     signed_in.session.set_tax_region(body.tax_region)
+
+
+@router.put("/family-transfers", summary="Allow transfers between family", status_code=_NO_CONTENT)
+def set_family_transfers(body: _FamilyTransfers, signed_in: _SignedInDep) -> None:
+    """Admin only. Off until turned on."""
+    signed_in.session.set_family_transfers(body.enabled)
 
 
 @router.post("/primary", summary="Make this the primary family", status_code=_NO_CONTENT)

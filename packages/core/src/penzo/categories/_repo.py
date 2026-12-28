@@ -35,12 +35,12 @@ class Categories(_Limited):
 
     def list(self) -> builtins.list[CategoryInfo]:
         """Return the categories and subcategories the signed-in profile can use."""
-        from ._plan import _hidden, _sync_plan
+        from ._plan import _hidden, _switched_off, _sync_plan
 
         locked = _sync_plan(self._family)
         with self._family._sessions()() as session:
             rows = self._rows(session)
-            hidden = _hidden(session, rows, locked)
+            hidden = _hidden(session, rows, locked) | _switched_off(self._family)
         rows = [row for row in rows if row.id not in hidden]
         rows.sort(key=lambda row: (row.position, row.name.casefold()))
         return [self._to_info(row) for row in rows]
@@ -125,6 +125,9 @@ class Categories(_Limited):
         from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
         from penzo.data import utc_now
 
+        from ._lines import _linked, _move_lines
+        from ._seed import _key_id
+
         with self._write() as session:
             row = self._unlocked(session, category_id)
             gone = [row, *(each for each in self._rows(session) if each.parent_id == row.id)]
@@ -132,10 +135,11 @@ class Categories(_Limited):
             now = utc_now()
             for each in gone:
                 each.deleted_at = now
-            for rule in self._linked(session, _RuleRow, ids):
+            for rule in _linked(session, _RuleRow, ids):
                 rule.deleted_at = now
-            for merchant in self._linked(session, _MerchantRow, ids):
+            for merchant in _linked(session, _MerchantRow, ids):
                 merchant.category_id = None
+            _move_lines(session, ids, _key_id("other.uncategorised"))
 
     def _unlocked(self, session: Session, category_id: str) -> Any:
         """Return a category the profile may rename or remove."""
@@ -152,6 +156,7 @@ class Categories(_Limited):
         from penzo.categories._errors import CategoryError
         from penzo.data import utc_now
 
+        from ._lines import _linked, _move_lines
         from ._plan import _check_unlocked, _sync_plan
 
         locked = _sync_plan(self._family)
@@ -166,8 +171,9 @@ class Categories(_Limited):
                 raise CategoryError("Merge a category into a category, or a subcategory into one.")
             self._settle(session, row, f"Merged into {target.name}", "was merged")
             for table in (_RuleRow, _MerchantRow):
-                for linked in self._linked(session, table, {row.id}):
+                for linked in _linked(session, table, {row.id}):
                     linked.category_id = target.id
+            _move_lines(session, {row.id}, target.id)
             moved = self._children(session, row.id)
             for child in moved:
                 child.parent_id, child.type = target.id, target.type
@@ -184,13 +190,5 @@ class Categories(_Limited):
 
         shared = [r for r in self._siblings(session, row.parent_id) if r.owner_id is None]
         _check_unused(row.name, shared, self._label)
-
-    @staticmethod
-    def _linked(session: Session, table: Any, ids: set[str]) -> builtins.list[Any]:
-        """Return every profile's rows that point at one of the categories."""
-        from sqlalchemy import select
-
-        query = select(table).where(table.category_id.in_(ids), table.deleted_at.is_(None))
-        return list(session.scalars(query))
 
     _to_info = staticmethod(_to_info)

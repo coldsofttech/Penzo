@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from sqlalchemy import BigInteger, Date, ForeignKey, Index, String
+from sqlalchemy import BigInteger, Boolean, Date, ForeignKey, Index, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from penzo._db._base import _VaultBase
@@ -36,6 +36,8 @@ class _AccountRow(_Record, _VaultBase):
     routing_number: Mapped[str | None] = mapped_column(String(9), default=None)
     card_ending: Mapped[str | None] = mapped_column(String(5), default=None)
     email: Mapped[str | None] = mapped_column(String(254), default=None)
+    opening_minor: Mapped[int | None] = mapped_column(BigInteger(), default=None)
+    opening_date: Mapped[date | None] = mapped_column(Date(), default=None)
 
 
 class _ImportBatchRow(_Record, _VaultBase):
@@ -70,9 +72,17 @@ class _TxnRow(_Record, _VaultBase):
     amount_minor: Mapped[int] = mapped_column(BigInteger())
     currency: Mapped[str] = mapped_column(String(3))
 
-    __table_args__ = (Index("ix_txn_account_id_date", "account_id", "date"),)
+    __table_args__ = (
+        Index("ix_txn_account_id_date", "account_id", "date"),
+        Index("ix_txn_date_id", "date", "id"),
+    )
+    merchant: Mapped[str | None] = mapped_column(String(60), default=None)
     # The bank's own ID for the transaction, when the statement has one.
     external_id: Mapped[str | None] = mapped_column(String(100), default=None)
+    # Shared by the two sides of a transfer between accounts.
+    transfer_id: Mapped[str | None] = mapped_column(String(36), index=True, default=None)
+    # The side another profile sent: only its note and category can be changed here.
+    transfer_received: Mapped[bool] = mapped_column(Boolean(), default=False)
 
 
 class _TxnLineRow(_VaultBase):
@@ -85,3 +95,4 @@ class _TxnLineRow(_VaultBase):
     amount_minor: Mapped[int] = mapped_column(BigInteger())
     currency: Mapped[str] = mapped_column(String(3))
     note: Mapped[str | None] = mapped_column(String(500), default=None)
+    category_id: Mapped[str | None] = mapped_column(String(36), index=True, default=None)

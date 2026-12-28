@@ -47,6 +47,7 @@
 
 .settings-panel .setting-rows label {
   margin: 0;
+  font-weight: normal;
 }
 
 .settings-panel .setting-rows select,
@@ -77,4 +78,9 @@
 
 .license-draft [role='status']:empty {
   margin: 0;
+}
+
+/* The same corners as the cards below. */
+.page .settings-panel section[aria-label] {
+  border-radius: 16px;
 }

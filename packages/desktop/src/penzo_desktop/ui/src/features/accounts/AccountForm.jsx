@@ -9,6 +9,8 @@ import { REGION_COUNTRY, countryOptions, offeredIn } from '../../shared/countrie
 import AccountSummary from './AccountSummary.jsx';
 import DetailsFields from './DetailsFields.jsx';
 import InstitutionField from './InstitutionField.jsx';
+import OpeningFields from './OpeningFields.jsx';
+import { openingChanges, openingText, preview } from './opening.js';
 import TypeSelect from './TypeSelect.jsx';
 import ViewActions from './ViewActions.jsx';
 import { detailFields, numberChanges, storedNumbers } from './details.js';
@@ -47,6 +49,8 @@ export default function AccountForm(props) {
     account?.currency ?? COUNTRY_CURRENCY.get(picked) ?? 'GBP',
   );
   const [limited, setLimited] = useState(false);
+  const [opening, setOpening] = useState(() => openingText(account));
+  const [asOf, setAsOf] = useState(account?.opening_date ?? '');
   const [numbers, setNumbers] = useState(() => storedNumbers(account));
   const action = useAction();
   const held = HELD_TYPES.has(type);
@@ -71,6 +75,8 @@ export default function AccountForm(props) {
   return (
     <Form
       title={viewing ? account.name : account ? `Edit ${account.name}` : 'Add an account'}
+      // The page's header already names the account being looked at.
+      hideTitle={viewing}
       footer={
         viewing ? <ViewActions account={account} onEdit={onEdit} onReopen={onReopen} /> : undefined
       }
@@ -90,6 +96,7 @@ export default function AccountForm(props) {
           currency,
           country: country || null,
           ...numberChanges(fields, numbers, Boolean(account)),
+          ...openingChanges(opening, asOf, type, currency, account),
         })
       }
       aside={
@@ -153,10 +160,18 @@ export default function AccountForm(props) {
             onChange={(next) =>
               setNumbers(withinLimits(rules, numbers, next, type, country || home))
             }
-          />
+          >
+            <OpeningFields
+              type={type}
+              amount={opening}
+              date={asOf}
+              onAmount={setOpening}
+              onDate={setAsOf}
+            />
+          </DetailsFields>
           <figure className="account-preview">
             {!viewing && <figcaption>Preview</figcaption>}
-            <div className="account">
+            <div className="account account--bank">
               <AccountSummary
                 name={name || 'Your account'}
                 institution={institution}
@@ -164,6 +179,7 @@ export default function AccountForm(props) {
                 currency={currency}
                 country={country || home}
                 numbers={numbers}
+                {...preview(account, opening, asOf, type, currency)}
               />
             </div>
           </figure>

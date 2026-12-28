@@ -1,0 +1,46 @@
+/* Accounts, banks, companies and merchants laid out as bank cards, in lists and previews. */
+.account.account.account--bank {
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  row-gap: 0.75rem;
+}
+
+.account--bank .account-text {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: start;
+}
+
+.account--bank .account-icon {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: start;
+}
+
+/* The list's actions menu has the corner, so the icon moves in. */
+.account--bank:has(.menu) .account-icon {
+  margin-right: 1.75rem;
+}
+
+.accounts--cards .account--bank .menu {
+  top: 1rem;
+}
+
+/* No tinted box: the figure alone carries the money colour. */
+.account.account--bank .account-balance {
+  margin-top: 0.5rem;
+  padding: 0;
+  background: none;
+}
+
+.account--bank .account-tags {
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+/* The first tag (an account's currency, a bank's source) sits at the far right. */
+.account--bank .account-tags .tag:first-child {
+  order: 1;
+  margin-left: auto;
+  font-weight: 700;
+}

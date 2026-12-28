@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from sqlalchemy import String, false
+from sqlalchemy import String, UniqueConstraint, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from penzo._db._base import _VaultBase
@@ -42,6 +42,17 @@ class _MerchantRow(_Shareable, _VaultBase):
     type: Mapped[str | None] = mapped_column(String(20), default=None)
     system: Mapped[bool] = mapped_column(default=False, server_default=false())
     region: Mapped[str | None] = mapped_column(String(10), default=None)
+
+
+class _LearnedRow(_Record, _VaultBase):
+    """The category the family last chose for a name, by which way the money went."""
+
+    __tablename__ = "category_learned"
+    __table_args__ = (UniqueConstraint("direction", "name"),)
+
+    direction: Mapped[str] = mapped_column(String(3))
+    name: Mapped[str] = mapped_column(String(100))
+    category_id: Mapped[str] = mapped_column(String(36))
 
 
 class _RuleRow(_Shareable, _VaultBase):

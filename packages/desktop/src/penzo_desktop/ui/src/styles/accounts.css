@@ -86,6 +86,8 @@
 }
 
 .accounts--cards {
+  /* Every row as tall as the tallest, so all cards match. */
+  grid-auto-rows: 1fr;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
 }
 
@@ -213,6 +215,28 @@
   max-width: none;
 }
 
+/* The totals are rounded like the fields of the card above. */
+.account-transactions .transaction-totals .card {
+  border-radius: 12px;
+}
+
+.account-transactions-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.account-transactions-heading h2,
+.account-transactions-heading p {
+  margin: 0;
+}
+
+.account-transactions-heading button {
+  width: auto;
+  margin: 0 0 0 auto;
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -220,7 +244,8 @@
 }
 
 /* A soft card with no hard edge, as open as the sign-in screens. */
-.page form:has(.account-builder) {
+.page form:has(.account-builder),
+.page .account-transactions {
   padding: 1.25rem 1.5rem;
   border-color: color-mix(in srgb, var(--border) 60%, transparent);
   border-radius: 16px;
@@ -292,6 +317,11 @@
 
 .account-details .account-fields {
   padding: 0.65rem 0.95rem 0.35rem;
+}
+
+/* Groups the numbers without taking them out of the fields' grid. */
+.account-numbers {
+  display: contents;
 }
 
 .account-builder .field {
@@ -625,4 +655,34 @@
 /* A line of explanation stands apart from the fields under it. */
 .account-builder p.muted {
   margin: 0 0 1.1rem;
+}
+
+.account-balance {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  /* Tinted with the money colour chosen under Settings > Display. */
+  background: color-mix(in srgb, currentcolor 10%, transparent);
+  border-radius: 10px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-text .account-balance small {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.listbox li.listbox-group {
+  cursor: default;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
 }

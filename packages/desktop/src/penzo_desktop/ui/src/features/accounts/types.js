@@ -1,11 +1,4 @@
-export const TYPE_ICONS = new Map([
-  ['current', 'bank'],
-  ['savings', 'piggy-bank'],
-  ['credit', 'credit-card'],
-  ['cash', 'cash-stack'],
-  ['wallet', 'wallet2'],
-  ['other', 'folder'],
-]);
+export { TYPE_ICONS } from '../../shared/accountIcons.js';
 
 export const ACCOUNT_TYPES = [
   { value: 'current', label: 'Current' },

@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
+from ._categorising_contract import _CategorisingAddon
+
 __all__ = ["Addon"]
 
 
-class Addon(Protocol):
+class Addon(_CategorisingAddon, Protocol):
     """A plugin that extends penzo functionality.
 
     Add-ons are registered under the entry-point group `penzo.addons` and
@@ -103,6 +105,13 @@ class Addon(Protocol):
         """Say whether several statement files can be chosen at once.
 
         Optional: an add-on without it leaves one file at a time.
+        """
+        ...
+
+    def bulk_category_change(self) -> bool:
+        """Say whether many transactions can be given a category at once.
+
+        Optional: an add-on without it leaves one at a time.
         """
         ...
 

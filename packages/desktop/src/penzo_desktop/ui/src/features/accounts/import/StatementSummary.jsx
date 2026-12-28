@@ -7,8 +7,8 @@ export default function StatementSummary({ staged, rows }) {
   const money = (minor) => formatMoney(minor, staged);
   const figures = [
     ['Open', money(opening)],
-    ['In', money(sum.moneyIn), 'amount-in'],
-    ['Out', money(sum.moneyOut), 'amount-out'],
+    ['In', money(sum.moneyIn), 'money-in'],
+    ['Out', money(sum.moneyOut), 'money-out'],
     ['Close', money(closing)],
     ['Ticked', `${sum.count} of ${rows.length}`],
     ['Already saved', sum.duplicates],

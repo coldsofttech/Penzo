@@ -1,12 +1,23 @@
 import { useState } from 'react';
-import { getSession, makePrimary, setFamilyTaxRegion } from '../../api/families/index.js';
+import {
+  getSession,
+  makePrimary,
+  setFamilyTaxRegion,
+  setFamilyTransfers,
+} from '../../api/families/index.js';
 import { useAction } from '../../hooks/useAction.js';
 import { TAX_REGIONS } from '../../shared/regions.js';
 import CardHeading from '../../shared/components/CardHeading/CardHeading.jsx';
+import SegmentedToggle from '../../shared/components/SegmentedToggle/SegmentedToggle.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import SuccessBanner from '../../shared/components/SuccessBanner/SuccessBanner.jsx';
 
-export default function FamilySettings({ taxRegion, onSession }) {
+const ON_OFF = [
+  ['on', 'On'],
+  ['off', 'Off'],
+];
+
+export default function FamilySettings({ taxRegion, familyTransfers, onSession }) {
   const [message, setMessage] = useState('');
   const { run, error } = useAction();
 
@@ -16,6 +27,15 @@ export default function FamilySettings({ taxRegion, onSession }) {
       await work();
       setMessage(text);
     });
+
+  const chooseTransfers = (choice) => {
+    const enabled = choice === 'on';
+    if (enabled === familyTransfers) return;
+    perform(async () => {
+      await setFamilyTransfers(enabled);
+      onSession(await getSession());
+    }, 'Saved.');
+  };
 
   return (
     <section aria-label="Family">
@@ -46,6 +66,15 @@ export default function FamilySettings({ taxRegion, onSession }) {
             Set as default
           </button>
         </p>
+        <div className="field">
+          <span>Enable transfers between family accounts</span>
+          <SegmentedToggle
+            label="Transfers between family accounts"
+            options={ON_OFF}
+            value={familyTransfers ? 'on' : 'off'}
+            onChange={chooseTransfers}
+          />
+        </div>
       </div>
       <SuccessBanner message={message} onClose={() => setMessage('')} />
       {error && <p role="alert">{error}</p>}
