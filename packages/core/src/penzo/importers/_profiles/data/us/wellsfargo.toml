@@ -1,0 +1,40 @@
+schema = 1
+banks = ["Wells Fargo"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["current", "savings", "credit"]
+header = ["Date", "Amount", "Marker", "Check number", "Description"]
+date_format = "%m/%d/%Y"
+headerless = true
+fixed = { Marker = "*" }
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Check Number", "Description", "Deposits/Additions", "Withdrawals/Subtractions", "Ending daily balance"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+credit = "Deposits/Additions"
+debit = "Withdrawals/Subtractions"
+balance = "Ending daily balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Trans Date", "Post Date", "Reference Number", "Description", "Credits", "Charges"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Trans Date"
+description = "Description"
+credit = "Credits"
+debit = "Charges"

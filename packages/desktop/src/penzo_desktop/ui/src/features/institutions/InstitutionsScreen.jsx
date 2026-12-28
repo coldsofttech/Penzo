@@ -15,6 +15,7 @@ import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.j
 import { INSTITUTION_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import InstitutionsHeader from './InstitutionsHeader.jsx';
 import PendingApproval from './PendingApproval.jsx';
+import StatementFormats from './StatementFormats.jsx';
 import { NO_FILTERS } from './filters.js';
 import { useInstitutions } from './useInstitutions.js';
 
@@ -33,11 +34,14 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
   // null: the list. Otherwise { mode: 'add' | 'view' | 'edit', institution }.
   const [task, setTask] = useState(null);
   const [deleting, setDeleting] = useState(null);
+  const [formatCount, setFormatCount] = useState(null);
 
   const page = (content, action) => (
     <>
       <InstitutionsHeader
         reviewing={tab === 'pending'}
+        formats={tab === 'formats'}
+        formatCount={formatCount}
         admin={admin}
         institutions={institutions}
         limit={customLimit}
@@ -127,7 +131,8 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
   return page(
     <>
       {error && <p role="alert">{error}</p>}
-      {tab === 'pending' ? (
+      {tab === 'formats' && <StatementFormats onCount={setFormatCount} />}
+      {tab === 'formats' ? null : tab === 'pending' ? (
         <PendingApproval
           pending={pending}
           institutions={institutions}

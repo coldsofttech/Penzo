@@ -59,7 +59,7 @@ Set these as environment variables, or in a `.env` file in the folder you start 
 | `PENZO_API_DATA_DIR` | your user data folder | Where families are stored. |
 | `PENZO_API_DOCS_ENABLED` | `false` | `true` serves the interactive docs at `/docs`. |
 | `PENZO_API_CORS_ORIGINS` | empty | Web pages allowed to call the API, as a list. |
-| `PENZO_API_MAX_BODY_BYTES` | `1048576` | The largest request accepted. |
+| `PENZO_API_MAX_BODY_BYTES` | `1048576` | The largest request accepted. Statement uploads allow about 14 MB, for a 10 MB file. |
 
 ## License
 

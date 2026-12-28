@@ -139,3 +139,26 @@ Each type also has a class, such as `CurrentAccount` or `CreditAccount`, that yo
 
 To remove a profile that has accounts, say what happens to them:
 `session.profiles.remove(profile_id, transfer_accounts_to=other_id)` or `delete_accounts=True`.
+
+## Statement import
+
+Read a CSV or digital PDF statement, check the rows, then save them. Nothing is saved until `commit`, and it saves
+every chosen row or none. Rows the account already has are marked as duplicates and left out.
+
+```python
+staged = session.importers.read(account.id, "january.csv")
+for row in staged.rows:
+    print(row.date, row.description, row.amount_minor, row.duplicate, row.problem)
+summary = session.importers.commit(staged)
+```
+
+Money out is negative and money in is positive, in the currency's smallest unit (pence for GBP).
+If Penzo cannot tell which columns to use, `read` raises `MappingRequiredError` with the column
+headings; pass `mapping=ColumnMapping(date=..., description=..., amount=...)`. To change what is
+saved, replace rows in `staged.rows` with `dataclasses.replace`.
+
+Files can be up to 10 MB. A locked PDF raises `PasswordRequiredError`; pass `password=...`, and
+`remember_password=True` to keep it for the account (`has_password` and `forget_password` manage
+it). Scanned PDFs are refused. A PDF covering several accounts, such as Monzo's with its Pots, raises
+`SectionRequiredError`; pass one of its `sections` as `section=...`. A PDF whose dates have no year
+raises `YearRequiredError`; pass `year=...`, the year it ends in.

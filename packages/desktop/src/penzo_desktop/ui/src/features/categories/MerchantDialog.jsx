@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Field from '../../shared/components/Field/Field.jsx';
 import ListSelect from '../../shared/components/ListSelect/ListSelect.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
-import EditDialog from './EditDialog.jsx';
+import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 import { REGIONS } from './filters.js';
 import { categoryOptions, NO_TYPE_ICON, typeOptions } from './options.js';
 

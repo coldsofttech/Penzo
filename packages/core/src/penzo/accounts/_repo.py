@@ -60,7 +60,7 @@ class Accounts(_AccountEditing):
 
         from ._details import AccountDetails
         from ._errors import AccountError
-        from ._identifiers import _IDENTIFIERS, _check_allowed, _clean_identifier
+        from ._identifiers import _check_allowed, _clean_identifier, _identifiers
         from ._rules import (
             _check_country,
             _check_currency,
@@ -105,7 +105,7 @@ class Accounts(_AccountEditing):
                 raise ProfileNotFoundError("Your profile no longer exists.")
             home = profile.tax_region.country
         row.country = _check_country(home)
-        numbers = {f: _clean_identifier(f, getattr(details, f)) for f in _IDENTIFIERS}
+        numbers = {f: _clean_identifier(f, getattr(details, f)) for f in _identifiers()}
         _check_allowed(row.type, row.country, numbers)
         for field, value in numbers.items():
             setattr(row, field, value)

@@ -59,18 +59,33 @@ def _category_limit(source: str, addons: list[Addon]) -> int | None:
 
 def _premium_designs(kind: str, addons: list[Addon]) -> bool:
     """Say whether any add-on unlocks the Pro icons and avatars."""
+    return _unlocked(addons, "premium_designs", kind)
+
+
+def _balance_warnings(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks running-balance warnings."""
+    return _unlocked(addons, "balance_warnings")
+
+
+def _multi_file_import(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks choosing several statement files."""
+    return _unlocked(addons, "multi_file_import")
+
+
+def _unlocked(addons: list[Addon], method: str, *args: str) -> bool:
+    """Say whether any add-on answers True. One without the method, or that fails, does not."""
     import logging
 
     for addon in addons:
-        ask = getattr(addon, "premium_designs", None)
+        ask = getattr(addon, method, None)
         if ask is None:
             continue
         try:
-            if ask(kind) is True:
+            if ask(*args) is True:
                 return True
         except Exception:
             logging.getLogger(__name__).warning(
-                "Addon %s raised during premium_designs()", addon.__class__.__name__
+                "Addon %s raised during %s()", addon.__class__.__name__, method
             )
     return False
 

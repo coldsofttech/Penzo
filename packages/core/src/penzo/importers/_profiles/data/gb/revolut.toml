@@ -1,0 +1,49 @@
+schema = 1
+banks = ["Revolut"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["current", "savings", "credit"]
+header = [
+    "Type",
+    "Product",
+    "Started Date",
+    "Completed Date",
+    "Description",
+    "Amount",
+    "Fee",
+    "Currency",
+    "State",
+    "Balance",
+]
+date_format = "%Y-%m-%d %H:%M:%S"
+
+[profile.columns]
+date = "Completed Date"
+description = "Description"
+amount = "Amount"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Money out", "Money in", "Balance"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+debit = "Money out"
+credit = "Money in"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Description", "Amount"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"

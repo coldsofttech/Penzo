@@ -9,19 +9,17 @@
 [![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Typer](https://img.shields.io/badge/Typer-CLI-black)](https://typer.tiangolo.com/)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![PyInstaller](https://img.shields.io/badge/PyInstaller-installer-blue)](https://pyinstaller.org/)
 [![NSIS](https://img.shields.io/badge/NSIS-Windows%20setup-blue)](https://nsis.sourceforge.io/)
 
-A ready-to-use starting point for public Python tools that come with a command line, an HTTP API and a desktop window. The window runs a React app on Windows, hosted by [Cornea Shell](https://github.com/coldsofttech/CorneaShell). It also includes automated testing, linting, one-step releases to PyPI, and the community and security files a public repository needs.
+A ready-to-use starting point for public Python tools that come with a library, an HTTP API and a desktop window. The window runs a React app on Windows, hosted by [Cornea Shell](https://github.com/coldsofttech/CorneaShell). It also includes automated testing, linting, one-step releases to PyPI, and the community and security files a public repository needs.
 
 ## What you get
 
-- A command line with `--help`, `--version`, `--verbose`, `--quiet`, `--no-color` and shell completion
 - A desktop window (Windows) with an example React app that talks to Python, started with `penzo-desktop`
 - An HTTP API you can also run on its own, on any system
-- A separate typed library, so your logic is reused by the command line, the API and the window
+- A separate typed library, so your logic is reused by the API and the window
 - Fast, reproducible setup with [uv](https://docs.astral.sh/uv/)
 - Linting, formatting and type checking before every commit and in CI
 - Automated tests on Python 3.11 to 3.15 (Ubuntu) and 3.11 (Windows and macOS)
@@ -45,16 +43,16 @@ A ready-to-use starting point for public Python tools that come with a command l
 
 ## Installation
 
-The Python package gives you the command line (`penzo-cli`). Requires Python 3.11 or newer. The recommended way to install a tool is in its own isolated environment:
+The Python package gives you the library. Requires Python 3.11 or newer. Add it to your project with uv:
 
 ```bash
-uv tool install Penzo
+uv add Penzo
 ```
 
-Or with pipx:
+Or with pip:
 
 ```bash
-pipx install Penzo
+pip install Penzo
 ```
 
 For the desktop window, download the Windows setup (or the portable zip) from the [releases page](https://github.com/coldsofttech/Penzo/releases), where each file has a checksum in `SHA256SUMS.txt`. Setup asks you to accept the licence agreement and installs for you or for everyone.
@@ -64,7 +62,6 @@ The window needs Windows 10 or 11 with the Microsoft Edge WebView2 runtime, whic
 ## Usage
 
 ```bash
-penzo-cli info
 penzo-desktop
 ```
 
@@ -72,7 +69,7 @@ penzo-desktop
 
 To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up, including a UK current account and an India savings account (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
 
-`penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the command line and the API work everywhere.
+`penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the library and the API work everywhere.
 
 ### Using Penzo from your phone or another computer
 
@@ -98,7 +95,7 @@ Money amounts are available straight from the package:
 from penzo import Money, MoneyError
 ```
 
-See the [command line guide](packages/cli/docs/guides/cli.md) for every command, option and exit code, and the [API README](packages/api/README.md) to run the API on its own.
+See the [API README](packages/api/README.md) to run the API on its own.
 
 > After renaming the commands, update the examples above. Once you have written your tool's real behavior, replace this example with a short walkthrough.
 
@@ -121,6 +118,8 @@ If your bank or company is not listed, you can still type its name. The family a
 The free plan includes 15 built-in banks and companies, and 5 of your own for each family. Pro adds more built-in ones and has no limit on your own. Anything already in use keeps working, for example after a Pro licence ends.
 
 Both Accounts and Banks & companies show 10 entries to a page, in rows or cards. Pick 25, 50 or 100 under the list for now, or set your default in **Settings**.
+
+To add transactions, press **Import statement** on **Accounts**, or on an account's own page, and follow four steps. **File**: choose a CSV or digital PDF file of up to 10 MB and the account; Penzo preselects it when its account number is in the file. With Pro you can choose several files at once: each goes through the steps in turn, you can skip any, saved files stay saved, and a list at the end shows what was imported. With Pro you can choose several files at once: each goes through the steps in turn, you can skip any, saved files stay saved, and a list at the end shows what was imported. **Columns**: files from the main UK, India and US banks are recognised from the account's bank and the file's headings, including a separate Dr/Cr column. Check which column holds what, against the first rows of your file, and save the choice as a statement format, for that bank and account type or for any; a warning shows when the choice would not apply to the account you are importing into. Next time, a file with the same headings is read with your saved format and opens at **Review**; a format for the account's bank is used before one for any bank, and **Change columns** takes you back. A saved format is used before the recognised bank layouts. Everyone in the family can use saved formats; juniors cannot create them, and only the creator or the admin can change or delete one. The admin can also rename and delete them under **Banks & companies**. **Review**: edit, add, remove, leave out or search rows, with money in and out, and the opening and closing balance when the file has a balance column. With Pro, a warning shows when the balances do not add up, and marks the first such row. **Import**: check the totals and press **Import**. With Pro, the result also shows whether the file's balances add up, and the first line that does not; a file without a balance column is not checked. While a file is being read or saved, a progress bar shows with **Cancel**; a cancelled import saves nothing, and leaving the page cancels it. Nothing is saved before you press **Import**, and rows the account already has are left out: matched by the bank's transaction ID when you choose that column, otherwise by date, amount and description. A password-protected PDF asks for its password, which you can choose to remember for that account; **Forget it** removes it. If a PDF's dates have no year and nothing in it says which, Penzo asks which year the statement ends in. A PDF that covers several accounts, such as a Monzo statement with its Pots, asks which **Section of the file** to import; to load them all, import the file once for each account. Scanned PDFs, which are pictures of pages, cannot be read. PDF layouts differ a lot, so check the rows before importing.
 
 Close an account to keep its history, or delete it to remove it with its statements and transactions. The free plan includes these open accounts per profile:
 

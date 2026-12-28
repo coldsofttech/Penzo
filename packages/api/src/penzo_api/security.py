@@ -41,10 +41,20 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         return response
 
 
+# A 10 MB file as base64, with room for the rest of the request.
+MAX_UPLOAD_BYTES = 14_100_000
+_UPLOADS = ("/importers/suggest", "/importers/read", "/importers/jobs/read")
+
+
+def _is_upload(path: str) -> bool:
+    return path.startswith("/api/") and path.endswith(_UPLOADS)
+
+
 class BodyLimitMiddleware(BaseHTTPMiddleware):
     """Reject requests whose declared ``Content-Length`` is above the limit with ``413``.
 
     Chunked uploads have no declared length, so also set a body size limit at the proxy.
+    Statement uploads carry a whole file, so their paths have their own limit.
     """
 
     def __init__(self, app: ASGIApp, max_bytes: int) -> None:
@@ -55,6 +65,9 @@ class BodyLimitMiddleware(BaseHTTPMiddleware):
         self, request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         declared = request.headers.get("content-length", "")
-        if declared.isdigit() and int(declared) > self._max_bytes:
-            return problem(413, f"Request body is larger than {self._max_bytes} bytes.")
+        limit = self._max_bytes
+        if _is_upload(request.url.path):
+            limit = max(limit, MAX_UPLOAD_BYTES)
+        if declared.isdigit() and int(declared) > limit:
+            return problem(413, f"Request body is larger than {limit} bytes.")
         return await call_next(request)

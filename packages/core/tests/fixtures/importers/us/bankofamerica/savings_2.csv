@@ -1,0 +1,14 @@
+Description,,Summary Amt.
+Beginning balance as of 10/01/2025,,"1,000.00"
+Total credits,,"250.00"
+Total debits,,"-114.73"
+Ending balance as of 10/27/2025,,"1,135.27"
+
+Date,Description,Amount,Running Bal.
+10/01/2025,Beginning balance as of 10/01/2025,,"1,000.00"
+10/02/2025,"SAMPLE GROCER","-12.45","987.55"
+10/05/2025,"SAMPLE COFFEE","-3.50","984.05"
+10/09/2025,"SAMPLE FUEL","-67.99","916.06"
+10/14/2025,"SAMPLE PAYMENT RECEIVED","250.00","1,166.06"
+10/21/2025,"SAMPLE STREAMING","-21.99","1,144.07"
+10/27/2025,"SAMPLE PHARMACY","-8.80","1,135.27"

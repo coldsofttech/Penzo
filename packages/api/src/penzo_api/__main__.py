@@ -1,4 +1,4 @@
-"""Start the server with ``python -m penzo_api`` (``penzo-cli api`` does the same)."""
+"""Start the server with ``python -m penzo_api``."""
 
 import uvicorn
 

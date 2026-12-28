@@ -1,0 +1,65 @@
+/* The shared file box. */
+.page label.file-picker,
+.file-picker {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.page label.file-picker:hover,
+.page label.file-picker.is-over,
+.page label.file-picker:focus-within {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+
+.page label.file-picker.is-chosen {
+  border-style: solid;
+}
+
+/* Hidden from view, still reachable by keyboard and screen readers. */
+.page label.file-picker input {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+}
+
+.file-picker-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--accent);
+  font-size: 1.35rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-radius: 10px;
+}
+
+.file-picker-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.file-picker-text small {
+  color: var(--muted);
+}
+
+.file-picker-button {
+  padding: 0.4rem 0.9rem;
+  color: var(--accent);
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}

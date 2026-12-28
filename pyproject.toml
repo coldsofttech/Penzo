@@ -1,10 +1,9 @@
 # Workspace root: not published itself. The distributions live in packages/ (core -> penzo,
-# cli -> penzo-cli, api -> penzo-api, desktop -> penzo-desktop, addon-api -> penzo-addon-api).
+# api -> penzo-api, desktop -> penzo-desktop, addon-api -> penzo-addon-api).
 [tool.uv.workspace]
 members = [
   "packages/addon-api",
   "packages/api",
-  "packages/cli",
   "packages/core",
   "packages/desktop",
 ]
@@ -13,7 +12,6 @@ members = [
 penzo = { workspace = true }
 penzo-addon-api = { workspace = true }
 penzo-api = { workspace = true }
-penzo-cli = { workspace = true }
 penzo-desktop = { workspace = true }
 
 [dependency-groups]
@@ -21,7 +19,6 @@ dev = [
   "penzo",
   "penzo-addon-api",
   "penzo-api",
-  "penzo-cli",
   "penzo-desktop",
   "cornea-shell[proxy]>=0.1.1",
   "httpx2>=2.0",
@@ -44,8 +41,6 @@ src = [
   "packages/addon-api/tests",
   "packages/api/src",
   "packages/api/tests",
-  "packages/cli/src",
-  "packages/cli/tests",
   "packages/core/src",
   "packages/core/tests",
   "packages/desktop/src",
@@ -63,7 +58,7 @@ select = ["B", "C4", "E", "F", "I", "PT", "RUF", "S", "SIM", "T20", "UP", "W"]
 [tool.mypy]
 strict = true
 explicit_package_bases = true
-mypy_path = "packages/addon-api/src:packages/api/src:packages/cli/src:packages/core/src:packages/desktop/src"
+mypy_path = "packages/addon-api/src:packages/api/src:packages/core/src:packages/desktop/src"
 files = ["packages/core/src", "packages/core/tests"]
 
 [tool.pytest.ini_options]

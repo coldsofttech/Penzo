@@ -10,3 +10,12 @@ export default function accountActions(account, { onEdit, onClose, onReopen, onD
     { label: 'Delete', icon: 'trash', danger: true, run: onDelete },
   ].filter(Boolean);
 }
+
+/** What each row's menu does. Closing and reopening ask the same question. */
+export const rowActions = (view, edit, close, remove) => (account) => ({
+  onView: () => view(account.id),
+  onEdit: () => edit(account),
+  onClose: () => close(account),
+  onReopen: () => close(account),
+  onDelete: () => remove(account),
+});

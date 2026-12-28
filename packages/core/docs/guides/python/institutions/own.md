@@ -27,7 +27,7 @@ with penzo.client() as client:
 
 | Change | What happens to accounts |
 | --- | --- |
-| Rename | Every profile's accounts at it take the new name. |
+| Rename | Every profile's accounts at it, and [saved statement formats](../statements.md#saved-formats) for it, take the new name. |
 | Delete | They keep the name as typed text. |
 
 A name must differ from every shipped and custom institution, ignoring case.

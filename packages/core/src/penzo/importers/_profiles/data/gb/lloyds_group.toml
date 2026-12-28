@@ -1,0 +1,69 @@
+schema = 1
+banks = ["Lloyds", "Halifax", "Bank of Scotland", "MBNA"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Date entered", "Reference", "Description", "Amount"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = [
+    "Transaction Date",
+    "Transaction Type",
+    "Sort Code",
+    "Account Number",
+    "Transaction Description",
+    "Debit Amount",
+    "Credit Amount",
+    "Balance",
+]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Transaction Date"
+description = "Transaction Description"
+debit = "Debit Amount"
+credit = "Credit Amount"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Type", "Money In (£)", "Money Out (£)", "Balance (£)"]
+date_format = "%d %b %y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+credit = "Money In (£)"
+debit = "Money Out (£)"
+balance = "Balance (£)"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Description", "Amount"]
+date_format = "%d %b %y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Posting Date", "Rate Code", "Description of Transactions", "Amount (£)"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description of Transactions"
+amount = "Amount (£)"

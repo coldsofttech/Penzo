@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Field from '../../shared/components/Field/Field.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
-import EditDialog from './EditDialog.jsx';
+import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 import IconPicker from './IconPicker.jsx';
 import { CATEGORY_TYPES } from './options.js';
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { setLicense } from '../../../api/license/index.js';
 import CardHeading from '../../../shared/components/CardHeading/CardHeading.jsx';
+import FilePicker from '../../../shared/components/FilePicker/FilePicker.jsx';
 import Form from '../../../shared/components/Form/Form.jsx';
 import { useAction } from '../../../hooks/useAction.js';
 
@@ -12,10 +13,10 @@ export default function LicenseForm({ onInstalled }) {
   const [key, setKey] = useState('');
   const action = useAction();
 
-  const choose = (event) => {
-    const [file] = event.target.files;
-    event.target.value = '';
-    if (!file) return;
+  const [fileName, setFileName] = useState('');
+
+  const choose = (file) => {
+    setFileName(file.name);
     action.run(async () => {
       if (file.size > MAX_FILE_SIZE) throw new Error('That file is too large to be a license.');
       setKey((await file.text()).trim());
@@ -34,6 +35,7 @@ export default function LicenseForm({ onInstalled }) {
         if (!key.trim()) throw new Error('Paste a license key or choose a license file.');
         const license = await setLicense(key.trim());
         setKey('');
+        setFileName('');
         onInstalled(license);
       }}
     >
@@ -47,10 +49,12 @@ export default function LicenseForm({ onInstalled }) {
           onChange={(event) => setKey(event.target.value)}
         />
       </label>
-      <label>
-        Or choose a license file
-        <input type="file" onChange={choose} />
-      </label>
+      <FilePicker
+        label="Or choose a license file"
+        hint="Drop it here or click to browse."
+        fileName={fileName}
+        onFile={choose}
+      />
     </Form>
   );
 }

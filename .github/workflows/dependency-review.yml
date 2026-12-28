@@ -22,4 +22,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      # CVE-2026-137940: Pillow's ImageMath divide can crash the process. No release fixes it
+      # yet, and Penzo and its dependencies do not use ImageMath. Remove this once a Pillow
+      # release after 13.0.0 is locked, along with the ignore in audit.yml.
       - uses: actions/dependency-review-action@v5
+        with:
+          allow-ghsas: GHSA-rr9w-vmjp-9cg9

@@ -1,0 +1,84 @@
+# How statement files are read.
+
+[csv]
+# The largest file, in bytes (10 MB), and the most rows it may hold.
+max_bytes = 10485760
+max_rows = 20000
+# How many lines from the top are searched for the headings and the delimiter.
+header_search = 30
+# The delimiters a file may use. The first wins a tie.
+delimiters = ",;\t|"
+
+[pdf]
+# The largest file, in bytes (10 MB), and the most pages and words it may hold.
+max_bytes = 10485760
+max_pages = 200
+max_words = 300000
+# A PDF with fewer words than this is a scanned image: it has none, or only a stamp.
+min_words = 5
+# The titles that start each account's pages in a PDF covering several. "named_by" is the label
+# printed under the section's own name.
+sections = [
+    { title = "Personal Account statement", label = "Personal Account" },
+    { title = "Joint Account statement", label = "Joint Account" },
+    { title = "Pot statement", label = "Pot", named_by = "Pot name" },
+]
+
+# The headings that name each column, in order of preference. They are compared in
+# lower case, without punctuation, digits or anything in brackets.
+[headings]
+date = ["date", "tran date", "trans date", "date of transaction", "transaction date", "txn date", "posting date", "posted date", "value date"]
+description = [
+    "description", "details", "transaction details", "narration", "particulars",
+    "merchant", "payee", "name", "memo", "reference", "transaction description", "payment type and details", "transaction",
+    "description of transactions", "transaction remarks",
+    "merchant name or transaction description",
+]
+amount = ["amount", "transaction amount", "value", "amount gbp", "amount inr", "amount usd"]
+debit = [
+    "amount subtracted", "withdrawals subtractions", "charges",
+    "withdrawal amount",
+    "debit", "money out", "paid out", "withdrawal", "withdrawals", "debit amount",
+    "withdrawal amt",
+]
+credit = [
+    "amount added", "deposits additions", "credits",
+    "deposit amount",
+    "credit", "money in", "paid in", "deposit", "deposits", "credit amount", "deposit amt",
+]
+transaction_id = ["transaction id"]
+balance = ["ending daily balance", "balance", "running balance", "running bal", "closing balance", "account balance"]
+
+# What a bundled bank profile file may hold.
+[profiles]
+# The version of the profile layout.
+schema = 1
+file_keys = ["schema", "banks", "min_penzo", "profile"]
+# The keys of one profile, and those it may leave out or add.
+profile_keys = ["account_types", "header", "date_format", "decimal", "columns"]
+optional_keys = ["decimal", "credit_values", "fill_dates", "headerless", "fixed", "file_type"]
+column_keys = [
+    "date", "description", "amount", "debit", "credit", "balance", "transaction_id", "flag",
+]
+
+# Saved statement formats.
+[formats]
+# The most column headings a format may keep.
+max_columns = 100
+
+# The date formats a statement may use, in `strptime` form. The first that reads the most wins.
+[dates]
+day_first = ["%d/%m/%Y", "%d/%m/%y", "%d-%m-%Y", "%d-%m-%y", "%d.%m.%Y"]
+month_first = ["%m/%d/%Y", "%m/%d/%y", "%m-%d-%Y"]
+unambiguous = ["%Y-%m-%d", "%d %b %Y", "%d-%b-%Y", "%d %B %Y", "%d %b %y", "%d-%b-%y", "%Y/%m/%d"]
+# Also read when looking for a PDF statement's latest date, with commas removed.
+month_named = ["%b %d %Y", "%B %d %Y"]
+
+# How the lines of a statement are read.
+[rows]
+# A line with no amount whose description holds one of these, in lower case, is not a transaction.
+not_transactions = [
+    "brought forward", "carried forward", "opening balance", "closing balance", "beginning balance",
+]
+# How many of a file's first rows are returned to check the columns against.
+sample_rows = 20

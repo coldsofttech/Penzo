@@ -1,0 +1,86 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 2257 >>
+stream
+BT /F1 9 Tf 40 740 Td (Sample statement) Tj ET
+BT /F1 9 Tf 40 724 Td (Sample Person, 1 Example Street, Exampletown) Tj ET
+BT /F1 9 Tf 40 708 Td (01/03/2025 to 31/03/2025) Tj ET
+BT /F1 9 Tf 30 660 Td (S No.) Tj ET
+BT /F1 9 Tf 62 660 Td (Value Date) Tj ET
+BT /F1 9 Tf 122 660 Td (Transaction Date) Tj ET
+BT /F1 9 Tf 202 660 Td (Cheque Number) Tj ET
+BT /F1 9 Tf 275 660 Td (Transaction Remarks) Tj ET
+BT /F1 9 Tf 372 660 Td (Withdrawal Amount) Tj ET
+BT /F1 9 Tf 465 660 Td (Deposit Amount) Tj ET
+BT /F1 9 Tf 540 660 Td (Balance) Tj ET
+BT /F1 9 Tf 30 630 Td (1) Tj ET
+BT /F1 9 Tf 62 630 Td (01/03/2025) Tj ET
+BT /F1 9 Tf 122 630 Td (01/03/2025) Tj ET
+BT /F1 9 Tf 202 630 Td (001) Tj ET
+BT /F1 9 Tf 275 630 Td (Example Grocers) Tj ET
+BT /F1 9 Tf 372 630 Td (12.50) Tj ET
+BT /F1 9 Tf 540 630 Td (987.50) Tj ET
+BT /F1 9 Tf 30 602 Td (2) Tj ET
+BT /F1 9 Tf 62 602 Td (03/03/2025) Tj ET
+BT /F1 9 Tf 122 602 Td (03/03/2025) Tj ET
+BT /F1 9 Tf 202 602 Td (001) Tj ET
+BT /F1 9 Tf 275 602 Td (Sample Energy) Tj ET
+BT /F1 9 Tf 372 602 Td (45.00) Tj ET
+BT /F1 9 Tf 540 602 Td (942.50) Tj ET
+BT /F1 9 Tf 30 574 Td (3) Tj ET
+BT /F1 9 Tf 62 574 Td (05/03/2025) Tj ET
+BT /F1 9 Tf 122 574 Td (05/03/2025) Tj ET
+BT /F1 9 Tf 202 574 Td (001) Tj ET
+BT /F1 9 Tf 275 574 Td (Payment received) Tj ET
+BT /F1 9 Tf 465 574 Td (250.00) Tj ET
+BT /F1 9 Tf 540 574 Td (1,192.50) Tj ET
+BT /F1 9 Tf 30 546 Td (4) Tj ET
+BT /F1 9 Tf 62 546 Td (09/03/2025) Tj ET
+BT /F1 9 Tf 122 546 Td (09/03/2025) Tj ET
+BT /F1 9 Tf 202 546 Td (001) Tj ET
+BT /F1 9 Tf 275 546 Td (Example Transport) Tj ET
+BT /F1 9 Tf 372 546 Td (30.00) Tj ET
+BT /F1 9 Tf 540 546 Td (1,162.50) Tj ET
+BT /F1 9 Tf 30 518 Td (5) Tj ET
+BT /F1 9 Tf 62 518 Td (14/03/2025) Tj ET
+BT /F1 9 Tf 122 518 Td (14/03/2025) Tj ET
+BT /F1 9 Tf 202 518 Td (001) Tj ET
+BT /F1 9 Tf 275 518 Td (Sample Books) Tj ET
+BT /F1 9 Tf 372 518 Td (19.99) Tj ET
+BT /F1 9 Tf 540 518 Td (1,142.51) Tj ET
+BT /F1 9 Tf 30 490 Td (6) Tj ET
+BT /F1 9 Tf 62 490 Td (20/03/2025) Tj ET
+BT /F1 9 Tf 122 490 Td (20/03/2025) Tj ET
+BT /F1 9 Tf 202 490 Td (001) Tj ET
+BT /F1 9 Tf 275 490 Td (Example Coffee) Tj ET
+BT /F1 9 Tf 372 490 Td (7.24) Tj ET
+BT /F1 9 Tf 540 490 Td (1,135.27) Tj ET
+BT /F1 9 Tf 40 100 Td (Sample data for tests. This is not a real bank statement.) Tj ET
+
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2620
+%%EOF

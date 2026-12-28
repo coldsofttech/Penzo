@@ -9,6 +9,8 @@ repos:
       - id: check-json
       - id: check-merge-conflict
       - id: check-added-large-files
+        # A 4,000-row sample statement for the PDF import tests.
+        exclude: ^packages/core/tests/fixtures/statement_large\.pdf$
       - id: mixed-line-ending
         args: [--fix=lf]
         exclude: \.(ps1|bat)$
@@ -52,12 +54,6 @@ repos:
         entry: uv run python packages/api/scripts/export_openapi.py
         language: system
         files: ^packages/((api|core)/src/|api/(scripts/export_openapi\.py|docs/openapi\.json)$)
-        pass_filenames: false
-      - id: cli-guide
-        name: cli guide
-        entry: uv run python packages/cli/scripts/update_cli_guide.py
-        language: system
-        files: ^packages/cli/(src/|scripts/update_cli_guide\.py$|docs/guides/cli\.md$)
         pass_filenames: false
       - id: mypy
         name: mypy

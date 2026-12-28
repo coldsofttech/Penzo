@@ -18,7 +18,7 @@ ICICI = { name = "ICICI", kind = "bank", countries = ["IN"] }
 SBI = { name = "SBI", kind = "bank", countries = ["IN"] }
 AXIS = { name = "Axis", kind = "bank", countries = ["IN"] }
 KOTAK = { name = "Kotak", kind = "bank", countries = ["IN"] }
-CHASE = { name = "Chase", kind = "bank", countries = ["US"] }
+CHASE = { name = "Chase", kind = "bank", countries = ["GB", "US"] }
 BANK_OF_AMERICA = { name = "Bank of America", kind = "bank", countries = ["US"] }
 WELLS_FARGO = { name = "Wells Fargo", kind = "bank", countries = ["US"] }
 CITI = { name = "Citi", kind = "bank", countries = ["US"] }

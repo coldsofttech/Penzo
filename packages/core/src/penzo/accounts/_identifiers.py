@@ -9,25 +9,12 @@ import re
 
 __all__: list[str] = []
 
-_IDENTIFIERS = (
-    "account_number",
-    "sort_code",
-    "ifsc",
-    "routing_number",
-    "card_ending",
-    "email",
-)
-_BANK_NUMBERS = ("account_number", "sort_code", "ifsc", "routing_number")
 
-# Which identifiers each account type may hold.
-_ALLOWED = {
-    "current": _BANK_NUMBERS,
-    "savings": _BANK_NUMBERS,
-    "credit": ("account_number", "card_ending"),
-    "cash": (),
-    "wallet": ("email",),
-    "other": ("account_number",),
-}
+def _identifiers() -> tuple[str, ...]:
+    """Return the name of every identifier, in the order of the data file."""
+    from .._config import _IDENTIFIERS_FILE, _load_table
+
+    return tuple(_load_table(_IDENTIFIERS_FILE, "identifiers"))
 
 
 def _clean_identifier(field: str, value: object) -> str | None:
@@ -53,7 +40,8 @@ def _check_allowed(account_type: str, country: str, values: dict[str, str | None
     from .._config import _IDENTIFIERS_FILE, _load_table
     from ._errors import AccountError
 
-    extra = [f for f, value in values.items() if value and f not in _ALLOWED[account_type]]
+    allowed = _load_table(_IDENTIFIERS_FILE, "allowed")[account_type]
+    extra = [f for f, value in values.items() if value and f not in allowed]
     if extra:
         names = ", ".join(extra)
         raise AccountError(f"A {account_type} account cannot have: {names}.")

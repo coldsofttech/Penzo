@@ -131,7 +131,8 @@
 }
 
 .tiles textarea,
-.tiles input[type='file'] {
+.tiles input[type='file'],
+.edit-dialog input[type='file'] {
   width: 100%;
   box-sizing: border-box;
 }
@@ -147,7 +148,9 @@
 }
 
 /* A dashed area that reads as a place for a file: click it, or drop the file on it. */
-.settings-panel .tiles input[type='file'] {
+/* The dashed file picker, on the license tile and in popups. */
+.settings-panel .tiles input[type='file'],
+.page .edit-dialog input[type='file'] {
   max-width: none;
   padding: 0.9rem;
   border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
@@ -157,12 +160,14 @@
   cursor: pointer;
 }
 
-.settings-panel .tiles input[type='file']:hover {
+.settings-panel .tiles input[type='file']:hover,
+.page .edit-dialog input[type='file']:hover {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
 
-.tiles input[type='file']::file-selector-button {
+.tiles input[type='file']::file-selector-button,
+.edit-dialog input[type='file']::file-selector-button {
   margin-right: 0.9rem;
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--border);

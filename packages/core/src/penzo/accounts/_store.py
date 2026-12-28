@@ -95,7 +95,7 @@ class _AccountStore:
         from penzo.countries import Country
 
         from ._account_type_enum import AccountType
-        from ._identifiers import _IDENTIFIERS
+        from ._identifiers import _identifiers
         from ._model import Account
         from ._rules import _group_of, _groups
 
@@ -131,7 +131,7 @@ class _AccountStore:
                 created_at=row.created_at,
                 closed_at=row.closed_at,
                 read_only=_read_only(row),
-                **{name: getattr(row, name) for name in _IDENTIFIERS},
+                **{name: getattr(row, name) for name in _identifiers()},
             )
             for row in rows
         ]

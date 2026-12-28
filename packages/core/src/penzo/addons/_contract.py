@@ -92,6 +92,20 @@ class Addon(Protocol):
         """
         ...
 
+    def balance_warnings(self) -> bool:
+        """Say whether a statement's running-balance mismatch is warned about.
+
+        Optional: an add-on without it leaves the warning off.
+        """
+        ...
+
+    def multi_file_import(self) -> bool:
+        """Say whether several statement files can be chosen at once.
+
+        Optional: an add-on without it leaves one file at a time.
+        """
+        ...
+
     def icons(self) -> list[dict[str, Any]]:
         """Get the category icons this add-on adds to the free ones.
 

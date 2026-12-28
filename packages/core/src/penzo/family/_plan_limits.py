@@ -70,6 +70,18 @@ class _PlanLimits:
 
         return _premium_designs(kind, self._loaded_addons())
 
+    def _balance_warnings(self) -> bool:
+        """Say whether the plan warns about a statement's running balance."""
+        from penzo.addons._limits import _balance_warnings
+
+        return _balance_warnings(self._loaded_addons())
+
+    def _multi_file_import(self) -> bool:
+        """Say whether the plan imports several statement files at once."""
+        from penzo.addons._limits import _multi_file_import
+
+        return _multi_file_import(self._loaded_addons())
+
     def _addon_entries(self, method: str) -> list_type[dict[str, Any]]:
         """Return the entries the add-ons add, such as their institutions."""
         from penzo.addons._limits import _addon_entries

@@ -6,6 +6,7 @@ from alembic import context
 import penzo._db._vault_migrations._tables._category_tables
 import penzo._db._vault_migrations._tables._ledger_tables
 import penzo._db._vault_migrations._tables._vault_tables
+import penzo.importers._table
 import penzo.institutions._table
 import penzo.notifications._table
 import penzo.profiles._table  # noqa: F401

@@ -1,0 +1,61 @@
+schema = 1
+banks = ["NatWest"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = ["Date", "Type", "Description", "Value", "Balance", "Account Name", "Account Number"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Value"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Date", "Type", "Description", "Value", "Balance"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Value"
+balance = "Balance"
+
+[[profile]]
+account_types = ["current", "savings"]
+header = ["Date", "Type", "Description", "Paid In", "Paid Out", "Balance"]
+date_format = "%d/%m/%Y"
+fill_dates = true
+
+[profile.columns]
+date = "Date"
+description = "Description"
+debit = "Paid Out"
+credit = "Paid In"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Date", "Description", "Type", "Money In", "Money Out", "Balance"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+credit = "Money In"
+debit = "Money Out"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Date", "Description", "Amount"]
+date_format = "%d %b %Y"
+
+[profile.columns]
+date = "Date"
+description = "Description"
+amount = "Amount"

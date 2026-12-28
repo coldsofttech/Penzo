@@ -878,6 +878,72 @@
         "title": "_Age",
         "type": "object"
       },
+      "_BalanceCheck": {
+        "description": "``line`` and ``difference_minor`` are set when the check failed.",
+        "properties": {
+          "difference_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difference Minor"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "incomplete",
+              "not_checked",
+              "locked"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "_BalanceCheck",
+        "type": "object"
+      },
+      "_BalanceRows": {
+        "properties": {
+          "invert": {
+            "default": false,
+            "description": "The mapping's invert.",
+            "title": "Invert",
+            "type": "boolean"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/_Row"
+            },
+            "maxItems": 20000,
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "title": "_BalanceRows",
+        "type": "object"
+      },
       "_Categorisation": {
         "properties": {
           "category_id": {
@@ -1074,6 +1140,48 @@
         "title": "_CategoryUpdate",
         "type": "object"
       },
+      "_Commit": {
+        "properties": {
+          "account_id": {
+            "maxLength": 36,
+            "title": "Account Id",
+            "type": "string"
+          },
+          "file_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "File Name",
+            "type": "string"
+          },
+          "file_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "File Sha256",
+            "type": "string"
+          },
+          "invert": {
+            "default": false,
+            "description": "The mapping's invert, for the balance check.",
+            "title": "Invert",
+            "type": "boolean"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/_Row"
+            },
+            "maxItems": 20000,
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "account_id",
+          "file_name",
+          "file_sha256",
+          "rows"
+        ],
+        "title": "_Commit",
+        "type": "object"
+      },
       "_Created": {
         "properties": {
           "family": {
@@ -1191,6 +1299,191 @@
           "unlocked"
         ],
         "title": "_Feature",
+        "type": "object"
+      },
+      "_File": {
+        "properties": {
+          "content": {
+            "description": "The file, base64 encoded.",
+            "maxLength": 13981016,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "title": "_File",
+        "type": "object"
+      },
+      "_Format": {
+        "description": "A saved column mapping. ``editable`` says whether you can change or delete it.",
+        "properties": {
+          "account_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Type"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "editable": {
+            "title": "Editable",
+            "type": "boolean"
+          },
+          "file_type": {
+            "title": "File Type",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "institution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Institution"
+          },
+          "mapping": {
+            "$ref": "#/components/schemas/_Mapping"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "institution",
+          "account_type",
+          "columns",
+          "mapping",
+          "editable",
+          "file_type"
+        ],
+        "title": "_Format",
+        "type": "object"
+      },
+      "_FormatName": {
+        "properties": {
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "_FormatName",
+        "type": "object"
+      },
+      "_FormatSave": {
+        "properties": {
+          "account_id": {
+            "maxLength": 36,
+            "title": "Account Id",
+            "type": "string"
+          },
+          "account_type": {
+            "anyOf": [
+              {
+                "maxLength": 11,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Type"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Columns",
+            "type": "array"
+          },
+          "file_type": {
+            "default": "csv",
+            "enum": [
+              "csv",
+              "pdf"
+            ],
+            "title": "File Type",
+            "type": "string"
+          },
+          "institution": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Institution"
+          },
+          "mapping": {
+            "$ref": "#/components/schemas/_Mapping"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "name",
+          "columns",
+          "mapping"
+        ],
+        "title": "_FormatSave",
+        "type": "object"
+      },
+      "_Formats": {
+        "properties": {
+          "can_save": {
+            "title": "Can Save",
+            "type": "boolean"
+          },
+          "formats": {
+            "items": {
+              "$ref": "#/components/schemas/_Format"
+            },
+            "title": "Formats",
+            "type": "array"
+          }
+        },
+        "required": [
+          "can_save",
+          "formats"
+        ],
+        "title": "_Formats",
         "type": "object"
       },
       "_Icon": {
@@ -1375,6 +1668,66 @@
         "title": "_InstitutionUpdate",
         "type": "object"
       },
+      "_JobStatus": {
+        "description": "A background import. ``total`` is 0 until the number of rows to save is known.",
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/_Staged"
+              },
+              {
+                "$ref": "#/components/schemas/_Summary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "state": {
+            "enum": [
+              "running",
+              "done",
+              "failed",
+              "cancelled"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "done",
+          "total"
+        ],
+        "title": "_JobStatus",
+        "type": "object"
+      },
       "_License": {
         "properties": {
           "active": {
@@ -1550,6 +1903,142 @@
           "token"
         ],
         "title": "_LoggedIn",
+        "type": "object"
+      },
+      "_Mapping": {
+        "description": "Which column holds what. Give ``amount``, or ``debit`` and ``credit``.",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "balance": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balance"
+          },
+          "credit": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credit"
+          },
+          "credit_values": {
+            "items": {
+              "maxLength": 30,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Credit Values",
+            "type": "array"
+          },
+          "date": {
+            "maxLength": 500,
+            "title": "Date",
+            "type": "string"
+          },
+          "date_format": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Format"
+          },
+          "debit": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Debit"
+          },
+          "decimal": {
+            "anyOf": [
+              {
+                "maxLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decimal"
+          },
+          "description": {
+            "maxLength": 500,
+            "title": "Description",
+            "type": "string"
+          },
+          "fill_dates": {
+            "default": false,
+            "title": "Fill Dates",
+            "type": "boolean"
+          },
+          "flag": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flag"
+          },
+          "invert": {
+            "default": false,
+            "title": "Invert",
+            "type": "boolean"
+          },
+          "transaction_id": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Id"
+          }
+        },
+        "required": [
+          "date",
+          "description"
+        ],
+        "title": "_Mapping",
         "type": "object"
       },
       "_Merchant": {
@@ -1873,7 +2362,21 @@
         "title": "_Notification",
         "type": "object"
       },
-      "_Password": {
+      "_Options": {
+        "description": "What the plan lets an import do.",
+        "properties": {
+          "several_files": {
+            "title": "Several Files",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "several_files"
+        ],
+        "title": "_Options",
+        "type": "object"
+      },
+      "_Password-Input": {
         "properties": {
           "password": {
             "format": "password",
@@ -1885,6 +2388,20 @@
         },
         "required": [
           "password"
+        ],
+        "title": "_Password",
+        "type": "object"
+      },
+      "_Password-Output": {
+        "description": "Whether a PDF password is remembered for an account. It is never sent back.",
+        "properties": {
+          "saved": {
+            "title": "Saved",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
         ],
         "title": "_Password",
         "type": "object"
@@ -2334,6 +2851,90 @@
         "title": "_ProfileUpdate",
         "type": "object"
       },
+      "_Read": {
+        "properties": {
+          "account_id": {
+            "maxLength": 36,
+            "title": "Account Id",
+            "type": "string"
+          },
+          "content": {
+            "description": "The file, base64 encoded.",
+            "maxLength": 13981016,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "file_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "File Name",
+            "type": "string"
+          },
+          "mapping": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/_Mapping"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password": {
+            "anyOf": [
+              {
+                "maxLength": 127,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opens a locked PDF.",
+            "title": "Password"
+          },
+          "remember_password": {
+            "default": false,
+            "title": "Remember Password",
+            "type": "boolean"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Which account's part of the PDF to read.",
+            "title": "Section"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "maximum": 2200.0,
+                "minimum": 1900.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The year the PDF ends in, used only when none of its dates say.",
+            "title": "Year"
+          }
+        },
+        "required": [
+          "content",
+          "account_id",
+          "file_name"
+        ],
+        "title": "_Read",
+        "type": "object"
+      },
       "_Recovery": {
         "properties": {
           "name": {
@@ -2415,6 +3016,107 @@
           "new_password"
         ],
         "title": "_Reset",
+        "type": "object"
+      },
+      "_Row": {
+        "description": "Money out is negative, in the currency's minor units.",
+        "properties": {
+          "amount_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Minor"
+          },
+          "balance_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balance Minor"
+          },
+          "blocked": {
+            "default": false,
+            "title": "Blocked",
+            "type": "boolean"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "description": {
+            "maxLength": 500,
+            "title": "Description",
+            "type": "string"
+          },
+          "duplicate": {
+            "default": false,
+            "title": "Duplicate",
+            "type": "boolean"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "include": {
+            "default": true,
+            "title": "Include",
+            "type": "boolean"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem"
+          }
+        },
+        "required": [
+          "date",
+          "description",
+          "amount_minor"
+        ],
+        "title": "_Row",
         "type": "object"
       },
       "_Rule": {
@@ -2685,6 +3387,197 @@
           "is_admin"
         ],
         "title": "_SignInProfile",
+        "type": "object"
+      },
+      "_Staged": {
+        "description": "A statement for review. ``mapping`` is null when the columns have to be chosen.",
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "currency": {
+            "default": "",
+            "title": "Currency",
+            "type": "string"
+          },
+          "decimal_separator": {
+            "default": ".",
+            "title": "Decimal Separator",
+            "type": "string"
+          },
+          "exponent": {
+            "default": 2,
+            "title": "Exponent",
+            "type": "integer"
+          },
+          "file_name": {
+            "default": "",
+            "title": "File Name",
+            "type": "string"
+          },
+          "file_sha256": {
+            "default": "",
+            "title": "File Sha256",
+            "type": "string"
+          },
+          "file_type": {
+            "default": "csv",
+            "title": "File Type",
+            "type": "string"
+          },
+          "format_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Format Id"
+          },
+          "layout": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layout"
+          },
+          "mapping": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/_Mapping"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password Problem"
+          },
+          "rows": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/_Row"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "sample": {
+            "default": [],
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Sample",
+            "type": "array"
+          },
+          "sections": {
+            "default": [],
+            "description": "The sections to choose from.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "symbol": {
+            "default": "",
+            "title": "Symbol",
+            "type": "string"
+          },
+          "thousands_separator": {
+            "default": ",",
+            "title": "Thousands Separator",
+            "type": "string"
+          },
+          "year_problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year Problem"
+          }
+        },
+        "required": [
+          "columns"
+        ],
+        "title": "_Staged",
+        "type": "object"
+      },
+      "_Suggestion": {
+        "properties": {
+          "account_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "title": "_Suggestion",
+        "type": "object"
+      },
+      "_Summary": {
+        "properties": {
+          "balance_check": {
+            "$ref": "#/components/schemas/_BalanceCheck"
+          },
+          "duplicates": {
+            "title": "Duplicates",
+            "type": "integer"
+          },
+          "needing_attention": {
+            "title": "Needing Attention",
+            "type": "integer"
+          },
+          "rows_read": {
+            "title": "Rows Read",
+            "type": "integer"
+          },
+          "saved": {
+            "title": "Saved",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rows_read",
+          "needing_attention",
+          "duplicates",
+          "saved",
+          "balance_check"
+        ],
+        "title": "_Summary",
         "type": "object"
       },
       "_TemporaryPassword": {
@@ -4569,6 +5462,811 @@
         "summary": "List icons",
         "tags": [
           "categories"
+        ]
+      }
+    },
+    "/api/v1/importers/balance-check": {
+      "post": {
+        "description": "Nothing is saved. The status is ``locked`` when the plan does not include the warning.",
+        "operationId": "check_balances_api_v1_importers_balance_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_BalanceRows"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_BalanceCheck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Check the running balance of reviewed rows",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/commit": {
+      "post": {
+        "description": "Save every row marked ``include``, or none of them.",
+        "operationId": "commit_statement_api_v1_importers_commit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_Commit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Summary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save reviewed rows",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/formats": {
+      "get": {
+        "description": "The formats for the account's bank and type, and whether you can add one.",
+        "operationId": "list_formats_api_v1_importers_formats_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "title": "Account Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Formats"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the statement formats for an account",
+        "tags": [
+          "importers"
+        ]
+      },
+      "post": {
+        "description": "Replaces the format with the same name, bank and type. A junior cannot do this.",
+        "operationId": "save_format_api_v1_importers_formats_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_FormatSave"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Format"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save a statement format",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/formats/all": {
+      "get": {
+        "description": "Only the admin can.",
+        "operationId": "list_all_formats_api_v1_importers_formats_all_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_Format"
+                  },
+                  "title": "Response List All Formats Api V1 Importers Formats All Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List every statement format",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/formats/{format_id}": {
+      "delete": {
+        "description": "Only its creator or the admin can.",
+        "operationId": "delete_format_api_v1_importers_formats__format_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "format_id",
+            "required": true,
+            "schema": {
+              "title": "Format Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete a format",
+        "tags": [
+          "importers"
+        ]
+      },
+      "patch": {
+        "description": "Only its creator or the admin can.",
+        "operationId": "rename_format_api_v1_importers_formats__format_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "format_id",
+            "required": true,
+            "schema": {
+              "title": "Format Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_FormatName"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Format"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Rename a statement format",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/jobs/commit": {
+      "post": {
+        "description": "Save every row marked ``include``, or none of them if it fails or is cancelled.",
+        "operationId": "start_commit_api_v1_importers_jobs_commit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_Commit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_JobStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save reviewed rows in the background",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/jobs/read": {
+      "post": {
+        "description": "The job's result is what ``/importers/read`` returns. Nothing is saved.",
+        "operationId": "start_read_api_v1_importers_jobs_read_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_Read"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_JobStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read a statement in the background",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/jobs/{job_id}": {
+      "delete": {
+        "description": "Ask it to stop. Follow it to see whether it stopped or had already finished.",
+        "operationId": "cancel_job_api_v1_importers_jobs__job_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_JobStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cancel an import",
+        "tags": [
+          "importers"
+        ]
+      },
+      "get": {
+        "description": "Only the login that started it can.",
+        "operationId": "get_job_api_v1_importers_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_JobStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Follow an import",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/options": {
+      "get": {
+        "operationId": "get_options_api_v1_importers_options_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Options"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "What the plan lets an import do",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/passwords/{account_id}": {
+      "delete": {
+        "operationId": "forget_password_api_v1_importers_passwords__account_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "title": "Account Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Forget a saved PDF password",
+        "tags": [
+          "importers"
+        ]
+      },
+      "get": {
+        "description": "Says only whether there is one.",
+        "operationId": "get_password_api_v1_importers_passwords__account_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "title": "Account Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Password-Output"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Check for a saved PDF password",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/read": {
+      "post": {
+        "description": "Nothing is saved. A null ``mapping`` means the columns have to be chosen, unless\n``password_problem`` says the PDF has to be unlocked first or ``sections`` lists the\naccounts it covers, one of which has to be sent back as ``section``. ``year_problem`` says the\nPDF's dates have no year, so ``year`` has to be sent.",
+        "operationId": "read_statement_api_v1_importers_read_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_Read"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Staged"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read a statement for review",
+        "tags": [
+          "importers"
+        ]
+      }
+    },
+    "/api/v1/importers/suggest": {
+      "post": {
+        "description": "The account whose number appears in the file, when only one does.",
+        "operationId": "suggest_account_api_v1_importers_suggest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_File"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Suggestion"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Suggest the account for a statement",
+        "tags": [
+          "importers"
         ]
       }
     },
@@ -6579,7 +8277,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/_Password"
+                "$ref": "#/components/schemas/_Password-Input"
               }
             }
           },

@@ -3,7 +3,18 @@ import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 
 /** The top of the list of banks and companies, or of the names waiting to join it. */
 export default function InstitutionsHeader(props) {
-  const { reviewing, admin, institutions, limit, waiting, onTab, children } = props;
+  const { formats, formatCount, reviewing, admin, institutions, limit, waiting, onTab, children } =
+    props;
+  if (formats) {
+    const count = formatCount === 1 ? '1 format' : `${formatCount} formats`;
+    return (
+      <PageHeader
+        icon="file-earmark-spreadsheet"
+        title="Banks & companies - Statement formats"
+        summary={`${formatCount === null ? '' : `${count} · `}Saved column choices for statement imports`}
+      />
+    );
+  }
   if (reviewing) {
     return (
       <PageHeader
@@ -26,6 +37,11 @@ export default function InstitutionsHeader(props) {
             <span className="approvals-count">{waiting}</span>
             {waiting === 1 ? 'approval pending' : 'approvals pending'}
             <Icon name="chevron-right" />
+          </button>
+        )}
+        {admin && (
+          <button type="button" onClick={() => onTab('formats')}>
+            <Icon name="file-earmark-spreadsheet" /> Statement formats
           </button>
         )}
         {children}
