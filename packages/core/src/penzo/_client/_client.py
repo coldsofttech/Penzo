@@ -6,6 +6,7 @@ if TYPE_CHECKING:
     import os
 
     from penzo.family import Families
+    from penzo.feed import Feed
     from penzo.licensing import Licensing
 
 
@@ -27,6 +28,7 @@ class Client:
         from penzo._db._migrate import _upgrade
         from penzo._db._paths import _default_data_dir
         from penzo.family import Families
+        from penzo.feed import Feed
         from penzo.licensing import Licensing
 
         from ._host import _host_for
@@ -42,6 +44,8 @@ class Client:
         host = _host_for(folder)
         self._family = Families(self._sessions, folder, host)
         self._license = Licensing(host)
+        self._feed = Feed(folder)
+        self._feed._load()
 
     @property
     def family(self) -> Families:
@@ -52,6 +56,11 @@ class Client:
     def license(self) -> Licensing:
         """Get the licence interface."""
         return self._license
+
+    @property
+    def feed(self) -> Feed:
+        """Get the feed of bank profiles and releases."""
+        return self._feed
 
     def close(self) -> None:
         """Log out every family and close the database connections."""

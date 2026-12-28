@@ -11,6 +11,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ### Added
 
+- `/api/v1/feed` routes to check for and install bank profile updates.
 - The OpenAPI document is published with the package's documentation.
 - The admin can list every profile's accounts with `everyone=true`, and accounts include their `profile_id`.
 - Endpoints to list institutions and for the admin to add, change and delete them, and endpoints to review names waiting for approval. An account's `bank` field is now `institution`.

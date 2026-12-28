@@ -366,6 +366,11 @@
   z-index: 30;
 }
 
+.toast-area--top {
+  top: 1.25rem;
+  bottom: auto;
+}
+
 .toast {
   position: relative;
   width: 25rem;

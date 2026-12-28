@@ -24,6 +24,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- Settings › About offers bank profile updates and new releases, and can check when Penzo starts.
 - A Windows zip and setup with a licence agreement.
 - The admin sees every member's accounts, view only, with a **User name** column and filter that starts on their own.
 - A Banks & companies screen for the admin, and name suggestions that filter as you type when adding an account.
