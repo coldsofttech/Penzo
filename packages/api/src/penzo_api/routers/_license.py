@@ -9,6 +9,7 @@ from penzo_api._license_schemas import (
     _LicenseRequest,
     _LicenseTypeChoice,
     _Plans,
+    _PlanUsage,
 )
 from penzo_api._routing import _CoreRoute
 
@@ -24,6 +25,13 @@ def get_license(client: _ClientDep, signed_in: _SignedInDep) -> _License:
 def get_plans(client: _ClientDep, signed_in: _SignedInDep) -> _Plans:
     signed_in.session.require_admin()
     return _Plans.model_validate(client.license.plans())
+
+
+@router.get("/license/usage", summary="How much of the plan's limits is used")
+def get_usage(signed_in: _SignedInDep) -> list[_PlanUsage]:
+    """A limit of null is no limit. Account figures are the signed-in profile's."""
+    found = signed_in.session.plan_usage()
+    return [_PlanUsage.model_validate(each) for each in found]
 
 
 @router.put("/license", summary="Install a license key (admin)")

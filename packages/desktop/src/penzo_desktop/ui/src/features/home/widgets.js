@@ -1,4 +1,10 @@
-import { BALANCE_DEFAULTS, MONEY_DEFAULTS, SIZES, SPENDING_DEFAULTS } from './sizes.js';
+import {
+  BALANCE_DEFAULTS,
+  MONEY_DEFAULTS,
+  SIZE_DEFAULTS,
+  SIZES,
+  SPENDING_DEFAULTS,
+} from './sizes.js';
 
 const MONEY = { type: 'money', icon: 'arrow-down-up', height: 200 };
 const MONEY_TITLES = new Map([
@@ -30,6 +36,8 @@ export const WIDGETS = [
     columns: 2,
     height: 300,
   },
+  { id: 'notifications', type: 'notifications', title: 'Notifications', icon: 'bell', height: 300 },
+  { id: 'usage', type: 'usage', title: 'Plan usage', icon: 'speedometer2', height: 500 },
 ];
 
 const DEFAULTS = new Map([
@@ -38,6 +46,8 @@ const DEFAULTS = new Map([
   // The second copy waits to be added.
   ['money_2', { ...MONEY_DEFAULTS, hidden: true }],
   ['spending', SPENDING_DEFAULTS],
+  ['notifications', SIZE_DEFAULTS],
+  ['usage', SIZE_DEFAULTS],
 ]);
 
 export const settingsFor = (saved, id) => ({

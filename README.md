@@ -137,6 +137,14 @@ Accounts over the limit, for example after a Pro licence ends, are read-only but
 
 ## Home
 
+**Getting started** sits at the top until you have done your first steps: add profiles (the admin only), add an account, import or add transactions, and correct one merchant or category. Each step opens the page where you do it. Once all are done it goes for good.
+
+**Notifications** lists what Penzo has to tell you, such as approvals waiting, updates (for the admin) and accounts with no opening balance. Choose one to open the page that deals with it; it goes once it no longer applies.
+
+**Plan usage**, on the Free plan, shows how much of each limit you have used. The admin can go from it to **Plans & features**.
+
+New profiles start with both widgets. If you have already arranged your page, add them with the gear and then **+**.
+
 **Money in / Money out** shows what came in, went out and was left over the period, as totals, or by account or bank; Pro adds a monthly trend, top categories and merchants, and compares each figure with the period before. Set a card to money in, money out or both, and add a second one if you like. To add a widget, use the gear and then **+**.
 
 **Total balance** adds up your open accounts, one total for each currency, broken down by account type; choose a type to see its accounts. Its **⋮** button can show just the total, your top 3 or 5 accounts or all of them, choose which accounts count, and set the size and currency; the admin can include the whole family. Accounts without an opening balance are left out, and credit card debt is subtracted.

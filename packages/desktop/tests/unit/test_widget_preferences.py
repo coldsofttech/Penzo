@@ -25,3 +25,12 @@ def test_widget_settings_are_kept_and_checked(tmp_path, monkeypatch) -> None:
     for bad in unusable:
         with pytest.raises(ValueError, match="widget"):
             _widgets._set_home_widgets(bad, PROFILE)
+
+
+def test_the_notification_and_usage_widgets_are_kept(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(_window, "_preferences_file", lambda: tmp_path / "preferences.json")
+    widgets = {"notifications": {"size": "wide"}, "usage": {"hidden": True}}
+
+    _widgets._set_home_widgets(widgets, PROFILE)
+
+    assert _widgets._get_home_widgets(PROFILE) == widgets

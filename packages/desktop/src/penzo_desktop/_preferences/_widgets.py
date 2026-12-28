@@ -22,7 +22,17 @@ _COLUMNS = (0, 1, 2)
 _COUNTS = (3, 5)
 _EXCLUDED_LIMIT = 500
 # `money_in` and `money_out` were cards of their own; a saved layout may still name them.
-_WIDGETS = ("balance", "money", "money_2", "money_in", "money_out", "recent", "spending")
+_WIDGETS = (
+    "balance",
+    "money",
+    "money_2",
+    "money_in",
+    "money_out",
+    "notifications",
+    "recent",
+    "spending",
+    "usage",
+)
 
 
 def _ids(value: object) -> bool:

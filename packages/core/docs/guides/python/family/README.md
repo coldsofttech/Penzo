@@ -63,3 +63,19 @@ Before showing something only the admin can do, call `session.require_admin()`. 
 `NotAllowedError` for anyone else.
 
 Next: [Passwords and recovery](passwords.md)
+
+## First steps and plan usage
+
+A signed-in family says how far the profile has got and how much of the plan it uses.
+
+```python
+started = session.getting_started()
+for step in started.steps:  # profiles (admin only), account, transaction, review
+    print(step.key, step.done)
+
+for usage in session.plan_usage():
+    print(usage.key, usage.used, usage.limit)  # a limit of None is no limit
+```
+
+`review` is done once the profile has changed a transaction's merchant or category. When every
+step is done, `finished` stays true and there are no steps.

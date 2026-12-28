@@ -26,6 +26,8 @@ export const BALANCE_DEFAULTS = {
   hidden: false,
 };
 
+export const SIZE_DEFAULTS = { size: 'tall', hidden: false };
+
 export const MONEY_DEFAULTS = {
   size: 'tall',
   view: 'both',

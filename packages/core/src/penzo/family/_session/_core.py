@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ._home import _SessionHome
 from ._lists import _SessionLists
 from ._settings import _SessionSettings
 
@@ -19,7 +20,7 @@ if TYPE_CHECKING:
 __all__ = ["FamilySession"]
 
 
-class FamilySession(_SessionLists, _SessionSettings):
+class FamilySession(_SessionLists, _SessionSettings, _SessionHome):
     """A family logged in to by one of its profiles.
 
     The data key is held until logout. Get one from ``Families.login``; use it with ``with``.

@@ -10,6 +10,7 @@ import './styles/forms.css';
 import './styles/pro.css';
 import './styles/home.css';
 import './styles/home-layout.css';
+import './styles/home-cards.css';
 import './styles/money-widget.css';
 import './styles/greeting.css';
 import './styles/picker.css';

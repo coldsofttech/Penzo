@@ -33,6 +33,12 @@ class _TransactionStore:
         if self._family._families._learns_categories():
             _learn(session, rows, category_id or _uncategorised())
 
+    def _mark_reviewed(self, session: Session) -> None:
+        """Remember that the profile corrected a merchant or category itself."""
+        from penzo.family._started import _mark_reviewed
+
+        _mark_reviewed(session, self._family.profile_id)
+
     def _found(self, session: Session, txn_id: str) -> tuple[Any, Any]:
         """Return one of the profile's own transactions and its line."""
         from sqlalchemy import select

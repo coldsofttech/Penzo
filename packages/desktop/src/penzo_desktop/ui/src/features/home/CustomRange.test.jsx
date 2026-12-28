@@ -20,7 +20,13 @@ vi.mock('../../api/transactions/index.js', () => ({
   getSpending: vi.fn(() => Promise.resolve([])),
   getMoney: vi.fn(() => Promise.resolve([])),
 }));
-vi.mock('../../api/license/index.js', () => ({ getLicense: () => Promise.resolve({}) }));
+vi.mock('../../api/license/index.js', () => ({
+  getLicense: () => Promise.resolve({}),
+  getPlanUsage: () => Promise.resolve([]),
+}));
+vi.mock('../../api/home/index.js', () => ({
+  getGettingStarted: () => Promise.resolve({ finished: true, steps: [] }),
+}));
 
 const month = periodFilters('last_30_days');
 const range = (date_from, date_to) => expect.objectContaining({ date_from, date_to });

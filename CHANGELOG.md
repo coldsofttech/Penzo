@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A **Getting started** card on the home page, with your first steps. It goes once all are done.
+- **Notifications** and, on Free, **Plan usage** home page widgets. Also in Python and the API.
 - A **Custom** home page period, with From and To dates.
 - Pro: Money in / Money out is compared with the period before.
 - **Spending by category** can show its chart, its details or both.

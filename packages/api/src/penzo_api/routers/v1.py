@@ -12,6 +12,7 @@ from penzo_api.routers import (
     _category_rules,
     _families,
     _feed,
+    _home,
     _import_jobs,
     _importers,
     _institutions,
@@ -42,6 +43,7 @@ router.include_router(_category_rules.router)
 router.include_router(_notifications.router)
 router.include_router(_license.router)
 router.include_router(_feed.router)
+router.include_router(_home.router)
 
 
 @router.get("/whoami", summary="Show the caller", tags=["v1"])

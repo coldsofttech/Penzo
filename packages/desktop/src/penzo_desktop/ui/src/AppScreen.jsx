@@ -87,7 +87,8 @@ export default function AppScreen(props) {
     return <ProfilesScreen {...{ session, pageSize, mine }} view={accountsView} />;
   } else if (own.profile) {
     const family = { familyName: session.family.name, admin: session.is_admin };
-    return <Home profile={own.profile} profileId={session.profile_id} {...family} />;
+    const links = { notices: notices.items, onRead: notices.read, onOpen };
+    return <Home profile={own.profile} profileId={session.profile_id} {...family} {...links} />;
   } else {
     return own.error ? <p role="alert">{own.error}</p> : <Skeleton />;
   }

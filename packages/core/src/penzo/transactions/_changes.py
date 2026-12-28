@@ -52,6 +52,7 @@ class _TransactionChanges(_TransactionStore):
         from penzo.categories._plan import _sync_plan
 
         from ._errors import LockedValueError, TransactionError
+        from ._filters import _uncategorised
         from ._transfers import _follow, _is_transfer, _partner, _unlink
         from ._values import _amount, _day, _text
 
@@ -83,9 +84,14 @@ class _TransactionChanges(_TransactionStore):
             if note is not ...:
                 line.note = _text(note, "Note", 500, lines=True)
             # A transaction keeps the category it has, whatever the plan.
+            corrected = renamed
             if category_id is not ... and category_id != line.category_id:
+                before = line.category_id or _uncategorised()
                 line.category_id = self._category(session, category_id, locked)
+                corrected = corrected or line.category_id != before
                 self._remember(session, [row], line.category_id)
+            if corrected:
+                self._mark_reviewed(session)
             if transfer_account_id is not ...:
                 found = _partner(session, row)
                 if not found or found[0].account_id != transfer_account_id:

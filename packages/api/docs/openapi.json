@@ -1852,6 +1852,27 @@
         "title": "_Formats",
         "type": "object"
       },
+      "_GettingStarted": {
+        "properties": {
+          "finished": {
+            "title": "Finished",
+            "type": "boolean"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/_StartStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "finished",
+          "steps"
+        ],
+        "title": "_GettingStarted",
+        "type": "object"
+      },
       "_Icon": {
         "properties": {
           "categories": {
@@ -3080,6 +3101,36 @@
         "title": "_PlanCount",
         "type": "object"
       },
+      "_PlanUsage": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "used": {
+            "title": "Used",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "used",
+          "limit"
+        ],
+        "title": "_PlanUsage",
+        "type": "object"
+      },
       "_Plans": {
         "properties": {
           "content": {
@@ -4043,6 +4094,24 @@
           "columns"
         ],
         "title": "_Staged",
+        "type": "object"
+      },
+      "_StartStep": {
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "done"
+        ],
+        "title": "_StartStep",
         "type": "object"
       },
       "_Suggestion": {
@@ -6656,6 +6725,39 @@
         ]
       }
     },
+    "/api/v1/getting-started": {
+      "get": {
+        "description": "Once every step is done, ``finished`` stays true and there are no steps.",
+        "operationId": "get_getting_started_api_v1_getting_started_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_GettingStarted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "The signed-in profile's first steps",
+        "tags": [
+          "home"
+        ]
+      }
+    },
     "/api/v1/icons": {
       "get": {
         "description": "Return the icons a category can show, with their search words.",
@@ -8102,6 +8204,43 @@
           }
         ],
         "summary": "Prepare a license request",
+        "tags": [
+          "license"
+        ]
+      }
+    },
+    "/api/v1/license/usage": {
+      "get": {
+        "description": "A limit of null is no limit. Account figures are the signed-in profile's.",
+        "operationId": "get_usage_api_v1_license_usage_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_PlanUsage"
+                  },
+                  "title": "Response Get Usage Api V1 License Usage Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "How much of the plan's limits is used",
         "tags": [
           "license"
         ]

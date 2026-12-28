@@ -1,0 +1,101 @@
+.widget-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem -0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.widget-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.widget-row:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.widget-row strong,
+.widget-row small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.widget-row > .bi:last-child {
+  color: var(--muted);
+}
+
+.notice-count {
+  display: block;
+  margin: 1rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.notice-count strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.usage-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  padding: 0.35rem 0.5rem;
+}
+.usage-row .bar {
+  grid-column: 1 / -1;
+  height: 0.35rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--border) 60%, transparent);
+  overflow: hidden;
+}
+.usage-row .bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.usage-row.full .bar span {
+  background: var(--chart-2);
+}
+
+.widget-link {
+  margin: 0.75rem 0 0;
+}
+
+.size-wide .widget-list,
+.size-full .widget-list {
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.getting-started {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-bottom: 14px;
+}
+.getting-started h2 {
+  margin: 0;
+}
+.getting-started nav {
+  margin-top: 1rem;
+}
+.getting-started li.done .bi:first-child {
+  color: var(--chart-3);
+}
+
+@media (max-width: 60rem) {
+  .getting-started {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

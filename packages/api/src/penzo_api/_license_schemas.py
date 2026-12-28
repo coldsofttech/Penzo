@@ -44,6 +44,14 @@ class _Plans(BaseModel):
     content: dict[str, _PlanCount]
 
 
+class _PlanUsage(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    key: str
+    used: int
+    limit: int | None
+
+
 class _LicenseRequest(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

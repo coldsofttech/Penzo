@@ -19,7 +19,13 @@ vi.mock('../../api/transactions/index.js', () => ({
   getSpending: vi.fn(),
   getMoney: () => Promise.resolve([]),
 }));
-vi.mock('../../api/license/index.js', () => ({ getLicense: () => Promise.resolve({}) }));
+vi.mock('../../api/license/index.js', () => ({
+  getLicense: () => Promise.resolve({}),
+  getPlanUsage: () => Promise.resolve([]),
+}));
+vi.mock('../../api/home/index.js', () => ({
+  getGettingStarted: () => Promise.resolve({ finished: true, steps: [] }),
+}));
 
 const row = (id, spent_minor, currency = 'GBP') => ({
   currency,
@@ -108,7 +114,11 @@ it('saves what the widget menu is set to', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Remove widget' }));
   expect(container.querySelector('.widget[aria-label="Spending by category"]')).toBeNull();
   expect(setHomeWidgets).toHaveBeenLastCalledWith(
-    { spending: expect.objectContaining({ size: 'full', hidden: true }) },
+    {
+      spending: expect.objectContaining({ size: 'full', hidden: true }),
+      notifications: { hidden: false },
+      usage: { hidden: false },
+    },
     undefined,
   );
   await userEvent.click(screen.getByRole('button', { name: 'Customise home page' }));
