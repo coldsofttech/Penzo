@@ -10,9 +10,6 @@ if TYPE_CHECKING:
 
 __all__: list[str] = []
 
-_DAY_FIRST = ("%d/%m/%Y", "%d/%m/%y", "%d-%m-%Y", "%d-%m-%y", "%d.%m.%Y")
-_MONTH_FIRST = ("%m/%d/%Y", "%m/%d/%y", "%m-%d-%Y")
-_UNAMBIGUOUS = ("%Y-%m-%d", "%d %b %Y", "%d-%b-%Y", "%d %B %Y", "%d %b %y", "%d-%b-%y", "%Y/%m/%d")
 # SQLite holds 64-bit integers; this leaves room to add amounts up.
 _LARGEST = 10**15
 
@@ -36,9 +33,12 @@ def _date(text: str, date_format: str) -> date | None:
 
 def _date_format(values: Iterable[str], month_first: bool) -> str | None:
     """Return the format that reads the most values, preferring the account country's order."""
+    from .._config import _IMPORTERS_FILE, _load_table
+
     seen = [value for value in values if value][:500]
-    ordered = (_MONTH_FIRST, _DAY_FIRST) if month_first else (_DAY_FIRST, _MONTH_FIRST)
-    formats = (*ordered[0], *_UNAMBIGUOUS, *ordered[1])
+    dates = _load_table(_IMPORTERS_FILE, "dates")
+    ordered = ("month_first", "day_first") if month_first else ("day_first", "month_first")
+    formats = (*dates[ordered[0]], *dates["unambiguous"], *dates[ordered[1]])
     scores = {f: sum(_date(value, f) is not None for value in seen) for f in formats}
     best = max(formats, key=scores.__getitem__)
     return best if scores[best] else None

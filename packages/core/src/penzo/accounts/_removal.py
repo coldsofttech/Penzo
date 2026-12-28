@@ -39,7 +39,7 @@ def _delete(session: Session, account_ids: list[str]) -> None:
     from penzo._db._vault_migrations._tables._passwords import _PasswordRow
     from penzo.data import utc_now
 
-    from ._identifiers import _IDENTIFIERS
+    from ._identifiers import _identifiers
 
     now = utc_now()
     # A password has no history worth keeping, so it goes for good.
@@ -53,7 +53,7 @@ def _delete(session: Session, account_ids: list[str]) -> None:
     session.execute(
         update(_AccountRow)
         .where(_AccountRow.id.in_(account_ids))
-        .values(deleted_at=now, **dict.fromkeys(_IDENTIFIERS))
+        .values(deleted_at=now, **dict.fromkeys(_identifiers()))
     )
 
 

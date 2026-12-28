@@ -11,6 +11,15 @@ routing_number = { max_length = 9, pattern = '[0-9]{9}', message = "Routing numb
 card_ending = { max_length = 5, pattern = '[0-9]{4,5}', message = "Card ending must be the last 4 or 5 digits only." }
 email = { pattern = '[^@\s]+@[^@\s]+\.[^@\s]+', message = "Email address is not valid." }
 
+# Which identifiers each account type may hold.
+[allowed]
+current = ["account_number", "sort_code", "ifsc", "routing_number"]
+savings = ["account_number", "sort_code", "ifsc", "routing_number"]
+credit = ["account_number", "card_ending"]
+cash = []
+wallet = ["email"]
+other = ["account_number"]
+
 # Tighter rules for one account type, in every country. Loan and finance references vary too
 # much for country formats.
 [types.credit]

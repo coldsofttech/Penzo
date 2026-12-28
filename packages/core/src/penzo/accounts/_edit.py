@@ -54,7 +54,7 @@ class _AccountEditing(_AccountStore):
         from penzo.institutions._plan import _check_unlocked, _locked_names
 
         from ._errors import AccountError, ReadOnlyAccountError
-        from ._identifiers import _IDENTIFIERS, _check_allowed, _clean_identifier
+        from ._identifiers import _check_allowed, _clean_identifier, _identifiers
         from ._rules import (
             _check_country,
             _check_currency,
@@ -106,7 +106,7 @@ class _AccountEditing(_AccountStore):
             for field, value in changes.items():
                 setattr(row, field, value)
             if changes or kind is not None or country is not ...:
-                _check_allowed(row.type, row.country, {f: getattr(row, f) for f in _IDENTIFIERS})
+                _check_allowed(row.type, row.country, {f: getattr(row, f) for f in _identifiers()})
         return self._to_accounts([row])[0]
 
     def close(self, account_id: str) -> Account:

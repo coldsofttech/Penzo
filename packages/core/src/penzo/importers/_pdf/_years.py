@@ -28,10 +28,11 @@ def _latest_date(text: str, month_first: bool) -> date | None:
     """Return the latest full date written anywhere in the statement."""
     import re
 
-    from .._values import _DAY_FIRST, _MONTH_FIRST, _UNAMBIGUOUS
+    from ..._config import _IMPORTERS_FILE, _load_table
 
-    numeric = _MONTH_FIRST if month_first else _DAY_FIRST
-    formats = (*numeric, *_UNAMBIGUOUS, "%b %d %Y", "%B %d %Y")
+    dates = _load_table(_IMPORTERS_FILE, "dates")
+    numeric = dates["month_first" if month_first else "day_first"]
+    formats = (*numeric, *dates["unambiguous"], *dates["month_named"])
     found = (each.group().replace(",", "") for each in re.finditer(_FULL, text))
     return max((each for value in found if (each := _parsed(value, formats))), default=None)
 

@@ -66,6 +66,14 @@ column_keys = [
 # The most column headings a format may keep.
 max_columns = 100
 
+# The date formats a statement may use, in `strptime` form. The first that reads the most wins.
+[dates]
+day_first = ["%d/%m/%Y", "%d/%m/%y", "%d-%m-%Y", "%d-%m-%y", "%d.%m.%Y"]
+month_first = ["%m/%d/%Y", "%m/%d/%y", "%m-%d-%Y"]
+unambiguous = ["%Y-%m-%d", "%d %b %Y", "%d-%b-%Y", "%d %B %Y", "%d %b %y", "%d-%b-%y", "%Y/%m/%d"]
+# Also read when looking for a PDF statement's latest date, with commas removed.
+month_named = ["%b %d %Y", "%B %d %Y"]
+
 # How the lines of a statement are read.
 [rows]
 # A line with no amount whose description holds one of these, in lower case, is not a transaction.
