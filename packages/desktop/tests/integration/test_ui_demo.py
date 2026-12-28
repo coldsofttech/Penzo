@@ -121,9 +121,9 @@ def test_demo_has_its_own_categories_and_merchants() -> None:
         session = client.family.login(family.name, _PASSWORD)
         categories = session.categories.list()
         names = {each.id: each.name for each in categories}
-        own = {(each.name, names.get(each.parent_id)) for each in categories if each.custom}
+        own = {(each.name, names.get(each.parent_id or "")) for each in categories if each.custom}
         merchants = {
-            each.name: names[each.category_id]
+            each.name: names[each.category_id or ""]
             for each in session.merchants.list()
             if each.name in ("Hillside Vets", "Green Acre Farm")
         }

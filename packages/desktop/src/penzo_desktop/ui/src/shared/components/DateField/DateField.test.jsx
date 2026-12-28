@@ -35,6 +35,31 @@ describe('DateField', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('puts in the slashes as digits are typed, and lets them be deleted', async () => {
+    setup();
+    const input = screen.getByLabelText('Born');
+    await userEvent.type(input, '3006');
+
+    expect(input).toHaveValue('30/06/');
+
+    await userEvent.type(input, '{Backspace}{Backspace}{Backspace}');
+
+    expect(input).toHaveValue('30/');
+
+    await userEvent.type(input, '061991');
+
+    expect(input).toHaveValue('30/06/1991');
+    expect(screen.getByRole('status')).toHaveTextContent('1991-06-30');
+  });
+
+  it('splits pasted digits into a date', async () => {
+    setup();
+    await userEvent.click(screen.getByLabelText('Born'));
+    await userEvent.paste('30061991');
+
+    expect(screen.getByLabelText('Born')).toHaveValue('30/06/1991');
+  });
+
   it('picks a day with the calendar and the keyboard', async () => {
     const { container } = setup('1990-05-17');
     await open();

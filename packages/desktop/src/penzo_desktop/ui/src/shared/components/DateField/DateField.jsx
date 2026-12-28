@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useFitPopup } from '../../../hooks/useFitPopup.js';
 import Field from '../Field/Field.jsx';
 import Calendar from './Calendar.jsx';
-import { parse, show, todayIso } from './dates.js';
+import { mask, parse, show, todayIso } from './dates.js';
 
 const WRONG = 'Enter a date as dd/mm/yyyy, not in the future.';
 const OUTSIDE = 'Enter a date as dd/mm/yyyy, within the range.';
@@ -44,7 +44,8 @@ export default function DateField({ value, onChange, min = '', max: latest, ...p
     toggle.current.focus();
   };
 
-  const type = (next) => {
+  const type = (typed) => {
+    const next = mask(typed, shown);
     const iso = parse(next);
     setText(fits(iso) ? '' : next);
     onChange(fits(iso) ? iso : '');

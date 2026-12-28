@@ -41,6 +41,21 @@ export function addMonths(iso, months) {
 
 export const show = (iso) => iso.split('-').reverse().join('/');
 
+/**
+ * `text` with the `/`s of `dd/mm/yyyy` put in as digits are added to `before`.
+ * Deletions, edits in the middle and other formats are left as they are.
+ */
+export function mask(text, before) {
+  const added = text.length > before.length && (text.startsWith(before) || /^\d+$/.test(text));
+  if (!added || !/^[\d/]+$/.test(text)) return text;
+  const split = text
+    .replace(/\/{2,}/g, '/')
+    .replace(/^(\d{2})(?=\d)/, '$1/')
+    .replace(/^(\d{1,2}\/\d{2})(?=\d)/, '$1/')
+    .replace(/^(\d{1,2}\/\d{1,2}\/\d{4}).+/, '$1');
+  return /^(\d{1,2}\/)?\d{2}$/.test(split) ? `${split}/` : split;
+}
+
 /** `dd/mm/yyyy` or `yyyy-mm-dd` as `yyyy-mm-dd`; empty when it is not a real date. */
 export function parse(text) {
   const typed = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text.trim());

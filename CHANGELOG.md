@@ -172,6 +172,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Recognising merchants is much faster with Pro’s merchant list, when importing and adding transactions.
 - **Go to Transactions** after importing a statement now opens the Transactions page.
 - Calendars and dropdown lists in popups are no longer cut off.
+- Typing a date now adds the `/` separators for you.
 - `--dev` now runs on a free port instead of always using 5173.
 - Activating Pro no longer shows an error while its categories are being added.
 - The installed app now loads the add-ons the Pro setup puts beside it.

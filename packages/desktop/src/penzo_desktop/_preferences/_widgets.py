@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
-from typing import Any
+from typing import Any, TypeGuard
 
 from ._window import _read, _save
 
@@ -80,7 +80,7 @@ def _configured(widget: str, settings: object) -> bool:
     )
 
 
-def _usable(widgets: object) -> bool:
+def _usable(widgets: object) -> TypeGuard[dict[str, Any]]:
     return isinstance(widgets, dict) and all(
         _ordering(value) if key == "order" else _configured(key, value)
         for key, value in widgets.items()
