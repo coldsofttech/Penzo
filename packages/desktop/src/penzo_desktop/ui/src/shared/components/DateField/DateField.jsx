@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useFitPopup } from '../../../hooks/useFitPopup.js';
 import Field from '../Field/Field.jsx';
 import Calendar from './Calendar.jsx';
 import { parse, show, todayIso } from './dates.js';
@@ -14,6 +15,7 @@ export default function DateField({ value, onChange, ...props }) {
   const toggle = useRef(null);
   const popup = useRef(null);
   const max = todayIso();
+  useFitPopup(open, () => [popup.current.parentElement, popup.current.querySelector('.calendar')]);
   const shown = value ? show(value) : parse(text) ? '' : text;
 
   useEffect(() => {

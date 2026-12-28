@@ -45,7 +45,7 @@ export default function ReviewStep({ flow, onBack, onNext }) {
   };
   return (
     <>
-      <LayoutNote staged={staged} formats={flow.formats.formats} onChange={onBack} />
+      <LayoutNote staged={staged} formats={flow.formats.formats} />
       <StatementSummary staged={staged} rows={rows} />
       <BalanceWarning check={balance} currency={staged} />
       <ReviewToolbar

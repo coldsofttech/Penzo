@@ -5,6 +5,7 @@ from __future__ import annotations
 __all__: list[str] = []
 
 _ACCOUNTS_FILE = "accounts.penzo.toml"
+_BUILTIN_RULES_FILE = "builtin_rules.penzo.toml"
 _CATEGORIES_FILE = "categories.penzo.toml"
 _COUNTRIES_FILE = "countries.penzo.toml"
 _CURRENCIES_FILE = "currencies.penzo.toml"

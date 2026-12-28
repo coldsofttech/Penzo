@@ -63,8 +63,8 @@ files = ["packages/core/src", "packages/core/tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["packages/core/tests"]
-addopts = "-m 'not integration' --import-mode=importlib --strict-markers --cov=penzo --cov-report=term-missing --cov-fail-under=80 --html=test-report/core.html --self-contained-html --durations=25"
-markers = ["integration: slower end-to-end tests, run in CI but not by default or in pre-commit"]
+addopts = "-m 'not integration and not slow' --import-mode=importlib --strict-markers --cov=penzo --cov-report=term-missing --cov-fail-under=80 --html=test-report/core.html --self-contained-html --durations=25"
+markers = ["integration: slower end-to-end tests, run in CI but not by default or in pre-commit", "slow: large-data timing tests, run only on request with -m slow"]
 
 [tool.coverage.run]
 branch = true

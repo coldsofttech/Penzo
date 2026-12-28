@@ -53,6 +53,7 @@ Read the first three in order, as their examples follow on from each other.
 | [Accounts](python/accounts/README.md) | Account types and classes, account numbers and plan limits | `penzo.accounts` |
 | [Institutions](python/institutions/README.md) | Known banks and companies, and adding your own | `penzo.institutions` |
 | [Statements](python/statements.md) | Importing CSV and PDF bank statements, and saved formats | `penzo.importers` |
+| [Transactions](python/transactions.md) | Listing, adding and changing transactions, and opening balances | `penzo.transactions` |
 | [Categories](python/categories.md) | Categories and icons | `penzo.categories`, `penzo.icons` |
 | [Merchants](python/merchants.md) | Shipped merchants and your own, types and regions | `penzo.merchants` |
 | [Rules](python/rules.md) | Rules and how a category is chosen | `penzo.rules` |

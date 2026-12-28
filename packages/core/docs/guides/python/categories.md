@@ -55,7 +55,7 @@ session.categories.create("Markets", icon=Icon.BASKET)
 categories add-on, `from penzo_addon_categories import ProIcon` gives the Pro ones, such as
 `ProIcon.TSUNAMI`.
 
-The free plan can choose 40 icons and 10 of the 20 profile avatars; the Pro categories add-on adds the rest of the icons.
+The free plan can choose 41 icons and 10 of the 20 profile avatars; the Pro categories add-on adds the rest of the icons.
 `session.categories.icons()` lists every icon installed, and
 `session.categories.locked_icons()` and `client.family.locked_avatars()` say what is left out.
 Anything already chosen stays.

@@ -1,0 +1,89 @@
+"""Request and response models for transactions."""
+
+import datetime as dt
+
+from pydantic import BaseModel, ConfigDict, Field
+
+_ID = Field(max_length=36)
+_RECEIVED = Field(default=None, description="The size in the other account's currency.")
+_AMOUNT = Field(description="Minor units. Money out is negative, money in is positive.")
+
+
+class _TransactionCreate(BaseModel):
+    account_id: str = _ID
+    date: dt.date
+    amount_minor: int = _AMOUNT
+    description: str | None = Field(default=None, max_length=500)
+    merchant: str | None = Field(default=None, max_length=60)
+    category_id: str | None = Field(default=None, max_length=36)
+    note: str | None = Field(default=None, max_length=500)
+    transfer_account_id: str | None = Field(default=None, max_length=36)
+    transfer_amount_minor: int | None = _RECEIVED
+
+
+class _TransactionUpdate(BaseModel):
+    """Fields left out are not changed. Text sent as null is cleared."""
+
+    date: dt.date | None = None
+    amount_minor: int | None = None
+    description: str | None = Field(default=None, max_length=500)
+    merchant: str | None = Field(default=None, max_length=60)
+    category_id: str | None = Field(default=None, max_length=36)
+    note: str | None = Field(default=None, max_length=500)
+    transfer_account_id: str | None = Field(default=None, max_length=36)
+    transfer_amount_minor: int | None = _RECEIVED
+
+
+class _Transaction(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    account_id: str
+    account_name: str
+    date: dt.date
+    description: str
+    original_description: str | None
+    amount_minor: int
+    currency: str
+    merchant: str | None
+    category_id: str
+    category_name: str
+    note: str | None
+    imported: bool
+    editable: bool
+    transfer_id: str | None
+    transfer_account_id: str | None
+    transfer_account_name: str | None
+    transfer_amount_minor: int | None
+    transfer_other_kept: bool
+    transfer_received: bool
+
+
+class _CurrencyTotals(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    currency: str
+    money_in_minor: int
+    money_out_minor: int
+    net_minor: int
+    count: int
+
+
+class _TransactionPage(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    items: list[_Transaction]
+    total_count: int
+    totals: list[_CurrencyTotals]
+    page: int
+    page_size: int
+    can_change_in_bulk: bool = False
+
+
+class _BulkCategory(BaseModel):
+    ids: list[str] = Field(min_length=1, max_length=10_000)
+    category_id: str = _ID
+
+
+class _BulkChanged(BaseModel):
+    changed: int

@@ -1,5 +1,5 @@
 import { StrictMode, useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -71,5 +71,17 @@ describe('DateField', () => {
     await userEvent.keyboard('{Escape}');
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('opens upwards on a page with no room below', async () => {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      top: window.innerHeight - 40,
+      bottom: window.innerHeight - 2,
+    });
+    setup();
+    await open();
+
+    expect(screen.getByRole('dialog')).toHaveStyle({ top: 'auto', bottom: 'calc(100% + 4px)' });
+    vi.restoreAllMocks();
   });
 });

@@ -5,6 +5,7 @@
 "airplane" = { categories = ["Transportation"], tags = ["flight", "flying", "plane", "air", "airport", "aircraft", "aeroplane", "--"] }
 "arrow-left-right" = { categories = ["Arrows"], tags = ["arrow", "--"] }
 "arrow-repeat" = { categories = ["Arrows"], tags = ["arrow", "spin", "turn", "around", "round", "rotate", "sync", "--"] }
+"arrow-return-left" = { categories = ["Arrows"], tags = ["arrow", "return", "back", "refund"] }
 "bag-check" = { categories = ["Commerce"], tags = ["shopping", "checkout", "check", "cart", "basket", "bag", "--"] }
 "bank" = { categories = ["Commerce"], tags = ["money", "finance", "banking", "market", "temple", "--"] }
 "basket" = { categories = ["Commerce"], tags = ["shopping", "checkout", "check", "cart", "basket", "bag", "--"] }

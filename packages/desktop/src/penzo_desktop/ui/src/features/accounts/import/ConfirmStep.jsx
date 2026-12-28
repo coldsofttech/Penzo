@@ -6,11 +6,11 @@ import StepActions from './StepActions.jsx';
 import { formatMoney, totals } from './review.js';
 
 /** What is about to be imported, then what was. */
-export default function ConfirmStep({ flow, account, onBack, onDone, onNext }) {
+export default function ConfirmStep({ flow, account, onBack, onNext, ...on }) {
   const { staged, rows, summary } = flow;
   const [asking, setAsking] = useState(false);
   if (summary) {
-    return <ImportResult {...{ summary, account, onDone, onNext }} currency={staged} />;
+    return <ImportResult {...{ summary, account, onNext, ...on }} currency={staged} />;
   }
   const sum = totals(rows, staged.exponent);
   const repeats = rows.filter((row) => row.include && row.duplicate).length;
@@ -23,8 +23,8 @@ export default function ConfirmStep({ flow, account, onBack, onDone, onNext }) {
     ['Account', account.name],
     ['Rows to import', sum.count],
     ['Rows left out', rows.length - sum.count],
-    ['Money in', formatMoney(sum.moneyIn, staged)],
-    ['Money out', formatMoney(sum.moneyOut, staged)],
+    ['Money in', formatMoney(sum.moneyIn, staged), 'money-in'],
+    ['Money out', formatMoney(sum.moneyOut, staged), 'money-out'],
   ];
   return (
     <>
@@ -36,10 +36,10 @@ export default function ConfirmStep({ flow, account, onBack, onDone, onNext }) {
           </div>
         </div>
         <dl className="import-confirm">
-          {details.map(([label, value]) => (
+          {details.map(([label, value, tone]) => (
             <div key={label}>
               <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dd className={tone}>{value}</dd>
             </div>
           ))}
         </dl>

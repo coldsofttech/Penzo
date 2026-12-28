@@ -71,7 +71,7 @@ export default function InstitutionForm(props) {
           </div>
           <figure className="account-preview">
             {!viewing && <figcaption>Preview</figcaption>}
-            <div className="account">
+            <div className="account account--bank">
               <InstitutionSummary
                 name={name || 'Your bank or company'}
                 kind={kind}

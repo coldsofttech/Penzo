@@ -6,10 +6,12 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Fixed
 
+- Calendars and dropdowns near the bottom of a page now open upwards when there is more room there.
 - A thin dark line no longer shows down the left edge of the window on a second screen with different scaling.
 
 ### Changed
 
+- Accounts and their preview are now laid out like bank cards.
 - My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
 - The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
 - Forms explain missing or short values in Penzo's own style instead of the browser's popup.
@@ -24,6 +26,10 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- Ready-made periods and quick filters in the Transactions page's Filters menu.
+- A family setting for transfers between profiles, and family accounts in **To account**.
+- A **Transfer** switch on transactions, with the other account in place of the merchant.
+- A **Transactions** page, and an opening balance on accounts.
 - Settings › About offers bank profile updates and new releases, and can check when Penzo starts.
 - A Windows zip and setup with a licence agreement.
 - The admin sees every member's accounts, view only, with a **User name** column and filter that starts on their own.

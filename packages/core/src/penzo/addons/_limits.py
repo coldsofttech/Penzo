@@ -72,6 +72,21 @@ def _multi_file_import(addons: list[Addon]) -> bool:
     return _unlocked(addons, "multi_file_import")
 
 
+def _bulk_category_change(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks changing many transactions' category at once."""
+    return _unlocked(addons, "bulk_category_change")
+
+
+def _learns_categories(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks learning from changed categories."""
+    return _unlocked(addons, "learns_categories")
+
+
+def _detects_recurring(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks filing repeating payments."""
+    return _unlocked(addons, "detects_recurring")
+
+
 def _unlocked(addons: list[Addon], method: str, *args: str) -> bool:
     """Say whether any add-on answers True. One without the method, or that fails, does not."""
     import logging

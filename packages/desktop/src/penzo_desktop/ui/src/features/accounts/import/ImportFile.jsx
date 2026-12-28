@@ -13,9 +13,9 @@ import { useImport } from './useImport.js';
 import { useSteps } from './useSteps.js';
 
 /** One file of the queue, imported in four steps. A new one starts for each file. */
-export default function ImportFile({ accounts, institutions, initial, queue, onDone }) {
+export default function ImportFile({ accounts, institutions, initial, queue, ...on }) {
   const flow = useImport(accounts, initial);
-  const steps = useSteps(flow, onDone);
+  const steps = useSteps(flow, on.onDone);
   const account = accounts.find((each) => each.id === flow.accountId);
   const { current } = steps;
   const { files, index } = queue;
@@ -47,7 +47,7 @@ export default function ImportFile({ accounts, institutions, initial, queue, onD
     () => <ReviewStep flow={flow} onBack={() => steps.goTo(1)} onNext={() => steps.goTo(3)} />,
     () => (
       <ConfirmStep
-        {...{ flow, account, onDone }}
+        {...{ flow, account, ...on }}
         onBack={() => steps.goTo(2)}
         onNext={more ? next : undefined}
       />

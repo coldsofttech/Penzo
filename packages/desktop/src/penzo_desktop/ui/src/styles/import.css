@@ -96,16 +96,6 @@
   border-color: var(--danger);
 }
 
-.amount-in,
-.import-table input.amount-in {
-  color: var(--accent);
-}
-
-.amount-out,
-.import-table input.amount-out {
-  color: var(--danger);
-}
-
 .import-table tr.is-skipped input {
   opacity: 0.55;
 }
@@ -630,10 +620,6 @@
 
 /* Where the columns came from, with its button at the right. */
 .import-layout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
   margin: 0 0 0.75rem;
 }
 
@@ -668,4 +654,55 @@
 /* The Pro tag is made for a button's corner; in text it stays beside the words. */
 .import-panel :not(button) > .pro-badge {
   position: static;
+}
+
+.balance-card {
+  --tone: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 0.75rem;
+  padding: 0.8rem 1rem;
+  background: color-mix(in srgb, var(--tone) 6%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--surface));
+  border-radius: 16px;
+}
+
+.balance-card--passed {
+  --tone: var(--success);
+}
+
+.balance-card--failed {
+  --tone: var(--danger);
+}
+
+.balance-card--unknown {
+  --tone: var(--muted);
+}
+
+.balance-card-icon {
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--tone);
+  font-size: 1.2rem;
+  background: color-mix(in srgb, var(--tone) 14%, var(--surface));
+  border-radius: 10px;
+}
+
+.balance-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.balance-card p.balance-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
 }

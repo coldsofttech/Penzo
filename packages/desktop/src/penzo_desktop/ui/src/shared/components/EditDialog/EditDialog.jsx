@@ -6,10 +6,14 @@ import { useAction } from '../../../hooks/useAction.js';
 /** A popup form, laid out like the confirm popups. It stays open, showing why, if saving fails. */
 export default function EditDialog(props) {
   const { title, subtitle, icon = 'pencil', submitLabel = 'Save' } = props;
-  const { onSave, onCancel, children, disabled } = props;
+  const { onSave, onCancel, children, disabled, className = '' } = props;
   const action = useAction();
   return (
-    <Dialog className="card confirm edit-dialog" label={title} onCancel={onCancel}>
+    <Dialog
+      className={`card confirm edit-dialog ${className}`.trim()}
+      label={title}
+      onCancel={onCancel}
+    >
       <Form
         title={title}
         action={action}

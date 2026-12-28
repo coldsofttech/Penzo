@@ -1,20 +1,27 @@
+import Icon from '../../shared/components/Icon/Icon.jsx';
 import MerchantMenu from './MerchantMenu.jsx';
-import MerchantName from './MerchantName.jsx';
+import PrivateNote from './PrivateNote.jsx';
 
-/** The merchants as cards. */
+/** The merchants as cards, laid out as accounts are. */
 export default function MerchantCards({ rows, ...on }) {
   return (
-    <ul className="category-cards">
+    <ul className="accounts accounts--cards">
       {rows.map(({ merchant, icon, values }) => (
-        <li key={merchant.id} className="category-card">
-          <div className="category-row">
-            <MerchantName merchant={merchant} icon={icon}>
-              <span className="category-count">
-                {values.category} · {values.type} · {values.source}
-              </span>
-            </MerchantName>
-            <MerchantMenu merchant={merchant} {...on} />
+        <li key={merchant.id} className="account account--bank">
+          <span className="account-icon">
+            <Icon name={icon} />
+          </span>
+          <div className="account-text">
+            <strong>{merchant.name}</strong>
+            <small>{values.category}</small>
+            <PrivateNote category={merchant} />
           </div>
+          {/* The source comes first, so it sits at the far right. */}
+          <div className="account-tags">
+            <span className="tag">{values.source}</span>
+            <span className="tag">{values.type}</span>
+          </div>
+          <MerchantMenu merchant={merchant} {...on} />
         </li>
       ))}
     </ul>

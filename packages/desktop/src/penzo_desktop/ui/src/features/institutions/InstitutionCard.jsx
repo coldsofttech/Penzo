@@ -5,7 +5,7 @@ import InstitutionSummary from './InstitutionSummary.jsx';
 /** One institution as a card, with its actions. */
 export default function InstitutionCard({ institution, ...on }) {
   return (
-    <li className="account">
+    <li className="account account--bank">
       {/* Covers the card, under the menu. */}
       <button
         type="button"

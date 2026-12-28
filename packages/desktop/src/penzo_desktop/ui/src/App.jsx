@@ -2,29 +2,22 @@ import { Fragment, useCallback, useEffect, useState } from 'react';
 import { setLoggedOutListener, setToken } from './api/core/index.js';
 import { logoutFamily } from './api/families/index.js';
 import { usePageSize } from './hooks/usePageSize.js';
+import { useMoneyColours } from './hooks/useMoneyColours.js';
 import { useAccountsView } from './hooks/useAccountsView.js';
 import { useAction } from './hooks/useAction.js';
 import { useRail } from './hooks/useRail.js';
 import { useTheme } from './hooks/useTheme.js';
 import { RevealContext } from './shared/privacy.js';
+import AppScreen from './AppScreen.jsx';
 import Rail from './shared/components/Rail/Rail.jsx';
 import ThemeToggle from './shared/components/ThemeToggle/ThemeToggle.jsx';
-import AccountsScreen from './features/accounts/AccountsScreen.jsx';
 import AuthScreen from './features/auth/AuthScreen.jsx';
 import ChoosePassword from './features/auth/ChoosePassword.jsx';
-import Home from './features/home/Home.jsx';
 import NotificationToast from './features/notifications/NotificationToast.jsx';
-import NotificationsScreen from './features/notifications/NotificationsScreen.jsx';
 import { useNotifications } from './features/notifications/useNotifications.js';
-import CategoriesScreen from './features/categories/CategoriesScreen.jsx';
-import MerchantsScreen from './features/categories/MerchantsScreen.jsx';
-import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
-import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import { useOwnProfile } from './features/profiles/useOwnProfile.js';
-import SettingsScreen from './features/settings/SettingsScreen.jsx';
 import UpdateNotice from './features/updates/UpdateNotice.jsx';
 import Logo from './shared/components/Logo/Logo.jsx';
-import Skeleton from './shared/components/Skeleton/Skeleton.jsx';
 
 // A review opens inside its own page, which stays chosen in the menu.
 const RAIL_VIEW = new Map([
@@ -46,6 +39,7 @@ export default function App() {
   const [railExpanded, toggleRail] = useRail(profileId);
   const [accountsView, setAccountsView] = useAccountsView(profileId);
   const [pageSize, setPageSize] = usePageSize(profileId);
+  const [moneyColours, setMoneyColours] = useMoneyColours(profileId);
   const { run, error } = useAction();
   const notices = useNotifications(profileId, visit);
   const own = useOwnProfile(session, view);
@@ -93,73 +87,6 @@ export default function App() {
     );
   }
 
-  let screen;
-  if (view === 'settings' || view === 'updates') {
-    screen = (
-      <SettingsScreen
-        session={session}
-        onSession={setSession}
-        accountsView={accountsView}
-        onAccountsView={setAccountsView}
-        pageSize={pageSize}
-        onPageSize={setPageSize}
-        initialTab={view === 'updates' ? 'about' : undefined}
-      />
-    );
-  } else if (view === 'accounts') {
-    screen = (
-      <AccountsScreen
-        session={session}
-        view={accountsView}
-        pageSize={pageSize}
-        onSaved={notices.refresh}
-      />
-    );
-  } else if (view === 'notifications') {
-    screen = (
-      <NotificationsScreen
-        items={notices.items}
-        unread={notices.unread}
-        profile={session.profile_id}
-        pageSize={pageSize}
-        onOpen={openPage}
-        onRead={notices.read}
-        onReadAll={notices.readAll}
-      />
-    );
-  } else if (view === 'institutions' || (view === 'pending' && session.is_admin)) {
-    screen = (
-      <InstitutionsScreen
-        session={session}
-        view={accountsView}
-        pageSize={pageSize}
-        initialTab={view === 'pending' ? 'pending' : 'all'}
-        onReviewed={notices.refresh}
-      />
-    );
-  } else if (view === 'merchants') {
-    const shared = { session, pageSize, view: accountsView };
-    screen = <MerchantsScreen {...shared} onReviewed={notices.refresh} />;
-  } else if (view === 'categories' || view === 'category-pending') {
-    screen = (
-      <CategoriesScreen
-        {...{ session, pageSize }}
-        view={accountsView}
-        initialTab={view === 'categories' ? 'categories' : 'pending'}
-        onReviewed={notices.refresh}
-      />
-    );
-  } else if (view === 'profiles' || view === 'my-profile') {
-    const mine = view === 'my-profile';
-    screen = <ProfilesScreen {...{ session, pageSize, mine }} view={accountsView} />;
-  } else if (own.profile) {
-    screen = (
-      <Home profile={own.profile} familyName={session.family.name} admin={session.is_admin} />
-    );
-  } else {
-    screen = own.error ? <p role="alert">{own.error}</p> : <Skeleton />;
-  }
-
   return (
     <div className="shell">
       <Rail
@@ -185,7 +112,17 @@ export default function App() {
         )}
         {error && <p role="alert">{error}</p>}
         <RevealContext value={revealed}>
-          <Fragment key={visit}>{screen}</Fragment>
+          <Fragment key={visit}>
+            <AppScreen
+              {...{ view, session, own, notices, accountsView, pageSize }}
+              onSession={setSession}
+              onAccountsView={setAccountsView}
+              onPageSize={setPageSize}
+              moneyColours={moneyColours}
+              onMoneyColours={setMoneyColours}
+              onOpen={openPage}
+            />
+          </Fragment>
         </RevealContext>
       </main>
       <UpdateNotice admin={session.is_admin} onOpen={openPage} />

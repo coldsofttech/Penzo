@@ -82,7 +82,7 @@ class StatementFormats:
 
         from penzo.data import new_id, utc_now
 
-        from ..._config import _IMPORTERS_FILE, _load_table
+        from ..._config import _IMPORTERS_FILE, _SETTINGS_FILE, _load_table
         from .._errors import StatementError
         from .._normalise import _check_mapping
         from .._table import _FormatRow
@@ -97,8 +97,9 @@ class StatementFormats:
         kept = replace(mapping, date_format=None, decimal=None)
         self._bank_and_type(account_id)  # Only a profile that can read the account may save.
         bank = " ".join((institution or "").split()) or None
-        if bank is not None and len(bank) > 60:
-            raise StatementError("A bank name has up to 60 characters.")
+        longest = _load_table(_SETTINGS_FILE, "lengths")["bank_name"]
+        if bank is not None and len(bank) > longest:
+            raise StatementError(f"A bank name has up to {longest} characters.")
         kind = _account_kind(account_type)
         _check_file_type(file_type)
         if not self.can_save():

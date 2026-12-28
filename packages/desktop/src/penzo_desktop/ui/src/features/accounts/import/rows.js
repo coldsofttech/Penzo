@@ -1,5 +1,9 @@
 // The review table's rows. Amounts are edited as text and sent as whole minor units.
 
+import { toMinor, toText } from '../../../shared/money.js';
+
+export { toMinor, toText };
+
 // The server's limit for a statement.
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
@@ -14,22 +18,6 @@ export function encodeFile(file) {
     reader.onerror = () => reject(new Error('The file could not be opened.'));
     reader.readAsDataURL(file);
   });
-}
-
-export function toText(minor, exponent) {
-  if (minor === null) return '';
-  const digits = String(Math.abs(minor)).padStart(exponent + 1, '0');
-  const whole = digits.slice(0, digits.length - exponent);
-  const fraction = exponent ? `.${digits.slice(-exponent)}` : '';
-  return `${minor < 0 ? '-' : ''}${whole}${fraction}`;
-}
-
-/** Minor units, or null when the text is not an amount of this currency. */
-export function toMinor(text, exponent) {
-  const match = /^(-?)(\d{1,13})(?:\.(\d*))?$/.exec(text.trim().replaceAll(',', ''));
-  if (!match || (match[3] ?? '').length > exponent) return null;
-  const minor = Number(match[2] + (match[3] ?? '').padEnd(exponent, '0'));
-  return match[1] && minor ? -minor : minor;
 }
 
 /** Rows to review, those needing attention first. */

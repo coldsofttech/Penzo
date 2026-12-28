@@ -67,6 +67,10 @@ class _Region(BaseModel):
     tax_region: TaxRegion
 
 
+class _FamilyTransfers(BaseModel):
+    enabled: bool
+
+
 class _Family(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -84,6 +88,7 @@ class _Session(BaseModel):
     family: _Family
     read_only: bool
     tax_region: TaxRegion
+    family_transfers: bool
     profile_id: str
     is_admin: bool
     must_change_password: bool

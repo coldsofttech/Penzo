@@ -9,6 +9,8 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session
 
+    from penzo._engine._categorise import _Categoriser
+
     from ._model import ImportRow, StagedImport
 
 __all__: list[str] = []
@@ -38,10 +40,16 @@ def _save(
     staged: StagedImport,
     rows: list[ImportRow],
     currency: str,
+    categorise: _Categoriser,
     progress: Callable[[int, int], None] | None,
     cancelled: Callable[[], bool] | None,
-) -> None:
-    """Add the batch, statement and transactions. Raising rolls all of it back."""
+) -> list[str]:
+    """Add the batch, statement and transactions. Raising rolls all of it back.
+
+    Returns the ids of the transactions added.
+    """
+    from decimal import Decimal
+
     from penzo._db._vault_migrations._tables._ledger_tables import (
         _ImportBatchRow,
         _StatementRow,
@@ -49,6 +57,7 @@ def _save(
         _TxnRow,
     )
     from penzo.data import new_id, utc_now
+    from penzo.money._currency import _exponent
 
     from ._errors import ImportCancelledError
 
@@ -69,26 +78,38 @@ def _save(
     for parent in (batch, statement):
         session.add(parent)
         session.flush()
+    scale = -_exponent(currency)
+    added = []
     for done, row in enumerate(rows, start=1):
         if cancelled is not None and cancelled():
             raise ImportCancelledError("The import was cancelled. Nothing was saved.")
+        description = " ".join((row.description or "").split())[:500]
+        amount = Decimal(row.amount_minor or 0).scaleb(scale)
+        found = categorise(description, amount, staged.account_id)
         txn = _TxnRow(
             id=new_id(),
             created_at=now,
             account_id=staged.account_id,
             statement_id=statement.id,
             date=row.date,
-            description=" ".join((row.description or "").split())[:500] or None,
+            description=description or None,
+            merchant=found.merchant[:60] or None,
             amount_minor=row.amount_minor,
             currency=currency,
             external_id=(row.external_id or "").strip()[:100] or None,
         )
         session.add(txn)
         session.flush()
+        added.append(txn.id)
         session.add(
             _TxnLineRow(
-                id=new_id(), txn_id=txn.id, amount_minor=txn.amount_minor, currency=currency
+                id=new_id(),
+                txn_id=txn.id,
+                amount_minor=txn.amount_minor,
+                currency=currency,
+                category_id=found.category_id or None,
             )
         )
         if progress is not None:
             progress(done, len(rows))
+    return added

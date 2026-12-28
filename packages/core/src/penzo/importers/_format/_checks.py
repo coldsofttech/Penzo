@@ -6,11 +6,14 @@ __all__: list[str] = []
 
 
 def _format_name(name: str) -> str:
+    from penzo._config import _SETTINGS_FILE, _load_table
+
     from .._errors import StatementError
 
+    longest = _load_table(_SETTINGS_FILE, "lengths")["format_name"]
     name = " ".join(name.split())
-    if not 1 <= len(name) <= 60:
-        raise StatementError("Give the format a name of up to 60 characters.")
+    if not 1 <= len(name) <= longest:
+        raise StatementError(f"Give the format a name of up to {longest} characters.")
     return name
 
 

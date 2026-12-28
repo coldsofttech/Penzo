@@ -95,6 +95,7 @@ class _AccountStore:
         from penzo.countries import Country
 
         from ._account_type_enum import AccountType
+        from ._balance import _balances
         from ._identifiers import _identifiers
         from ._model import Account
         from ._rules import _group_of, _groups
@@ -106,6 +107,7 @@ class _AccountStore:
                 read_only_profiles.add(owner)
             limits[owner] = {group: self._limit(group, owner) for group in _groups()}
         with self._family._sessions()() as session:
+            balances, nets = _balances(session, [row.id for row in rows])
             writable = {
                 account_id
                 for owner, groups in limits.items()
@@ -131,6 +133,12 @@ class _AccountStore:
                 created_at=row.created_at,
                 closed_at=row.closed_at,
                 read_only=_read_only(row),
+                opening_balance_minor=row.opening_minor,
+                opening_date=row.opening_date,
+                balance_minor=balances.get(row.id, (None, None))[0],
+                balance_date=balances.get(row.id, (None, None))[1],
+                net_minor=nets.get(row.id, (None, None))[0],
+                net_date=nets.get(row.id, (None, None))[1],
                 **{name: getattr(row, name) for name in _identifiers()},
             )
             for row in rows

@@ -8,7 +8,7 @@ import { storedNumbers } from './details.js';
 export default function AccountRow({ account, ...on }) {
   const actions = accountActions(account, on);
   return (
-    <li className={account.closed_at ? 'account account--closed' : 'account'}>
+    <li className={`account account--bank${account.closed_at ? ' account--closed' : ''}`}>
       {/* Covers the card, under the menu. */}
       <button
         type="button"
@@ -16,7 +16,12 @@ export default function AccountRow({ account, ...on }) {
         aria-label={`View ${account.name}`}
         onClick={on.onView}
       />
-      <AccountSummary {...account} numbers={storedNumbers(account)} endingsOnly>
+      <AccountSummary
+        {...account}
+        net={account.net_minor}
+        numbers={storedNumbers(account)}
+        endingsOnly
+      >
         {account.owner && (
           <span className="tag" title="User name">
             {account.owner}

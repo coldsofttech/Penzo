@@ -1,0 +1,112 @@
+"""What listing transactions takes and returns."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from datetime import date
+    from decimal import Decimal
+
+__all__ = ["CurrencyTotals", "Transaction", "TransactionFilter", "TransactionPage"]
+
+
+@dataclass(frozen=True)
+class Transaction:
+    """A money movement. Money out is negative, money in is positive.
+
+    ``imported`` means its date and amount are locked. ``original_description``
+    is the statement's wording, set only while ``description`` overrides it. ``editable`` says
+    whether the signed-in profile can change it. The values are left out when it is printed.
+
+    ``transfer_id`` is shared by the two sides of a transfer between accounts. The other
+    ``transfer_`` fields describe the other side, when its account can be listed.
+    ``transfer_other_kept`` means deleting this one only unlinks the other side, which was
+    imported or is in an account that isn't yours.
+    ``transfer_received`` means another profile sent it, so only its note and category change.
+    """
+
+    id: str
+    account_id: str
+    account_name: str = field(repr=False)
+    date: date
+    description: str = field(repr=False)
+    original_description: str | None = field(repr=False)
+    amount_minor: int = field(repr=False)
+    currency: str
+    merchant: str | None = field(repr=False)
+    category_id: str
+    category_name: str
+    note: str | None = field(repr=False)
+    imported: bool
+    editable: bool
+    transfer_id: str | None = None
+    transfer_account_id: str | None = None
+    transfer_account_name: str | None = field(default=None, repr=False)
+    transfer_amount_minor: int | None = field(default=None, repr=False)
+    transfer_other_kept: bool = False
+    transfer_received: bool = False
+
+
+@dataclass(frozen=True)
+class TransactionFilter:
+    """Which transactions to list. A field left as None does not filter.
+
+    Args:
+        search: Words that must all match, each in any of the description, merchant, note,
+            category, subcategory, currency, account name, bank, account type, profile
+            name, merchant type, amount or date.
+        date_from: The first day to include.
+        date_to: The last day to include.
+        account_id: One account.
+        category_id: A category, with its subcategories.
+        merchant: A merchant's whole name, in any case.
+        min_amount: The smallest size, money in or out, in each transaction's own currency.
+        max_amount: The largest size.
+        direction: ``"in"`` for income or ``"out"`` for spending. Like the totals, this leaves
+            out transfers between your own accounts.
+        uncategorised: Only transactions that still have no category.
+        no_merchant: Only transactions with no merchant, or ``Other``.
+    """
+
+    search: str | None = None
+    date_from: date | None = None
+    date_to: date | None = None
+    account_id: str | None = None
+    category_id: str | None = None
+    merchant: str | None = None
+    min_amount: Decimal | str | None = None
+    max_amount: Decimal | str | None = None
+    direction: str | None = None
+    uncategorised: bool = False
+    no_merchant: bool = False
+
+
+@dataclass(frozen=True)
+class CurrencyTotals:
+    """The totals of the filtered transactions in one currency. Currencies are never added.
+
+    Transfers between your own accounts are counted, but are not money in or out.
+    """
+
+    currency: str
+    money_in_minor: int
+    money_out_minor: int
+    count: int
+
+    @property
+    def net_minor(self) -> int:
+        """Money in plus money out, which is negative."""
+        return self.money_in_minor + self.money_out_minor
+
+
+@dataclass(frozen=True)
+class TransactionPage:
+    """One page of the filtered transactions, with the count and totals of all of them."""
+
+    items: tuple[Transaction, ...]
+    total_count: int
+    totals: tuple[CurrencyTotals, ...]
+    page: int
+    page_size: int

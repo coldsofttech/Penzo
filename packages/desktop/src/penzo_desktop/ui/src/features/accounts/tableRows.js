@@ -1,5 +1,6 @@
 import { countryLabel } from '../../shared/countries.js';
 import { detailFields, shownDetails, storedNumbers } from './details.js';
+import { accountFigure } from './opening.js';
 import { typeLabel } from './types.js';
 
 // Which column each stored number is shown in.
@@ -27,8 +28,11 @@ export function tableRow(account, revealed) {
       details.filter((detail) => COLUMN_OF.get(detail.name) === column),
     ]),
   );
+  const { balance_minor: balance, net_minor: net, type, currency } = account;
+  const figure = accountFigure(balance, net, type, currency);
   return {
     account,
+    figure,
     shownNumbers,
     codes: shownNumbers.code,
     values: {
@@ -38,6 +42,8 @@ export function tableRow(account, revealed) {
       country: countryLabel(account.country) ?? '',
       type: typeLabel(account.type),
       currency: account.currency,
+      // Signed, so it sorts by value.
+      balance: figure?.minor ?? '',
       number: joined(shownNumbers.number),
       code: joined(shownNumbers.code),
       card: joined(shownNumbers.card),

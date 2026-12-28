@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ._account_type_enum import AccountType
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from penzo.countries import Country
     from penzo.institutions import Institution
     from penzo.money import Currency
@@ -39,6 +41,8 @@ class AccountDetails:
     routing_number: str | None = field(default=None, repr=False, kw_only=True)
     card_ending: str | None = field(default=None, repr=False, kw_only=True)
     email: str | None = field(default=None, repr=False, kw_only=True)
+    opening_balance_minor: int | None = field(default=None, kw_only=True)
+    opening_date: date | None = field(default=None, kw_only=True)
 
 
 class _InstitutionAccount(AccountDetails):
@@ -50,7 +54,7 @@ class _InstitutionAccount(AccountDetails):
         name: str,
         currency: Currency | str,
         institution: Institution | str,
-        **details: str | None,
+        **details: Any,
     ) -> None:
         from ._rules import _require_institution
 

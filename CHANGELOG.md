@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- An imported transaction's description can be reworded, and the bank's wording restored.
+- Ready-made periods on the Transactions page, such as last 30 days or month to date, and filters for money in or out, uncategorised and no merchant.
+- The admin can allow transfers between family members’ accounts under **Settings > Family**, off by default.
+- Record a transfer between your accounts in one step with the new **Transfer** switch. Transfers between your own accounts no longer count as money in or out.
+- Transaction search finds anything about a transaction, including its category, account, amount or date.
+- A **Transactions** page to search, filter and total your money in and out, add cash and other transactions by hand (deleting one asks you to type `confirm`), and change their category, merchant and note. Pro changes many categories at once.
+- Imported transactions are given a category and merchant automatically, with built-in rules for salary and other money in, bills, cash and transfers. Typed text no longer becomes a new merchant. Pro adds rules for more categories and UK, India and US bank wording, remembers the categories you change, and files monthly repeating payments as subscriptions.
+- Accounts can have an opening balance, and then show their current balance.
 - Signed bank profile updates and new release notices, offered in the desktop app and available from Python and the API.
 - Saving a statement format now warns when it won't apply to the account you're importing into.
 - A file matching a saved statement format is read with it and opens at review, and the import says where its columns came from.
@@ -74,6 +82,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Banks, companies and merchants are shown as cards in the same bank-card style as accounts, and cards in a list are all the same height.
+- Account cards show the balance, or the net of transactions, and the accounts table has a **Balance** column shown by default.
+- The Accounts filter for institutions is now called **Bank or company**, and the search box reads **Search name**.
+- An account's opening balance and its date are now inside **Details**.
+- An account's page names it in the heading and lists its transactions below.
+- The account preview shows the net of its transactions when there is no opening balance, and words the balance as overdrawn, owed or in credit.
+- The statement review shows the balance check as a card, and also says when the balances add up.
+- Choose your own colours for money in, money out and transfers under **Settings > Display**. Money out now starts grey and transfers blue.
+- Transactions can show Merchant and Description as separate columns, chosen from Columns.
+- Transaction notes no longer show under Details; turn on the Notes column to see them.
+- A transaction only offers categories that suit money in or out, with a refund option for money in.
+- A transaction's merchant is picked from a searchable list; a new one you type is saved to Merchants.
+- The Transactions page matches the other lists: date and amount ranges are inside Filters, totals are cards, rows have icons, you can choose the columns (including sub-category, notes and currency), sort by any of them and an empty list shows what to do next.
+- The add and edit transaction popup has a two-column layout, a live preview and Penzo-styled dropdowns.
 - The License tab no longer lists each feature as locked or unlocked.
 - My profile no longer shows a divider line above its Save and Change buttons.
 - Profile cards on the sign-in screen keep the same size and stay centered, however many there are.
@@ -127,6 +149,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- **Go to Transactions** after importing a statement now opens the Transactions page.
+- Calendars and dropdown lists in popups are no longer cut off.
 - `--dev` now runs on a free port instead of always using 5173.
 - Activating Pro no longer shows an error while its categories are being added.
 - The installed app now loads the add-ons the Pro setup puts beside it.

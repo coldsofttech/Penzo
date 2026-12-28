@@ -9,6 +9,7 @@ export const getIdentifierRules = () => request(`${ACCOUNTS}/identifier-rules`);
 // `everyone` adds the other profiles' accounts, which only the admin may ask for.
 export const listAccounts = (everyone = false) =>
   request(`${ACCOUNTS}?include_closed=true${everyone ? '&everyone=true' : ''}`);
+export const listTransferTargets = () => request(`${ACCOUNTS}/transfer-targets`);
 export const getAccountRoom = () => request(`${ACCOUNTS}/availability`);
 export const createAccount = (details) => request(ACCOUNTS, 'POST', details);
 export const updateAccount = (id, changes) => request(one(id), 'PATCH', changes);

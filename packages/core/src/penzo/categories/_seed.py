@@ -51,3 +51,16 @@ def _default_rows() -> list[dict[str, Any]]:
         for sub in category["subcategories"]:
             add(f"{key}.{sub['key']}", sub, kind, parent)
     return rows
+
+
+def _add_shipped(bind: Any, key: str) -> None:
+    """Add a shipped category to an existing family. A new family already has it."""
+    from sqlalchemy import insert, select
+
+    from penzo._db._base import _VaultBase
+    from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
+
+    table = _VaultBase.metadata.tables[_CategoryRow.__tablename__]
+    wanted = _key_id(key)
+    if bind.execute(select(table.c.id).where(table.c.id == wanted)).first() is None:
+        bind.execute(insert(table), [row for row in _default_rows() if row["id"] == wanted])

@@ -55,6 +55,9 @@ def _account() -> None:
         # Identifiers for matching statements to accounts.
         *(sa.Column(name, sa.String(size), nullable=True) for name, size in _IDENTIFIERS.items()),
         sa.Column("country", sa.String(2), nullable=False, server_default="GB"),
+        # The balance the owner typed, as at the end of that day.
+        sa.Column("opening_minor", sa.BigInteger(), nullable=True),
+        sa.Column("opening_date", sa.Date(), nullable=True),
         _link("account", "profile_id", "profile"),
     )
     _index("account", "profile_id")
@@ -95,11 +98,14 @@ def _create() -> None:
         sa.Column("currency", sa.String(3), nullable=False),
         # The bank's own ID for the transaction, to find duplicates by.
         sa.Column("external_id", sa.String(100), nullable=True),
+        sa.Column("merchant", sa.String(60), nullable=True),
         _link("txn", "account_id", "account"),
         _link("txn", "statement_id", "statement"),
     )
     _index("txn", "statement_id")
     _index("txn", "account_id", "date")
+    # Newest first is how transactions are paged.
+    _index("txn", "date", "id")
     _table(
         "txn_line",
         sa.Column("id", sa.String(36), nullable=False),
@@ -107,9 +113,12 @@ def _create() -> None:
         sa.Column("amount_minor", sa.BigInteger(), nullable=False),
         sa.Column("currency", sa.String(3), nullable=False),
         sa.Column("note", sa.String(500), nullable=True),
+        # No foreign key: categories are created after the ledger.
+        sa.Column("category_id", sa.String(36), nullable=True),
         _link("txn_line", "txn_id", "txn"),
     )
     _index("txn_line", "txn_id")
+    _index("txn_line", "category_id")
     # A migration that rebuilds txn (batch mode) drops this trigger and must create it again.
     changed = " OR ".join(f"NEW.{column} IS NOT OLD.{column}" for column in _LOCKED)
     op.execute(

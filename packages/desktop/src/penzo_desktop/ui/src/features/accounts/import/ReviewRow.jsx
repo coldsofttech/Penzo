@@ -4,7 +4,7 @@ import { toMinor } from './rows.js';
 
 /** One row to check, edit, leave out or remove. */
 export default function ReviewRow({ row, number, exponent, mismatch, onChange, onRemove }) {
-  const tone = row.amount.trim().startsWith('-') ? 'amount-out' : 'amount-in';
+  const tone = row.amount.trim().startsWith('-') ? 'money-out' : 'money-in';
   const field = (name, label, invalid = false) => (
     <input
       className={name === 'amount' ? tone : undefined}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from ._files import (
     _ACCOUNTS_FILE,
+    _BUILTIN_RULES_FILE,
     _CATEGORIES_FILE,
     _COUNTRIES_FILE,
     _CURRENCIES_FILE,
@@ -22,6 +23,7 @@ from ._loader import _config_enum, _ConfigEnum, _keyed_rows, _load_array, _load_
 
 __all__ = [
     "_ACCOUNTS_FILE",
+    "_BUILTIN_RULES_FILE",
     "_CATEGORIES_FILE",
     "_COUNTRIES_FILE",
     "_CURRENCIES_FILE",

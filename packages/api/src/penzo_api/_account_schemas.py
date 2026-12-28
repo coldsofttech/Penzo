@@ -1,6 +1,6 @@
 """Request and response models for accounts."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 from penzo.accounts import AccountType
 from penzo.countries import Country
@@ -28,6 +28,8 @@ class _AccountCreate(_Numbers):
     currency: str = Field(max_length=3, examples=["GBP"])
     institution: str | None = _TEXT
     country: Country | None = None
+    opening_balance_minor: int | None = None
+    opening_date: date | None = None
 
 
 class _AccountUpdate(_Numbers):
@@ -39,6 +41,18 @@ class _AccountUpdate(_Numbers):
     type: AccountType | None = None
     currency: str | None = Field(default=None, max_length=3)
     country: Country | None = None
+    opening_balance_minor: int | None = None
+    opening_date: date | None = None
+
+
+class _TransferTarget(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    name: str
+    type: AccountType
+    currency: str
+    owner_name: str
 
 
 class _Account(_Numbers):
@@ -54,6 +68,12 @@ class _Account(_Numbers):
     created_at: datetime
     closed_at: datetime | None
     read_only: bool
+    opening_balance_minor: int | None
+    opening_date: date | None
+    balance_minor: int | None
+    balance_date: date | None
+    net_minor: int | None
+    net_date: date | None
 
 
 class _AccountContents(BaseModel):

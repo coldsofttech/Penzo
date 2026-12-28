@@ -18,6 +18,7 @@ from penzo_api.routers import (
     _notifications,
     _profiles,
     _session,
+    _transactions,
 )
 from penzo_api.schemas import WhoAmIResponse
 
@@ -30,6 +31,7 @@ router.include_router(_families.router)
 router.include_router(_session.router)
 router.include_router(_profiles.router)
 router.include_router(_accounts.router)
+router.include_router(_transactions.router)
 router.include_router(_importers.router)
 router.include_router(_import_jobs.router)
 router.include_router(_institutions.router)

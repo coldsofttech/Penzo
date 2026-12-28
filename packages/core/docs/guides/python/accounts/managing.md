@@ -18,6 +18,9 @@ with penzo.client() as client:
 
 The currency of an account that has transactions cannot be changed.
 
+To set an opening balance and read the current one, see
+[Transactions](../transactions.md#opening-balance).
+
 ## Close and reopen
 
 Closing keeps the history and frees the slot.

@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
     from ._account_type_enum import AccountType
     from ._details import AccountDetails
-    from ._model import Account
+    from ._model import Account, TransferTarget
 
 __all__ = ["Accounts"]
 
@@ -58,6 +58,7 @@ class Accounts(_AccountEditing):
         from penzo.institutions._plan import _check_unlocked, _locked_names
         from penzo.profiles import ProfileNotFoundError
 
+        from ._balance import _check_opening
         from ._details import AccountDetails
         from ._errors import AccountError
         from ._identifiers import _check_allowed, _clean_identifier, _identifiers
@@ -105,6 +106,9 @@ class Accounts(_AccountEditing):
                 raise ProfileNotFoundError("Your profile no longer exists.")
             home = profile.tax_region.country
         row.country = _check_country(home)
+        row.opening_minor, row.opening_date = _check_opening(
+            details.opening_balance_minor, details.opening_date
+        )
         numbers = {f: _clean_identifier(f, getattr(details, f)) for f in _identifiers()}
         _check_allowed(row.type, row.country, numbers)
         for field, value in numbers.items():
@@ -150,6 +154,12 @@ class Accounts(_AccountEditing):
         with self._family._sessions()() as session:
             rows = list(session.scalars(query.order_by(_AccountRow.created_at, _AccountRow.id)))
         return self._to_accounts(rows)
+
+    def transfer_targets(self) -> tuple[TransferTarget, ...]:
+        """Return other profiles' accounts to transfer to. None unless the admin allows it."""
+        from ._targets import _targets
+
+        return _targets(self._family)
 
     def has_free_slot(self, account_type: AccountType | str) -> bool:
         """Return whether the plan allows another open account of a type."""

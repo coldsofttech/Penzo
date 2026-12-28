@@ -12,7 +12,7 @@ key = "income"
 name = "Income"
 icon = "cash-stack"
 type = "income"
-subcategories = [{ key = "salary", name = "Salary", icon = "briefcase" }, { key = "interest", name = "Interest", icon = "percent" }, { key = "benefits", name = "Benefits", icon = "heart-pulse" }, { key = "pension", name = "Pension", icon = "piggy-bank" }, { key = "other_income", name = "Other income", icon = "plus-circle" }]
+subcategories = [{ key = "salary", name = "Salary", icon = "briefcase" }, { key = "interest", name = "Interest", icon = "percent" }, { key = "benefits", name = "Benefits", icon = "heart-pulse" }, { key = "pension", name = "Pension", icon = "piggy-bank" }, { key = "refunds", name = "Refunds", icon = "arrow-return-left" }, { key = "other_income", name = "Other income", icon = "plus-circle" }]
 
 [[category]]
 key = "housing"
@@ -48,7 +48,7 @@ name = "Transfers"
 icon = "arrow-left-right"
 type = "excluded"
 system = true
-subcategories = [{ key = "between_my_accounts", name = "Between my accounts", icon = "arrow-repeat", system = true }, { key = "card_payments", name = "Card payments", icon = "credit-card", system = true }]
+subcategories = [{ key = "between_my_accounts", name = "Between my accounts", icon = "arrow-repeat", system = true }, { key = "card_payments", name = "Card payments", icon = "credit-card", system = true }, { key = "between_family_accounts", name = "Between family accounts", icon = "heart", system = true }, { key = "with_others", name = "Sent to or from others", icon = "cash-coin", system = true }]
 
 [[category]]
 key = "cash"

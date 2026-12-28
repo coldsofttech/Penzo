@@ -1,0 +1,44 @@
+import { addDays, addMonths, todayIso, toDate } from '../../shared/components/DateField/dates.js';
+
+/** The first day of the month `back` months before the one `today` is in. */
+const monthStart = (today, back = 0) => addMonths(`${today.slice(0, 7)}-01`, -back);
+/** Monday of the week `today` is in. */
+const weekStart = (today) => addDays(today, -((toDate(today).getUTCDay() + 6) % 7));
+const quarterStart = (today) => monthStart(today, toDate(today).getUTCMonth() % 3);
+const yearStart = (today) => `${today.slice(0, 4)}-01-01`;
+
+const lastDays = (days) => (today) => [addDays(today, 1 - days), today];
+const lastMonths = (months) => (today) => [addDays(addMonths(today, -months), 1), today];
+const toToday = (start) => (today) => [start(today), today];
+/** The whole period before the one that `start` finds. */
+const previous = (start) => (today) => {
+  const end = addDays(start(today), -1);
+  return [start(end), end];
+};
+
+const PERIODS = [
+  ['today', 'Today', lastDays(1)],
+  ['yesterday', 'Yesterday', (today) => [addDays(today, -1), addDays(today, -1)]],
+  ['last_7_days', 'Last 7 days', lastDays(7)],
+  ['last_30_days', 'Last 30 days', lastDays(30)],
+  ['last_3_months', 'Last 3 months', lastMonths(3)],
+  ['last_6_months', 'Last 6 months', lastMonths(6)],
+  ['last_12_months', 'Last 12 months', lastMonths(12)],
+  ['week_to_date', 'Week to date', toToday(weekStart)],
+  ['month_to_date', 'Month to date', toToday(monthStart)],
+  ['quarter_to_date', 'Quarter to date', toToday(quarterStart)],
+  ['year_to_date', 'Year to date', toToday(yearStart)],
+  ['last_week', 'Last week', previous(weekStart)],
+  ['last_month', 'Last month', previous(monthStart)],
+  ['last_quarter', 'Last quarter', previous(quarterStart)],
+  ['last_year', 'Last year', previous(yearStart)],
+];
+
+export const PERIOD_OPTIONS = PERIODS.map(([value, label]) => ({ value, label }));
+
+/** The filters that a period sets; no period clears the dates. `today` is `yyyy-mm-dd`. */
+export function periodFilters(period, today = todayIso()) {
+  const found = PERIODS.find(([value]) => value === period);
+  const [date_from, date_to] = found ? found[2](today) : ['', ''];
+  return { period, date_from, date_to };
+}

@@ -159,6 +159,9 @@ class Importers:
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
+        from penzo._engine._categorise import _Categoriser, _prepare
+        from penzo._engine._recurring import _file_recurring
+
         from ._commit import _checked, _save
         from ._duplicates import _refuse_repeats
         from ._model import ImportSummary
@@ -166,10 +169,14 @@ class Importers:
         account = self._account(staged.account_id)
         rows = _checked(staged.rows)
         accounts = self._family.accounts
+        rules = self._family.category_rules
+        _prepare(rules)
         with accounts._write() as session:
             accounts._row(session, account.id)
             _refuse_repeats(session, account.id, rows)
-            _save(session, staged, rows, account.currency, progress, cancelled)
+            categorise = _Categoriser(rules, session)
+            added = _save(session, staged, rows, account.currency, categorise, progress, cancelled)
+            _file_recurring(self._family, session, account.id, added)
         return ImportSummary(
             rows_read=len(staged.rows),
             needing_attention=sum(row.problem is not None for row in staged.rows),

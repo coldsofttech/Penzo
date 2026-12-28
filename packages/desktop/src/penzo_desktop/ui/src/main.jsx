@@ -17,6 +17,7 @@ import './styles/categories.css';
 import './styles/icon-picker.css';
 import './styles/crash.css';
 import './styles/accounts.css';
+import './styles/account-card.css';
 import './styles/confirm.css';
 import './styles/accounts-table.css';
 import './styles/skeleton.css';
@@ -25,6 +26,9 @@ import './styles/settings.css';
 import './styles/panels.css';
 import './styles/import.css';
 import './styles/segmented.css';
+import './styles/transactions.css';
+import './styles/transaction-dialog.css';
+import './styles/money.css';
 
 const root = document.getElementById('root');
 if (root) {

@@ -14,7 +14,7 @@ export default function AccountFilters({ filters, choices, onChange, children })
     ...(choices.profile_id ? [['profile_id', 'User name', 'All users', choices.profile_id]] : []),
     ['type', 'Type', 'All types', ACCOUNT_TYPES],
     ['status', 'Status', 'Open and closed', STATUSES],
-    ['institution', 'Institution', 'All institutions', choices.institution],
+    ['institution', 'Bank or company', 'All banks or companies', choices.institution],
     ['country', 'Country', 'All countries', choices.country],
     ['currency', 'Currency', 'All currencies', choices.currency],
   ].map(([name, label, all, options]) => [name, label, [{ value: '', label: all }, ...options]]);
@@ -23,7 +23,7 @@ export default function AccountFilters({ filters, choices, onChange, children })
       <input
         type="search"
         aria-label="Search accounts"
-        placeholder="Search name or institution"
+        placeholder="Search name"
         value={filters.search}
         onChange={(event) => set('search', event.target.value)}
       />

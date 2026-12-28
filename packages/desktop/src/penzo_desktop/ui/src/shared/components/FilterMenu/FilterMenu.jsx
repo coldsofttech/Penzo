@@ -17,11 +17,14 @@ const toggled = (values, value) => {
  * @param {{ groups: [string, string, { value: string, label: string }[]][] }} props
  * Each group is its name in `filters`, its label and its options; the first option means any.
  * A group whose value is an array takes several options at once.
+ * `extra` holds controls that are not a list of values, and `extraInUse` says how many are set.
  */
-export default function FilterMenu({ groups, filters, onChange, onClear }) {
+export default function FilterMenu(props) {
+  const { groups, filters, onChange, onClear, extra, extraInUse = 0 } = props;
   const id = useId();
   const [openGroup, setOpenGroup] = useState(null);
-  const inUse = groups.filter(([name]) => chosen(Reflect.get(filters, name)).length).length;
+  const inUse =
+    extraInUse + groups.filter(([name]) => chosen(Reflect.get(filters, name)).length).length;
   return (
     <Dropdown label={inUse ? `Filters (${inUse})` : 'Filters'} icon="funnel">
       {(onKeyDown) => (
@@ -77,6 +80,7 @@ export default function FilterMenu({ groups, filters, onChange, onClear }) {
               </li>
             );
           })}
+          {extra && <li className="filter-extra">{extra}</li>}
           {inUse > 0 && (
             <li>
               <button type="button" className="filter-group" onClick={onClear}>

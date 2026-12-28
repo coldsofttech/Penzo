@@ -10,19 +10,32 @@ _ACCOUNT_COLUMNS = (
     "country",
     "type",
     "currency",
+    "balance",
     "number",
     "code",
     "card",
     "email",
     "added",
 )
-_DEFAULT_ACCOUNT_COLUMNS = _ACCOUNT_COLUMNS[:4]
+_DEFAULT_ACCOUNT_COLUMNS = _ACCOUNT_COLUMNS[:5]
 _CATEGORY_COLUMNS = ("type", "source", "count")
 _INSTITUTION_COLUMNS = ("kind", "country", "source")
 _MERCHANT_COLUMNS = ("category", "type", "region", "source")
 _DEFAULT_MERCHANT_COLUMNS = ("category", "type", "source")
 _NOTIFICATION_COLUMNS = ("type", "details", "status", "added")
 _PROFILE_COLUMNS = ("type", "status")
+_TRANSACTION_COLUMNS = (
+    "date",
+    "merchant",
+    "description",
+    "category",
+    "subcategory",
+    "account",
+    "note",
+    "currency",
+    "amount",
+)
+_DEFAULT_TRANSACTION_COLUMNS = ("date", "category", "account", "amount")
 # The first is used until one is chosen.
 _PAGE_SIZES = (10, 25, 50, 100)
 
@@ -128,6 +141,22 @@ def _save_profile_columns(columns: list[str], profile: str | None = None) -> Non
         ValueError: If a column or the profile is not usable.
     """
     _save_columns("profile_columns", _PROFILE_COLUMNS, columns, profile)
+
+
+def _read_transaction_columns(profile: str | None = None) -> list[str]:
+    """Return the columns the profile's transactions table shows."""
+    return _read_columns(
+        "transaction_columns", _TRANSACTION_COLUMNS, _DEFAULT_TRANSACTION_COLUMNS, profile
+    )
+
+
+def _save_transaction_columns(columns: list[str], profile: str | None = None) -> None:
+    """Save which columns the transactions table shows.
+
+    Raises:
+        ValueError: If a column or the profile is not usable.
+    """
+    _save_columns("transaction_columns", _TRANSACTION_COLUMNS, columns, profile)
 
 
 def _read_page_size(profile: str | None = None) -> int:

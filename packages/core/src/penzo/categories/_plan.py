@@ -94,6 +94,7 @@ def _hidden(session: Session, rows: list[Any], locked: frozenset[str]) -> set[st
     from sqlalchemy import select
 
     from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
+    from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow
 
     used: set[str | None] = set()
     for table in (_RuleRow, _MerchantRow):
@@ -101,6 +102,7 @@ def _hidden(session: Session, rows: list[Any], locked: frozenset[str]) -> set[st
         if table is _MerchantRow:
             query = query.where(table.system.is_(False))
         used.update(session.scalars(query))
+    used.update(session.scalars(select(_TxnLineRow.category_id).distinct()))
     used.update(row.parent_id for row in rows if row.id not in locked or row.id in used)
     return {row_id for row_id in locked if row_id not in used}
 
@@ -119,3 +121,10 @@ def _check_room(count: int, limit: int | None, what: str) -> None:
         from ._errors import CategoryLimitError
 
         raise CategoryLimitError(f"Free allows {limit} {what}; Pro allows more.")
+
+
+def _switched_off(family: FamilySession) -> set[str]:
+    """Return the categories of features the admin has not turned on."""
+    from ._seed import _key_id
+
+    return set() if family.family_transfers else {_key_id("transfers.between_family_accounts")}

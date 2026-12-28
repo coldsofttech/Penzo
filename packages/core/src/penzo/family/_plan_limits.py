@@ -82,6 +82,24 @@ class _PlanLimits:
 
         return _multi_file_import(self._loaded_addons())
 
+    def _learns_categories(self) -> bool:
+        """Say whether the plan remembers changed categories."""
+        from penzo.addons._limits import _learns_categories
+
+        return _learns_categories(self._loaded_addons())
+
+    def _detects_recurring(self) -> bool:
+        """Say whether the plan files repeating payments."""
+        from penzo.addons._limits import _detects_recurring
+
+        return _detects_recurring(self._loaded_addons())
+
+    def _bulk_category_change(self) -> bool:
+        """Say whether the plan changes many transactions' category at once."""
+        from penzo.addons._limits import _bulk_category_change
+
+        return _bulk_category_change(self._loaded_addons())
+
     def _addon_entries(self, method: str) -> list_type[dict[str, Any]]:
         """Return the entries the add-ons add, such as their institutions."""
         from penzo.addons._limits import _addon_entries

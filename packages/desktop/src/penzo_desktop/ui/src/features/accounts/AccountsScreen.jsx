@@ -12,14 +12,14 @@ import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { ACCOUNT_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import AccountDialogs from './AccountDialogs.jsx';
-import AccountForm from './AccountForm.jsx';
 import { rowActions } from './accountActions.js';
 import AccountList from './AccountList.jsx';
 import AccountsHeader from './AccountsHeader.jsx';
+import AccountPanel from './AccountPanel.jsx';
 import EmptyAccounts from './EmptyAccounts.jsx';
 import { NO_FILTERS, ownedBy } from './filters.js';
 import { inScope } from './owners.js';
-import ScopeToggle from './ScopeToggle.jsx';
+import ScopeToggle from '../../shared/components/ScopeToggle/ScopeToggle.jsx';
 import { useAccounts } from './useAccounts.js';
 import { useListState } from '../../hooks/useListState.js';
 import { useAccountsScope } from '../../hooks/useAccountsScope.js';
@@ -29,7 +29,7 @@ import { useImporting } from './import/useImporting.js';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** The signed-in profile's accounts; the admin can also look at everyone else's. */
-export default function AccountsScreen({ session, view = 'rows', pageSize = 10, onSaved }) {
+export default function AccountsScreen({ session, view = 'rows', pageSize = 10, ...on }) {
   const admin = session.is_admin ? session.profile_id : null;
   const { data, change, load, error } = useAccounts(admin);
   // null: the list. 'new': adding. Otherwise the account being edited.
@@ -48,9 +48,13 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
   const scoped = data && inScope(data.accounts, own);
   const inView = own ? scoped : scoped?.filter((each) => ownedBy(each, list.filters.profile_id));
 
-  const page = (content, action) => (
+  const page = (content, action, name) => (
     <>
-      <AccountsHeader count={inView?.length} others={inView?.some((each) => each.own === false)}>
+      <AccountsHeader
+        name={name}
+        count={inView?.length}
+        others={inView?.some((each) => each.own === false)}
+      >
         {action}
       </AccountsHeader>
       {content}
@@ -61,7 +65,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
 
   if (importing) {
     const { accounts, institutions } = data;
-    return <ImportPanel {...{ accounts, institutions }} initial={importing} onDone={done} />;
+    return <ImportPanel {...{ accounts, institutions, ...on }} initial={importing} onDone={done} />;
   }
   const full = !Object.values(data.room).some(Boolean);
 
@@ -111,33 +115,29 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
       await load();
       setEditing(null);
       // A newly typed name is something for the admin to hear about.
-      onSaved?.();
+      on.onSaved?.();
     };
     return page(
-      <div className="account-panel">
-        {error && <p role="alert">{error}</p>}
-        <AccountForm
-          // A new form for each mode, so the Edit button never turns into Save mid-click.
-          key={editing ? 'edit' : 'view'}
-          viewing={!editing}
-          onEdit={() => setEditing(viewed)}
-          onReopen={() => setClosing(viewed)}
-          account={account}
-          startType={startType}
-          room={data.room}
-          currencies={data.currencies}
-          institutions={data.institutions}
-          countries={data.countries}
-          rules={data.rules}
-          taxRegion={session.tax_region}
-          onSave={save}
-          onDelete={() => askDelete(account)}
-          onClose={() => setClosing(account)}
-          onCancel={() => setEditing(null)}
-        />
+      <AccountPanel
+        editing={Boolean(editing)}
+        account={account}
+        data={data}
+        session={session}
+        startType={startType}
+        pageSize={pageSize}
+        error={error}
+        onSave={save}
+        onEdit={() => setEditing(viewed)}
+        onDelete={() => askDelete(account)}
+        onClose={() => setClosing(account)}
+        onReopen={() => setClosing(viewed)}
+        onCancel={() => setEditing(null)}
+        onChanged={load}
+      >
         {dialogs}
-      </div>,
+      </AccountPanel>,
       !editing && <ImportButton accounts={[viewed]} onClick={() => start(viewed.id)} />,
+      account?.name,
     );
   }
 
