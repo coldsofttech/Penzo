@@ -80,6 +80,25 @@ class _TransactionPage(BaseModel):
     can_change_in_bulk: bool = False
 
 
+class _CategorySpending(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    currency: str
+    category_id: str
+    category_name: str
+    spent_minor: int
+
+
+class _MoneyFlow(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    currency: str
+    key: str
+    label: str
+    money_in_minor: int
+    money_out_minor: int
+
+
 class _BulkCategory(BaseModel):
     ids: list[str] = Field(min_length=1, max_length=10_000)
     category_id: str = _ID
@@ -87,3 +106,43 @@ class _BulkCategory(BaseModel):
 
 class _BulkChanged(BaseModel):
     changed: int
+
+
+class _Transfer(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    date: dt.date
+    from_account_id: str
+    from_account_name: str
+    to_account_id: str
+    to_account_name: str
+    amount_minor: int
+    currency: str
+
+
+class _TransferTotal(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    currency: str
+    amount_minor: int
+
+
+class _TransferRoute(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    from_account_id: str
+    from_account_name: str
+    to_account_id: str
+    to_account_name: str
+    currency: str
+    amount_minor: int
+    count: int
+
+
+class _TransferSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    items: list[_Transfer]
+    totals: list[_TransferTotal]
+    routes: list[_TransferRoute]

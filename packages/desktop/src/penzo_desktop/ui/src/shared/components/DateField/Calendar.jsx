@@ -5,15 +5,15 @@ const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 const STEPS = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
 const OLDEST_YEARS = 120;
 
-/** A month of days up to `max`, with arrow keys to move between them. */
-export default function Calendar({ selected, max, onPick, takeFocus }) {
+/** A month of days from `min`, if given, up to `max`, with arrow keys to move between them. */
+export default function Calendar({ selected, min = '', max, onPick, takeFocus }) {
   const [active, setActive] = useState(selected || max);
   const grid = useRef(null);
   const follow = useRef(takeFocus);
   const year = toDate(active).getUTCFullYear();
   const month = toDate(active).getUTCMonth();
   const lastYear = toDate(max).getUTCFullYear();
-  const go = (iso) => setActive(iso > max ? max : iso);
+  const go = (iso) => setActive(iso > max ? max : iso < min ? min : iso);
 
   // Take the keyboard when opened and on arrow moves, not when a dropdown changes the month.
   useEffect(() => {
@@ -77,7 +77,7 @@ export default function Calendar({ selected, max, onPick, takeFocus }) {
               aria-label={spoken(day)}
               aria-pressed={day === selected}
               tabIndex={day === active ? 0 : -1}
-              disabled={day > max}
+              disabled={day > max || day < min}
               onClick={() => onPick(day)}
             >
               {toDate(day).getUTCDate()}

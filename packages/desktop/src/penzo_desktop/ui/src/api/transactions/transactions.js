@@ -10,6 +10,20 @@ export function listTransactions(query) {
 }
 export const listTransactionMerchants = (everyone = false) =>
   request(`${TRANSACTIONS}/merchants${everyone ? '?everyone=true' : ''}`);
+export function getSpending({ date_from, date_to, category_id, everyone }) {
+  const set = Object.entries({ date_from, date_to, category_id, everyone }).filter(
+    ([, value]) => value,
+  );
+  return request(`${TRANSACTIONS}/spending?${new URLSearchParams(set)}`);
+}
+export function getMoney(query) {
+  const set = Object.entries(query).filter(([, value]) => value);
+  return request(`${TRANSACTIONS}/money?${new URLSearchParams(set)}`);
+}
+export function getTransfers(query) {
+  const set = Object.entries(query).filter(([, value]) => value);
+  return request(`${TRANSACTIONS}/transfers?${new URLSearchParams(set)}`);
+}
 export const addTransaction = (details) => request(TRANSACTIONS, 'POST', details);
 export const updateTransaction = (id, changes) => request(one(id), 'PATCH', changes);
 export const deleteTransaction = (id) => request(one(id), 'DELETE');

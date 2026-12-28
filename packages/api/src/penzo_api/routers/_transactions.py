@@ -11,10 +11,13 @@ from penzo_api._routing import _CoreRoute
 from penzo_api._transaction_schemas import (
     _BulkCategory,
     _BulkChanged,
+    _CategorySpending,
+    _MoneyFlow,
     _Transaction,
     _TransactionCreate,
     _TransactionPage,
     _TransactionUpdate,
+    _TransferSummary,
 )
 
 router = APIRouter(route_class=_CoreRoute, tags=["transactions"])
@@ -94,6 +97,59 @@ def add_transaction(body: _TransactionCreate, signed_in: _SignedInDep) -> _Trans
 def transaction_merchants(signed_in: _SignedInDep, everyone: bool = False) -> list[str]:
     """To filter by."""
     return list(signed_in.session.transactions.merchant_names(everyone=everyone))
+
+
+@router.get("/transactions/spending", summary="Spending by category")
+def transaction_spending(
+    signed_in: _SignedInDep,
+    date_from: dt.date | None = None,
+    date_to: dt.date | None = None,
+    everyone: bool = False,
+    category_id: _Text = None,
+) -> list[_CategorySpending]:
+    """Money out by currency and top-level category, the largest first.
+
+    With ``category_id``, by that category's subcategories instead.
+    """
+    found = signed_in.session.transactions.spending(
+        date_from=date_from, date_to=date_to, everyone=everyone, category_id=category_id
+    )
+    return [_CategorySpending.model_validate(each) for each in found]
+
+
+@router.get("/transactions/money", summary="Money in and out")
+def transaction_money(
+    signed_in: _SignedInDep,
+    date_from: dt.date | None = None,
+    date_to: dt.date | None = None,
+    everyone: bool = False,
+    by: Literal["month", "account", "institution", "category", "merchant"] | None = None,
+) -> list[_MoneyFlow]:
+    """Totals by currency, or a breakdown. By month, category and merchant needs Pro."""
+    found = signed_in.session.transactions.money(
+        date_from=date_from, date_to=date_to, everyone=everyone, by=by
+    )
+    return [_MoneyFlow.model_validate(each) for each in found]
+
+
+@router.get("/transactions/transfers", summary="Transfers between your own accounts")
+def transaction_transfers(
+    signed_in: _SignedInDep,
+    date_from: dt.date | None = None,
+    date_to: dt.date | None = None,
+    everyone: bool = False,
+    limit: Annotated[int, Query(ge=1, le=50)] = 10,
+    by: Literal["route"] | None = None,
+) -> _TransferSummary:
+    """The latest, with the period's totals. By route, the totals of each pair, needs Pro."""
+    found = signed_in.session.transactions.transfers(
+        date_from=date_from,
+        date_to=date_to,
+        everyone=everyone,
+        limit=limit,
+        by_route=by == "route",
+    )
+    return _TransferSummary.model_validate(found)
 
 
 @router.post("/transactions/category", summary="Change the category of many transactions")

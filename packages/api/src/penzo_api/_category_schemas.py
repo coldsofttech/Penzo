@@ -11,6 +11,9 @@ _NAME = Field(max_length=200, examples=["Farm shops"])
 _AMOUNT = Field(default=None, ge=0, examples=["50.00"])
 
 
+_KEYWORDS = Field(default=None, max_length=50, examples=[["tesco metro"]])
+
+
 class _Out(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -69,6 +72,8 @@ class _Merchant(_Out):
     type: str | None
     system: bool
     region: str | None
+    keywords: list[str]
+    added_keywords: list[str]
 
 
 class _MerchantCreate(BaseModel):
@@ -76,6 +81,7 @@ class _MerchantCreate(BaseModel):
     category_id: str
     type: str | None = Field(default=None, max_length=40)
     region: str | None = Field(default=None, max_length=10)
+    added_keywords: list[str] | None = _KEYWORDS
 
 
 class _MerchantUpdate(BaseModel):
@@ -85,6 +91,7 @@ class _MerchantUpdate(BaseModel):
     category_id: str | None = None
     type: str | None = Field(default=None, max_length=40)
     region: str | None = Field(default=None, max_length=10)
+    added_keywords: list[str] | None = _KEYWORDS
 
 
 class _RuleBody(BaseModel):
@@ -140,3 +147,4 @@ class _CategoryPlan(BaseModel):
 
 class _MerchantPlan(BaseModel):
     custom_limit: int | None
+    keywords: bool

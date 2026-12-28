@@ -14,7 +14,11 @@ __all__: list[str] = []
 
 @dataclass(frozen=True)
 class MerchantInfo:
-    """A merchant, and the category it belongs to. ``system`` marks one Penzo ships."""
+    """A merchant, and the category it belongs to. ``system`` marks one Penzo ships.
+
+    ``keywords`` are the words shipped with it, which can't be changed. ``added_keywords`` are the
+    family's own.
+    """
 
     id: str
     name: str
@@ -23,3 +27,5 @@ class MerchantInfo:
     type: MerchantType | str | None = None
     system: bool = False
     region: MerchantRegion | None = None
+    keywords: tuple[str, ...] = ()
+    added_keywords: tuple[str, ...] = ()

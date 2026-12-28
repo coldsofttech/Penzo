@@ -35,7 +35,13 @@ def _bundled() -> tuple[tuple[re.Pattern[str], dict[str, Any]], ...]:
 
 
 def _pattern(merchant: dict[str, Any]) -> re.Pattern[str]:
-    words = "|".join(re.escape(word) for word in merchant["match"])
+    return _compiled(tuple(merchant["match"]))
+
+
+@cache
+def _compiled(match: tuple[str, ...]) -> re.Pattern[str]:
+    """Compile once: Pro has far more merchants than Python's own pattern cache holds."""
+    words = "|".join(re.escape(word) for word in match)
     return re.compile(rf"(?<![a-z])(?:{words})(?![a-z])", re.IGNORECASE)
 
 

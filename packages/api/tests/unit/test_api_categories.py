@@ -45,4 +45,4 @@ def test_categories_merchants_and_rules(client: TestClient, auth: dict[str, str]
 def test_the_merchant_plan_gives_the_free_limit(client: TestClient, auth: dict[str, str]) -> None:
     response = client.get("/api/v1/merchants/plan", headers=auth)
 
-    assert response.json() == {"custom_limit": 5}
+    assert response.json() == {"custom_limit": 5, "keywords": False}

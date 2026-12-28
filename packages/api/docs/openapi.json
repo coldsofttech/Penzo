@@ -979,6 +979,53 @@
         "title": "_AccountUpdate",
         "type": "object"
       },
+      "_AddonScreen": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "script": {
+            "title": "Script",
+            "type": "string"
+          },
+          "slots": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "style": {
+            "title": "Style",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "script",
+          "style",
+          "slots"
+        ],
+        "title": "_AddonScreen",
+        "type": "object"
+      },
+      "_AddonScreens": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/_AddonScreen"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "_AddonScreens",
+        "type": "object"
+      },
       "_Age": {
         "properties": {
           "age": {
@@ -1042,6 +1089,25 @@
         "title": "_BalanceCheck",
         "type": "object"
       },
+      "_BalancePoint": {
+        "properties": {
+          "balance_minor": {
+            "title": "Balance Minor",
+            "type": "integer"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "balance_minor"
+        ],
+        "title": "_BalancePoint",
+        "type": "object"
+      },
       "_BalanceRows": {
         "properties": {
           "invert": {
@@ -1063,6 +1129,32 @@
           "rows"
         ],
         "title": "_BalanceRows",
+        "type": "object"
+      },
+      "_BalanceTrend": {
+        "properties": {
+          "account_id": {
+            "title": "Account Id",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/_BalancePoint"
+            },
+            "title": "Points",
+            "type": "array"
+          }
+        },
+        "required": [
+          "account_id",
+          "currency",
+          "points"
+        ],
+        "title": "_BalanceTrend",
         "type": "object"
       },
       "_BulkCategory": {
@@ -1263,6 +1355,34 @@
           "subcategory_limit"
         ],
         "title": "_CategoryPlan",
+        "type": "object"
+      },
+      "_CategorySpending": {
+        "properties": {
+          "category_id": {
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "spent_minor": {
+            "title": "Spent Minor",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "category_id",
+          "category_name",
+          "spent_minor"
+        ],
+        "title": "_CategorySpending",
         "type": "object"
       },
       "_CategoryUpdate": {
@@ -1775,6 +1895,27 @@
           "formats"
         ],
         "title": "_Formats",
+        "type": "object"
+      },
+      "_GettingStarted": {
+        "properties": {
+          "finished": {
+            "title": "Finished",
+            "type": "boolean"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/_StartStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "finished",
+          "steps"
+        ],
+        "title": "_GettingStarted",
         "type": "object"
       },
       "_Icon": {
@@ -2339,6 +2480,13 @@
       },
       "_Merchant": {
         "properties": {
+          "added_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Added Keywords",
+            "type": "array"
+          },
           "category_id": {
             "anyOf": [
               {
@@ -2353,6 +2501,13 @@
           "id": {
             "title": "Id",
             "type": "string"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Keywords",
+            "type": "array"
           },
           "name": {
             "title": "Name",
@@ -2396,13 +2551,35 @@
           "shared",
           "type",
           "system",
-          "region"
+          "region",
+          "keywords",
+          "added_keywords"
         ],
         "title": "_Merchant",
         "type": "object"
       },
       "_MerchantCreate": {
         "properties": {
+          "added_keywords": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 50,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              [
+                "tesco metro"
+              ]
+            ],
+            "title": "Added Keywords"
+          },
           "category_id": {
             "title": "Category Id",
             "type": "string"
@@ -2459,10 +2636,15 @@
               }
             ],
             "title": "Custom Limit"
+          },
+          "keywords": {
+            "title": "Keywords",
+            "type": "boolean"
           }
         },
         "required": [
-          "custom_limit"
+          "custom_limit",
+          "keywords"
         ],
         "title": "_MerchantPlan",
         "type": "object"
@@ -2498,6 +2680,26 @@
       "_MerchantUpdate": {
         "description": "Fields left out are not changed. A ``type`` or ``region`` of null clears it.",
         "properties": {
+          "added_keywords": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 50,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              [
+                "tesco metro"
+              ]
+            ],
+            "title": "Added Keywords"
+          },
           "category_id": {
             "anyOf": [
               {
@@ -2560,6 +2762,39 @@
           "into"
         ],
         "title": "_Merge",
+        "type": "object"
+      },
+      "_MoneyFlow": {
+        "properties": {
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "money_in_minor": {
+            "title": "Money In Minor",
+            "type": "integer"
+          },
+          "money_out_minor": {
+            "title": "Money Out Minor",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "key",
+          "label",
+          "money_in_minor",
+          "money_out_minor"
+        ],
+        "title": "_MoneyFlow",
         "type": "object"
       },
       "_NewFamily": {
@@ -2884,6 +3119,83 @@
           "pending"
         ],
         "title": "_PendingName",
+        "type": "object"
+      },
+      "_PlanCount": {
+        "properties": {
+          "free": {
+            "title": "Free",
+            "type": "integer"
+          },
+          "pro": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pro"
+          }
+        },
+        "required": [
+          "free",
+          "pro"
+        ],
+        "title": "_PlanCount",
+        "type": "object"
+      },
+      "_PlanUsage": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "used": {
+            "title": "Used",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "used",
+          "limit"
+        ],
+        "title": "_PlanUsage",
+        "type": "object"
+      },
+      "_Plans": {
+        "properties": {
+          "content": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/_PlanCount"
+            },
+            "title": "Content",
+            "type": "object"
+          },
+          "limits": {
+            "additionalProperties": true,
+            "title": "Limits",
+            "type": "object"
+          }
+        },
+        "required": [
+          "limits",
+          "content"
+        ],
+        "title": "_Plans",
         "type": "object"
       },
       "_Profile": {
@@ -3829,6 +4141,24 @@
         "title": "_Staged",
         "type": "object"
       },
+      "_StartStep": {
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "done"
+        ],
+        "title": "_StartStep",
+        "type": "object"
+      },
       "_Suggestion": {
         "properties": {
           "account_id": {
@@ -4297,6 +4627,130 @@
         "title": "_TransactionUpdate",
         "type": "object"
       },
+      "_Transfer": {
+        "properties": {
+          "amount_minor": {
+            "title": "Amount Minor",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "from_account_id": {
+            "title": "From Account Id",
+            "type": "string"
+          },
+          "from_account_name": {
+            "title": "From Account Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "to_account_id": {
+            "title": "To Account Id",
+            "type": "string"
+          },
+          "to_account_name": {
+            "title": "To Account Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "from_account_id",
+          "from_account_name",
+          "to_account_id",
+          "to_account_name",
+          "amount_minor",
+          "currency"
+        ],
+        "title": "_Transfer",
+        "type": "object"
+      },
+      "_TransferRoute": {
+        "properties": {
+          "amount_minor": {
+            "title": "Amount Minor",
+            "type": "integer"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "from_account_id": {
+            "title": "From Account Id",
+            "type": "string"
+          },
+          "from_account_name": {
+            "title": "From Account Name",
+            "type": "string"
+          },
+          "to_account_id": {
+            "title": "To Account Id",
+            "type": "string"
+          },
+          "to_account_name": {
+            "title": "To Account Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_account_id",
+          "from_account_name",
+          "to_account_id",
+          "to_account_name",
+          "currency",
+          "amount_minor",
+          "count"
+        ],
+        "title": "_TransferRoute",
+        "type": "object"
+      },
+      "_TransferSummary": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/_Transfer"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/_TransferRoute"
+            },
+            "title": "Routes",
+            "type": "array"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/_TransferTotal"
+            },
+            "title": "Totals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "totals",
+          "routes"
+        ],
+        "title": "_TransferSummary",
+        "type": "object"
+      },
       "_TransferTarget": {
         "properties": {
           "currency": {
@@ -4327,6 +4781,24 @@
           "owner_name"
         ],
         "title": "_TransferTarget",
+        "type": "object"
+      },
+      "_TransferTotal": {
+        "properties": {
+          "amount_minor": {
+            "title": "Amount Minor",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency",
+          "amount_minor"
+        ],
+        "title": "_TransferTotal",
         "type": "object"
       },
       "_Valid": {
@@ -4518,6 +4990,99 @@
           }
         ],
         "summary": "Which account types can be added",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/accounts/balance-trend": {
+      "get": {
+        "description": "Each open account with an opening balance, from the start of the period to its end.",
+        "operationId": "balance_trend_api_v1_accounts_balance_trend_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_BalanceTrend"
+                  },
+                  "title": "Response Balance Trend Api V1 Accounts Balance Trend Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "How account balances moved (Pro)",
         "tags": [
           "accounts"
         ]
@@ -4918,6 +5483,97 @@
         "summary": "Reopen a closed account",
         "tags": [
           "accounts"
+        ]
+      }
+    },
+    "/api/v1/addons/ui": {
+      "get": {
+        "operationId": "list_addon_ui_api_v1_addons_ui_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_AddonScreens"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the screens of the licensed add-ons",
+        "tags": [
+          "addons"
+        ]
+      }
+    },
+    "/api/v1/addons/{name}/files/{path}": {
+      "get": {
+        "operationId": "get_addon_file_api_v1_addons__name__files__path__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Get a file of an add-on's screen",
+        "tags": [
+          "addons"
         ]
       }
     },
@@ -6349,6 +7005,39 @@
         ]
       }
     },
+    "/api/v1/getting-started": {
+      "get": {
+        "description": "Once every step is done, ``finished`` stays true and there are no steps.",
+        "operationId": "get_getting_started_api_v1_getting_started_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_GettingStarted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "The signed-in profile's first steps",
+        "tags": [
+          "home"
+        ]
+      }
+    },
     "/api/v1/icons": {
       "get": {
         "description": "Return the icons a category can show, with their search words.",
@@ -7715,6 +8404,38 @@
         ]
       }
     },
+    "/api/v1/license/plans": {
+      "get": {
+        "operationId": "get_plans_api_v1_license_plans_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Plans"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Compare Free and Pro (admin)",
+        "tags": [
+          "license"
+        ]
+      }
+    },
     "/api/v1/license/request": {
       "post": {
         "description": "Return the device ID and the email to send. Nothing is sent.",
@@ -7763,6 +8484,43 @@
           }
         ],
         "summary": "Prepare a license request",
+        "tags": [
+          "license"
+        ]
+      }
+    },
+    "/api/v1/license/usage": {
+      "get": {
+        "description": "A limit of null is no limit. Account figures are the signed-in profile's.",
+        "operationId": "get_usage_api_v1_license_usage_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_PlanUsage"
+                  },
+                  "title": "Response Get Usage Api V1 License Usage Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "How much of the plan's limits is used",
         "tags": [
           "license"
         ]
@@ -7932,7 +8690,7 @@
     },
     "/api/v1/merchants/plan": {
       "get": {
-        "description": "Return the plan's limit on the family's own merchants. Null is no limit.",
+        "description": "Return the plan's limit on own merchants (null is none) and whether keywords can be added.",
         "operationId": "merchant_plan_api_v1_merchants_plan_get",
         "responses": {
           "200": {
@@ -9779,6 +10537,350 @@
           }
         ],
         "summary": "Merchants that transactions name",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/money": {
+      "get": {
+        "description": "Totals by currency, or a breakdown. By month, category and merchant needs Pro.",
+        "operationId": "transaction_money_api_v1_transactions_money_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "by",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "month",
+                    "account",
+                    "institution",
+                    "category",
+                    "merchant"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "By"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_MoneyFlow"
+                  },
+                  "title": "Response Transaction Money Api V1 Transactions Money Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Money in and out",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/spending": {
+      "get": {
+        "description": "Money out by currency and top-level category, the largest first.\n\nWith ``category_id``, by that category's subcategories instead.",
+        "operationId": "transaction_spending_api_v1_transactions_spending_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_CategorySpending"
+                  },
+                  "title": "Response Transaction Spending Api V1 Transactions Spending Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Spending by category",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/transfers": {
+      "get": {
+        "description": "The latest, with the period's totals. By route, the totals of each pair, needs Pro.",
+        "operationId": "transaction_transfers_api_v1_transactions_transfers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "by",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "route",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "By"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_TransferSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Transfers between your own accounts",
         "tags": [
           "transactions"
         ]

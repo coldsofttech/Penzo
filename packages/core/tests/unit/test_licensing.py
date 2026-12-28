@@ -107,3 +107,18 @@ def test_host_gives_the_license_check_a_current_time(tmp_path: Path) -> None:
     before = datetime.now(UTC)
 
     assert before <= _host_for(tmp_path).trusted_now() <= datetime.now(UTC)
+
+
+def test_plans_count_what_an_addon_adds(c: penzo.Client, monkeypatch: pytest.MonkeyPatch) -> None:
+    class _Addon:
+        def institutions(self) -> list[dict[str, str]]:
+            return [{"key": "another_bank"}]
+
+        def category_rules(self) -> list[dict[str, str]]:
+            return [{}, {}]
+
+    monkeypatch.setattr("penzo.addons._discover._load_addons", lambda host: [_Addon()])
+    content = c.license.plans()["content"]
+    assert content["institutions"] == {"free": 15, "pro": 16}
+    assert content["rules"]["pro"] == content["rules"]["free"] + 2
+    assert content["icons"]["pro"] is None

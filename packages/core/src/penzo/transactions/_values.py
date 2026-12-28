@@ -7,6 +7,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
+    from ._model import NewTransaction
+
 __all__: list[str] = []
 
 
@@ -42,3 +44,17 @@ def _amount(value: object) -> int:
     if type(value) is not int or not 0 < abs(value) <= _LARGEST:
         raise TransactionError("A transaction needs an amount other than zero.")
     return value
+
+
+def _checked(entry: NewTransaction) -> NewTransaction:
+    """Return the transaction with its details checked and tidied."""
+    from ._model import NewTransaction
+
+    return NewTransaction(
+        _day(entry.date),
+        _amount(entry.amount_minor),
+        _text(entry.description, "Description", 500),
+        _text(entry.merchant, "Merchant", 60),
+        entry.category_id,
+        _text(entry.note, "Note", 500, lines=True),
+    )

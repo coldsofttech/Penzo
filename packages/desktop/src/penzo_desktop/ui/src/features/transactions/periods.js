@@ -1,4 +1,10 @@
-import { addDays, addMonths, todayIso, toDate } from '../../shared/components/DateField/dates.js';
+import {
+  addDays,
+  addMonths,
+  show,
+  todayIso,
+  toDate,
+} from '../../shared/components/DateField/dates.js';
 
 /** The first day of the month `back` months before the one `today` is in. */
 const monthStart = (today, back = 0) => addMonths(`${today.slice(0, 7)}-01`, -back);
@@ -36,9 +42,24 @@ const PERIODS = [
 
 export const PERIOD_OPTIONS = PERIODS.map(([value, label]) => ({ value, label }));
 
+const CUSTOM = 'custom:';
+
+/** A period from one chosen date to another, as a value like any ready-made one. */
+export const customPeriod = ({ date_from, date_to }) => `${CUSTOM}${date_from}:${date_to}`;
+
+export const isCustom = (period) => period.startsWith(CUSTOM);
+
 /** The filters that a period sets; no period clears the dates. `today` is `yyyy-mm-dd`. */
 export function periodFilters(period, today = todayIso()) {
   const found = PERIODS.find(([value]) => value === period);
-  const [date_from, date_to] = found ? found[2](today) : ['', ''];
+  let [date_from, date_to] = found ? found[2](today) : ['', ''];
+  if (isCustom(period)) [date_from, date_to] = period.slice(CUSTOM.length).split(':');
   return { period, date_from, date_to };
+}
+
+/** What a period is called; a chosen range is called by its dates. */
+export function periodLabel(period) {
+  if (!isCustom(period)) return PERIOD_OPTIONS.find((each) => each.value === period)?.label;
+  const { date_from, date_to } = periodFilters(period);
+  return `${show(date_from)} – ${show(date_to)}`;
 }

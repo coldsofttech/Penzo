@@ -1,0 +1,22 @@
+import AccountsWidget from './accounts/AccountsWidget.jsx';
+import BalanceWidget from './BalanceWidget.jsx';
+import MoneyWidget from './money/MoneyWidget.jsx';
+import NotificationsWidget from './notices/NotificationsWidget.jsx';
+import RecentWidget from './recent/RecentWidget.jsx';
+import SpendingWidget from './SpendingWidget.jsx';
+import TransfersWidget from './transfers/TransfersWidget.jsx';
+import UsageWidget from './usage/UsageWidget.jsx';
+
+/** What a widget shows. */
+export default function HomeWidget({ widget, period, admin, settings, onChange }) {
+  const { type, title } = widget;
+  const shared = { admin, settings, onChange };
+  if (type === 'money') return <MoneyWidget {...{ title, period }} {...shared} />;
+  if (type === 'spending') return <SpendingWidget {...{ period }} {...shared} />;
+  if (type === 'balance') return <BalanceWidget {...shared} />;
+  if (type === 'accounts') return <AccountsWidget {...{ period }} {...shared} />;
+  if (type === 'recent') return <RecentWidget {...shared} />;
+  if (type === 'transfers') return <TransfersWidget {...{ period }} {...shared} />;
+  if (type === 'notifications') return <NotificationsWidget {...shared} />;
+  return <UsageWidget {...{ settings, onChange }} />;
+}

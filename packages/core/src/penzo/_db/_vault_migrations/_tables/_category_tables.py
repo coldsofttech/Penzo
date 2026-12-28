@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from sqlalchemy import String, UniqueConstraint, false
+from sqlalchemy import JSON, String, UniqueConstraint, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from penzo._db._base import _VaultBase
@@ -42,6 +42,8 @@ class _MerchantRow(_Shareable, _VaultBase):
     type: Mapped[str | None] = mapped_column(String(20), default=None)
     system: Mapped[bool] = mapped_column(default=False, server_default=false())
     region: Mapped[str | None] = mapped_column(String(10), default=None)
+    # Words the family added. Those shipped are not stored.
+    keywords: Mapped[list[str] | None] = mapped_column(JSON, default=None)
 
 
 class _LearnedRow(_Record, _VaultBase):

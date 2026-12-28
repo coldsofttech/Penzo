@@ -8,6 +8,11 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/forms.css';
 import './styles/pro.css';
+import './styles/home.css';
+import './styles/home-layout.css';
+import './styles/home-cards.css';
+import './styles/money-widget.css';
+import './styles/greeting.css';
 import './styles/picker.css';
 import './styles/intro.css';
 import './styles/calendar.css';
@@ -29,6 +34,7 @@ import './styles/segmented.css';
 import './styles/transactions.css';
 import './styles/transaction-dialog.css';
 import './styles/money.css';
+import './styles/plans.css';
 
 const root = document.getElementById('root');
 if (root) {

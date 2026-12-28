@@ -95,15 +95,22 @@ def list_merchants(signed_in: _SignedInDep) -> list[_Merchant]:
 
 @router.get("/merchants/plan", summary="Get the merchant limit")
 def merchant_plan(signed_in: _SignedInDep) -> _MerchantPlan:
-    """Return the plan's limit on the family's own merchants. Null is no limit."""
-    return _MerchantPlan(custom_limit=signed_in.session.merchants.custom_limit())
+    """Return the plan's limit on own merchants (null is none) and whether keywords can be added."""
+    merchants = signed_in.session.merchants
+    return _MerchantPlan(
+        custom_limit=merchants.custom_limit(), keywords=merchants.keywords_allowed()
+    )
 
 
 @router.post("/merchants", summary="Add a merchant", status_code=status.HTTP_201_CREATED)
 def create_merchant(body: _MerchantCreate, signed_in: _SignedInDep) -> _Merchant:
     """Add a merchant and its category."""
     info = signed_in.session.merchants.create(
-        body.name, body.category_id, type=body.type, region=body.region
+        body.name,
+        body.category_id,
+        type=body.type,
+        region=body.region,
+        added_keywords=body.added_keywords,
     )
     return _Merchant.model_validate(info)
 

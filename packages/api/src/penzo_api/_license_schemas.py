@@ -1,7 +1,7 @@
 """Request and response bodies of the licence routes."""
 
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
@@ -32,6 +32,24 @@ class _License(BaseModel):
     detail: str
     expires: datetime | None
     features: list[_Feature]
+
+
+class _PlanCount(BaseModel):
+    free: int
+    pro: int | None
+
+
+class _Plans(BaseModel):
+    limits: dict[str, Any]
+    content: dict[str, _PlanCount]
+
+
+class _PlanUsage(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    key: str
+    used: int
+    limit: int | None
 
 
 class _LicenseRequest(BaseModel):

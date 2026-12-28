@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- **Account balances** and **Transfers** home page widgets; Pro adds balance trends, grouping by bank and transfer totals by route. Also in Python and the API.
+- A **Recent transactions** home page widget, in place of Recent activity.
+- A **Getting started** card on the home page, with your first steps. It goes once all are done.
+- **Notifications** and, on Free, **Plan usage** home page widgets. Also in Python and the API.
+- A **Custom** home page period, with From and To dates.
+- Pro: Money in / Money out is compared with the period before.
+- **Spending by category** can show its chart, its details or both.
+- A **Money in / Money out** home page widget, with breakdowns by account or bank; a monthly trend, top categories and merchants are Pro. Also in Python and the API.
+- Widgets are added to the home page from a searchable list.
+- A **Total balance** home page widget, by account type, bank & company or account, with a total for each currency.
+- Add many transactions to an account in one step from Python.
+- The home banner shows a drawing and lines suited to a junior’s age, and a birthday drawing for juniors and adults.
+- `penzo-desktop --demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password.
+- The home page greets you with an illustrated banner that changes with the time of day, season, special days and your birthday.
+- The home page shows **Spending by category** for a chosen period, with a breakdown by subcategory. Each profile can resize or adjust it, and arrange, remove or add home page widgets. Also in Python and the API.
+- A **Plans & features** page for the admin, comparing Free and Pro, in the account menu (**Upgrade to Pro** on the Free plan) and from the upgrade prompts. Also in Python and the API.
+- Merchants have an optional **Keywords** column. Pro adds your own keywords, to built-in merchants too, to recognise them on statements.
 - An imported transaction's description can be reworded, and the bank's wording restored.
 - Ready-made periods on the Transactions page, such as last 30 days or month to date, and filters for money in or out, uncategorised and no merchant.
 - The admin can allow transfers between family members’ accounts under **Settings > Family**, off by default.
@@ -82,6 +99,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Banks & companies, Merchants and Categories moved to a new **Manage** group in the menu.
+- Built-in categories and subcategories can no longer be renamed, given a different icon or removed.
 - Banks, companies and merchants are shown as cards in the same bank-card style as accounts, and cards in a list are all the same height.
 - Account cards show the balance, or the net of transactions, and the accounts table has a **Balance** column shown by default.
 - The Accounts filter for institutions is now called **Bank or company**, and the search box reads **Search name**.
@@ -144,13 +163,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Removed
 
+- The add-ons list on **Settings > About**.
 - The command line installers, Linux packages, Scoop and winget channels.
 - The `penzo-cli` command line. Use the desktop app, the HTTP API or the Python library.
 
 ### Fixed
 
+- Recognising merchants is much faster with Pro’s merchant list, when importing and adding transactions.
 - **Go to Transactions** after importing a statement now opens the Transactions page.
 - Calendars and dropdown lists in popups are no longer cut off.
+- Typing a date now adds the `/` separators for you.
 - `--dev` now runs on a free port instead of always using 5173.
 - Activating Pro no longer shows an error while its categories are being added.
 - The installed app now loads the add-ons the Pro setup puts beside it.

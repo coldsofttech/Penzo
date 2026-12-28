@@ -30,6 +30,17 @@ def test_transactions_over_http(client: TestClient, auth: dict[str, str]) -> Non
     assert held["balance_minor"] == 750
     bulk = {"ids": [added.json()["id"]], "category_id": page["items"][0]["category_id"]}
     assert client.post("/api/v1/transactions/category", json=bulk, headers=auth).status_code == 403
+    spent = client.get("/api/v1/transactions/spending?date_from=2026-01-01", headers=auth).json()
+    assert [(each["currency"], each["spent_minor"]) for each in spent] == [("GBP", 250)]
+    of_one = f"/api/v1/transactions/spending?category_id={spent[0]['category_id']}"
+    assert [each["spent_minor"] for each in client.get(of_one, headers=auth).json()] == [250]
+    assert client.get("/api/v1/transactions/spending?category_id=none", headers=auth).json() == []
+    assert client.get("/api/v1/transactions/spending?date_to=2025-12-31", headers=auth).json() == []
+    money = "/api/v1/transactions/money"
+    [flow] = client.get(f"{money}?by=account", headers=auth).json()
+    assert (flow["label"], flow["money_in_minor"], flow["money_out_minor"]) == ("Cash", 0, 250)
+    for pro_only in ("month", "merchant"):
+        assert client.get(f"{money}?by={pro_only}", headers=auth).status_code == 403
     assert client.get("/api/v1/transactions/merchants", headers=auth).status_code == 200
     assert client.delete(url, headers=auth).status_code == 204
     assert client.get(url, headers=auth).status_code == 404

@@ -9,7 +9,9 @@ from alembic import op
 
 from penzo._db._types import _UtcDateTime
 
-_LOCKED = ("id", "account_id", "statement_id", "date", "description", "amount_minor", "currency")
+_LOCKED = ("id", "account_id", "statement_id", "date", "amount_minor", "currency")
+# The statement's wording, wherever it is held. It never changes once imported.
+_WORDING = "COALESCE({row}.original_description, {row}.description, '')"
 _IDENTIFIERS = {
     "account_number": 34,
     "sort_code": 6,
@@ -99,6 +101,11 @@ def _create() -> None:
         # The bank's own ID for the transaction, to find duplicates by.
         sa.Column("external_id", sa.String(100), nullable=True),
         sa.Column("merchant", sa.String(60), nullable=True),
+        # Shared by the two sides of a transfer between accounts.
+        sa.Column("transfer_id", sa.String(36), nullable=True),
+        sa.Column("transfer_received", sa.Boolean(), nullable=False, server_default="0"),
+        # The bank's wording, kept when the description is overridden.
+        sa.Column("original_description", sa.String(500), nullable=True),
         _link("txn", "account_id", "account"),
         _link("txn", "statement_id", "statement"),
     )
@@ -106,6 +113,7 @@ def _create() -> None:
     _index("txn", "account_id", "date")
     # Newest first is how transactions are paged.
     _index("txn", "date", "id")
+    _index("txn", "transfer_id")
     _table(
         "txn_line",
         sa.Column("id", sa.String(36), nullable=False),
@@ -121,9 +129,11 @@ def _create() -> None:
     _index("txn_line", "category_id")
     # A migration that rebuilds txn (batch mode) drops this trigger and must create it again.
     changed = " OR ".join(f"NEW.{column} IS NOT OLD.{column}" for column in _LOCKED)
+    wording = f"{_WORDING.format(row='NEW')} IS NOT {_WORDING.format(row='OLD')}"
+    columns = (*_LOCKED, "description", "original_description")
     op.execute(
-        f"CREATE TRIGGER txn_lock_imported BEFORE UPDATE OF {', '.join(_LOCKED)} ON txn "
-        f"WHEN OLD.statement_id IS NOT NULL AND ({changed}) "
+        f"CREATE TRIGGER txn_lock_imported BEFORE UPDATE OF {', '.join(columns)} ON txn "
+        f"WHEN OLD.statement_id IS NOT NULL AND ({changed} OR {wording}) "
         "BEGIN SELECT RAISE(ABORT, 'Imported transaction values are locked.'); END"
     )
 

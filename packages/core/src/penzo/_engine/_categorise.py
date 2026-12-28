@@ -62,9 +62,10 @@ class _Categoriser:
         self._more = _compile(rules._family._families._addon_entries("category_rules"))
         self._types = {each.key for each in _all_types(rules._family)}
         # A merchant the family added wins over a shipped one; the longest name is most exact.
+        from ._keywords import _family_matcher
+
         rows = rules._rows(session, _MerchantRow)
-        # Shipped merchants match by their words, not their name; the family may have edited one.
-        self._own = sorted((r for r in rows if not r.system), key=lambda r: -len(r.name))
+        self._own = _family_matcher(rows)
         self._saved = {row.id: row for row in rows}
         self._rules = rules._ordered(session)
 
@@ -101,8 +102,7 @@ class _Categoriser:
         from ._model import Categorisation
 
         bundled = _find_bundled(description, self._extra)
-        folded = description.casefold()
-        custom = next((r for r in self._own if r.name.casefold() in folded), None)
+        custom = self._own(description)
         saved = None
         if bundled and not custom:
             saved = self._saved.get(_merchant_id(bundled["name"]))

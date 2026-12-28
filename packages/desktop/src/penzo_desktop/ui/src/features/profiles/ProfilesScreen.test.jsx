@@ -27,7 +27,7 @@ describe('ProfilesScreen', () => {
     await userEvent.type(screen.getByLabelText('Name'), 'Kid');
     await userEvent.click(screen.getByRole('combobox', { name: 'Type' }));
     await userEvent.click(screen.getByRole('option', { name: /Junior/ }));
-    await userEvent.type(screen.getByLabelText('Date of birth'), '2018-05-17');
+    await userEvent.type(screen.getByLabelText('Date of birth'), '17/05/2018');
     expect(await axe(container)).toHaveNoViolations();
     await click('Save');
 

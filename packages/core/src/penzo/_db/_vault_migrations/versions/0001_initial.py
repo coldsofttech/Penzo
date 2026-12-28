@@ -26,6 +26,7 @@ def upgrade() -> None:
     )
     from penzo._db._vault_migrations._tables._category_tables import (
         _CategoryRow,
+        _LearnedRow,
         _MerchantRow,
         _RuleRow,
     )
@@ -37,7 +38,7 @@ def upgrade() -> None:
     _formats._create()
     _passwords._create()
 
-    rows = (_CategoryRow, _MerchantRow, _RuleRow)
+    rows = (_CategoryRow, _MerchantRow, _RuleRow, _LearnedRow)
     tables = [_VaultBase.metadata.tables[row.__tablename__] for row in rows]
     for table in tables:
         table.create(op.get_bind())
@@ -56,7 +57,7 @@ def downgrade() -> None:
         _profile,
     )
 
-    for name in ("category_rule", "merchant", "category"):
+    for name in ("category_learned", "category_rule", "merchant", "category"):
         op.drop_table(name)
     _passwords._drop()
     _formats._drop()

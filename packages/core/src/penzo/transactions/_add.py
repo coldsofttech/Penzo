@@ -7,9 +7,16 @@ from typing import TYPE_CHECKING
 from ._base import _TransactionStore
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
     from datetime import date
+    from typing import Any
 
-    from ._model import Transaction
+    from sqlalchemy.orm import Session
+
+    from penzo._engine._categorise import _Categoriser
+    from penzo.accounts import Account
+
+    from ._model import NewTransaction, Transaction
 
 __all__: list[str] = []
 
@@ -49,61 +56,30 @@ class _TransactionAdd(_TransactionStore):
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
-        from decimal import Decimal
-
-        from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
         from penzo._engine._categorise import _Categoriser, _prepare
         from penzo._engine._recurring import _file_recurring
         from penzo.categories._plan import _sync_plan
-        from penzo.data import new_id, utc_now
-        from penzo.money._currency import _exponent
 
         from ._errors import TransactionError
+        from ._model import NewTransaction
         from ._transfers import _is_transfer, _link, _own_accounts_category
-        from ._values import _amount, _day, _text
+        from ._values import _checked
 
-        day, amount = _day(date), _amount(amount_minor)
-        text = _text(description, "Description", 500)
-        shop = _text(merchant, "Merchant", 60)
-        note = _text(note, "Note", 500, lines=True)
+        given = NewTransaction(date, amount_minor, description, merchant, category_id, note)
+        entry = _checked(given)
         if transfer_account_id:
             category_id = category_id or _own_accounts_category()
-        account = self._family.accounts.get(account_id)
-        self._check_writable(account.id)
+        account = self._writable(account_id)
         rules = self._family.category_rules
         _prepare(rules)
         locked = _sync_plan(self._family)
         with self._family.accounts._write() as session:
             self._family.accounts._row(session, account.id)
-            size = Decimal(amount).scaleb(-_exponent(account.currency))
             categorise = _Categoriser(rules, session)
-            guess = categorise(text or shop or "", size, account.id, typed=True, shop=shop)
-            chosen = (
-                self._category(session, category_id, locked) if category_id else guess.category_id
-            )
-            row = _TxnRow(
-                id=new_id(),
-                created_at=utc_now(),
-                account_id=account.id,
-                date=day,
-                description=text,
-                merchant=shop or (guess.merchant[:60] or None),
-                amount_minor=amount,
-                currency=account.currency,
-            )
-            session.add(row)
-            session.flush()
-            line = _TxnLineRow(
-                id=new_id(),
-                txn_id=row.id,
-                amount_minor=amount,
-                currency=account.currency,
-                category_id=chosen or None,
-                note=note,
-            )
-            session.add(line)
+            chosen = self._category(session, category_id, locked) if category_id else None
+            row, line = self._insert(session, account, categorise, entry, chosen)
             if transfer_account_id:
-                if not _is_transfer(session, chosen):
+                if not _is_transfer(session, line.category_id):
                     raise TransactionError("A transfer needs a Transfers category.")
                 _link(
                     self._family,
@@ -117,3 +93,94 @@ class _TransactionAdd(_TransactionStore):
                 session.flush()
                 _file_recurring(self._family, session, account.id, [row.id])
         return self.get(row.id)
+
+    def add_many(self, account_id: str, entries: Iterable[NewTransaction]) -> int:
+        """Add many transactions to one account at once, and return how many.
+
+        Much faster than calling ``add`` for each. All are added, or none. Transfers are added
+        one at a time with ``add``.
+
+        Raises:
+            TransactionError: If a detail is not allowed.
+            AccountNotFoundError: If the profile has no such account.
+            ReadOnlyAccountError: If the account is read-only.
+        """
+        from penzo._engine._categorise import _Categoriser, _prepare
+        from penzo._engine._recurring import _file_recurring
+        from penzo.categories._plan import _sync_plan
+
+        from ._values import _checked
+
+        checked = [_checked(entry) for entry in entries]
+        account = self._writable(account_id)
+        if not checked:
+            return 0
+        rules = self._family.category_rules
+        _prepare(rules)
+        locked = _sync_plan(self._family)
+        allowed: dict[str, str] = {}
+        uncategorised: list[str] = []
+        with self._family.accounts._write() as session:
+            self._family.accounts._row(session, account.id)
+            categorise = _Categoriser(rules, session)
+            for entry in checked:
+                wanted = entry.category_id
+                if wanted and wanted not in allowed:
+                    allowed[wanted] = self._category(session, wanted, locked)
+                chosen = allowed[wanted] if wanted else None
+                row, _ = self._insert(session, account, categorise, entry, chosen)
+                if not wanted:
+                    uncategorised.append(row.id)
+            session.flush()
+            _file_recurring(self._family, session, account.id, uncategorised)
+        return len(checked)
+
+    def _writable(self, account_id: str) -> Account:
+        from penzo.accounts import ReadOnlyAccountError
+
+        account = self._family.accounts.get(account_id)
+        if account.read_only:
+            raise ReadOnlyAccountError("This account is read-only on the current plan.")
+        return account
+
+    def _insert(
+        self,
+        session: Session,
+        account: Account,
+        categorise: _Categoriser,
+        entry: NewTransaction,
+        category_id: str | None,
+    ) -> tuple[Any, Any]:
+        """Write one checked transaction, and return its row and its line."""
+        from decimal import Decimal
+
+        from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
+        from penzo.data import new_id, utc_now
+        from penzo.money._currency import _exponent
+
+        text, shop = entry.description, entry.merchant
+        size = Decimal(entry.amount_minor).scaleb(-_exponent(account.currency))
+        guess = categorise(text or shop or "", size, account.id, typed=True, shop=shop)
+        chosen = category_id or guess.category_id
+        row = _TxnRow(
+            id=new_id(),
+            created_at=utc_now(),
+            account_id=account.id,
+            date=entry.date,
+            description=text,
+            merchant=shop or (guess.merchant[:60] or None),
+            amount_minor=entry.amount_minor,
+            currency=account.currency,
+        )
+        session.add(row)
+        session.flush()
+        line = _TxnLineRow(
+            id=new_id(),
+            txn_id=row.id,
+            amount_minor=entry.amount_minor,
+            currency=account.currency,
+            category_id=chosen or None,
+            note=entry.note,
+        )
+        session.add(line)
+        return row, line

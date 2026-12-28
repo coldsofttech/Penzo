@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from typing import Any
+
     from penzo.family._session import FamilySession
 
 __all__: list[str] = []
@@ -15,6 +17,20 @@ def _merchant_id(name: str) -> str:
     from uuid import NAMESPACE_URL, uuid5
 
     return str(uuid5(NAMESPACE_URL, f"penzo:merchant:{name}"))
+
+
+def _shipped(family: FamilySession) -> list[dict[str, Any]]:
+    """Return the merchants Penzo and its add-ons ship, once each."""
+    from penzo._config import _MERCHANTS_FILE, _load_array
+
+    added = [
+        each
+        for each in family._families._addon_entries("merchants")
+        if isinstance(each.get("name"), str) and isinstance(each.get("category"), str)
+    ]
+    # An older add-on may repeat one of Penzo's own, which wins.
+    own = _load_array(_MERCHANTS_FILE, "merchant")
+    return list({_merchant_id(each["name"]): each for each in [*added, *own]}.values())
 
 
 def _sync_merchants(family: FamilySession) -> None:
@@ -35,13 +51,7 @@ def _sync_merchants(family: FamilySession) -> None:
     from ._regions import _known_region
 
     own = _load_array(_MERCHANTS_FILE, "merchant")
-    added = [
-        each
-        for each in family._families._addon_entries("merchants")
-        if isinstance(each.get("name"), str) and isinstance(each.get("category"), str)
-    ]
-    # An older add-on may repeat one of Penzo's own, which wins.
-    shipped = list({_merchant_id(each["name"]): each for each in [*added, *own]}.values())
+    shipped = _shipped(family)
     with family._sessions()() as session:
         rows = list(session.scalars(select(_MerchantRow)))
     known = {row.id for row in rows}

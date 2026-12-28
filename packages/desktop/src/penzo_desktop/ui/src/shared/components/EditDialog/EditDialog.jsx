@@ -3,10 +3,13 @@ import Form from '../Form/Form.jsx';
 import Icon from '../Icon/Icon.jsx';
 import { useAction } from '../../../hooks/useAction.js';
 
-/** A popup form, laid out like the confirm popups. It stays open, showing why, if saving fails. */
+/**
+ * A popup form, laid out like the confirm popups. It stays open, showing why, if saving fails.
+ * `extra` is an optional `{ label, onClick }`, set apart from Cancel and Save.
+ */
 export default function EditDialog(props) {
   const { title, subtitle, icon = 'pencil', submitLabel = 'Save' } = props;
-  const { onSave, onCancel, children, disabled, className = '' } = props;
+  const { onSave, onCancel, children, disabled, className = '', extra } = props;
   const action = useAction();
   return (
     <Dialog
@@ -39,6 +42,11 @@ export default function EditDialog(props) {
         }
         footer={
           <>
+            {extra && (
+              <button type="button" className="confirm-extra" onClick={extra.onClick}>
+                {extra.label}
+              </button>
+            )}
             <button type="button" onClick={onCancel}>
               Cancel
             </button>

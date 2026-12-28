@@ -19,6 +19,8 @@ export const getRailExpanded = (profile) => call('get_rail_expanded', { profile 
 export const setRailExpanded = (expanded, profile) =>
   call('set_rail_expanded', { expanded, profile });
 export const logUiError = (name, where) => call('log_ui_error', { name, where });
+export const getHomeWidgets = (profile) => call('get_home_widgets', { profile });
+export const setHomeWidgets = (widgets, profile) => call('set_home_widgets', { widgets, profile });
 export const getAccountsView = (profile) => call('get_accounts_view', { profile });
 export const setAccountsView = (view, profile) => call('set_accounts_view', { view, profile });
 export const getMoneyColours = (profile) => call('get_money_colours', { profile });

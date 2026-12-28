@@ -35,7 +35,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
   // null: the list. 'new': adding. Otherwise the account being edited.
   const [editing, setEditing] = useState(null);
   // The id of the account being looked at; editing it returns there.
-  const [viewing, setViewing] = useState(null);
+  const [viewing, setViewing] = useState(on.openId ?? null);
   const [deleting, setDeleting] = useState(null);
   const [closing, setClosing] = useState(null);
   const { importing, start, done } = useImporting(setViewing);

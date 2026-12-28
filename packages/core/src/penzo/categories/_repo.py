@@ -99,10 +99,10 @@ class Categories(_Limited):
     def rename(self, category_id: str, name: str, *, icon: str | None = None) -> CategoryInfo:
         """Rename a category, and change its icon if ``icon`` is given.
 
-        Only the admin may change one the family shares.
+        Only the admin may change one the family shares. Shipped ones cannot be changed.
 
         Raises:
-            CategoryError: If it is one that cannot be changed, such as Cash.
+            CategoryError: If it is a shipped one.
         """
         from penzo._shared._names import _check_unused, _clean
 
@@ -120,7 +120,7 @@ class Categories(_Limited):
         """Remove a category, its subcategories and the rules that choose them.
 
         Raises:
-            CategoryError: If it is one that cannot be changed, such as Cash.
+            CategoryError: If it is a shipped one.
         """
         from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
         from penzo.data import utc_now
@@ -146,7 +146,7 @@ class Categories(_Limited):
         from penzo.categories._errors import CategoryError
 
         row = self._changeable(session, category_id)
-        if row.system:
+        if row.key is not None:
             raise CategoryError(f"{row.name} cannot be renamed or removed.")
         return row
 

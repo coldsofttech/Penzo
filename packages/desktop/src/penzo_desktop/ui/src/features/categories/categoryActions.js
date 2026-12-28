@@ -6,7 +6,7 @@ export function categoryActions(item, { admin, onAdd, onRename, onRemove }) {
   if (!item.parent_id) {
     actions.push({ label: 'Add a subcategory', icon: 'plus-lg', run: () => onAdd(item) });
   }
-  if (!item.system && canChange(item, admin)) {
+  if (item.custom && canChange(item, admin)) {
     actions.push({ label: 'Rename', icon: 'pencil', run: () => onRename(item) });
     actions.push({ label: 'Remove', icon: 'trash', danger: true, run: () => onRemove(item) });
   }

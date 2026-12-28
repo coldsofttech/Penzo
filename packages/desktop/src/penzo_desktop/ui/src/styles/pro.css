@@ -23,6 +23,13 @@ button:has(> .pro-badge) {
   margin-left: auto;
 }
 
+/* Beside a heading there is no button for the tag to sit on. */
+legend > .pro-badge {
+  position: static;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
 .upgrade {
   box-sizing: border-box;
   width: 100%;

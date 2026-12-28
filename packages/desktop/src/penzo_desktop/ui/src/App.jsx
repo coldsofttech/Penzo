@@ -8,6 +8,7 @@ import { useAction } from './hooks/useAction.js';
 import { useRail } from './hooks/useRail.js';
 import { useTheme } from './hooks/useTheme.js';
 import { RevealContext } from './shared/privacy.js';
+import { UpgradeContext } from './shared/upgrade.js';
 import AppScreen from './AppScreen.jsx';
 import Rail from './shared/components/Rail/Rail.jsx';
 import ThemeToggle from './shared/components/ThemeToggle/ThemeToggle.jsx';
@@ -24,6 +25,7 @@ const RAIL_VIEW = new Map([
   ['pending', 'institutions'],
   ['category-pending', 'categories'],
   ['updates', 'settings'],
+  ['license', 'settings'],
 ]);
 
 export default function App() {
@@ -31,6 +33,8 @@ export default function App() {
   const [view, setView] = useState('home');
   // Counts menu clicks, so choosing a page again starts it afresh.
   const [visit, setVisit] = useState(0);
+  // What on the page was asked for, such as one account.
+  const [target, setTarget] = useState(null);
   // Never remembered: every sign-in starts with account details hidden.
   const [revealed, setRevealed] = useState(false);
   // Window choices belong to the profile once it is fully signed in.
@@ -53,8 +57,9 @@ export default function App() {
 
   useEffect(() => setLoggedOutListener(signedOut), [signedOut]);
 
-  const openPage = (id) => {
+  const openPage = (id, wanted = null) => {
     setView(id);
+    setTarget(wanted);
     setVisit((count) => count + 1);
   };
 
@@ -111,19 +116,21 @@ export default function App() {
           <p className="notice">This family is read-only on the current plan.</p>
         )}
         {error && <p role="alert">{error}</p>}
-        <RevealContext value={revealed}>
-          <Fragment key={visit}>
-            <AppScreen
-              {...{ view, session, own, notices, accountsView, pageSize }}
-              onSession={setSession}
-              onAccountsView={setAccountsView}
-              onPageSize={setPageSize}
-              moneyColours={moneyColours}
-              onMoneyColours={setMoneyColours}
-              onOpen={openPage}
-            />
-          </Fragment>
-        </RevealContext>
+        <UpgradeContext value={{ admin: session.is_admin, open: () => openPage('plans') }}>
+          <RevealContext value={revealed}>
+            <Fragment key={visit}>
+              <AppScreen
+                {...{ view, target, session, own, notices, accountsView, pageSize }}
+                onSession={setSession}
+                onAccountsView={setAccountsView}
+                onPageSize={setPageSize}
+                moneyColours={moneyColours}
+                onMoneyColours={setMoneyColours}
+                onOpen={openPage}
+              />
+            </Fragment>
+          </RevealContext>
+        </UpgradeContext>
       </main>
       <UpdateNotice admin={session.is_admin} onOpen={openPage} />
       <NotificationToast

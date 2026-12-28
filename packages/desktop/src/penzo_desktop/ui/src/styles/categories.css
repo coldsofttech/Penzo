@@ -70,3 +70,42 @@
 .category-toggle--empty > .bi:first-child {
   visibility: hidden;
 }
+
+.keywords {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.keywords p {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.keywords-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.keywords-list button {
+  margin: 0 0 0 0.3rem;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.keywords-add {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.keywords-add input {
+  flex: 1;
+  min-width: 0;
+}

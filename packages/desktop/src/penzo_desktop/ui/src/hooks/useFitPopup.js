@@ -2,6 +2,14 @@ import { useLayoutEffect, useRef } from 'react';
 
 const GAP = 4;
 
+// Slides a box that sticks out of the window back inside it, so the page never scrolls sideways.
+function keepInWindow(box) {
+  box.style.translate = '';
+  const { left, right } = box.getBoundingClientRect();
+  const shift = Math.max(-left, Math.min(0, document.documentElement.clientWidth - right));
+  if (shift) box.style.translate = `${shift}px`;
+}
+
 /**
  * Opens a calendar or list downwards or upwards, whichever has room. Inside a popup window it
  * would be clipped by the part that scrolls, so there it is also lifted out, and opens upwards
@@ -35,6 +43,7 @@ export function useFitPopup(open, find) {
           top: up ? 'auto' : '',
           bottom: up ? `calc(100% + ${GAP}px)` : '',
         });
+        keepInWindow(box);
         return;
       }
       Object.assign(box.style, {
@@ -47,6 +56,7 @@ export function useFitPopup(open, find) {
       });
       // A list is as wide as its dropdown; the calendar keeps its own width.
       if (box.matches('.listbox')) box.style.width = `${at.width}px`;
+      keepInWindow(box);
     };
     place();
     window.addEventListener('resize', place);

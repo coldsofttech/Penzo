@@ -59,6 +59,8 @@ class _TransactionBulk(_TransactionStore):
                 # Both entries are kept: a bulk change never deletes one.
                 self._unlink_all(session, [row for row, _ in found if not row.transfer_received])
             self._remember(session, changed, chosen)
+            if changed:
+                self._mark_reviewed(session)
         return len(found)
 
     def _unlink_all(self, session: Session, rows: list[Any]) -> None:

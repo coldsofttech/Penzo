@@ -11,6 +11,7 @@ from ._errors import (
     ReadOnlyFamilyError,
     TooManyAttemptsError,
 )
+from ._home_model import GettingStarted, PlanUsage, StartStep
 from ._model import Family, NewFamily, SignInProfile
 from ._repo import Families
 from ._session import FamilySession
@@ -23,11 +24,14 @@ __all__ = [
     "FamilyLimitError",
     "FamilyLoggedOutError",
     "FamilySession",
+    "GettingStarted",
     "InvalidCredentialsError",
     "NewFamily",
     "NotAllowedError",
     "PasswordChangeRequiredError",
+    "PlanUsage",
     "ReadOnlyFamilyError",
     "SignInProfile",
+    "StartStep",
     "TooManyAttemptsError",
 ]

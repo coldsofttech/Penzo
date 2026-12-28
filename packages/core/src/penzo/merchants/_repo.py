@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from penzo._shared._review import _Reviewable
+from ._approval import _MerchantReview
 
 if TYPE_CHECKING:
     import builtins
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 __all__ = ["Merchants"]
 
 
-class Merchants(_Reviewable):
+class Merchants(_MerchantReview):
     """Shipped and custom merchants. Get it from ``FamilySession.merchants``.
 
     A merchant's category is used for any description that names it.
@@ -38,6 +38,8 @@ class Merchants(_Reviewable):
         """Return the merchants the signed-in profile can use, in name order."""
         from penzo.categories._plan import _sync_plan
 
+        from ._info import _merchant_info
+        from ._keywords import _shipped_words
         from ._seed import _sync_merchants
 
         # The categories come first: an add-on's merchants need theirs.
@@ -45,11 +47,16 @@ class Merchants(_Reviewable):
         _sync_merchants(self._family)
         with self._family._sessions()() as session:
             rows = self._rows(session)
-        return [self._to_info(row) for row in sorted(rows, key=lambda r: r.name.casefold())]
+        words = _shipped_words(self._family)
+        return [_merchant_info(row, words) for row in sorted(rows, key=lambda r: r.name.casefold())]
 
     def custom_limit(self) -> int | None:
         """Return how many merchants of its own the plan allows. None is no limit."""
         return self._family._families._custom_merchant_limit()
+
+    def keywords_allowed(self) -> bool:
+        """Say whether the plan lets the family add its own keywords."""
+        return self._family._families._merchant_keywords()
 
     def types(self) -> builtins.list[MerchantTypeInfo]:
         """Return the types a merchant can have, those needing a license marked unavailable."""
@@ -64,16 +71,18 @@ class Merchants(_Reviewable):
         *,
         type: MerchantType | str | None = None,
         region: MerchantRegion | str | None = None,
+        added_keywords: builtins.list[str] | None = None,
     ) -> MerchantInfo:
         """Add a merchant, the category it belongs to and, if wanted, its type and region.
 
         Raises:
-            CategoryLimitError: If the plan allows no more.
+            CategoryLimitError: If the plan allows no more, or no keywords of your own.
         """
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._shared._names import _check_unused, _clean
         from penzo.categories._plan import _check_room, _check_unlocked, _sync_plan
 
+        from ._keywords import _check_may_add, _clean_keywords
         from ._regions import _region_code
         from ._seed import _sync_merchants
 
@@ -82,6 +91,8 @@ class Merchants(_Reviewable):
 
         kind = _type_code(type, self._family)
         where = _region_code(region)
+        words = _clean_keywords(added_keywords or [], ())
+        _check_may_add(self._family, words, [])
         locked = _sync_plan(self._family)
         _sync_merchants(self._family)
         limit = self.custom_limit()
@@ -89,7 +100,9 @@ class Merchants(_Reviewable):
             category = self._row(session, category_id, _CategoryRow)
             _check_unlocked(category, locked)
             _check_unused(clean, self._rows(session), self._label)
-            row = self._new(name=clean, category_id=category.id, type=kind, region=where)
+            row = self._new(
+                name=clean, category_id=category.id, type=kind, region=where, keywords=words
+            )
             session.add(row)
             session.flush()
             _check_room(self._custom_count(session), limit, "merchants of your own")
@@ -103,15 +116,18 @@ class Merchants(_Reviewable):
         category_id: str | EllipsisType = ...,
         type: MerchantType | str | EllipsisType | None = ...,
         region: MerchantRegion | str | EllipsisType | None = ...,
+        added_keywords: builtins.list[str] | EllipsisType = ...,
     ) -> MerchantInfo:
         """Change a merchant. Details left out stay as they are; ``None`` clears type or region.
 
-        Only the category of a shipped merchant can be changed.
+        Only the category and added keywords of a shipped merchant can be changed.
+        ``added_keywords`` replaces the family's own words.
         """
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._shared._names import _check_unused, _clean
         from penzo.categories._plan import _check_unlocked, _sync_plan
 
+        from ._keywords import _check_may_add, _clean_keywords, _shipped_words
         from ._system import _check_only_category
 
         locked = _sync_plan(self._family)
@@ -137,6 +153,11 @@ class Merchants(_Reviewable):
                 from ._regions import _region_code
 
                 row.region = _region_code(region)
+            if added_keywords is not ...:
+                shipped = _shipped_words(self._family).get(row.id, ())
+                words = _clean_keywords(added_keywords, shipped)
+                _check_may_add(self._family, words, row.keywords or [])
+                row.keywords = words
         return self._to_info(row)
 
     def delete(self, merchant_id: str) -> None:
@@ -150,19 +171,6 @@ class Merchants(_Reviewable):
                 raise CategoryError("A merchant Penzo ships cannot be removed.")
             row.deleted_at = utc_now()
 
-    def merge(self, item_id: str, into: str) -> None:
-        """Replace a pending merchant with one the family has. Admin only."""
-        from penzo.categories._errors import CategoryError
-        from penzo.data import utc_now
-
-        with self._write() as session:
-            row = self._waiting(session, item_id)
-            target = self._row(session, into)
-            if target.owner_id is not None:
-                raise CategoryError("Choose a merchant the family shares.")
-            self._settle(session, row, f"Merged into {target.name}", "was merged")
-            row.deleted_at = utc_now()
-
     def _custom_count(self, session: Session) -> int:
         """Count the merchants the family added, whoever can see them."""
         from sqlalchemy import func, select
@@ -171,19 +179,8 @@ class Merchants(_Reviewable):
         query = select(func.count()).where(table.system.is_(False), table.deleted_at.is_(None))
         return session.scalar(query) or 0
 
-    def _check_approvable(self, session: Session, row: Any) -> None:
-        from penzo._shared._names import _check_unused
+    def _to_info(self, row: Any) -> MerchantInfo:
+        from ._info import _merchant_info
+        from ._keywords import _shipped_words
 
-        shared = [each for each in self._rows(session) if each.owner_id is None]
-        _check_unused(row.name, shared, self._label)
-
-    @staticmethod
-    def _to_info(row: Any) -> MerchantInfo:
-        from ._model import MerchantInfo
-        from ._region_enum import MerchantRegion
-        from ._types import _stored_type
-
-        kind = _stored_type(row.type)
-        shared = row.owner_id is None
-        region = MerchantRegion(row.region) if row.region else None
-        return MerchantInfo(row.id, row.name, row.category_id, shared, kind, row.system, region)
+        return _merchant_info(row, _shipped_words(self._family))

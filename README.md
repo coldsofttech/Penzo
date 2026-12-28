@@ -65,9 +65,13 @@ The window needs Windows 10 or 11 with the Microsoft Edge WebView2 runtime, whic
 penzo-desktop
 ```
 
-`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Accounts, Transactions, Banks & companies (only the admin can change it), and, for the admin, Profiles; hover over an icon to see its name. Settings is grouped into Family, Display, License and About tabs; Family (which holds the recovery key) and License are for the admin. About shows the version, your plan and the installed add-ons. Your avatar at the bottom opens a menu with your name and role, My profile, the light or dark theme (your choice is remembered), Settings and Log out. Home will show balances and spending once statements can be imported.
+`penzo-desktop` opens the app window. A bar of icons on the left takes you to Home, Accounts, Transactions, Banks & companies (only the admin can change it), and, for the admin, Profiles; hover over an icon to see its name. Settings is grouped into Family, Display, License and About tabs; Family (which holds the recovery key) and License are for the admin. About shows the version and your plan. Your avatar at the bottom opens a menu with your name and role, My profile, Plans & features for the admin (**Upgrade to Pro** on the Free plan), the light or dark theme (your choice is remembered), Settings and Log out. Home will show balances and spending once statements can be imported.
 
-To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one with a sample family already set up, including a UK current account and an India savings account (the sign-in details are shown in the terminal). Everything you do in a demo is deleted when you close it.
+The home page banner greets each profile: juniors get drawings and lines that suit their age, and everyone gets a birthday drawing on their birthday.
+
+In Python, many transactions can be added to an account in one step.
+
+To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one filled with your own sample family and accounts from a `.demo-data.json` file ([how to write it](packages/desktop/docs/guides/demo-data.md)). The terminal shows who to sign in as; the password is the one in your file. Everything you do in a demo is deleted when you close it.
 
 `penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the library and the API work everywhere.
 
@@ -131,6 +135,32 @@ Close an account to keep its history, or delete it to remove it with its stateme
 
 Accounts over the limit, for example after a Pro licence ends, are read-only but never hidden. When a junior turns 18, saving their profile asks to make them an adult; the free plan has room for 2 adults, so more needs Pro. The admin can archive a profile and restore it later, or delete it by typing its name. When the admin deletes a profile that has accounts, they choose to transfer them to another profile or delete them.
 
+## Home
+
+**Getting started** sits at the top until you have done your first steps: add profiles (the admin only), add an account, import or add transactions, and correct one merchant or category. Each step opens the page where you do it. Once all are done it goes for good.
+
+**Notifications** lists what Penzo has to tell you, such as approvals waiting, updates (for the admin) and accounts with no opening balance. Choose one to open the page that deals with it; it goes once it no longer applies.
+
+**Plan usage**, on the Free plan, shows how much of each limit you have used. The admin can go from it to **Plans & features**.
+
+New profiles start with both widgets. If you have already arranged your page, add them with the gear and then **+**.
+
+**Recent transactions** lists your latest 5 or 10, from all accounts or one; choose a row to go to **Transactions**. It takes the place of Recent activity.
+
+**Account balances** (add it with **+**) shows each open account and what it holds, or what a card owes; choose one to open it. Order it by balance or name and pick which accounts it shows. Pro adds how each balance moved over the period, and grouping by bank or company with subtotals.
+
+**Transfers** (add it with **+**) shows what you moved between your own accounts in the period: the total and the latest, each opening its transaction. Pro adds totals for each pair of accounts.
+
+The admin can show the whole family's in all three, and amounts stay hidden until you turn on **Show details**.
+
+**Money in / Money out** shows what came in, went out and was left over the period, as totals, or by account or bank; Pro adds a monthly trend, top categories and merchants, and compares each figure with the period before. Set a card to money in, money out or both, and add a second one if you like. To add a widget, use the gear and then **+**.
+
+**Total balance** adds up your open accounts, one total for each currency, broken down by account type; choose a type to see its accounts. Its **⋮** button can show just the total, your top 3 or 5 accounts or all of them, choose which accounts count, and set the size and currency; the admin can include the whole family. Accounts without an opening balance are left out, and credit card debt is subtracted.
+
+A banner greets you by name, with a picture and a short line that follow the time of day, the season (worked out from your device's time zone), weekends and month ends, a few fixed holidays such as New Year and Christmas, and your birthday.
+
+The home page shows **Spending by category**: money out from your own accounts as a chart and a list, for the period you choose (the last 30 days to start). Choose **Custom**, last in **Period**, to pick your own **From** and **To** dates. Choose a category to see the same chart for its subcategories. The back arrow returns you. The **⋮** button sets the widget's size, period, currency, whether it shows the chart, the details or both, and whether it lists the top 3 or 5 categories, or removes it; with the chart alone, choose a slice to open its subcategories. the admin can also show the whole family's spending. Each profile's choices are remembered. Use the gear beside **Period** to arrange the page: remove widgets, add them back, and drag them into place (or focus a widget's move button and use the arrow keys). Transfers between your own accounts are not counted. Amounts show as •••• until you turn on **Show details**.
+
 ## Transactions
 
 The **Transactions** page lists the money in and out of your accounts, newest first, with money in, money out and net for each currency. Search by anything about a transaction: description, merchant, note, category, account, bank, account or merchant type, profile, currency, amount (`36.54`) or date (`28/01/2026`, `Jan 2026`); with several words, each must match. You can also filter by account, category, merchant, date or amount; the totals follow what you filter. **Filters** also has ready-made periods under **Period** (such as today, the last 30 days, month to date or last quarter; weeks start on Monday), **Money in or out**, and **Missing details** for transactions with no category or merchant. To see merchants and descriptions in separate columns, tick either one in **Columns**. Under **Settings > Display**, each profile can choose the colours for money in, money out and transfers; they start as green, grey and blue. Amounts are in their account's currency and are never converted.
@@ -151,7 +181,9 @@ Penzo comes with a list of categories for household money, each with an icon tha
 for your own. You can add, rename and remove them,
 add your own merchants, each with an optional type such as Shop or Utility (each with its own icon), and write rules that
 choose a category. Penzo already recognises 40 common UK, India, US and global merchants (`Merchant` in Python), and the
-free plan lets you add 5 of your own. Filter merchants by region, and pick Region from the columns. Pro recognises many more and has no limit. What a family member adds is theirs
+free plan lets you add 5 of your own. Filter merchants by region, and pick Region from the columns. Pro recognises many more and has no limit.
+Pick **Keywords** from the columns to see the words that recognise each merchant on a statement. Pro adds your own
+(up to 20 a merchant) when you edit one; those that come with Penzo can't be changed. What a family member adds is theirs
 alone until the admin approves it for everyone.
 
 In the desktop app, open **Categories** in the menu, or **Merchants** to search every merchant, built in (System) or your own (User).
@@ -173,6 +205,8 @@ every update is signed and verified before it is used.
 From Python, use `client.feed.check()` and `client.feed.install()`.
 
 ## Licenses and add-ons
+
+The admin can compare Free and Pro on the **Plans & features** page, opened from the avatar menu.
 
 The family admin sees **License** under Settings, on its own tab. With add-ons installed, paste your license key or
 choose the license file, then select **Activate**. Without them you can still request a license. One license covers the whole computer.

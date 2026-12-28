@@ -7,6 +7,7 @@ export const COLUMNS = [
   ['type', 'Type'],
   ['region', 'Region'],
   ['source', 'Source'],
+  ['keywords', 'Keywords'],
 ];
 
 /** What the table shows until the profile chooses otherwise. */
@@ -27,6 +28,8 @@ export const merchantRows = (merchants, categories, types) =>
       type: merchantTypeName(types, merchant.type),
       region: REGIONS.find((each) => each.value === merchant.region)?.label ?? '—',
       source: SOURCES.find((each) => each.value === sourceOf(merchant)).label,
+      keywords:
+        [...(merchant.keywords ?? []), ...(merchant.added_keywords ?? [])].join(', ') || '—',
     },
   }));
 

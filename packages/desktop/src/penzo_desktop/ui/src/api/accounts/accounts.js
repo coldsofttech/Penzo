@@ -9,6 +9,10 @@ export const getIdentifierRules = () => request(`${ACCOUNTS}/identifier-rules`);
 // `everyone` adds the other profiles' accounts, which only the admin may ask for.
 export const listAccounts = (everyone = false) =>
   request(`${ACCOUNTS}?include_closed=true${everyone ? '&everyone=true' : ''}`);
+export function getBalanceTrend({ date_from, date_to, everyone }) {
+  const set = Object.entries({ date_from, date_to, everyone }).filter(([, value]) => value);
+  return request(`${ACCOUNTS}/balance-trend?${new URLSearchParams(set)}`);
+}
 export const listTransferTargets = () => request(`${ACCOUNTS}/transfer-targets`);
 export const getAccountRoom = () => request(`${ACCOUNTS}/availability`);
 export const createAccount = (details) => request(ACCOUNTS, 'POST', details);

@@ -1,0 +1,35 @@
+/** Widgets added since layouts were first saved: only new profiles get them by themselves. */
+const NEW_WIDGETS = ['notifications', 'usage'];
+const FREE_ONLY = 'usage';
+
+const isUntouched = (saved) => Object.keys(saved).length === 0;
+
+const hiding = (saved, id) => ({ ...saved, [id]: { ...saved[id], hidden: true } });
+
+/** The layout to show: a saved one does not gain widgets, and a paid plan has no usage. */
+export function shownLayout(saved, free) {
+  let layout = saved;
+  if (!isUntouched(saved)) {
+    for (const id of NEW_WIDGETS) if (!saved[id]) layout = hiding(layout, id);
+  }
+  return free ? layout : hiding(layout, FREE_ONLY);
+}
+
+/** The layout to keep after `next` was chosen on the page that showed `saved`. */
+export function keptLayout(saved, next, free) {
+  const first = isUntouched(saved)
+    ? Object.fromEntries(NEW_WIDGETS.map((id) => [id, { hidden: false }]))
+    : {};
+  const kept = { ...first, ...next };
+  // Hiding it for the plan is not the profile's choice, so it is not saved.
+  if (!free) {
+    const own = shownLayout(saved, true)[FREE_ONLY] ?? first[FREE_ONLY];
+    if (own) kept[FREE_ONLY] = own;
+    else delete kept[FREE_ONLY];
+  }
+  return kept;
+}
+
+/** What can be added on this plan. */
+export const onPlan = (options, free) =>
+  free ? options : options.filter((option) => option.value !== FREE_ONLY);

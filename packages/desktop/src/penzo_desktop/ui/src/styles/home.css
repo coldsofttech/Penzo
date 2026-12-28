@@ -1,0 +1,320 @@
+:root {
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+}
+
+:root[data-theme='dark'] {
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+}
+
+.tone-1 {
+  --tone: var(--chart-1);
+}
+.tone-2 {
+  --tone: var(--chart-2);
+}
+.tone-3 {
+  --tone: var(--chart-3);
+}
+.tone-4 {
+  --tone: var(--chart-4);
+}
+.tone-5 {
+  --tone: var(--chart-5);
+}
+.tone-rest {
+  --tone: var(--muted);
+}
+
+.widget {
+  container-type: inline-size;
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 4%),
+    0 8px 24px -16px rgb(0 0 0 / 18%);
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.widget-header .card-heading,
+.widget-header h2,
+.widget-header p {
+  margin: 0;
+}
+
+.spending {
+  display: grid;
+  grid-template-columns: minmax(10rem, 13rem) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.donut {
+  position: relative;
+}
+.donut svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.donut circle {
+  fill: none;
+  stroke-width: 3.6;
+}
+.donut .track {
+  stroke: var(--border);
+  opacity: 0.45;
+}
+.donut .slice {
+  stroke: var(--tone);
+  transition:
+    stroke-width 0.15s,
+    opacity 0.15s;
+}
+.donut .slice.lift {
+  stroke-width: 4.6;
+}
+.donut .slice.dim {
+  opacity: 0.3;
+}
+.donut .slice[role='button'] {
+  cursor: pointer;
+}
+/* The thicker slice and faded others show focus; an outline would box the whole ring. */
+.donut .slice:focus-visible {
+  outline: none;
+  stroke-width: 5;
+}
+.donut p {
+  /* Its corners lie over the ring, which must stay clickable. */
+  pointer-events: none;
+  position: absolute;
+  inset: 18%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.donut p strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.spending-list {
+  margin: 0 -0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.spending-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 6.5rem 0.9rem;
+  grid-template-areas:
+    'tile name amount go'
+    'tile bar share go';
+  align-items: center;
+  gap: 0.2rem 0.75rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+button.spending-row {
+  cursor: pointer;
+}
+.spending-row.active,
+button.spending-row:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+/* The same size as the icon in the widget's heading. The extra class outranks the table's size. */
+.spending-row .account-icon.category-icon {
+  grid-area: tile;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.spending-row .name {
+  grid-area: name;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spending-row strong {
+  grid-area: amount;
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+.spending-row small {
+  grid-area: share;
+  justify-self: end;
+}
+.spending-row > .bi {
+  grid-area: go;
+  color: var(--muted);
+}
+
+.spending-row .bar {
+  grid-area: bar;
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--border) 60%, transparent);
+  overflow: hidden;
+}
+
+.spending-row .bar span {
+  display: block;
+  height: 100%;
+  min-width: 0.3rem;
+  border-radius: inherit;
+  background: var(--tone);
+}
+
+@container (max-width: 30rem) {
+  .spending {
+    grid-template-columns: 1fr;
+  }
+  .donut {
+    justify-self: center;
+    width: 12rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donut .slice,
+  .spending-row {
+    transition: none;
+  }
+}
+
+.back-button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+}
+
+.balance + .balance {
+  margin-top: 1rem;
+}
+
+.balance-total {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0 0.5rem;
+}
+
+.balance-total strong {
+  font-size: 1.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-list {
+  margin: 0 -0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.balance-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.balance-row {
+  cursor: pointer;
+}
+button.balance-row:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.balance-row .account-icon {
+  flex: none;
+}
+.balance-row .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.balance-row strong {
+  font-variant-numeric: tabular-nums;
+}
+.balance-row > .bi {
+  color: var(--muted);
+}
+.balance-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* A square money widget keeps its rows. */
+.size-square:not(.money-widget) .balance-list {
+  display: none;
+}
+
+@container (min-width: 30rem) {
+  .balance {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) 2fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+}
+
+.account-picks {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 12rem;
+  margin: 1rem 0 0;
+  overflow-y: auto;
+}
+
+.account-picks label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+.account-picks input {
+  width: auto;
+  margin: 0;
+}

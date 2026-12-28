@@ -2,25 +2,33 @@ import { useEffect, useRef, useState } from 'react';
 import { useFitPopup } from '../../../hooks/useFitPopup.js';
 import Field from '../Field/Field.jsx';
 import Calendar from './Calendar.jsx';
-import { parse, show, todayIso } from './dates.js';
+import { mask, parse, show, todayIso } from './dates.js';
 
 const WRONG = 'Enter a date as dd/mm/yyyy, not in the future.';
+const OUTSIDE = 'Enter a date as dd/mm/yyyy, within the range.';
 
-/** A date that is typed or picked; `value` and `onChange` use `yyyy-mm-dd`. */
-export default function DateField({ value, onChange, ...props }) {
+/**
+ * A date that is typed or picked; `value`, `onChange`, `min` and `max` use `yyyy-mm-dd`.
+ * No date after today is taken, nor one outside `min` and `max`.
+ */
+export default function DateField({ value, onChange, min = '', max: latest, ...props }) {
+  // What was typed but not taken: part of a date, or one that is not allowed.
   const [text, setText] = useState('');
   // How the calendar was opened: from its button, from the text box, or not at all.
   const [open, setOpen] = useState(null);
   const input = useRef(null);
   const toggle = useRef(null);
   const popup = useRef(null);
-  const max = todayIso();
+  const today = todayIso();
+  const max = latest && latest < today ? latest : today;
+  const fits = (iso) => iso !== '' && iso >= min && iso <= max;
   useFitPopup(open, () => [popup.current.parentElement, popup.current.querySelector('.calendar')]);
-  const shown = value ? show(value) : parse(text) ? '' : text;
+  const shown = value ? show(value) : text;
 
   useEffect(() => {
-    input.current.setCustomValidity(shown && !value ? WRONG : '');
-  }, [shown, value]);
+    const wrong = min || max < today ? OUTSIDE : WRONG;
+    input.current.setCustomValidity(shown && !value ? wrong : '');
+  }, [shown, value, min, max, today]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -36,11 +44,18 @@ export default function DateField({ value, onChange, ...props }) {
     toggle.current.focus();
   };
 
-  const type = (next) => {
-    setText(next);
+  const type = (typed) => {
+    const next = mask(typed, shown);
     const iso = parse(next);
-    onChange(iso <= max ? iso : '');
+    setText(fits(iso) ? '' : next);
+    onChange(fits(iso) ? iso : '');
   };
+
+  // A date refused before is taken once `min` or `max` moves to allow it.
+  if (value && text) setText('');
+  useEffect(() => {
+    if (!value && fits(parse(text))) onChange(parse(text));
+  });
 
   return (
     <Field
@@ -74,10 +89,11 @@ export default function DateField({ value, onChange, ...props }) {
           <div className="calendar" role="dialog" aria-label="Choose a date">
             <Calendar
               selected={value}
+              min={min}
               max={max}
               takeFocus={open === 'button'}
               onPick={(day) => {
-                setText(show(day));
+                setText('');
                 onChange(day);
                 close();
               }}

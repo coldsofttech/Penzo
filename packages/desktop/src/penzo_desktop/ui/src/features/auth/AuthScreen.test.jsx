@@ -15,7 +15,7 @@ async function fillNewFamily(repeat = 'password123456') {
   await screen.findByRole('heading', { name: 'Create a family' });
   await type('Family name', 'Smith');
   await type('Your name', 'Asha');
-  await type('Your date of birth', '1990-05-17');
+  await type('Your date of birth', '17/05/1990');
   await type('New password', 'password123456');
   await type('Repeat the new password', repeat);
   await click('Create');

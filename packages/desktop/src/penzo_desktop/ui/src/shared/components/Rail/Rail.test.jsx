@@ -88,7 +88,8 @@ describe('Rail', () => {
 
   it('groups the pages, with headings only when expanded', () => {
     rail({ expanded: false });
-    expect(screen.getByRole('group', { name: 'Money' })).toBeInTheDocument();
+    const groups = screen.getAllByRole('group').map((each) => each.getAttribute('aria-label'));
+    expect(groups).toEqual(['Money', 'Manage', 'Family']);
     expect(screen.queryByText('Family')).not.toBeInTheDocument();
   });
 
@@ -103,6 +104,7 @@ describe('Rail', () => {
     for (const name of [
       'Penzo',
       'Money',
+      'Manage',
       'Family',
       'Overview',
       'Accounts',

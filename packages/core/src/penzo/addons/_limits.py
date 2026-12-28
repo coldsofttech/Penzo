@@ -67,6 +67,11 @@ def _balance_warnings(addons: list[Addon]) -> bool:
     return _unlocked(addons, "balance_warnings")
 
 
+def _merchant_keywords(addons: list[Addon]) -> bool:
+    """Say whether any add-on lets a family add its own merchant keywords."""
+    return _unlocked(addons, "merchant_keywords")
+
+
 def _multi_file_import(addons: list[Addon]) -> bool:
     """Say whether any add-on unlocks choosing several statement files."""
     return _unlocked(addons, "multi_file_import")
@@ -75,6 +80,11 @@ def _multi_file_import(addons: list[Addon]) -> bool:
 def _bulk_category_change(addons: list[Addon]) -> bool:
     """Say whether any add-on unlocks changing many transactions' category at once."""
     return _unlocked(addons, "bulk_category_change")
+
+
+def _money_breakdowns(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks money by month, category and merchant."""
+    return _unlocked(addons, "money_breakdowns")
 
 
 def _learns_categories(addons: list[Addon]) -> bool:

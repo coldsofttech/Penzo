@@ -21,6 +21,7 @@ from ._errors import (
 from ._identifier_rules import identifier_rules
 from ._model import Account, AccountContents, TransferTarget
 from ._repo import Accounts
+from ._trend import BalancePoint, BalanceTrend
 
 __all__ = [
     "Account",
@@ -31,6 +32,8 @@ __all__ = [
     "AccountNotFoundError",
     "AccountType",
     "Accounts",
+    "BalancePoint",
+    "BalanceTrend",
     "CashAccount",
     "CreditAccount",
     "CurrentAccount",
