@@ -158,6 +158,7 @@ def _rows(
                 account_name=account.name,
                 date=row.date,
                 description=row.description or "",
+                original_description=row.original_description,
                 amount_minor=row.amount_minor,
                 currency=row.currency,
                 merchant=row.merchant,

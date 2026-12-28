@@ -44,7 +44,7 @@ class _TransactionChanges(_TransactionStore):
         other side. None, or a category outside Transfers, removes the link and the entry it made.
 
         Raises:
-            LockedValueError: If the date, amount or description of an imported one would change.
+            LockedValueError: If the date or amount of an imported one would change.
             TransactionError: If a detail is not allowed.
             TransactionNotFoundError: If the profile has no such transaction.
             ReadOnlyAccountError: If the account is read-only.
@@ -70,8 +70,11 @@ class _TransactionChanges(_TransactionStore):
             renamed = merchant is not ... and _text(merchant, "Merchant", 60) != row.merchant
             if row.transfer_received and (changed or renamed or transfer_account_id is not ...):
                 raise LockedValueError("Only the sender can change this transfer.")
-            if changed and row.statement_id is not None:
-                raise LockedValueError("An imported date, amount and description are locked.")
+            if row.statement_id is not None:
+                if changed.keys() - {"description"}:
+                    raise LockedValueError("An imported date and amount are locked.")
+                if "description" in changed:
+                    row._override_description(changed.pop("description"))
             for name, value in changed.items():
                 setattr(row, name, value)
             line.amount_minor = row.amount_minor

@@ -86,7 +86,7 @@ def test_edit_and_delete_a_manual_one(session: FamilySession, account: Account) 
         session.transactions.get(added.id)
 
 
-def test_imported_values_are_locked(session: FamilySession, account: Account) -> None:
+def test_imported_date_and_amount_are_locked(session: FamilySession, account: Account) -> None:
     csv = b"Date,Description,Amount\n02/01/2026,Tesco Stores,-12.50\n"
     staged = session.importers.read(account.id, csv, file_name="a.csv")
     session.importers.commit(staged)
@@ -98,6 +98,34 @@ def test_imported_values_are_locked(session: FamilySession, account: Account) ->
     with pytest.raises(LockedValueError):
         session.transactions.delete(row.id)
     assert session.transactions.update(row.id, merchant="Corner shop").merchant == "Corner shop"
+
+
+def test_an_imported_description_can_be_overridden(
+    session: FamilySession, account: Account
+) -> None:
+    csv = b"Date,Description,Amount\n02/01/2026,Tesco Stores,-12.50\n"
+    staged = session.importers.read(account.id, csv, file_name="a.csv")
+    session.importers.commit(staged)
+    row = session.transactions.list().items[0]
+
+    changed = session.transactions.update(row.id, description="Weekly shop")
+    assert (changed.description, changed.original_description) == ("Weekly shop", "Tesco Stores")
+    changed = session.transactions.update(row.id, description="Food")
+    assert changed.original_description == "Tesco Stores"
+    for words in ("tesco stores", "food"):
+        assert session.transactions.list(TransactionFilter(search=words)).total_count == 1
+    again = session.importers.read(account.id, csv, file_name="b.csv")
+    assert [each.duplicate for each in again.rows] == [True]
+
+    # The database itself refuses to lose the bank's wording.
+    from sqlalchemy import text
+    from sqlalchemy.exc import IntegrityError
+
+    with pytest.raises(IntegrityError), session.accounts._write() as vault:
+        vault.execute(text("UPDATE txn SET original_description = 'Other'"))
+
+    restored = session.transactions.update(row.id, description="Tesco Stores")
+    assert (restored.description, restored.original_description) == ("Tesco Stores", None)
 
 
 def test_removing_a_category_moves_its_transactions(

@@ -42,6 +42,7 @@ class _Transaction(BaseModel):
     account_name: str
     date: dt.date
     description: str
+    original_description: str | None
     amount_minor: int
     currency: str
     merchant: str | None

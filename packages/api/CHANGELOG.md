@@ -6,6 +6,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ### Added
 
+- Transactions report `original_description`, and an imported description can be changed.
 - Accounts with no opening balance report the net of their transactions.
 - `GET /transactions` filters by `direction`, `uncategorised` and `no_merchant`.
 - Routes to allow transfers between family members and to list the accounts that can receive them.

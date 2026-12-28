@@ -5,9 +5,10 @@ import { todayIso } from '../../shared/components/DateField/dates.js';
 import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 import Field from '../../shared/components/Field/Field.jsx';
 import ListSelect from '../../shared/components/ListSelect/ListSelect.jsx';
+import DescriptionField from './DescriptionField.jsx';
 import { categoryChoices, isRefund, refundCategoryId } from './categoryChoices.js';
 import { merchantChoices } from './merchantChoices.js';
-import { startValues, subtitle, toDetails } from './transactionForm.js';
+import { originalDescription, startValues, subtitle, toDetails } from './transactionForm.js';
 import TransactionKind from './TransactionKind.jsx';
 import TransactionPreview from './TransactionPreview.jsx';
 import {
@@ -176,11 +177,10 @@ export default function TransactionDialog(props) {
             options={merchantChoices(merchants, merchantTypes, transaction, values.merchant)}
           />
         )}
-        {!locked && (
-          <Field
-            label="Description"
-            maxLength={500}
+        {!received && (
+          <DescriptionField
             value={values.description}
+            original={originalDescription(transaction)}
             onChange={set('description')}
           />
         )}

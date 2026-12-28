@@ -56,7 +56,13 @@ export function startValues(transaction, accounts, today) {
   };
 }
 
-/** What to send, or a thrown reason. Imported values are left out: they are locked. */
+/** A statement's wording for an imported transaction, or null when there is none to keep. */
+export function originalDescription(transaction) {
+  if (!transaction?.imported) return null;
+  return transaction.original_description ?? transaction.description;
+}
+
+/** What to send, or a thrown reason. An imported date and amount are left out: they are locked. */
 export function toDetails(values, currency, transaction, transfer = false, other = null) {
   const { account_id, direction, date, amount, category_id, ...text } = values;
   const linked = transfer && (other || isHiddenLink(transaction));
@@ -67,7 +73,7 @@ export function toDetails(values, currency, transaction, transfer = false, other
     Object.assign(own, linkDetails({ ...values, transfer, currency }, transaction, other));
   if (!transaction && !own.transfer_account_id) delete own.transfer_account_id;
   if (transaction?.transfer_received) return { note: own.note, category_id: own.category_id };
-  if (transaction?.imported) return own;
+  if (transaction?.imported) return { ...own, description: text.description || null };
   const size = toMinor(amount, exponentOf(currency));
   if (!size || size < 0) throw new Error('Enter an amount above zero.');
   const source = {
@@ -81,6 +87,6 @@ export function toDetails(values, currency, transaction, transfer = false, other
 /** The line under the dialog's title: why some of it is locked, or the currency. */
 export function subtitle(transaction, currency) {
   if (transaction?.transfer_received) return 'Sent to you: only its sender can change the rest';
-  if (transaction?.imported) return 'Its date, amount and description came from a statement';
+  if (transaction?.imported) return 'Its date and amount came from a statement';
   return currency;
 }

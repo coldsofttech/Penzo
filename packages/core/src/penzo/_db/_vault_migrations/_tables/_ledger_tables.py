@@ -71,6 +71,28 @@ class _TxnRow(_Record, _VaultBase):
     description: Mapped[str | None] = mapped_column(String(500), default=None)
     amount_minor: Mapped[int] = mapped_column(BigInteger())
     currency: Mapped[str] = mapped_column(String(3))
+    # The bank's wording, kept only while an imported description is overridden.
+    original_description: Mapped[str | None] = mapped_column(String(500), default=None)
+
+    @property
+    def _bank_description(self) -> str | None:
+        """The description as the statement had it, whatever is shown now."""
+        if self.original_description is None:
+            return self.description
+        return self.original_description
+
+    def _override_description(self, text: str | None) -> None:
+        """Show other wording, keeping the bank's. Giving the bank's back ends that."""
+        original = self._bank_description or ""
+        self.original_description = None if (text or "") == original else original
+        self.description = text
+
+    def _wording(self) -> dict[str, str | None]:
+        """Both descriptions, to copy onto a transfer's other side."""
+        return {
+            "description": self.description,
+            "original_description": self.original_description,
+        }
 
     __table_args__ = (
         Index("ix_txn_account_id_date", "account_id", "date"),

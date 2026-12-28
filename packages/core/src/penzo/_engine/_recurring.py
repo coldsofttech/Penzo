@@ -72,7 +72,7 @@ def _file_recurring(
     )
     groups: dict[tuple[str, int], list[tuple[str, date, Any]]] = {}
     for row, line in session.execute(query):
-        name = _name(row.merchant) or _name(row.description)
+        name = _name(row.merchant) or _name(row._bank_description)
         if name:
             groups.setdefault((name, row.amount_minor), []).append((row.id, row.date, line))
     unplaced = (None, _uncategorised())

@@ -65,7 +65,13 @@ def _word(
 
     from ._search_words import _amounts_of, _date_of
 
-    texts = (_TxnRow.description, _TxnRow.merchant, _TxnLineRow.note, _TxnRow.currency)
+    texts = (
+        _TxnRow.description,
+        _TxnRow.original_description,
+        _TxnRow.merchant,
+        _TxnLineRow.note,
+        _TxnRow.currency,
+    )
     found: list[Any] = [column.icontains(word, autoescape=True) for column in texts]
     found.append(_in_category(word))
     found.append(_in_account(word, account_types))

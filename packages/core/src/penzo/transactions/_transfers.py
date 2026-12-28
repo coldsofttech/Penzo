@@ -144,7 +144,7 @@ def _link(
         created_at=utc_now(),
         account_id=account.id,
         date=row.date,
-        description=row.description,
+        **row._wording(),
         amount_minor=amount,
         currency=account.currency,
         transfer_id=row.transfer_id,

@@ -67,6 +67,24 @@
   gap: 0.85rem 1rem;
 }
 
+.tx-original {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.tx-original button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .tx-wide {
   grid-column: 1 / -1;
 }

@@ -3964,6 +3964,17 @@
             ],
             "title": "Note"
           },
+          "original_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Description"
+          },
           "transfer_account_id": {
             "anyOf": [
               {
@@ -4023,6 +4034,7 @@
           "account_name",
           "date",
           "description",
+          "original_description",
           "amount_minor",
           "currency",
           "merchant",

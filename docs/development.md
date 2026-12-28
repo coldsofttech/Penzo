@@ -33,7 +33,7 @@ uv run ruff format packages/<package>    # format
 uv build --package penzo                 # build sdist and wheel
 ```
 
-Run `mypy` and `pytest` from the package's folder, so its own settings apply. Integration tests live under `tests/integration/`; they are left out of the default run and run in CI.
+Run `mypy` and `pytest` from the package's folder, so its own settings apply. Integration tests live under `tests/integration/`; they are left out of the default run and run in CI. Large-data timing tests are marked `slow` and run only on request, for example `uv run pytest -m slow --no-cov` in `packages/core`.
 
 ## CI
 

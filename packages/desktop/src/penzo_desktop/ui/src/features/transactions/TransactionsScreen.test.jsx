@@ -86,8 +86,23 @@ describe('TransactionsScreen', () => {
 
     expect(calls).toContainEqual([
       'PATCH /api/v1/transactions/t1',
-      { merchant: 'Tesco', note: 'Lunch', category_id: 'c1' },
+      { merchant: 'Tesco', note: 'Lunch', category_id: 'c1', description: 'TESCO 42' },
     ]);
+  });
+
+  it('restores the statement wording of an overridden description', async () => {
+    const changed = { ...row, description: 'Weekly shop', original_description: 'TESCO 42' };
+    mockApi(routes({ [`GET ${PAGE}`]: { items: [changed], total_count: 1, totals: [] } }));
+    show();
+    await screen.findByRole('rowheader', { name: /Tesco/ });
+    await click('Actions for Tesco on 02/01/2026');
+    await click('Edit');
+
+    expect(screen.getByText('Original: TESCO 42')).toBeInTheDocument();
+    await click('Restore original');
+
+    expect(screen.getByLabelText('Description')).toHaveValue('TESCO 42');
+    expect(screen.queryByText(/Original:/)).not.toBeInTheDocument();
   });
 
   it('adds money out in minor units', async () => {

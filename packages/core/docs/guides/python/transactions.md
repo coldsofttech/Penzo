@@ -52,8 +52,10 @@ session.transactions.delete(transaction.id)  # added by hand only
 session.transactions.set_category([first.id, second.id], category.id)  # Pro
 ```
 
-An imported transaction's date, amount and description are locked: changing one raises
-`LockedValueError`. A category and merchant left out of `add` are filled in from the description,
+An imported transaction's date and amount are locked: changing one raises `LockedValueError`.
+Its description can be overridden. `original_description` then holds the statement's wording,
+which search still matches and re-imports are checked against; set `description` back to it to
+restore it. A category and merchant left out of `add` are filled in from the description,
 as they are on import. Removing a category moves its transactions to **Other**.
 
 ## Transfers

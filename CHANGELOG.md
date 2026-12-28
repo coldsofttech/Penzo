@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- An imported transaction's description can be reworded, and the bank's wording restored.
 - Ready-made periods on the Transactions page, such as last 30 days or month to date, and filters for money in or out, uncategorised and no merchant.
 - The admin can allow transfers between family members’ accounts under **Settings > Family**, off by default.
 - Record a transfer between your accounts in one step with the new **Transfer** switch. Transfers between your own accounts no longer count as money in or out.

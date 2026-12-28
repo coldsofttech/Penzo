@@ -6,6 +6,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- Imported descriptions can be overridden; `original_description` keeps the statement's wording.
 - Accounts with no opening balance report the net of their transactions.
 - Filter transactions by money in or out, uncategorised or no merchant.
 - Transfers between profiles, once the admin allows them: `set_family_transfers` and `accounts.transfer_targets`.

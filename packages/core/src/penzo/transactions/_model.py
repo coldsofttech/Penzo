@@ -16,8 +16,9 @@ __all__ = ["CurrencyTotals", "Transaction", "TransactionFilter", "TransactionPag
 class Transaction:
     """A money movement. Money out is negative, money in is positive.
 
-    ``imported`` means its date, amount and description are locked. ``editable`` says whether
-    the signed-in profile can change it. The values are left out when it is printed.
+    ``imported`` means its date and amount are locked. ``original_description``
+    is the statement's wording, set only while ``description`` overrides it. ``editable`` says
+    whether the signed-in profile can change it. The values are left out when it is printed.
 
     ``transfer_id`` is shared by the two sides of a transfer between accounts. The other
     ``transfer_`` fields describe the other side, when its account can be listed.
@@ -31,6 +32,7 @@ class Transaction:
     account_name: str = field(repr=False)
     date: date
     description: str = field(repr=False)
+    original_description: str | None = field(repr=False)
     amount_minor: int = field(repr=False)
     currency: str
     merchant: str | None = field(repr=False)

@@ -35,7 +35,7 @@ def _is_exact(row: ImportRow, exact: set[tuple[str, date, int]]) -> bool:
 
 def _saved(session: Session, account_id: str, rows: list[ImportRow]) -> list[_Saved]:
     """The account's transactions that any of the rows could repeat."""
-    from sqlalchemy import or_, select
+    from sqlalchemy import func, or_, select
 
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnRow
 
@@ -43,7 +43,9 @@ def _saved(session: Session, account_id: str, rows: list[ImportRow]) -> list[_Sa
     if not days:
         return []
     ids = [row.external_id.strip()[:100] for row in rows if row.external_id]
-    query = select(_TxnRow.external_id, _TxnRow.date, _TxnRow.amount_minor, _TxnRow.description)
+    # The bank's wording: an overridden description must still match the statement's.
+    wording = func.coalesce(_TxnRow.original_description, _TxnRow.description)
+    query = select(_TxnRow.external_id, _TxnRow.date, _TxnRow.amount_minor, wording)
     query = query.where(
         _TxnRow.account_id == account_id,
         _TxnRow.deleted_at.is_(None),

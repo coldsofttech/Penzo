@@ -48,7 +48,7 @@ def _learn(session: Session, changed: Iterable[Any], category_id: str) -> None:
     from penzo.transactions._filters import _uncategorised
 
     names = {
-        (_direction(row.amount_minor), _name(row.merchant) or _name(row.description))
+        (_direction(row.amount_minor), _name(row.merchant) or _name(row._bank_description))
         for row in changed
     }
     for direction, name in names:
