@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A **Total balance** home page widget, by account type, bank & company or account, with a total for each currency.
 - Add many transactions to an account in one step from Python.
 - The home banner shows a drawing and lines suited to a junior’s age, and a birthday drawing for juniors and adults.
 - `penzo-desktop --demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro.

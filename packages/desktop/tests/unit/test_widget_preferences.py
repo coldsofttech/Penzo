@@ -8,7 +8,8 @@ PROFILE = "a1"
 def test_widget_settings_are_kept_and_checked(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(_window, "_preferences_file", lambda: tmp_path / "preferences.json")
     spending = {"size": "full", "count": 3, "column": 2, "scope": "family", "hidden": True}
-    wanted = {"spending": spending, "order": ["spending", "balance"]}
+    balance = {"show": "top3", "excluded": ["a1"]}
+    wanted = {"spending": spending, "balance": balance, "order": ["spending", "balance"]}
 
     _widgets._set_home_widgets(wanted, PROFILE)
 

@@ -1,18 +1,9 @@
 import { useState } from 'react';
 import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
-import SegmentedToggle from '../../shared/components/SegmentedToggle/SegmentedToggle.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import { PERIOD_OPTIONS } from '../transactions/periods.js';
+import Choice from './Choice.jsx';
 import { SIZES } from './sizes.js';
-
-function Choice({ label, ...toggle }) {
-  return (
-    <div className="setting">
-      <span aria-hidden="true">{label}</span>
-      <SegmentedToggle label={label} {...toggle} />
-    </div>
-  );
-}
 
 /** What the spending widget can be set to. Nothing changes until it is saved. */
 export default function SpendingSettings({ settings, currencies, admin, onChange, onClose }) {

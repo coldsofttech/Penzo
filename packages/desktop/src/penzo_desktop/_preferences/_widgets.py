@@ -11,18 +11,31 @@ from ._window import _read, _save
 _NAME = "home_widgets"
 _PATTERNS = {
     "size": re.compile("square|tall|wide|large|full"),
+    "show": re.compile("total|type|bank|top3|top5|all"),
     "period": re.compile("[a-z0-9_]{0,32}"),
     "currency": re.compile("([A-Z]{3})?"),
     "scope": re.compile("own|family"),
 }
 _COLUMNS = (0, 1, 2)
 _COUNTS = (3, 5)
+_EXCLUDED_LIMIT = 500
 _WIDGETS = ("balance", "money_in", "money_out", "recent", "spending")
+
+
+def _ids(value: object) -> bool:
+    """Whether it is a short list of account ids."""
+    return (
+        isinstance(value, list)
+        and len(value) <= _EXCLUDED_LIMIT
+        and all(isinstance(each, str) and len(each) <= 64 for each in value)
+    )
 
 
 def _allowed(name: str, value: object) -> bool:
     if name == "hidden":
         return isinstance(value, bool)
+    if name == "excluded":
+        return _ids(value)
     if name == "column":
         return type(value) is int and value in _COLUMNS
     if name == "count":

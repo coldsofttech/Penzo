@@ -11,6 +11,7 @@ vi.mock('../../api/core/index.js', () => ({
   getHomeWidgets: vi.fn(() => Promise.resolve({})),
   setHomeWidgets: vi.fn(() => Promise.resolve()),
 }));
+vi.mock('../../api/accounts/index.js', () => ({ listAccounts: () => Promise.resolve([]) }));
 vi.mock('../../api/categories/index.js', () => ({
   categoriesApi: { list: () => Promise.resolve([]) },
 }));
@@ -93,31 +94,33 @@ it('lists no more than five categories', async () => {
 
 it('saves what the widget menu is set to', async () => {
   const { container } = show(true);
-  await userEvent.click(await screen.findByRole('button', { name: 'Widget settings' }));
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Spending by category settings' }),
+  );
   await userEvent.selectOptions(screen.getByLabelText('Size'), 'full');
   await userEvent.click(screen.getByRole('button', { name: 'Save' }));
   expect(container.querySelector('.widget.size-full')).toBeTruthy();
-  await userEvent.click(screen.getByRole('button', { name: 'Widget settings' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Spending by category settings' }));
   await userEvent.click(screen.getByRole('button', { name: 'Remove widget' }));
-  expect(container.querySelector('.widget')).toBeNull();
+  expect(container.querySelector('.widget[aria-label="Spending by category"]')).toBeNull();
   expect(setHomeWidgets).toHaveBeenLastCalledWith(
     { spending: expect.objectContaining({ size: 'full', hidden: true }) },
     undefined,
   );
   await userEvent.click(screen.getByRole('button', { name: 'Customise home page' }));
   await userEvent.click(screen.getByRole('button', { name: 'Add Spending by category' }));
-  expect(container.querySelector('.widget')).toBeTruthy();
+  expect(container.querySelector('.widget[aria-label="Spending by category"]')).toBeTruthy();
 });
 
 it('removes and reorders widgets while customising', async () => {
   const { container } = show(true);
   const places = () =>
     [...container.querySelectorAll('[data-widget]')].map((el) => el.dataset.widget);
-  expect(screen.queryByRole('button', { name: 'Remove Balance' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Remove Total balance' })).toBeNull();
   await userEvent.click(screen.getByRole('button', { name: 'Customise home page' }));
   screen.getByRole('button', { name: 'Move Money in with the arrow keys' }).focus();
   await userEvent.keyboard('{ArrowLeft}');
   expect(setHomeWidgets.mock.lastCall[0].money_in).toEqual({ column: 0 });
-  await userEvent.click(screen.getByRole('button', { name: 'Remove Balance' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Remove Total balance' }));
   expect(places()).not.toContain('balance');
 });

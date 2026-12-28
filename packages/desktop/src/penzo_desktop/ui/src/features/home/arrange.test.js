@@ -12,7 +12,7 @@ it('lets a widget be dropped into the space under another', () => {
   const next = arrange(dropped(saved, items, 'money_out', 1, 150));
   expect(spot(next, 'money_out')).toEqual([1, 114]);
   expect(spot(next, 'spending')).toEqual([2, 0]);
-  expect(spot(next, 'recent')).toEqual([0, 228]);
+  expect(spot(next, 'recent')).toEqual([0, 314]);
 });
 
 it('moves a widget across columns with the arrow keys', () => {

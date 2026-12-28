@@ -1,8 +1,8 @@
 // `columns` is how many of the home page's three a size takes.
 export const SIZES = [
-  { value: 'square', label: 'Square: chart only', columns: 1 },
-  { value: 'tall', label: 'Tall: chart above list', columns: 1 },
-  { value: 'wide', label: 'Wide: chart beside list', columns: 2 },
+  { value: 'square', label: 'Square: summary only', columns: 1 },
+  { value: 'tall', label: 'Tall: summary above list', columns: 1 },
+  { value: 'wide', label: 'Wide: summary beside list', columns: 2 },
   { value: 'large', label: 'Large: 2 x 2', columns: 2 },
   { value: 'full', label: 'Full width', columns: 3 },
 ];
@@ -11,6 +11,15 @@ export const SPENDING_DEFAULTS = {
   size: 'tall',
   count: 5,
   period: '',
+  currency: '',
+  scope: 'own',
+  hidden: false,
+};
+
+export const BALANCE_DEFAULTS = {
+  size: 'tall',
+  show: 'type',
+  excluded: [],
   currency: '',
   scope: 'own',
   hidden: false,

@@ -1,4 +1,5 @@
 import CardHeading from '../../shared/components/CardHeading/CardHeading.jsx';
+import Icon from '../../shared/components/Icon/Icon.jsx';
 
 /** The frame every home page widget sits in. */
 export default function Widget({
@@ -6,7 +7,7 @@ export default function Widget({
   title,
   subtitle,
   onBack,
-  actions,
+  onSettings,
   className = '',
   children,
 }) {
@@ -14,7 +15,14 @@ export default function Widget({
     <section className={`card widget ${className}`} aria-label={title}>
       <header className="widget-header">
         <CardHeading icon={icon} title={title} help={subtitle} onBack={onBack} />
-        {actions}
+        <button
+          type="button"
+          className="widget-menu"
+          aria-label={`${title} settings`}
+          onClick={onSettings}
+        >
+          <Icon name="three-dots-vertical" />
+        </button>
       </header>
       {children}
     </section>
