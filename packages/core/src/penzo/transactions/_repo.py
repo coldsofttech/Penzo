@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import datetime as dt
 
     from ._model import CategorySpending, MoneyFlow, Transaction, TransactionFilter, TransactionPage
+    from ._transfer_model import TransferSummary
 
 __all__ = ["Transactions"]
 
@@ -150,6 +151,28 @@ class Transactions(_TransactionAdd, _TransactionChanges, _TransactionBulk):
         from ._money import _money
 
         return _money(self._family, date_from, date_to, everyone, by)
+
+    def transfers(
+        self,
+        *,
+        date_from: dt.date | None = None,
+        date_to: dt.date | None = None,
+        everyone: bool = False,
+        limit: int = 10,
+        by_route: bool = False,
+    ) -> TransferSummary:
+        """Return the transfers between your own accounts, newest first, and their totals.
+
+        With ``everyone``, those between any of the family's accounts. ``by_route``, with
+        Pro, also adds them up for each pair of accounts.
+
+        Raises:
+            TransactionLimitError: If the plan does not include the totals by route.
+            NotAllowedError: If ``everyone`` is asked for by someone other than the admin.
+        """
+        from ._transfer_list import _transfers
+
+        return _transfers(self._family, date_from, date_to, everyone, limit, by_route)
 
     def merchant_names(self, *, everyone: bool = False) -> tuple[str, ...]:
         """Return the merchants that transactions name, to filter by."""

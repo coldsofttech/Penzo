@@ -21,6 +21,7 @@ import TransactionDialog from './TransactionDialog.jsx';
 import TransactionFilters from './TransactionFilters.jsx';
 import TransactionTotals from './TransactionTotals.jsx';
 import TransactionsTable from './TransactionsTable.jsx';
+import { targetFilters, useOpenTarget } from './useOpenTarget.js';
 import { useSelection } from './useSelection.js';
 import { useTransactions } from './useTransactions.js';
 
@@ -30,10 +31,12 @@ import { useTransactions } from './useTransactions.js';
  */
 export default function TransactionsBoard(props) {
   const { session, pageSize = 10, everyone, accountId, heading, scopeToggle, onChanged } = props;
-  const list = useTransactions(pageSize, everyone, accountId);
+  const { target } = props;
+  const list = useTransactions(pageSize, everyone, accountId, target && targetFilters(target));
   const { data, lookups } = list;
   // null: nothing open. 'new': adding. Otherwise the transaction being edited.
   const [editing, setEditing] = useState(null);
+  useOpenTarget(data, target, setEditing);
   const [deleting, setDeleting] = useState(null);
   const action = useAction();
   const [columns, chooseColumns] = useTransactionColumns(session.profile_id);

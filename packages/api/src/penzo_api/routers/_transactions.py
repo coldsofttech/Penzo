@@ -17,6 +17,7 @@ from penzo_api._transaction_schemas import (
     _TransactionCreate,
     _TransactionPage,
     _TransactionUpdate,
+    _TransferSummary,
 )
 
 router = APIRouter(route_class=_CoreRoute, tags=["transactions"])
@@ -129,6 +130,26 @@ def transaction_money(
         date_from=date_from, date_to=date_to, everyone=everyone, by=by
     )
     return [_MoneyFlow.model_validate(each) for each in found]
+
+
+@router.get("/transactions/transfers", summary="Transfers between your own accounts")
+def transaction_transfers(
+    signed_in: _SignedInDep,
+    date_from: dt.date | None = None,
+    date_to: dt.date | None = None,
+    everyone: bool = False,
+    limit: Annotated[int, Query(ge=1, le=50)] = 10,
+    by: Literal["route"] | None = None,
+) -> _TransferSummary:
+    """The latest, with the period's totals. By route, the totals of each pair, needs Pro."""
+    found = signed_in.session.transactions.transfers(
+        date_from=date_from,
+        date_to=date_to,
+        everyone=everyone,
+        limit=limit,
+        by_route=by == "route",
+    )
+    return _TransferSummary.model_validate(found)
 
 
 @router.post("/transactions/category", summary="Change the category of many transactions")

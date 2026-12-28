@@ -99,3 +99,81 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.row-figure {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* The last thing in a row is greyed for its chevron; a figure is not. */
+.widget-row > strong:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.account-group h3,
+.widget-part {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+.account-trend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.account-trend svg {
+  width: 6rem;
+  height: 1.5rem;
+  flex: none;
+}
+.account-trend polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.transfer-route {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem;
+}
+.transfer-route strong,
+.transfer-route small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* Lists offered in every size: a square card keeps its rows, tighter; a large one gives them room. */
+.sized-list.size-square .widget-list {
+  gap: 0;
+  font-size: 0.85rem;
+}
+.sized-list.size-square .widget-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+}
+.sized-list.size-square .transfer-route {
+  padding: 0.3rem 0.5rem;
+}
+.sized-list.size-square .account-icon,
+.sized-list.size-square .row-category {
+  display: none;
+}
+.sized-list.size-square .account-trend svg {
+  width: 3.5rem;
+}
+.sized-list.size-square .balance-total strong {
+  font-size: 1.5rem;
+}
+.sized-list.size-large .widget-row,
+.sized-list.size-large .transfer-route {
+  padding: 0.85rem 0.5rem;
+}

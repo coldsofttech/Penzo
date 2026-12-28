@@ -20,6 +20,10 @@ export function getMoney(query) {
   const set = Object.entries(query).filter(([, value]) => value);
   return request(`${TRANSACTIONS}/money?${new URLSearchParams(set)}`);
 }
+export function getTransfers(query) {
+  const set = Object.entries(query).filter(([, value]) => value);
+  return request(`${TRANSACTIONS}/transfers?${new URLSearchParams(set)}`);
+}
 export const addTransaction = (details) => request(TRANSACTIONS, 'POST', details);
 export const updateTransaction = (id, changes) => request(one(id), 'PATCH', changes);
 export const deleteTransaction = (id) => request(one(id), 'DELETE');

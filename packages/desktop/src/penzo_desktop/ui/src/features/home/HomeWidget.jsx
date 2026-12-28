@@ -1,32 +1,22 @@
-import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
+import AccountsWidget from './accounts/AccountsWidget.jsx';
 import BalanceWidget from './BalanceWidget.jsx';
 import MoneyWidget from './money/MoneyWidget.jsx';
 import NotificationsWidget from './notices/NotificationsWidget.jsx';
+import RecentWidget from './recent/RecentWidget.jsx';
 import SpendingWidget from './SpendingWidget.jsx';
+import TransfersWidget from './transfers/TransfersWidget.jsx';
 import UsageWidget from './usage/UsageWidget.jsx';
 
-/** What a widget shows. Recent activity is not built yet. */
+/** What a widget shows. */
 export default function HomeWidget({ widget, period, admin, settings, onChange }) {
-  const { type, title, icon } = widget;
-  if (type === 'money') {
-    return <MoneyWidget {...{ title, period, admin, settings, onChange }} />;
-  }
-  if (type === 'spending') {
-    return <SpendingWidget {...{ period, admin, settings, onChange }} />;
-  }
-  if (type === 'balance') {
-    return <BalanceWidget {...{ admin, settings, onChange }} />;
-  }
-  if (type === 'notifications') {
-    return <NotificationsWidget {...{ admin, settings, onChange }} />;
-  }
-  if (type === 'usage') {
-    return <UsageWidget {...{ settings, onChange }} />;
-  }
-  return (
-    <section className="card" aria-label={title}>
-      <h2>{title}</h2>
-      <EmptyState icon={icon}>No transactions yet.</EmptyState>
-    </section>
-  );
+  const { type, title } = widget;
+  const shared = { admin, settings, onChange };
+  if (type === 'money') return <MoneyWidget {...{ title, period }} {...shared} />;
+  if (type === 'spending') return <SpendingWidget {...{ period }} {...shared} />;
+  if (type === 'balance') return <BalanceWidget {...shared} />;
+  if (type === 'accounts') return <AccountsWidget {...{ period }} {...shared} />;
+  if (type === 'recent') return <RecentWidget {...shared} />;
+  if (type === 'transfers') return <TransfersWidget {...{ period }} {...shared} />;
+  if (type === 'notifications') return <NotificationsWidget {...shared} />;
+  return <UsageWidget {...{ settings, onChange }} />;
 }

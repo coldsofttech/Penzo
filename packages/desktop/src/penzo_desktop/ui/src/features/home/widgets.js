@@ -1,9 +1,12 @@
 import {
+  ACCOUNTS_DEFAULTS,
   BALANCE_DEFAULTS,
   MONEY_DEFAULTS,
+  RECENT_DEFAULTS,
   SIZE_DEFAULTS,
   SIZES,
   SPENDING_DEFAULTS,
+  TRANSFERS_DEFAULTS,
 } from './sizes.js';
 
 const MONEY = { type: 'money', icon: 'arrow-down-up', height: 200 };
@@ -28,16 +31,11 @@ export const WIDGETS = [
     height: 460,
   },
   { id: 'money_2', ...MONEY },
-  {
-    id: 'recent',
-    type: 'recent',
-    title: 'Recent activity',
-    icon: 'receipt',
-    columns: 2,
-    height: 300,
-  },
+  { id: 'recent', type: 'recent', title: 'Recent transactions', icon: 'receipt', height: 300 },
   { id: 'notifications', type: 'notifications', title: 'Notifications', icon: 'bell', height: 300 },
   { id: 'usage', type: 'usage', title: 'Plan usage', icon: 'speedometer2', height: 500 },
+  { id: 'accounts', type: 'accounts', title: 'Account balances', icon: 'bank', height: 300 },
+  { id: 'transfers', type: 'transfers', title: 'Transfers', icon: 'arrow-left-right', height: 300 },
 ];
 
 const DEFAULTS = new Map([
@@ -48,6 +46,9 @@ const DEFAULTS = new Map([
   ['spending', SPENDING_DEFAULTS],
   ['notifications', SIZE_DEFAULTS],
   ['usage', SIZE_DEFAULTS],
+  ['recent', RECENT_DEFAULTS],
+  ['accounts', ACCOUNTS_DEFAULTS],
+  ['transfers', TRANSFERS_DEFAULTS],
 ]);
 
 export const settingsFor = (saved, id) => ({
@@ -90,4 +91,4 @@ export function added(saved, id) {
 }
 
 export const columnsOf = (widget, saved) =>
-  widget.columns ?? SIZES.find((size) => size.value === settingsFor(saved, widget.id).size).columns;
+  SIZES.find((size) => size.value === settingsFor(saved, widget.id).size).columns;

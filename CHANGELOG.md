@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- **Account balances** and **Transfers** home page widgets; Pro adds balance trends, grouping by bank and transfer totals by route. Also in Python and the API.
+- A **Recent transactions** home page widget, in place of Recent activity.
 - A **Getting started** card on the home page, with your first steps. It goes once all are done.
 - **Notifications** and, on Free, **Plan usage** home page widgets. Also in Python and the API.
 - A **Custom** home page period, with From and To dates.

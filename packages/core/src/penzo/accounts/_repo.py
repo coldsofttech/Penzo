@@ -7,12 +7,15 @@ from typing import TYPE_CHECKING, cast
 from ._edit import _AccountEditing
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from penzo.countries import Country
     from penzo.money import Currency
 
     from ._account_type_enum import AccountType
     from ._details import AccountDetails
     from ._model import Account, TransferTarget
+    from ._trend import BalanceTrend
 
 __all__ = ["Accounts"]
 
@@ -154,6 +157,14 @@ class Accounts(_AccountEditing):
         with self._family._sessions()() as session:
             rows = list(session.scalars(query.order_by(_AccountRow.created_at, _AccountRow.id)))
         return self._to_accounts(rows)
+
+    def balance_trend(
+        self, *, date_from: date | None = None, date_to: date | None = None, everyone: bool = False
+    ) -> tuple[BalanceTrend, ...]:
+        """Return how open balances moved over a period. Pro, else ``AccountLimitError``."""
+        from ._trend import _trends
+
+        return _trends(self._family, date_from, date_to, everyone)
 
     def transfer_targets(self) -> tuple[TransferTarget, ...]:
         """Return other profiles' accounts to transfer to. None unless the admin allows it."""

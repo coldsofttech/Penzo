@@ -8,8 +8,8 @@ import { NO_FILTERS, toQuery } from './query.js';
 const PAUSE = 250;
 
 /** The filters, sort and page chosen, and what the server answers for them. */
-export function useTransactions(pageSize, everyone, accountId) {
-  const [filters, setFilterValues] = useState(NO_FILTERS);
+export function useTransactions(pageSize, everyone, accountId, start) {
+  const [filters, setFilterValues] = useState(() => ({ ...NO_FILTERS, ...start }));
   const [sort, setSort] = useState({ column: 'date', descending: true });
   const [page, setPage] = useState(0);
   const [picked, setPicked] = useState(null);

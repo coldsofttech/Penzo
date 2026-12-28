@@ -33,6 +33,8 @@ export default function App() {
   const [view, setView] = useState('home');
   // Counts menu clicks, so choosing a page again starts it afresh.
   const [visit, setVisit] = useState(0);
+  // What on the page was asked for, such as one account.
+  const [target, setTarget] = useState(null);
   // Never remembered: every sign-in starts with account details hidden.
   const [revealed, setRevealed] = useState(false);
   // Window choices belong to the profile once it is fully signed in.
@@ -55,8 +57,9 @@ export default function App() {
 
   useEffect(() => setLoggedOutListener(signedOut), [signedOut]);
 
-  const openPage = (id) => {
+  const openPage = (id, wanted = null) => {
     setView(id);
+    setTarget(wanted);
     setVisit((count) => count + 1);
   };
 
@@ -117,7 +120,7 @@ export default function App() {
           <RevealContext value={revealed}>
             <Fragment key={visit}>
               <AppScreen
-                {...{ view, session, own, notices, accountsView, pageSize }}
+                {...{ view, target, session, own, notices, accountsView, pageSize }}
                 onSession={setSession}
                 onAccountsView={setAccountsView}
                 onPageSize={setPageSize}

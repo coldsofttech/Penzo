@@ -17,12 +17,17 @@ _PATTERNS = {
     "period": re.compile("[a-z0-9_]{0,32}"),
     "currency": re.compile("([A-Z]{3})?"),
     "scope": re.compile("own|family"),
+    "sort": re.compile("balance|name"),
+    "account": re.compile("[A-Za-z0-9-]{0,64}"),
 }
+# Settings that are on or off.
+_SWITCHES = ("hidden", "trend", "grouped", "routes")
 _COLUMNS = (0, 1, 2)
-_COUNTS = (3, 5)
+_COUNTS = (3, 5, 10)
 _EXCLUDED_LIMIT = 500
 # `money_in` and `money_out` were cards of their own; a saved layout may still name them.
 _WIDGETS = (
+    "accounts",
     "balance",
     "money",
     "money_2",
@@ -31,6 +36,7 @@ _WIDGETS = (
     "notifications",
     "recent",
     "spending",
+    "transfers",
     "usage",
 )
 
@@ -45,7 +51,7 @@ def _ids(value: object) -> bool:
 
 
 def _allowed(name: str, value: object) -> bool:
-    if name == "hidden":
+    if name in _SWITCHES:
         return isinstance(value, bool)
     if name == "excluded":
         return _ids(value)

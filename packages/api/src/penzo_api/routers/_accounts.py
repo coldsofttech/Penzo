@@ -1,5 +1,6 @@
 """The signed-in profile's accounts, and the family's for the admin."""
 
+from datetime import date
 from typing import Any
 
 from fastapi import APIRouter, status
@@ -13,6 +14,7 @@ from penzo_api._account_schemas import (
     _AccountCount,
     _AccountCreate,
     _AccountUpdate,
+    _BalanceTrend,
     _TransferTarget,
 )
 from penzo_api._deps import _SignedInDep
@@ -75,6 +77,20 @@ def account_transfer_targets(signed_in: _SignedInDep) -> list[_TransferTarget]:
 def account_identifier_rules() -> dict[str, dict[str, dict[str, Any]]]:
     """Lets a screen check identifiers while they are typed."""
     return identifier_rules()
+
+
+@router.get("/accounts/balance-trend", summary="How account balances moved (Pro)")
+def balance_trend(
+    signed_in: _SignedInDep,
+    date_from: date | None = None,
+    date_to: date | None = None,
+    everyone: bool = False,
+) -> list[_BalanceTrend]:
+    """Each open account with an opening balance, from the start of the period to its end."""
+    found = signed_in.session.accounts.balance_trend(
+        date_from=date_from, date_to=date_to, everyone=everyone
+    )
+    return [_BalanceTrend.model_validate(each) for each in found]
 
 
 @router.get("/accounts/{account_id}", summary="Get an account")

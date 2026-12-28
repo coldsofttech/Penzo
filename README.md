@@ -145,6 +145,14 @@ Accounts over the limit, for example after a Pro licence ends, are read-only but
 
 New profiles start with both widgets. If you have already arranged your page, add them with the gear and then **+**.
 
+**Recent transactions** lists your latest 5 or 10, from all accounts or one; choose a row to go to **Transactions**. It takes the place of Recent activity.
+
+**Account balances** (add it with **+**) shows each open account and what it holds, or what a card owes; choose one to open it. Order it by balance or name and pick which accounts it shows. Pro adds how each balance moved over the period, and grouping by bank or company with subtotals.
+
+**Transfers** (add it with **+**) shows what you moved between your own accounts in the period: the total and the latest, each opening its transaction. Pro adds totals for each pair of accounts.
+
+The admin can show the whole family's in all three, and amounts stay hidden until you turn on **Show details**.
+
 **Money in / Money out** shows what came in, went out and was left over the period, as totals, or by account or bank; Pro adds a monthly trend, top categories and merchants, and compares each figure with the period before. Set a card to money in, money out or both, and add a second one if you like. To add a widget, use the gear and then **+**.
 
 **Total balance** adds up your open accounts, one total for each currency, broken down by account type; choose a type to see its accounts. Its **⋮** button can show just the total, your top 3 or 5 accounts or all of them, choose which accounts count, and set the size and currency; the admin can include the whole family. Accounts without an opening balance are left out, and credit card debt is subtracted.

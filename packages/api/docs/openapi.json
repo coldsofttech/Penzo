@@ -1089,6 +1089,25 @@
         "title": "_BalanceCheck",
         "type": "object"
       },
+      "_BalancePoint": {
+        "properties": {
+          "balance_minor": {
+            "title": "Balance Minor",
+            "type": "integer"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "balance_minor"
+        ],
+        "title": "_BalancePoint",
+        "type": "object"
+      },
       "_BalanceRows": {
         "properties": {
           "invert": {
@@ -1110,6 +1129,32 @@
           "rows"
         ],
         "title": "_BalanceRows",
+        "type": "object"
+      },
+      "_BalanceTrend": {
+        "properties": {
+          "account_id": {
+            "title": "Account Id",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/_BalancePoint"
+            },
+            "title": "Points",
+            "type": "array"
+          }
+        },
+        "required": [
+          "account_id",
+          "currency",
+          "points"
+        ],
+        "title": "_BalanceTrend",
         "type": "object"
       },
       "_BulkCategory": {
@@ -4582,6 +4627,130 @@
         "title": "_TransactionUpdate",
         "type": "object"
       },
+      "_Transfer": {
+        "properties": {
+          "amount_minor": {
+            "title": "Amount Minor",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "from_account_id": {
+            "title": "From Account Id",
+            "type": "string"
+          },
+          "from_account_name": {
+            "title": "From Account Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "to_account_id": {
+            "title": "To Account Id",
+            "type": "string"
+          },
+          "to_account_name": {
+            "title": "To Account Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "from_account_id",
+          "from_account_name",
+          "to_account_id",
+          "to_account_name",
+          "amount_minor",
+          "currency"
+        ],
+        "title": "_Transfer",
+        "type": "object"
+      },
+      "_TransferRoute": {
+        "properties": {
+          "amount_minor": {
+            "title": "Amount Minor",
+            "type": "integer"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "from_account_id": {
+            "title": "From Account Id",
+            "type": "string"
+          },
+          "from_account_name": {
+            "title": "From Account Name",
+            "type": "string"
+          },
+          "to_account_id": {
+            "title": "To Account Id",
+            "type": "string"
+          },
+          "to_account_name": {
+            "title": "To Account Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_account_id",
+          "from_account_name",
+          "to_account_id",
+          "to_account_name",
+          "currency",
+          "amount_minor",
+          "count"
+        ],
+        "title": "_TransferRoute",
+        "type": "object"
+      },
+      "_TransferSummary": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/_Transfer"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/_TransferRoute"
+            },
+            "title": "Routes",
+            "type": "array"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/_TransferTotal"
+            },
+            "title": "Totals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "totals",
+          "routes"
+        ],
+        "title": "_TransferSummary",
+        "type": "object"
+      },
       "_TransferTarget": {
         "properties": {
           "currency": {
@@ -4612,6 +4781,24 @@
           "owner_name"
         ],
         "title": "_TransferTarget",
+        "type": "object"
+      },
+      "_TransferTotal": {
+        "properties": {
+          "amount_minor": {
+            "title": "Amount Minor",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency",
+          "amount_minor"
+        ],
+        "title": "_TransferTotal",
         "type": "object"
       },
       "_Valid": {
@@ -4803,6 +4990,99 @@
           }
         ],
         "summary": "Which account types can be added",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/accounts/balance-trend": {
+      "get": {
+        "description": "Each open account with an opening balance, from the start of the period to its end.",
+        "operationId": "balance_trend_api_v1_accounts_balance_trend_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_BalanceTrend"
+                  },
+                  "title": "Response Balance Trend Api V1 Accounts Balance Trend Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "How account balances moved (Pro)",
         "tags": [
           "accounts"
         ]
@@ -10483,6 +10763,124 @@
           }
         ],
         "summary": "Spending by category",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/transfers": {
+      "get": {
+        "description": "The latest, with the period's totals. By route, the totals of each pair, needs Pro.",
+        "operationId": "transaction_transfers_api_v1_transactions_transfers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "by",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "route",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "By"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_TransferSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Transfers between your own accounts",
         "tags": [
           "transactions"
         ]

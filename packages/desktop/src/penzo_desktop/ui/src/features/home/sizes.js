@@ -37,3 +37,23 @@ export const MONEY_DEFAULTS = {
   scope: 'own',
   hidden: false,
 };
+
+export const ACCOUNTS_DEFAULTS = {
+  size: 'tall',
+  sort: 'balance',
+  excluded: [],
+  scope: 'own',
+  trend: false,
+  grouped: false,
+  hidden: true,
+};
+
+export const RECENT_DEFAULTS = {
+  size: 'wide',
+  count: 5,
+  account: '',
+  scope: 'own',
+  hidden: false,
+};
+
+export const TRANSFERS_DEFAULTS = { size: 'tall', scope: 'own', routes: false, hidden: true };

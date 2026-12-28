@@ -1,6 +1,7 @@
 """Request and response models for accounts."""
 
 from datetime import date, datetime
+from datetime import date as _Date
 
 from penzo.accounts import AccountType
 from penzo.countries import Country
@@ -85,3 +86,18 @@ class _AccountContents(BaseModel):
 
 class _AccountCount(BaseModel):
     accounts: int
+
+
+class _BalancePoint(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    date: _Date
+    balance_minor: int
+
+
+class _BalanceTrend(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    account_id: str
+    currency: str
+    points: list[_BalancePoint]

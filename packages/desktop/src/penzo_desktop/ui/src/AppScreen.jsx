@@ -18,7 +18,7 @@ const SETTINGS_TAB = new Map([
 
 /** The page the menu has chosen. */
 export default function AppScreen(props) {
-  const { view, session, own, notices, accountsView, pageSize } = props;
+  const { view, target, session, own, notices, accountsView, pageSize } = props;
   const { moneyColours, onMoneyColours, onSession, onAccountsView, onPageSize, onOpen } = props;
   if (view === 'plans' && session.is_admin) {
     return <PlansScreen onViewLicense={() => onOpen('license')} />;
@@ -44,10 +44,11 @@ export default function AppScreen(props) {
         pageSize={pageSize}
         onSaved={notices.refresh}
         onOpen={onOpen}
+        openId={target?.accountId}
       />
     );
   } else if (view === 'transactions') {
-    return <TransactionsScreen session={session} pageSize={pageSize} />;
+    return <TransactionsScreen session={session} pageSize={pageSize} target={target} />;
   } else if (view === 'notifications') {
     return (
       <NotificationsScreen
