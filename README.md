@@ -71,7 +71,7 @@ The home page banner greets each profile: juniors get drawings and lines that su
 
 In Python, many transactions can be added to an account in one step.
 
-To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one filled with your own sample family and accounts from a `.demo-data.json` file ([how to write it](packages/desktop/docs/guides/demo-data.md)). The sign-in details are shown in the terminal. Everything you do in a demo is deleted when you close it.
+To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one filled with your own sample family and accounts from a `.demo-data.json` file ([how to write it](packages/desktop/docs/guides/demo-data.md)). The terminal shows who to sign in as; the password is the one in your file. Everything you do in a demo is deleted when you close it.
 
 `penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the library and the API work everywhere.
 

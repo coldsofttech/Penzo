@@ -11,7 +11,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Changed
 
-- `--demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro.
+- `--demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password.
 - Accounts and their preview are now laid out like bank cards.
 - My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
 - The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.

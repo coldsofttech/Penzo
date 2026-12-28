@@ -12,8 +12,8 @@ penzo-desktop --demo data --data-file <path>
 With no file, the demo starts empty. A file that cannot be read, or that Penzo does not accept, stops
 the app with a message saying why.
 
-`.demo-data.json` is ignored by git. The password is printed in the terminal, so use made-up values,
-never real ones.
+`.demo-data.json` is ignored by git. The terminal shows the family and profile names to sign in with; the
+password is the one in your file. Use made-up values, never real ones.
 
 ## A Pro demo
 

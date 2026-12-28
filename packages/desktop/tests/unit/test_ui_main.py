@@ -93,4 +93,6 @@ def test_demo_runs_in_a_temporary_folder(
     assert ui_main.main(options) == 0
     assert not folders[0].exists()
     assert os.environ["PENZO_API_DATA_DIR"] == own
-    assert ("Demo sign-in" in capsys.readouterr().err) is seeded
+    shown = capsys.readouterr().err
+    assert ("Demo sign-in" in shown) is seeded
+    assert data["password"] not in shown

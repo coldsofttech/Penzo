@@ -18,7 +18,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - A **Total balance** home page widget, by account type, bank & company or account, with a total for each currency.
 - Add many transactions to an account in one step from Python.
 - The home banner shows a drawing and lines suited to a junior’s age, and a birthday drawing for juniors and adults.
-- `penzo-desktop --demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro.
+- `penzo-desktop --demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password.
 - The home page greets you with an illustrated banner that changes with the time of day, season, special days and your birthday.
 - The home page shows **Spending by category** for a chosen period, with a breakdown by subcategory. Each profile can resize or adjust it, and arrange, remove or add home page widgets. Also in Python and the API.
 - A **Plans & features** page for the admin, comparing Free and Pro, in the account menu (**Upgrade to Pro** on the Free plan) and from the upgrade prompts. Also in Python and the API.

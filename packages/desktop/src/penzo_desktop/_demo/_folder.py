@@ -123,6 +123,6 @@ def _born(age: int) -> date:
 def _sign_in_hint(data: dict[str, Any]) -> str:
     """Say how to sign in to the sample data."""
     names = ", ".join(each["name"] for each in (data["admin"], *data.get("members", [])))
-    return (
-        f"Demo sign-in: family '{data['family']}', profiles {names}, password '{data['password']}'."
-    )
+    # The password is never shown: terminal output is often kept in logs.
+    signs = f"family '{data['family']}', profiles {names}"
+    return f"Demo sign-in: {signs}; password as in the data file."
