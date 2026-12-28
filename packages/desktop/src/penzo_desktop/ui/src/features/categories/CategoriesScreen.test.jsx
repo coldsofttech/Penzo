@@ -14,6 +14,7 @@ const category = (id, name, more) => ({
   type: 'spend',
   parent_id: null,
   system: false,
+  custom: true,
   shared: true,
   ...more,
 });
@@ -25,7 +26,7 @@ const show = (isAdmin = true, view = 'rows', more = [], Screen = CategoriesScree
     'GET /api/v1/categories': [
       category('1', 'Groceries'),
       category('2', 'Supermarket', { parent_id: '1' }),
-      category('3', 'Transfers', { system: true }),
+      category('3', 'Transfers', { system: true, custom: false }),
       ...more,
     ],
     'GET /api/v1/merchant-types': [{ key: 'shop', name: 'Shop', available: true }],

@@ -6,34 +6,33 @@ from typing import TYPE_CHECKING
 
 from penzo_desktop._money_colours import _read_money_colours, _save_money_colours
 from penzo_desktop._preferences import (
+    _read_account_columns,
     _read_accounts_scope,
     _read_accounts_view,
-    _read_rail_expanded,
-    _read_theme,
-    _save_accounts_scope,
-    _save_accounts_view,
-    _save_rail_expanded,
-    _save_theme,
-)
-from penzo_desktop._settings import _TITLE, _VERSION
-from penzo_desktop._table_preferences import (
-    _read_account_columns,
     _read_category_columns,
     _read_institution_columns,
     _read_merchant_columns,
     _read_notification_columns,
     _read_page_size,
     _read_profile_columns,
+    _read_rail_expanded,
+    _read_theme,
     _read_transaction_columns,
     _save_account_columns,
+    _save_accounts_scope,
+    _save_accounts_view,
     _save_category_columns,
     _save_institution_columns,
     _save_merchant_columns,
     _save_notification_columns,
     _save_page_size,
     _save_profile_columns,
+    _save_rail_expanded,
+    _save_theme,
     _save_transaction_columns,
 )
+from penzo_desktop._preferences._widgets import _WIDGET_ACTIONS
+from penzo_desktop._settings import _TITLE, _VERSION
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -161,6 +160,7 @@ def _log_ui_error(name: str, where: str) -> None:
 
 
 _ACTIONS: dict[str, Callable[..., Any]] = {
+    **_WIDGET_ACTIONS,
     "app_info": _app_info,
     "get_theme": _get_theme,
     "set_theme": _set_theme,

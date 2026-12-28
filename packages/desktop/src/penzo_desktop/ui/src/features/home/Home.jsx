@@ -1,44 +1,38 @@
-import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
-import Icon from '../../shared/components/Icon/Icon.jsx';
+import { useState } from 'react';
+import AdminBadge from '../../shared/components/AdminBadge/AdminBadge.jsx';
+import GreetingBanner from './greeting/GreetingBanner.jsx';
+import HomeGrid from './HomeGrid.jsx';
+import HomeToolbar from './HomeToolbar.jsx';
+import { useHomeWidgets } from './useHomeWidgets.js';
+import { settingsFor, WIDGETS } from './widgets.js';
 
-const FIGURES = [
-  ['Balance', 'wallet2'],
-  ['Money in', 'arrow-down-left-circle'],
-  ['Money out', 'arrow-up-right-circle'],
-];
+/** The dashboard: widgets the profile can arrange. */
+export default function Home({ profile, familyName, admin, profileId }) {
+  const { saved, change, replace } = useHomeWidgets(profileId);
+  const [editing, setEditing] = useState(false);
+  const [period, setPeriod] = useState('last_30_days');
+  // A name such as "Demo Family" already says what it is.
+  const family = /\bfamily$/i.test(familyName.trim()) ? familyName : `${familyName} family`;
 
-/** The dashboard. There is no money data yet, so it shows no figures. */
-export default function Home({ profile, familyName, admin }) {
   return (
     <>
-      <header className="page-header">
-        <div>
-          <h1>Hello, {profile.name}</h1>
-          <p className="muted">
-            The {familyName} family{admin && ' · Admin'}
-          </p>
-        </div>
-      </header>
-      <div className="grid grid-3">
-        {FIGURES.map(([label, icon]) => (
-          <section key={label} className="card" aria-label={label}>
-            <p className="muted">
-              <Icon name={icon} /> {label}
-            </p>
-            <p className="figure">No data yet</p>
-          </section>
-        ))}
-      </div>
-      <div className="grid grid-main">
-        <section className="card">
-          <h2>Recent activity</h2>
-          <EmptyState icon="receipt">No transactions yet.</EmptyState>
-        </section>
-        <section className="card">
-          <h2>Spending</h2>
-          <EmptyState icon="pie-chart">Nothing to chart yet.</EmptyState>
-        </section>
-      </div>
+      <GreetingBanner name={profile.name} born={profile.date_of_birth} type={profile.type}>
+        <span className="family-badge">{family}</span>
+        {admin && (
+          <>
+            {' '}
+            <AdminBadge />
+          </>
+        )}
+      </GreetingBanner>
+      <HomeToolbar
+        {...{ period, editing }}
+        onPeriod={setPeriod}
+        onEditing={setEditing}
+        removed={WIDGETS.filter(({ id }) => settingsFor(saved, id).hidden)}
+        onAdd={(id) => change(id, { hidden: false })}
+      />
+      <HomeGrid {...{ saved, editing, period, admin }} onChange={change} onLayout={replace} />
     </>
   );
 }

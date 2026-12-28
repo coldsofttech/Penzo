@@ -1,0 +1,175 @@
+.page .home-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1px;
+  row-gap: 0;
+  align-items: start;
+}
+
+.drop-ghost {
+  align-self: stretch;
+  margin-bottom: 14px;
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  pointer-events: none;
+}
+
+.size-square .spending {
+  grid-template-columns: 1fr;
+}
+.size-square .spending-list {
+  display: none;
+}
+.size-square .donut {
+  justify-self: center;
+  width: min(100%, 14rem);
+}
+
+.size-large .spending {
+  grid-template-columns: 1fr;
+}
+.size-large .donut {
+  justify-self: center;
+  width: min(100%, 19rem);
+}
+
+@media (max-width: 60rem) {
+  .page .home-grid {
+    grid-auto-rows: auto;
+    row-gap: 14px;
+  }
+  .home-grid > * {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+}
+
+.widget-menu {
+  flex: none;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.3rem 0.45rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.widget-menu:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.widget-settings .field {
+  margin: 0 0 1rem;
+}
+
+.setting-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.9rem;
+}
+
+.setting > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.setting .segmented {
+  width: fit-content;
+}
+
+@media (max-width: 30rem) {
+  .setting-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page .home-toolbar {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.page .home-toolbar .field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.page .home-toolbar .field select {
+  min-width: 12rem;
+}
+.page .home-toolbar button {
+  margin: 0;
+}
+.home-gear {
+  align-self: stretch;
+}
+
+.widget-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+}
+
+.home-slot {
+  position: relative;
+  min-width: 0;
+}
+.home-slot-body > * {
+  margin: 0;
+}
+
+.home-slot.editing {
+  cursor: grab;
+}
+.home-slot.editing .home-slot-body {
+  border-radius: 20px;
+  outline: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 3px;
+  animation: widget-shake 0.35s ease-in-out infinite;
+}
+.home-slot.editing:nth-child(even) .home-slot-body {
+  animation-delay: -0.17s;
+}
+
+/* Plays even with animations turned off: it is how edit mode shows itself. */
+@keyframes widget-shake {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+.page .home-slot button.slot-button {
+  position: absolute;
+  top: -0.6rem;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+}
+
+.page .home-slot button.slot-remove {
+  left: -0.6rem;
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.page .home-slot button.slot-grip {
+  right: -0.6rem;
+  cursor: grab;
+}

@@ -8,12 +8,21 @@ from ._errors import (
     TransactionLimitError,
     TransactionNotFoundError,
 )
-from ._model import CurrencyTotals, Transaction, TransactionFilter, TransactionPage
+from ._model import (
+    CategorySpending,
+    CurrencyTotals,
+    NewTransaction,
+    Transaction,
+    TransactionFilter,
+    TransactionPage,
+)
 from ._repo import Transactions
 
 __all__ = [
+    "CategorySpending",
     "CurrencyTotals",
     "LockedValueError",
+    "NewTransaction",
     "Transaction",
     "TransactionError",
     "TransactionFilter",

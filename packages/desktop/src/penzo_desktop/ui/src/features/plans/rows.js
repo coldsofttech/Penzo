@@ -1,0 +1,89 @@
+export const NONE = 'No limit';
+
+/** `[name, free, pro]` rows of the plan limits. */
+export function limitRows({ families, profiles, accounts, ...own }) {
+  const each = (group) => `${accounts.adult[group]} / ${accounts.junior[group]}`;
+  return [
+    ['Families on one computer', families, NONE],
+    ['Adult / junior profiles per family', `${profiles.adult} / ${profiles.junior}`, NONE],
+    ['Current accounts (adult / junior)', each('current'), NONE],
+    ['Savings and other accounts (adult / junior)', each('savings'), NONE],
+    ['Credit card and finance accounts (adult / junior)', each('credit'), NONE],
+    ['Your own banks and companies', own.custom_institutions, NONE],
+    ['Your own merchants', own.custom_merchants, NONE],
+    ['Your own categories', own.custom_categories, NONE],
+    ['Your own subcategories, per category', own.subcategories, NONE],
+  ];
+}
+
+const count = (value) => value?.toLocaleString('en-GB') ?? 'More';
+
+/** `[name, free, pro]` rows of the built-in content, each cell a count and what it holds. */
+export function contentRows(content) {
+  const row = (name, kind, free, pro) => [
+    name,
+    [count(content[kind].free), free],
+    [count(content[kind].pro), pro],
+  ];
+  const { categories, subcategories } = content;
+  return [
+    row(
+      'Banks and companies',
+      'institutions',
+      'Five leading banks each in the UK (Monzo, HSBC, Lloyds, Barclays, NatWest), India (HDFC, ICICI, SBI, Axis, Kotak) and the US (Chase, Bank of America, Wells Fargo, Citi, Capital One)',
+      'Adds more UK banks, building societies and cards (such as Santander, Nationwide, Halifax, Starling, American Express) and payment services (such as PayPal, Wise, Klarna, Paytm)',
+    ),
+    [
+      'Categories / subcategories',
+      [`${count(categories.free)} / ${count(subcategories.free)}`, 'The everyday essentials'],
+      [
+        categories.pro === null ? 'More' : `${count(categories.pro)} / ${count(subcategories.pro)}`,
+        'Adds areas such as eating out, shopping, health, insurance, holidays, savings and tax',
+      ],
+    ],
+    row('Category icons', 'icons'),
+    row('Profile avatars', 'avatars'),
+    row(
+      'Merchant types',
+      'merchant_types',
+      'Shop, utility, transport, person, company, other',
+      'Adds types such as food and drink, travel, healthcare, subscription and government',
+    ),
+    [
+      'Recognised merchants',
+      [count(content.merchants.free), 'Common names'],
+      ['More', 'Adds worldwide names and local lists for the UK, India and the US'],
+    ],
+  ];
+}
+
+const YES = true;
+const NO = false;
+
+/** What the built-in rules cover. Pro's number shows only when the add-on gives it. */
+function ruleRow({ free, pro }) {
+  return [
+    'Rules engine: built-in categorisation rules',
+    [
+      `Basic: ${count(free)} rules`,
+      'Common income such as salary, interest and refunds, household bills, transport, groceries, cash and transfers',
+    ],
+    [
+      pro === null ? 'Advanced' : `Advanced: ${count(pro)} rules`,
+      'Everything in Free, plus eating out, shopping, health, insurance, savings, loans, tax, subscriptions, holidays and more, with UK, US and India bank wording',
+    ],
+  ];
+}
+
+/** `[name, free, pro]` rows of the features. */
+export const featureRows = ({ rules }) => [
+  ['CSV and PDF statement import', YES, YES],
+  ['Import several files at once', NO, YES],
+  ['Running balance check on import', NO, YES],
+  ['Change one transaction’s category', YES, YES],
+  ['Change many at once', NO, YES],
+  ruleRow(rules),
+  ['Rules engine: learns from your category changes', NO, YES],
+  ['Rules engine: files repeating payments', NO, YES],
+  ['Your own merchant keywords', NO, YES],
+];

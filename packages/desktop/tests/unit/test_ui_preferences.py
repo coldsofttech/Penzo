@@ -16,8 +16,8 @@ from penzo_desktop._actions import (
     _set_rail_expanded,
     _set_theme,
 )
-from penzo_desktop._preferences import _preferences_file
-from penzo_desktop._table_preferences import (
+from penzo_desktop._preferences import (
+    _preferences_file,
     _read_account_columns,
     _read_category_columns,
     _read_institution_columns,

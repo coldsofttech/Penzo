@@ -95,20 +95,6 @@
   font-weight: 400;
 }
 
-.tile ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.95rem;
-}
-
-.tile li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
 /* About's updates card: what is known, what can be done, and the choice to check on start. */
 .tile.update-tile {
   grid-template-columns: auto 1fr auto;

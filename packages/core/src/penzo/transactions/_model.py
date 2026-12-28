@@ -13,6 +13,22 @@ __all__ = ["CurrencyTotals", "Transaction", "TransactionFilter", "TransactionPag
 
 
 @dataclass(frozen=True)
+class NewTransaction:
+    """A transaction to add with ``Transactions.add_many``.
+
+    Money out is negative, money in is positive. A category and merchant left out are filled in
+    from the description.
+    """
+
+    date: date
+    amount_minor: int
+    description: str | None = None
+    merchant: str | None = None
+    category_id: str | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True)
 class Transaction:
     """A money movement. Money out is negative, money in is positive.
 
@@ -99,6 +115,16 @@ class CurrencyTotals:
     def net_minor(self) -> int:
         """Money in plus money out, which is negative."""
         return self.money_in_minor + self.money_out_minor
+
+
+@dataclass(frozen=True)
+class CategorySpending:
+    """Money out in one top-level category and currency, as a positive amount."""
+
+    currency: str
+    category_id: str
+    category_name: str
+    spent_minor: int
 
 
 @dataclass(frozen=True)

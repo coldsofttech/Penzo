@@ -16,6 +16,20 @@ for total in page.totals:  # one for each currency, never added together
     print(total.currency, total.money_in_minor, total.money_out_minor, total.net_minor)
 ```
 
+## Add many at once
+
+`add_many` adds a list of transactions to one account in one step, which is much faster than calling
+`add` for each. All are added, or none. It does not record transfers.
+
+```python
+from penzo.transactions import NewTransaction
+
+session.transactions.add_many(
+    account.id,
+    [NewTransaction(date(2026, 1, 2), -1250, description="Tesco")],
+)
+```
+
 ## Filtering
 
 A field you leave out does not filter.

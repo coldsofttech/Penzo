@@ -64,9 +64,9 @@ def test_icons(session: FamilySession) -> None:
     assert "basket" in [icon.name for icon in search_icons("shopping bask")]
 
 
-def test_system_categories_stay(session: FamilySession) -> None:
+def test_shipped_categories_stay(session: FamilySession) -> None:
     locked = ("Cash", "Cash withdrawals", "Transfers", "Between my accounts", "Card payments")
-    for name in (*locked, "Other", "Uncategorised"):
+    for name in (*locked, "Other", "Uncategorised", "Groceries", "Supermarket"):
         with pytest.raises(CategoryError):
             session.categories.delete(_find(session, name))
         with pytest.raises(CategoryError):

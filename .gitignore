@@ -64,3 +64,7 @@ test-report/
 
 # Desktop app build
 .freeze/
+
+# Local sample data of penzo-desktop --demo data
+.demo-data*.json
+*.lic

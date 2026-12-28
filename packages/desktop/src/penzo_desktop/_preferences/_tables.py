@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from penzo_desktop._preferences import _read, _save
+from ._window import _read, _save
 
 # The accounts table's columns besides the name; the first few are shown until chosen.
 _ACCOUNT_COLUMNS = (
@@ -20,7 +20,7 @@ _ACCOUNT_COLUMNS = (
 _DEFAULT_ACCOUNT_COLUMNS = _ACCOUNT_COLUMNS[:5]
 _CATEGORY_COLUMNS = ("type", "source", "count")
 _INSTITUTION_COLUMNS = ("kind", "country", "source")
-_MERCHANT_COLUMNS = ("category", "type", "region", "source")
+_MERCHANT_COLUMNS = ("category", "type", "region", "source", "keywords")
 _DEFAULT_MERCHANT_COLUMNS = ("category", "type", "source")
 _NOTIFICATION_COLUMNS = ("type", "details", "status", "added")
 _PROFILE_COLUMNS = ("type", "status")

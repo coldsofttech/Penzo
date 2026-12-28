@@ -1,10 +1,5 @@
 import Icon from '../../shared/components/Icon/Icon.jsx';
-
-export const CategoryIcon = ({ name }) => (
-  <span className="account-icon category-icon">
-    <Icon name={name ?? 'tag'} />
-  </span>
-);
+import CategoryIcon from '../../shared/components/CategoryIcon/CategoryIcon.jsx';
 
 /** A category's name, which opens and closes its subcategories. */
 export default function CategoryToggle({ category, open, onToggle, children }) {

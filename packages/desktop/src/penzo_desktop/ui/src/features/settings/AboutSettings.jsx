@@ -5,7 +5,7 @@ import { useAction } from '../../hooks/useAction.js';
 import AboutTile from './AboutTile.jsx';
 import { PLAN_NAMES } from './license/plans.js';
 
-/** What Penzo is, the version running, the plan and the installed add-ons. */
+/** What Penzo is, the version running, and the plan. */
 export default function AboutSettings() {
   const [about, setAbout] = useState(null);
   const [license, setLicense] = useState(null);
@@ -39,20 +39,6 @@ export default function AboutSettings() {
           <AboutTile icon="patch-check" label="License">
             {license.active ? PLAN_NAMES[license.type] : 'Free'}
             {license.active && until && <small className="muted">Until {until}</small>}
-          </AboutTile>
-          <AboutTile icon="puzzle" label="Add-ons">
-            {license.features.length === 0 ? (
-              'None installed'
-            ) : (
-              <ul>
-                {license.features.map((feature) => (
-                  <li key={feature.id}>
-                    {feature.name}
-                    <span className="pill">{feature.unlocked ? 'Unlocked' : 'Locked'}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
           </AboutTile>
         </dl>
       )}

@@ -11,6 +11,7 @@ from penzo_api._routing import _CoreRoute
 from penzo_api._transaction_schemas import (
     _BulkCategory,
     _BulkChanged,
+    _CategorySpending,
     _Transaction,
     _TransactionCreate,
     _TransactionPage,
@@ -94,6 +95,24 @@ def add_transaction(body: _TransactionCreate, signed_in: _SignedInDep) -> _Trans
 def transaction_merchants(signed_in: _SignedInDep, everyone: bool = False) -> list[str]:
     """To filter by."""
     return list(signed_in.session.transactions.merchant_names(everyone=everyone))
+
+
+@router.get("/transactions/spending", summary="Spending by category")
+def transaction_spending(
+    signed_in: _SignedInDep,
+    date_from: dt.date | None = None,
+    date_to: dt.date | None = None,
+    everyone: bool = False,
+    category_id: _Text = None,
+) -> list[_CategorySpending]:
+    """Money out by currency and top-level category, the largest first.
+
+    With ``category_id``, by that category's subcategories instead.
+    """
+    found = signed_in.session.transactions.spending(
+        date_from=date_from, date_to=date_to, everyone=everyone, category_id=category_id
+    )
+    return [_CategorySpending.model_validate(each) for each in found]
 
 
 @router.post("/transactions/category", summary="Change the category of many transactions")

@@ -28,7 +28,7 @@ def test_activation_installs_the_file_text(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     tokens: list[str] = []
-    monkeypatch.setattr("penzo.client", lambda: _FakeClient(tokens))
+    monkeypatch.setattr("penzo.client", lambda *_: _FakeClient(tokens))
     licence = tmp_path / "licence.eclic"
     licence.write_text("key", encoding="utf-8-sig")
 

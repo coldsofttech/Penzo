@@ -8,6 +8,7 @@ import { useAction } from './hooks/useAction.js';
 import { useRail } from './hooks/useRail.js';
 import { useTheme } from './hooks/useTheme.js';
 import { RevealContext } from './shared/privacy.js';
+import { UpgradeContext } from './shared/upgrade.js';
 import AppScreen from './AppScreen.jsx';
 import Rail from './shared/components/Rail/Rail.jsx';
 import ThemeToggle from './shared/components/ThemeToggle/ThemeToggle.jsx';
@@ -24,6 +25,7 @@ const RAIL_VIEW = new Map([
   ['pending', 'institutions'],
   ['category-pending', 'categories'],
   ['updates', 'settings'],
+  ['license', 'settings'],
 ]);
 
 export default function App() {
@@ -111,19 +113,21 @@ export default function App() {
           <p className="notice">This family is read-only on the current plan.</p>
         )}
         {error && <p role="alert">{error}</p>}
-        <RevealContext value={revealed}>
-          <Fragment key={visit}>
-            <AppScreen
-              {...{ view, session, own, notices, accountsView, pageSize }}
-              onSession={setSession}
-              onAccountsView={setAccountsView}
-              onPageSize={setPageSize}
-              moneyColours={moneyColours}
-              onMoneyColours={setMoneyColours}
-              onOpen={openPage}
-            />
-          </Fragment>
-        </RevealContext>
+        <UpgradeContext value={{ admin: session.is_admin, open: () => openPage('plans') }}>
+          <RevealContext value={revealed}>
+            <Fragment key={visit}>
+              <AppScreen
+                {...{ view, session, own, notices, accountsView, pageSize }}
+                onSession={setSession}
+                onAccountsView={setAccountsView}
+                onPageSize={setPageSize}
+                moneyColours={moneyColours}
+                onMoneyColours={setMoneyColours}
+                onOpen={openPage}
+              />
+            </Fragment>
+          </RevealContext>
+        </UpgradeContext>
       </main>
       <UpdateNotice admin={session.is_admin} onOpen={openPage} />
       <NotificationToast

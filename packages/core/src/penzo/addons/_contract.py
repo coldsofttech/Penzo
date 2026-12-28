@@ -161,6 +161,10 @@ class Addon(_CategorisingAddon, Protocol):
         """
         ...
 
+    def merchant_keywords(self) -> bool:
+        """Say whether the family may add its own merchant keywords. Optional; off on Free."""
+        ...
+
     def categories(self) -> list[dict[str, Any]]:
         """Get the categories this add-on adds to Penzo's own.
 

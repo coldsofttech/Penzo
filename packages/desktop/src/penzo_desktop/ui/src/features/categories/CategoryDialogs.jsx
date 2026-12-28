@@ -30,7 +30,13 @@ export default function CategoryDialogs({ task, data, onDone, onRemove, onCancel
   }
   if (type === 'merchant') {
     return (
-      <MerchantDialog merchant={item} types={data.types} onSave={save(merchantsApi)} {...shared} />
+      <MerchantDialog
+        merchant={item}
+        types={data.types}
+        keywordsAllowed={data.merchantPlan?.keywords}
+        onSave={save(merchantsApi)}
+        {...shared}
+      />
     );
   }
   if (type === 'rule') {

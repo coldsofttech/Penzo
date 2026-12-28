@@ -1265,6 +1265,34 @@
         "title": "_CategoryPlan",
         "type": "object"
       },
+      "_CategorySpending": {
+        "properties": {
+          "category_id": {
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "spent_minor": {
+            "title": "Spent Minor",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "category_id",
+          "category_name",
+          "spent_minor"
+        ],
+        "title": "_CategorySpending",
+        "type": "object"
+      },
       "_CategoryUpdate": {
         "description": "The icon stays as it is when left out.",
         "properties": {
@@ -2339,6 +2367,13 @@
       },
       "_Merchant": {
         "properties": {
+          "added_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Added Keywords",
+            "type": "array"
+          },
           "category_id": {
             "anyOf": [
               {
@@ -2353,6 +2388,13 @@
           "id": {
             "title": "Id",
             "type": "string"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Keywords",
+            "type": "array"
           },
           "name": {
             "title": "Name",
@@ -2396,13 +2438,35 @@
           "shared",
           "type",
           "system",
-          "region"
+          "region",
+          "keywords",
+          "added_keywords"
         ],
         "title": "_Merchant",
         "type": "object"
       },
       "_MerchantCreate": {
         "properties": {
+          "added_keywords": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 50,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              [
+                "tesco metro"
+              ]
+            ],
+            "title": "Added Keywords"
+          },
           "category_id": {
             "title": "Category Id",
             "type": "string"
@@ -2459,10 +2523,15 @@
               }
             ],
             "title": "Custom Limit"
+          },
+          "keywords": {
+            "title": "Keywords",
+            "type": "boolean"
           }
         },
         "required": [
-          "custom_limit"
+          "custom_limit",
+          "keywords"
         ],
         "title": "_MerchantPlan",
         "type": "object"
@@ -2498,6 +2567,26 @@
       "_MerchantUpdate": {
         "description": "Fields left out are not changed. A ``type`` or ``region`` of null clears it.",
         "properties": {
+          "added_keywords": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 50,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              [
+                "tesco metro"
+              ]
+            ],
+            "title": "Added Keywords"
+          },
           "category_id": {
             "anyOf": [
               {
@@ -2884,6 +2973,53 @@
           "pending"
         ],
         "title": "_PendingName",
+        "type": "object"
+      },
+      "_PlanCount": {
+        "properties": {
+          "free": {
+            "title": "Free",
+            "type": "integer"
+          },
+          "pro": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pro"
+          }
+        },
+        "required": [
+          "free",
+          "pro"
+        ],
+        "title": "_PlanCount",
+        "type": "object"
+      },
+      "_Plans": {
+        "properties": {
+          "content": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/_PlanCount"
+            },
+            "title": "Content",
+            "type": "object"
+          },
+          "limits": {
+            "additionalProperties": true,
+            "title": "Limits",
+            "type": "object"
+          }
+        },
+        "required": [
+          "limits",
+          "content"
+        ],
+        "title": "_Plans",
         "type": "object"
       },
       "_Profile": {
@@ -7715,6 +7851,38 @@
         ]
       }
     },
+    "/api/v1/license/plans": {
+      "get": {
+        "operationId": "get_plans_api_v1_license_plans_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Plans"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Compare Free and Pro (admin)",
+        "tags": [
+          "license"
+        ]
+      }
+    },
     "/api/v1/license/request": {
       "post": {
         "description": "Return the device ID and the email to send. Nothing is sent.",
@@ -7932,7 +8100,7 @@
     },
     "/api/v1/merchants/plan": {
       "get": {
-        "description": "Return the plan's limit on the family's own merchants. Null is no limit.",
+        "description": "Return the plan's limit on own merchants (null is none) and whether keywords can be added.",
         "operationId": "merchant_plan_api_v1_merchants_plan_get",
         "responses": {
           "200": {
@@ -9779,6 +9947,116 @@
           }
         ],
         "summary": "Merchants that transactions name",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/spending": {
+      "get": {
+        "description": "Money out by currency and top-level category, the largest first.\n\nWith ``category_id``, by that category's subcategories instead.",
+        "operationId": "transaction_spending_api_v1_transactions_spending_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_CategorySpending"
+                  },
+                  "title": "Response Transaction Spending Api V1 Transactions Spending Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Spending by category",
         "tags": [
           "transactions"
         ]

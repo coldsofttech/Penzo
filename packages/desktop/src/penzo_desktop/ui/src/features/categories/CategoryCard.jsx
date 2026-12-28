@@ -1,5 +1,6 @@
 import CategoryMenu from './CategoryMenu.jsx';
-import CategoryToggle, { CategoryIcon } from './CategoryToggle.jsx';
+import CategoryToggle from './CategoryToggle.jsx';
+import CategoryIcon from '../../shared/components/CategoryIcon/CategoryIcon.jsx';
 import PrivateNote from './PrivateNote.jsx';
 
 /** One category as a card that opens to its subcategories. */

@@ -36,6 +36,12 @@ class _PlanLimits:
 
         return _custom_merchant_limit(self._loaded_addons())
 
+    def _merchant_keywords(self) -> bool:
+        """Say whether the plan lets a family add its own merchant keywords."""
+        from penzo.addons._limits import _merchant_keywords
+
+        return _merchant_keywords(self._loaded_addons())
+
     def _category_limit(self, source: str) -> int | None:
         """Return the plan's limit on custom categories or on subcategories."""
         from penzo.addons._limits import _category_limit

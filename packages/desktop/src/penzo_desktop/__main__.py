@@ -13,6 +13,8 @@ from penzo_desktop import __version__
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
+    from pathlib import Path
+    from typing import Any
 
 
 def _show_ready(line: str) -> None:
@@ -26,14 +28,27 @@ def _note(text: str) -> None:
     sys.stderr.flush()
 
 
+def _demo_notice(data: dict[str, Any] | None, data_file: Path | None) -> str:
+    """Return what ``--demo data`` says about its sample data."""
+    if data is None:
+        return (
+            "No demo data file, starting empty: create .demo-data.json in this folder, "
+            "or pass --data-file."
+        )
+    from penzo_desktop._demo import _sign_in_hint
+
+    return f"{_sign_in_hint(data)}\nDemo data: {data_file}"
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the UI and return the exit code."""
     import argparse
     from contextlib import nullcontext
+    from pathlib import Path
 
     from penzo_desktop._addons_folder import _add_addons_folder
     from penzo_desktop._app import _run_ui
-    from penzo_desktop._demo import _demo_data, _sign_in_hint
+    from penzo_desktop._demo import _demo_data, _DemoDataError, _find_data_file, _read_data_file
     from penzo_desktop._errors import _UiUnavailableError
 
     parser = argparse.ArgumentParser(prog="penzo-desktop", description="Open the app.")
@@ -57,7 +72,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         const="empty",
         choices=("empty", "data"),
         metavar="data",
-        help="use a temporary folder that is deleted on exit; 'data' adds a sample family",
+        help="use a temporary folder that is deleted on exit; 'data' adds your sample data",
+    )
+    parser.add_argument(
+        "--data-file",
+        type=Path,
+        metavar="<path>",
+        help="sample data for --demo data (default: .demo-data.json in this folder, if any)",
     )
     parser.add_argument(
         "--mode",
@@ -73,6 +94,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--port", type=int, default=None, help="network port for --mode lan (default 8765)"
     )
     args = parser.parse_args(argv)
+    if args.data_file is not None and args.demo != "data":
+        parser.error("--data-file needs --demo data")
     _add_addons_folder()
     if args.activate_license is not None:
         from penzo_desktop._activate import _activate_license
@@ -93,12 +116,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("--port must be between 1 and 65535")
     if args.dev and remote:
         parser.error("--dev only works with --mode none")
-    seed = args.demo == "data"
     try:
-        with _demo_data(seed=seed) if args.demo else nullcontext():
-            if seed:
+        wants_data = args.demo == "data"
+        data_file = _find_data_file(args.data_file) if wants_data else None
+        data = _read_data_file(data_file) if data_file else None
+        with _demo_data(data) if args.demo else nullcontext():
+            if wants_data:
                 # stderr, so the address stays the only line on stdout.
-                _note(_sign_in_hint())
+                _note(_demo_notice(data, data_file))
             if remote:
                 from penzo_desktop._remote._serve import _run_remote
 
@@ -115,7 +140,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     window=not args.no_window,
                     on_ready=_show_ready if args.no_window else None,
                 )
-    except _UiUnavailableError as exc:
+    except (_UiUnavailableError, _DemoDataError) as exc:
         sys.stderr.write(f"Error: {exc}\n")
         return 1
     return 0

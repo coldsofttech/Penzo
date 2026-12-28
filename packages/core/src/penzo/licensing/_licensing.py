@@ -30,6 +30,16 @@ class Licensing:
 
         return _info(_licensed_addons(self._host))
 
+    def plans(self) -> dict[str, Any]:
+        """Return the Free limits, and how much built-in content Free and Pro have.
+
+        ``content`` maps each kind to its ``free`` and ``pro`` counts. ``pro`` is ``None``
+        when it is not known without the add-ons or a licence.
+        """
+        from ._plans import _plan_comparison
+
+        return _plan_comparison(self._host)
+
     def set(self, token: str) -> LicenseInfo:
         """Install a licence, replacing the current one.
 

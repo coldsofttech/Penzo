@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -72,9 +73,14 @@ def test_browser_is_another_name_for_no_window(monkeypatch: pytest.MonkeyPatch) 
 def test_demo_runs_in_a_temporary_folder(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
     options: list[str],
     seeded: bool,
 ) -> None:
+    data = {"family": "Test Family", "password": "test-password-123"}
+    admin = {"name": "Alex", "age": 40}
+    (tmp_path / ".demo-data.json").write_text(json.dumps({**data, "admin": admin}))
+    monkeypatch.chdir(tmp_path)
     folders: list[Path] = []
 
     def _run(**_kwargs: object) -> None:

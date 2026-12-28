@@ -80,6 +80,15 @@ class _TransactionPage(BaseModel):
     can_change_in_bulk: bool = False
 
 
+class _CategorySpending(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    currency: str
+    category_id: str
+    category_name: str
+    spent_minor: int
+
+
 class _BulkCategory(BaseModel):
     ids: list[str] = Field(min_length=1, max_length=10_000)
     category_id: str = _ID

@@ -9,7 +9,9 @@ from ._bulk import _TransactionBulk
 from ._changes import _TransactionChanges
 
 if TYPE_CHECKING:
-    from ._model import Transaction, TransactionFilter, TransactionPage
+    import datetime as dt
+
+    from ._model import CategorySpending, Transaction, TransactionFilter, TransactionPage
 
 __all__ = ["Transactions"]
 
@@ -103,6 +105,28 @@ class Transactions(_TransactionAdd, _TransactionChanges, _TransactionBulk):
         if not found:
             raise TransactionNotFoundError("Transaction not found.")
         return found[0]
+
+    def spending(
+        self,
+        *,
+        date_from: dt.date | None = None,
+        date_to: dt.date | None = None,
+        everyone: bool = False,
+        category_id: str | None = None,
+    ) -> tuple[CategorySpending, ...]:
+        """Return money out by currency and top-level category, the largest first.
+
+        With ``category_id``, return it for that category's subcategories instead;
+        money filed on the category itself is listed under its own id.
+
+        Transfers between your own accounts are not spending.
+
+        Raises:
+            NotAllowedError: If ``everyone`` is asked for by someone other than the admin.
+        """
+        from ._spending import _spending
+
+        return _spending(self._family, date_from, date_to, everyone, category_id)
 
     def merchant_names(self, *, everyone: bool = False) -> tuple[str, ...]:
         """Return the merchants that transactions name, to filter by."""

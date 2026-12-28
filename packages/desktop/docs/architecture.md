@@ -32,9 +32,16 @@ src/penzo_desktop/
   _app.py        builds the shell and connects it to the API
   _window.py     window behaviour
   _actions.py    native actions the front end can call
-  _demo.py       the temporary data of --demo
+  _demo/         the temporary data of --demo
+    _folder.py     the throwaway data folder, family and profiles
+    _file.py       reads and checks the sample data file
+    _catalog.py    adds its categories and merchants
+    _accounts.py   adds its accounts and transactions
   _errors.py     the error raised when the UI cannot start
-  _settings.py, _preferences.py, _table_preferences.py
+  _preferences/  choices kept between runs
+    _window.py     theme, menu and accounts view
+    _tables.py     table columns and page size
+  _settings.py
   _remote/       access from other devices: --mode lan, tailscale and cloudflared
   _config/       app.desktop.toml and its loader
   ui/            the front end (React, built with Vite)

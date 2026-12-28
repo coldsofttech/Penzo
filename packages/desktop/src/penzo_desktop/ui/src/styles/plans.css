@@ -1,0 +1,158 @@
+/* Free and Pro compared: a slim card for each table, the Pro column tinted. */
+.plans-table {
+  width: 100%;
+  margin-bottom: 1rem;
+  table-layout: fixed;
+  font-size: 0.875rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-spacing: 0;
+  border-radius: 14px;
+}
+
+.plans-table th,
+.plans-table td {
+  padding: 0.5rem 1rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.plans-table tr > :last-child {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.plans-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.plans-table tbody tr:last-child > :first-child {
+  border-bottom-left-radius: 14px;
+}
+
+.plans-table tbody tr:last-child > :last-child {
+  border-bottom-right-radius: 14px;
+}
+
+/* The plan names stay in view while the rows scroll. */
+.plans-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 0.75rem;
+  background: var(--surface);
+}
+
+.plans-table thead th:first-child {
+  width: 34%;
+  border-top-left-radius: 14px;
+}
+
+.plans-table thead th:last-child {
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  border-top-right-radius: 14px;
+}
+
+.plans-table tbody th {
+  font-weight: 500;
+}
+
+.plans-table thead th.plans-title {
+  color: var(--accent);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.plans-title .bi {
+  margin-right: 0.45rem;
+}
+
+.plans-table tbody tr:hover > * {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.plans-plan {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.plans-plan--pro {
+  padding: 0.1rem 0.65rem;
+  color: #2b1c00;
+  font-size: 0.875rem;
+  background: #f5b54a;
+  border-radius: 999px;
+}
+
+.plans-current {
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.5rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+}
+
+.plans-figure {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.plans-table small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.plans-yes {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.plans-no {
+  color: var(--muted);
+}
+
+.plans-unlimited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.plans-unlimited .bi {
+  color: var(--accent);
+}
+
+/* Read aloud, not shown. */
+.plans-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.page .accounts-header .plans-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1.1rem;
+  color: var(--on-accent);
+  font-weight: 600;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+}
+
+.plans-note {
+  display: flex;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}

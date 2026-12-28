@@ -2,6 +2,7 @@ import AccountsScreen from './features/accounts/AccountsScreen.jsx';
 import Home from './features/home/Home.jsx';
 import NotificationsScreen from './features/notifications/NotificationsScreen.jsx';
 import CategoriesScreen from './features/categories/CategoriesScreen.jsx';
+import PlansScreen from './features/plans/PlansScreen.jsx';
 import MerchantsScreen from './features/categories/MerchantsScreen.jsx';
 import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
@@ -9,11 +10,19 @@ import SettingsScreen from './features/settings/SettingsScreen.jsx';
 import Skeleton from './shared/components/Skeleton/Skeleton.jsx';
 import TransactionsScreen from './features/transactions/TransactionsScreen.jsx';
 
+// The views that open Settings on a tab of its own.
+const SETTINGS_TAB = new Map([
+  ['updates', 'about'],
+  ['license', 'license'],
+]);
+
 /** The page the menu has chosen. */
 export default function AppScreen(props) {
   const { view, session, own, notices, accountsView, pageSize } = props;
   const { moneyColours, onMoneyColours, onSession, onAccountsView, onPageSize, onOpen } = props;
-  if (view === 'settings' || view === 'updates') {
+  if (view === 'plans' && session.is_admin) {
+    return <PlansScreen onViewLicense={() => onOpen('license')} />;
+  } else if (['settings', 'updates', 'license'].includes(view)) {
     return (
       <SettingsScreen
         session={session}
@@ -24,7 +33,7 @@ export default function AppScreen(props) {
         onPageSize={onPageSize}
         moneyColours={moneyColours}
         onMoneyColours={onMoneyColours}
-        initialTab={view === 'updates' ? 'about' : undefined}
+        initialTab={SETTINGS_TAB.get(view)}
       />
     );
   } else if (view === 'accounts') {
@@ -77,7 +86,8 @@ export default function AppScreen(props) {
     const mine = view === 'my-profile';
     return <ProfilesScreen {...{ session, pageSize, mine }} view={accountsView} />;
   } else if (own.profile) {
-    return <Home profile={own.profile} familyName={session.family.name} admin={session.is_admin} />;
+    const family = { familyName: session.family.name, admin: session.is_admin };
+    return <Home profile={own.profile} profileId={session.profile_id} {...family} />;
   } else {
     return own.error ? <p role="alert">{own.error}</p> : <Skeleton />;
   }

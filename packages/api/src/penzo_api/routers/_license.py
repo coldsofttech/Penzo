@@ -8,6 +8,7 @@ from penzo_api._license_schemas import (
     _LicenseKey,
     _LicenseRequest,
     _LicenseTypeChoice,
+    _Plans,
 )
 from penzo_api._routing import _CoreRoute
 
@@ -17,6 +18,12 @@ router = APIRouter(route_class=_CoreRoute, tags=["license"])
 @router.get("/license", summary="Get the license status")
 def get_license(client: _ClientDep, signed_in: _SignedInDep) -> _License:
     return _License.model_validate(client.license.status())
+
+
+@router.get("/license/plans", summary="Compare Free and Pro (admin)")
+def get_plans(client: _ClientDep, signed_in: _SignedInDep) -> _Plans:
+    signed_in.session.require_admin()
+    return _Plans.model_validate(client.license.plans())
 
 
 @router.put("/license", summary="Install a license key (admin)")

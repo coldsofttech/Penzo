@@ -20,7 +20,9 @@ describe('App', () => {
     const calls = mockApi(signedInRoutes());
     render(<App />);
     await signIn();
-    expect(screen.getByText(/Hello, Asha/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /^(Hello|Good|Happy|Merry)\b.*, Asha/ }),
+    ).toBeInTheDocument();
 
     await fromAccountMenu('Log out');
 
@@ -94,7 +96,6 @@ describe('App', () => {
     await click('About');
 
     expect(await screen.findByText('Version 1.2.3')).toBeInTheDocument();
-    expect(screen.getByText('None installed')).toBeInTheDocument();
     expect(calls).toContainEqual(['PUT /api/v1/session/tax-region', { tax_region: 'IN' }]);
   });
 
@@ -114,7 +115,7 @@ describe('App', () => {
     await userEvent.type(screen.getByLabelText('New password'), 'new-password-12');
     await userEvent.type(screen.getByLabelText('Repeat the new password'), 'new-password-12');
     await click('Save');
-    await screen.findByRole('heading', { name: /Hello,/ });
+    await screen.findByRole('heading', { name: /^(Hello|Good|Happy|Merry)\b.*, Asha/ });
     await fromAccountMenu('Settings');
 
     expect(screen.queryByLabelText('Main tax region')).not.toBeInTheDocument();
