@@ -31,6 +31,7 @@ from penzo.family import (
     ReadOnlyFamilyError,
     TooManyAttemptsError,
 )
+from penzo.feed import FeedError, FeedUnavailableError
 from penzo.importers import StatementError
 from penzo.institutions import (
     DuplicateInstitutionError,
@@ -78,6 +79,8 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (DuplicateProfileError, 409),
     (ProfileHasAccountsError, 409),
     (LicenseError, 422),
+    (FeedUnavailableError, 503),
+    (FeedError, 422),
     (FamilyError, 422),
     (ProfileError, 422),
     (AccountError, 422),

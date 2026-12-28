@@ -149,6 +149,15 @@ Python guides for [categories](packages/core/docs/guides/python/categories.md),
 The free plan includes Income, Housing, Utilities, Groceries and Transport, plus Transfers, Cash and Other, with 5 categories of your own and up to 5 subcategories in each. Pro adds more categories and has no limit.
 The free plan can choose from 40 category icons and 10 profile avatars; Pro unlocks the rest. In Python, you can choose them by name or as `Icon` and `Avatar` members, with `ProIcon` and `ProAvatar` for the Pro ones. Banks and companies work the same way, as `Institution` and `ProInstitution`.
 
+## Updates
+
+New bank profiles can reach you without a new version of Penzo. When you sign in as the admin,
+Penzo checks for them and for new releases, and asks before installing anything. Turn the check
+off, or run it yourself, under **Settings › About**. Nothing about you or your money is sent, and
+every update is signed and verified before it is used.
+
+From Python, use `client.feed.check()` and `client.feed.install()`.
+
 ## Licenses and add-ons
 
 The family admin sees **License** under Settings, on its own tab. With add-ons installed, paste your license key or

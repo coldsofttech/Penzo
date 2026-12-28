@@ -1301,6 +1301,93 @@
         "title": "_Feature",
         "type": "object"
       },
+      "_Feed": {
+        "properties": {
+          "auto_check": {
+            "title": "Auto Check",
+            "type": "boolean"
+          },
+          "configured": {
+            "title": "Configured",
+            "type": "boolean"
+          },
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/_FeedProfile"
+            },
+            "title": "Profiles",
+            "type": "array"
+          },
+          "release_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Url"
+          },
+          "release_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Version"
+          }
+        },
+        "required": [
+          "configured",
+          "auto_check",
+          "profiles",
+          "release_version",
+          "release_url"
+        ],
+        "title": "_Feed",
+        "type": "object"
+      },
+      "_FeedProfile": {
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "country"
+        ],
+        "title": "_FeedProfile",
+        "type": "object"
+      },
+      "_FeedSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "auto_check": {
+            "title": "Auto Check",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "auto_check"
+        ],
+        "title": "_FeedSettings",
+        "type": "object"
+      },
       "_File": {
         "properties": {
           "content": {
@@ -5425,6 +5512,155 @@
         "summary": "List who can sign in",
         "tags": [
           "families"
+        ]
+      }
+    },
+    "/api/v1/feed": {
+      "get": {
+        "description": "Return the settings. Nothing is downloaded.",
+        "operationId": "get_feed_api_v1_feed_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Feed"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get the update settings",
+        "tags": [
+          "feed"
+        ]
+      }
+    },
+    "/api/v1/feed/check": {
+      "post": {
+        "operationId": "check_feed_api_v1_feed_check_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Feed"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Check for updates (admin)",
+        "tags": [
+          "feed"
+        ]
+      }
+    },
+    "/api/v1/feed/install": {
+      "post": {
+        "operationId": "install_feed_api_v1_feed_install_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Feed"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Install bank profile updates (admin)",
+        "tags": [
+          "feed"
+        ]
+      }
+    },
+    "/api/v1/feed/settings": {
+      "put": {
+        "operationId": "put_feed_settings_api_v1_feed_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_FeedSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Feed"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Turn the check on start on or off (admin)",
+        "tags": [
+          "feed"
         ]
       }
     },

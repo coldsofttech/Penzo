@@ -1,4 +1,4 @@
-"""Reading and checking the bundled bank profiles."""
+"""Reading and checking the bank profiles: bundled, and downloaded from the feed."""
 
 from __future__ import annotations
 
@@ -102,23 +102,64 @@ def _fixed(header: list[str], entry: dict[str, Any]) -> tuple[tuple[int, str], .
     return tuple((header.index(name), str(value)) for name, value in fixed.items())
 
 
-def _file(path: Path) -> list[_Profile]:
+def _parse(profile_id: str, data: bytes) -> list[_Profile]:
+    """Read the profile file with the ID ``country/name``.
+
+    Raises:
+        ValueError: If it does not follow the schema.
+    """
     import tomllib
 
-    with path.open("rb") as file:
-        data = tomllib.load(file)
+    content = tomllib.loads(data.decode("utf-8"))
     schema = _schema()
-    known = data.keys() == set(schema["file_keys"]) and data["schema"] == schema["schema"]
-    if not (known and _texts(data["banks"])):
-        raise ValueError(f"{path.name} does not follow the profile schema.")
-    banks = frozenset(map(_bank_key, data["banks"]))
-    return [_profile(path.parent.name.upper(), banks, entry) for entry in data["profile"]]
+    known = content.keys() == set(schema["file_keys"]) and content["schema"] == schema["schema"]
+    if not (known and _texts(content["banks"])):
+        raise ValueError(f"{profile_id} does not follow the profile schema.")
+    banks = frozenset(map(_bank_key, content["banks"]))
+    country = profile_id.partition("/")[0].upper()
+    return [_profile(country, banks, entry) for entry in content["profile"]]
+
+
+def _check(profile_id: str, data: bytes) -> None:
+    """Check a profile file before it is installed."""
+    _parse(profile_id, data)
+
+
+def _data_dir() -> Path:
+    from pathlib import Path
+
+    return Path(__file__).parent / "data"
+
+
+def _bundled(profile_id: str) -> bytes | None:
+    """Return the bundled file with the ID, or None."""
+    path = _data_dir() / f"{profile_id}.toml"
+    return path.read_bytes() if path.is_file() else None
+
+
+# Profile files from the signed feed, by ID. They take the place of the bundled ones.
+_downloaded: dict[str, bytes] = {}
+
+
+def _use_downloaded(files: dict[str, bytes]) -> None:
+    """Use these verified files over the bundled ones from now on."""
+    _downloaded.clear()
+    _downloaded.update(files)
+    _profiles.cache_clear()
+
+
+def _current(profile_id: str) -> bytes | None:
+    """Return the file in use for the ID, or None."""
+    return _downloaded.get(profile_id) or _bundled(profile_id)
 
 
 @cache
 def _profiles() -> tuple[_Profile, ...]:
-    """Return every bundled profile, read once."""
-    from pathlib import Path
-
-    files = sorted((Path(__file__).parent / "data").glob("*/*.toml"))
-    return tuple(profile for path in files for profile in _file(path))
+    """Return every profile in use, read once."""
+    folder = _data_dir()
+    ids = {path.relative_to(folder).with_suffix("").as_posix() for path in folder.glob("*/*.toml")}
+    return tuple(
+        profile
+        for profile_id in sorted(ids | _downloaded.keys())
+        for profile in _parse(profile_id, _current(profile_id) or b"")
+    )

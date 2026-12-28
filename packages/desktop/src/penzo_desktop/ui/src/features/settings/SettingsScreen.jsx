@@ -7,6 +7,7 @@ import CheckRecoveryKey from './CheckRecoveryKey.jsx';
 import FamilySettings from './FamilySettings.jsx';
 import LicenseSettings from './license/LicenseSettings.jsx';
 import ReplaceRecoveryKey from './ReplaceRecoveryKey.jsx';
+import UpdateSettings from './UpdateSettings.jsx';
 
 const TABS = [
   ['family', 'Family'],
@@ -25,10 +26,11 @@ export default function SettingsScreen(props) {
     onAccountsView,
     pageSize = 10,
     onPageSize,
+    initialTab,
   } = props;
   const admin = session.is_admin;
   const tabs = admin ? TABS : TABS.filter(([id]) => !ADMIN_TABS.has(id));
-  const [tab, setTab] = useState(tabs[0][0]);
+  const [tab, setTab] = useState(initialTab ?? tabs[0][0]);
   // Panels are hidden, not removed, so switching tabs loses nothing typed or shown.
   const panel = (id) => ({ className: 'settings-panel', hidden: tab !== id });
 
@@ -66,6 +68,7 @@ export default function SettingsScreen(props) {
       <div {...panel('about')}>
         {/* Read afresh each visit, so a newly activated license shows. */}
         {tab === 'about' && <AboutSettings />}
+        {tab === 'about' && admin && <UpdateSettings />}
       </div>
     </>
   );

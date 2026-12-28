@@ -6,6 +6,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- Signed feed of bank profile updates and new releases (`client.feed`).
 - `session.accounts.list(everyone=True)` lets the family admin read every profile's accounts.
 - `AccountType` members have `code` and `full_name`.
 - Per-country rules for account numbers and bank codes, checked on add and edit, and `identifier_rules()` to read them.

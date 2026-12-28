@@ -22,6 +22,7 @@ import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import { useOwnProfile } from './features/profiles/useOwnProfile.js';
 import SettingsScreen from './features/settings/SettingsScreen.jsx';
+import UpdateNotice from './features/updates/UpdateNotice.jsx';
 import Logo from './shared/components/Logo/Logo.jsx';
 import Skeleton from './shared/components/Skeleton/Skeleton.jsx';
 
@@ -29,6 +30,7 @@ import Skeleton from './shared/components/Skeleton/Skeleton.jsx';
 const RAIL_VIEW = new Map([
   ['pending', 'institutions'],
   ['category-pending', 'categories'],
+  ['updates', 'settings'],
 ]);
 
 export default function App() {
@@ -92,7 +94,7 @@ export default function App() {
   }
 
   let screen;
-  if (view === 'settings') {
+  if (view === 'settings' || view === 'updates') {
     screen = (
       <SettingsScreen
         session={session}
@@ -101,6 +103,7 @@ export default function App() {
         onAccountsView={setAccountsView}
         pageSize={pageSize}
         onPageSize={setPageSize}
+        initialTab={view === 'updates' ? 'about' : undefined}
       />
     );
   } else if (view === 'accounts') {
@@ -185,6 +188,7 @@ export default function App() {
           <Fragment key={visit}>{screen}</Fragment>
         </RevealContext>
       </main>
+      <UpdateNotice admin={session.is_admin} onOpen={openPage} />
       <NotificationToast
         arrived={notices.arrived}
         onOpen={openPage}

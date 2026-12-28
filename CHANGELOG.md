@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Signed bank profile updates and new release notices, offered in the desktop app and available from Python and the API.
 - Saving a statement format now warns when it won't apply to the account you're importing into.
 - A file matching a saved statement format is read with it and opens at review, and the import says where its columns came from.
 - Pro: import several statement files at once.

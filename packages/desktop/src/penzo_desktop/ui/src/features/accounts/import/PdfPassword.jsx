@@ -18,7 +18,7 @@ export default function PdfPassword({ pdf, file, accountId }) {
             autoComplete="off"
             required
           />
-          <label className="import-remember">
+          <label className="check-row">
             <input
               type="checkbox"
               checked={pdf.remember}

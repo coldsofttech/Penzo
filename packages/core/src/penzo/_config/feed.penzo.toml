@@ -1,0 +1,17 @@
+# The signed feed of bank profiles and releases.
+
+[feed]
+# The folder the manifest, its signature and the profiles are published in.
+url = "https://coldsofttech.github.io/Penzo/feed/v1/"
+releases_url = "https://github.com/coldsofttech/Penzo/releases"
+# The version of the manifest layout.
+version = 1
+timeout_seconds = 10
+manifest_max_bytes = 262144
+profile_max_bytes = 65536
+max_profiles = 500
+
+# The public keys a manifest may be signed with: key ID to base64 raw Ed25519 key.
+# With none, the feed is off. `packages/core/scripts/feed/keygen.py` prints the line to add.
+[keys]
+feed-2026 = "2Sdw6my5NN64Y7cDgdRt0Z2Ybp94uN/NsJs2KyOWnww="

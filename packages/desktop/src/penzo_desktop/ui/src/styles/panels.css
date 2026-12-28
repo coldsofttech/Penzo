@@ -109,6 +109,65 @@
   gap: 0.75rem;
 }
 
+/* About's updates card: what is known, what can be done, and the choice to check on start. */
+.tile.update-tile {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+.update-tile .account-icon {
+  grid-row: auto;
+  align-self: start;
+}
+
+.update-tile h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.update-tile p {
+  margin: 0;
+}
+
+.update-tile .update-state {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.update-actions button {
+  margin: 0;
+}
+
+.update-tile footer {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.update-tile footer label {
+  margin: 0;
+}
+
+.update-tile footer .muted {
+  font-size: 0.8rem;
+}
+
 /* Two cards side by side, each with its fields stacked. */
 .tiles > form,
 .tiles > .card {

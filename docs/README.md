@@ -4,6 +4,7 @@ Technical documentation for this project lives in this folder. The top-level [RE
 
 - [Development](development.md): layout, tooling, CI and releasing.
 - [Architecture](architecture.md): packages and workflows.
+- [Profile and release feed](../packages/core/docs/feeds.md): the signed feed, its signing key and setup.
 - [Desktop architecture](../packages/desktop/docs/architecture.md): the window, local server and UI.
 - [Desktop development](../packages/desktop/docs/development.md): setting up, running and testing the app.
 - [Desktop installer](../packages/desktop/docs/installer.md): building the Windows app and its setup.
