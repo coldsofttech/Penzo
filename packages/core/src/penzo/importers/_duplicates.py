@@ -49,6 +49,7 @@ def _saved(session: Session, account_id: str, rows: list[ImportRow]) -> list[_Sa
     query = query.where(
         _TxnRow.account_id == account_id,
         _TxnRow.deleted_at.is_(None),
+        _TxnRow.fee_of_id.is_(None),
         or_(_TxnRow.date.between(min(days), max(days)), _TxnRow.external_id.in_(ids)),
     )
     return [(named, day, amount, text) for named, day, amount, text in session.execute(query)]

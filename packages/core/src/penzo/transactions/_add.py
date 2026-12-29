@@ -9,6 +9,7 @@ from ._base import _TransactionStore
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
+    from decimal import Decimal
     from typing import Any
 
     from sqlalchemy.orm import Session
@@ -40,6 +41,8 @@ class _TransactionAdd(_TransactionStore):
         note: str | None = None,
         transfer_account_id: str | None = None,
         transfer_amount_minor: int | None = None,
+        transfer_fee_minor: int | None = None,
+        transfer_rate: Decimal | str | None = None,
     ) -> Transaction:
         """Add a transaction by hand, in the account's currency.
 
@@ -50,6 +53,9 @@ class _TransactionAdd(_TransactionStore):
             transfer_account_id: Your other account, to record both sides of a transfer.
                 The category is then Transfers, "Between my accounts" unless one is given.
             transfer_amount_minor: The size in the other account's currency, if it differs.
+            transfer_fee_minor: A fee between currencies, in the sending account's minor
+                units. It is part of the amount sent, and counts as spending.
+            transfer_rate: What one unit sent buys, instead of ``transfer_amount_minor``.
 
         Raises:
             TransactionError: If a detail is not allowed.
@@ -61,6 +67,7 @@ class _TransactionAdd(_TransactionStore):
         from penzo.categories._plan import _sync_plan
 
         from ._errors import TransactionError
+        from ._fx import _Terms
         from ._model import NewTransaction
         from ._transfer_categories import _own_accounts_category
         from ._transfers import _is_transfer, _link
@@ -68,8 +75,11 @@ class _TransactionAdd(_TransactionStore):
 
         given = NewTransaction(date, amount_minor, description, merchant, category_id, note)
         entry = _checked(given)
+        terms = _Terms(transfer_amount_minor, transfer_fee_minor, transfer_rate)
         if transfer_account_id:
             category_id = category_id or _own_accounts_category()
+        elif terms.has_fx:
+            raise TransactionError("Only a transfer has a fee or rate.")
         account = self._writable(account_id)
         rules = self._family.category_rules
         _prepare(rules)
@@ -82,14 +92,7 @@ class _TransactionAdd(_TransactionStore):
             if transfer_account_id:
                 if not _is_transfer(session, line.category_id):
                     raise TransactionError("A transfer needs a Transfers category.")
-                _link(
-                    self._family,
-                    session,
-                    row,
-                    line,
-                    transfer_account_id,
-                    transfer_amount_minor,
-                )
+                _link(self._family, session, row, line, transfer_account_id, terms)
             if not category_id:
                 session.flush()
                 _file_recurring(self._family, session, account.id, [row.id])

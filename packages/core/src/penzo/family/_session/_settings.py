@@ -9,12 +9,16 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session, sessionmaker
 
+    from penzo.money import Currency
+    from penzo.profiles._model import TaxRegion
+
     from .._home_model import TotalCurrencies
     from .._repo import Families
 
 __all__: list[str] = []
 
 _FAMILY_TRANSFERS = "family_transfers"
+_MAIN_CURRENCY = "main_currency"
 # Each currency takes four characters of the 200 a value holds.
 _MOST_HIDDEN = 50
 
@@ -36,6 +40,9 @@ class _SessionSettings:
 
         def require_admin(self) -> None: ...
 
+        @property
+        def tax_region(self) -> TaxRegion: ...
+
         def _sessions(self) -> sessionmaker[Session]: ...
 
     @property
@@ -52,6 +59,33 @@ class _SessionSettings:
 
         Transfers already made stay linked.
         """
+        self._save_family_setting(_FAMILY_TRANSFERS, "on" if enabled else "off")
+
+    @property
+    def main_currency(self) -> Currency:
+        """The family's main currency. Until the admin chooses, that of the main tax region."""
+        from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
+        from penzo.money import Currency
+
+        with self._sessions()() as session:
+            row = session.get(_MetaRow, _MAIN_CURRENCY)
+        return self.tax_region.currency if row is None else Currency(row.value)
+
+    def set_main_currency(self, currency: Currency | str) -> None:
+        """Set the family's main currency. Admin only.
+
+        Accounts and transactions keep their own currencies; nothing is converted.
+
+        Raises:
+            MoneyError: If it is not a known currency code.
+        """
+        from penzo.money._currency import _exponent
+
+        self.require_admin()
+        _exponent(currency)
+        self._save_family_setting(_MAIN_CURRENCY, str(currency))
+
+    def _save_family_setting(self, key: str, value: str) -> None:
         from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
 
         from .._errors import ReadOnlyFamilyError
@@ -60,7 +94,7 @@ class _SessionSettings:
         if self.read_only:
             raise ReadOnlyFamilyError("This family is read-only on the current plan.")
         with self._sessions().begin() as session:
-            session.merge(_MetaRow(key=_FAMILY_TRANSFERS, value="on" if enabled else "off"))
+            session.merge(_MetaRow(key=key, value=value))
 
     def total_currencies(self) -> TotalCurrencies:
         """Return the currencies the accounts use, and those whose total cards are hidden.

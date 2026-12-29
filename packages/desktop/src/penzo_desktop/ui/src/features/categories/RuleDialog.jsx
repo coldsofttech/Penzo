@@ -2,11 +2,12 @@ import { useState } from 'react';
 import Field from '../../shared/components/Field/Field.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
+import { assignable } from '../../shared/categoryOptions.js';
 import { categoryOptions } from './options.js';
 
 /** Add a rule, or change `rule`. Every condition filled in must match. */
 export default function RuleDialog({ rule, categories, accounts, onSave, onCancel }) {
-  const options = categoryOptions(categories);
+  const options = categoryOptions(assignable(categories));
   const [values, setValues] = useState({
     category_id: rule?.category_id ?? options[0]?.value ?? '',
     merchant: rule?.merchant ?? '',

@@ -88,6 +88,7 @@ class _Staged(BaseModel):
     symbol: str = ""
     decimal_separator: str = "."
     thousands_separator: str = ","
+    digit_groups: tuple[int, int] = (3, 3)
     file_name: str = ""
     file_sha256: str = ""
     file_type: str = "csv"

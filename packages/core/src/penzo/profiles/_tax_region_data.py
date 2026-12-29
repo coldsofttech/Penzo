@@ -8,6 +8,7 @@ from penzo._config import _ConfigEnum
 
 if TYPE_CHECKING:
     from penzo.countries import Country
+    from penzo.money import Currency
 
 __all__: list[str] = []
 
@@ -21,3 +22,10 @@ class _TaxRegionText(_ConfigEnum):
         from penzo.countries import Country
 
         return Country(self._row()["country"])
+
+    @property
+    def currency(self) -> Currency:
+        """The usual currency of the region, such as ``Currency.GBP`` for ``UK``."""
+        from penzo.money import Currency
+
+        return Currency(self._row()["currency"])

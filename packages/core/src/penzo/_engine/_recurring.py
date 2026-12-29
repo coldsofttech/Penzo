@@ -68,6 +68,7 @@ def _file_recurring(
             _TxnRow.account_id == account_id,
             _TxnRow.deleted_at.is_(None),
             _TxnRow.amount_minor < 0,
+            _TxnRow.fee_of_id.is_(None),
         )
     )
     groups: dict[tuple[str, int], list[tuple[str, date, Any]]] = {}

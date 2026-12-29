@@ -91,16 +91,18 @@ def _counted(family: FamilySession, everyone: bool) -> Any:
 
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
 
-    from ._transfer_categories import _card_category, _own_accounts_category
+    from ._transfer_categories import _card_category, _fee_category, _own_accounts_category
 
     # Moving your own money is neither earning nor spending it.
     # A transfer to another profile is each person's spending and income, not the family's.
     unlinked = _TxnRow.transfer_id.is_(None)
-    left_out = [_own_accounts_category()]
+    # A fee entry only records part of a transfer's amount.
+    left_out = [_own_accounts_category(), _fee_category()]
     # Paying off a card isn't spending again, even when the card's side isn't in Penzo.
     if family._families._transfer_suggestions():
         left_out.append(_card_category())
     return and_(
+        _TxnRow.fee_of_id.is_(None),
         unlinked if everyone else or_(unlinked, _to_another_profile()),
         func.coalesce(_TxnLineRow.category_id, "").not_in(left_out),
     )

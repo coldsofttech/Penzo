@@ -42,6 +42,10 @@ class Transaction:
     ``transfer_other_kept`` means deleting this one only unlinks the other side, which was
     imported or is in an account that isn't yours.
     ``transfer_received`` means another profile sent it, so only its note and category change.
+    Between currencies, ``transfer_fee_minor`` is the fee, part of the amount sent, and
+    ``transfer_rate`` is what one unit sent bought after it. The fee also has its own entry,
+    which counts towards nothing: the sending side names it in ``fee_id``, and the entry names
+    the sending side in ``fee_of_id``.
 
     ``refund_of_`` fields name the payment a linked refund returns. ``refunded_minor`` is how
     much of a payment has come back.
@@ -67,6 +71,10 @@ class Transaction:
     transfer_amount_minor: int | None = field(default=None, repr=False)
     transfer_other_kept: bool = False
     transfer_received: bool = False
+    transfer_fee_minor: int | None = field(default=None, repr=False)
+    transfer_rate: Decimal | None = field(default=None, repr=False)
+    fee_id: str | None = None
+    fee_of_id: str | None = None
     refund_of_id: str | None = None
     refund_of_name: str | None = field(default=None, repr=False)
     refund_of_date: _Day | None = None
@@ -111,8 +119,8 @@ class TransactionFilter:
 class CurrencyTotals:
     """The totals of the filtered transactions in one currency. Currencies are never added.
 
-    Transfers between your own accounts are counted, but are not money in or out. A linked
-    refund is not money in: it reduces money out.
+    Transfers between your own accounts and their fee entries are counted, but are not money
+    in or out. A linked refund is not money in: it reduces money out.
     """
 
     currency: str

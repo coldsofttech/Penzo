@@ -6,6 +6,8 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ### Added
 
+- Transactions accept and report `transfer_fee_minor` and `transfer_rate`, and report `fee_id` and `fee_of_id`.
+- The session reports `main_currency`; `PUT /session/main-currency` sets it (admin).
 - Transactions report `original_description`, and an imported description can be changed.
 - Accounts with no opening balance report the net of their transactions.
 - `GET /transactions` filters by `direction`, `uncategorised` and `no_merchant`.
@@ -32,3 +34,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 ### Security
 
 - Validation errors no longer repeat what was sent, such as passwords.
+
+### Fixed
+
+- A staged statement reports `digit_groups`, so INR is grouped in lakhs.

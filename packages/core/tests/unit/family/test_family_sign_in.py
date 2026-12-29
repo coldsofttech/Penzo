@@ -85,6 +85,7 @@ def test_a_member_manages_only_themselves(c: penzo.Client, session: FamilySessio
             lambda: theirs.profiles.remove(admin),
             lambda: theirs.profiles.reset_password(admin),
             lambda: theirs.set_tax_region("US"),
+            lambda: theirs.set_main_currency("USD"),
             lambda: theirs.new_recovery_key(OWN),
         ):
             with pytest.raises(NotAllowedError):

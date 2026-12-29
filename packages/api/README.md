@@ -73,6 +73,8 @@ accounts, and `/api/v1/currencies` lists the currencies they can use. The admin 
 `profile_id` says whose it is. Only the owner can change an account. Each account has a `country`
 (an ISO code such as `GB`; `/api/v1/countries` lists them). Current, savings, credit and wallet accounts need it, and an `institution`; other
 accounts default to the profile's tax region.
+The session reports the family's `main_currency`; the admin sets it with
+`PUT /api/v1/session/main-currency`.
 
 An account can also hold `account_number`, `sort_code` (UK), `ifsc` (India), `routing_number` (US),
 `card_ending` and `email`, depending on its type and country. Send `null` to clear one.

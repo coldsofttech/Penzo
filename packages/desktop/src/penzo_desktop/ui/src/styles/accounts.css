@@ -270,55 +270,6 @@
   column-gap: 0.75rem;
 }
 
-/* The same labels and controls as the sign-in screens: new family, forgot password. */
-.account-details {
-  margin-top: 0.25rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.account-details summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.65rem 0.95rem;
-  border-radius: 11px;
-  cursor: pointer;
-  font-weight: 600;
-  list-style: none;
-}
-
-.account-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.account-details summary:hover {
-  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
-}
-
-/* The same arrow as the dropdowns, turned over while the card is open. */
-.account-details summary::after {
-  content: '';
-  width: 0.4rem;
-  height: 0.4rem;
-  border: solid var(--accent);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-}
-
-.account-details[open] summary {
-  border-bottom: 1px solid var(--border);
-  border-radius: 11px 11px 0 0;
-}
-
-.account-details[open] summary::after {
-  transform: rotate(225deg);
-}
-
-.account-details .account-fields {
-  padding: 0.65rem 0.95rem 0.35rem;
-}
-
 /* Groups the numbers without taking them out of the fields' grid. */
 .account-numbers {
   display: contents;

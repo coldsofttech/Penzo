@@ -16,3 +16,9 @@ export function categoryOptions(categories) {
     })),
   ]);
 }
+
+// The shipped Transfers - FX fee. Its id is the same in every family.
+const FEE = '45e6f742-a151-5dd2-ab8e-71518e9a0e5c';
+
+/** The categories a person can choose: FX fee is only for a transfer's own fee entry. */
+export const assignable = (categories) => categories.filter((each) => each.id !== FEE);

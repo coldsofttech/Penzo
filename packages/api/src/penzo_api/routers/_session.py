@@ -6,6 +6,7 @@ from penzo_api._deps import _ClientDep, _RegistryDep, _SignedInDep
 from penzo_api._routing import _CoreRoute
 from penzo_api._schemas import (
     _FamilyTransfers,
+    _MainCurrency,
     _Password,
     _PasswordChange,
     _RecoveryKey,
@@ -52,6 +53,12 @@ def new_recovery_key(body: _Password, signed_in: _SignedInDep) -> _RecoveryKey:
 def set_tax_region(body: _Region, signed_in: _SignedInDep) -> None:
     """Set the region new profiles start with."""
     signed_in.session.set_tax_region(body.tax_region)
+
+
+@router.put("/main-currency", summary="Set the main currency", status_code=_NO_CONTENT)
+def set_main_currency(body: _MainCurrency, signed_in: _SignedInDep) -> None:
+    """Admin only. Nothing already recorded is converted."""
+    signed_in.session.set_main_currency(body.main_currency)
 
 
 @router.put("/family-transfers", summary="Allow transfers between family", status_code=_NO_CONTENT)

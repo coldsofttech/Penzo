@@ -98,7 +98,16 @@ session.transactions.update(sent.id, transfer_account_id=None)  # unlinks
 
 Naming your other account adds the opposite entry there and links the two by `transfer_id`. The
 category is Transfers, "Between my accounts" unless you give another Transfers one. When the
-currencies differ, pass `transfer_amount_minor`, the size in the other account's currency.
+currencies differ, pass `transfer_amount_minor`, the size in the other account's currency, or
+`transfer_rate`, what one unit sent buys (a `Decimal` or text, not a float). `transfer_fee_minor`
+is an optional fee in the sending account's currency. It is part of the amount sent, so sending
+1,000.00 with a 5.00 fee converts 995.00. The transaction reports both as `transfer_rate` and
+`transfer_fee_minor`.
+
+The fee also has its own entry on the sending account, in Transfers / FX fee. The sending side
+names it in `fee_id` and the entry names the sending side in `fee_of_id`. The entry only records
+the fee: it is left out of balances and totals. Change the fee on the transfer. On the entry only
+the note can be changed, and deleting it removes the fee.
 Removing the link, changing to a category outside Transfers, or deleting one side also removes the
 other, or only unlinks it if it was imported. A bulk category change unlinks and keeps both.
 

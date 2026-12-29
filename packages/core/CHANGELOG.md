@@ -6,6 +6,8 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- `transfer_fee_minor` and `transfer_rate` on transfers between currencies. The fee also has its own linked entry (`fee_id`, `fee_of_id`), left out of balances and totals.
+- A family main currency: `main_currency` and `set_main_currency` on the session, and `TaxRegion.currency`.
 - Imported descriptions can be overridden; `original_description` keeps the statement's wording.
 - Accounts with no opening balance report the net of their transactions.
 - Filter transactions by money in or out, uncategorised or no merchant.
@@ -54,6 +56,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Fixed
 
+- `Money.format()` groups INR in lakhs; `Currency.digit_groups` says how.
 - Compiled wheels can create and open families.
 - Opening a new data file from several programs at once no longer fails, and a failed update leaves it unchanged.
 - The data file is no longer created in the current folder when the system data folder setting is empty.

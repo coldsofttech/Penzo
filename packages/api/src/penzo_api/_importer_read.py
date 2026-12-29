@@ -58,6 +58,7 @@ def _read_staged(
             "symbol": currency.symbol,
             "decimal_separator": currency.decimal_separator,
             "thousands_separator": currency.thousands_separator,
+            "digit_groups": currency.digit_groups,
             "file_name": staged.file_name,
             "file_sha256": staged.file_sha256,
             "file_type": staged.file_type,

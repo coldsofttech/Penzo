@@ -27,6 +27,7 @@ export default function AccountForm(props) {
     institutions,
     countries,
     taxRegion,
+    mainCurrency = 'GBP',
     rules,
     onSave,
     onCancel,
@@ -46,7 +47,7 @@ export default function AccountForm(props) {
   const home = REGION_COUNTRY.get(taxRegion) ?? 'GB';
   const [picked, setCountry] = useState(account?.country ?? home);
   const [currency, setCurrency] = useState(
-    account?.currency ?? COUNTRY_CURRENCY.get(picked) ?? 'GBP',
+    account?.currency ?? COUNTRY_CURRENCY.get(picked) ?? mainCurrency,
   );
   const [limited, setLimited] = useState(false);
   const [opening, setOpening] = useState(() => openingText(account));

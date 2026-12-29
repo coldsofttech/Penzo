@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ._fee import _place_fee, _remove_fee
+from ._fx import _check_terms, _other_size
 from ._transfer_categories import (
     _family_category,
     _others_category,
@@ -18,6 +20,8 @@ if TYPE_CHECKING:
     from sqlalchemy.orm import Session
 
     from penzo.family._session import FamilySession
+
+    from ._fx import _Terms
 
 __all__: list[str] = []
 
@@ -69,20 +73,6 @@ def _owned(family: FamilySession, session: Session, account_id: str) -> bool:
     return account is not None and account.profile_id == family.profile_id
 
 
-def _other_size(row: Any, currency: str, received: int | None) -> int:
-    """Return the other side's amount, signed the opposite way."""
-    from ._errors import TransactionError
-    from ._values import _amount
-
-    if currency == row.currency:
-        size = abs(int(row.amount_minor))
-    elif received is None:
-        raise TransactionError(f"Enter the amount in {currency} for the other account.")
-    else:
-        size = abs(int(_amount(received)))
-    return -size if row.amount_minor > 0 else size
-
-
 def _check_other(family: FamilySession, session: Session, account_id: str) -> None:
     """Refuse to change the other side of a transfer in a read-only account."""
     from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
@@ -116,7 +106,7 @@ def _link(
     row: Any,
     line: Any,
     account_id: str,
-    received: int | None,
+    terms: _Terms,
 ) -> None:
     """Add the other side of ``row`` to another account, and link the two."""
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
@@ -131,7 +121,8 @@ def _link(
         line.category_id = _family_category()
     elif line.category_id in (_family_category(), _others_category()):
         line.category_id = _own_accounts_category()
-    amount = _other_size(row, account.currency, received)
+    _check_terms(terms)
+    amount = _other_size(row, account.currency, terms, terms.fee or 0)
     row.transfer_id = new_id()
     row.merchant = None
     other = _TxnRow(
@@ -156,6 +147,7 @@ def _link(
             category_id=line.category_id,
         )
     )
+    _place_fee(session, row, other, terms.fee)
 
 
 def _unlink(family: FamilySession, session: Session, row: Any) -> None:
@@ -165,6 +157,7 @@ def _unlink(family: FamilySession, session: Session, row: Any) -> None:
     found = _partner(session, row)
     paired = row.transfer_id is not None and _is_paired(session, row.transfer_id)
     row.transfer_id = None
+    _remove_fee(session, row)
     if found is None:
         return
     other = found[0]
@@ -174,24 +167,4 @@ def _unlink(family: FamilySession, session: Session, row: Any) -> None:
         other.deleted_at = utc_now()
     other.transfer_id = None
     other.transfer_received = False
-
-
-def _follow(family: FamilySession, session: Session, row: Any, received: int | None) -> None:
-    """Carry a changed date or amount over to the other side. Imported values stay."""
-    found = _partner(session, row)
-    if found is None or row.transfer_received or _is_paired(session, row.transfer_id):
-        return
-    other, line = found
-    made = other.transfer_received or _owned(family, session, other.account_id)
-    if other.statement_id is not None or not made:
-        return
-    changes: dict[str, object] = {"date": row.date}
-    if other.currency == row.currency or received is not None:
-        changes["amount_minor"] = _other_size(row, other.currency, received)
-    changed = {k: v for k, v in changes.items() if getattr(other, k) != v}
-    if not changed:
-        return
-    _check_other(family, session, other.account_id)
-    for name, value in changed.items():
-        setattr(other, name, value)
-    line.amount_minor = other.amount_minor
+    _remove_fee(session, other)

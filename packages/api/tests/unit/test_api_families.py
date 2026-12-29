@@ -62,6 +62,15 @@ def test_recovery_and_password_change(
     assert region.status_code == 204
 
 
+def test_main_currency(client: TestClient, auth: dict[str, str]) -> None:
+    url = "/api/v1/session/main-currency"
+    assert client.get("/api/v1/session", headers=auth).json()["main_currency"] == "GBP"
+
+    assert client.put(url, headers=auth, json={"main_currency": "ZZZ"}).status_code == 422
+    assert client.put(url, headers=auth, json={"main_currency": "INR"}).status_code == 204
+    assert client.get("/api/v1/session", headers=auth).json()["main_currency"] == "INR"
+
+
 def test_profile_lifecycle(client: TestClient, auth: dict[str, str]) -> None:
     url = "/api/v1/profiles"
     body = {"name": "Asha", "type": "adult", "date_of_birth": "1990-05-17"}

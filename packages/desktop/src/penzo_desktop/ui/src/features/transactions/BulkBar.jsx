@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { categoryOptions } from '../../shared/categoryOptions.js';
+import { assignable, categoryOptions } from '../../shared/categoryOptions.js';
 import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 import ListSelect from '../../shared/components/ListSelect/ListSelect.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
@@ -25,7 +25,7 @@ export default function BulkBar(props) {
             onChoose={setCategory}
             options={[
               { value: '', label: 'Keep category', icon: 'dash-circle' },
-              ...categoryOptions(categories),
+              ...categoryOptions(assignable(categories)),
             ]}
           />
           <ListSelect

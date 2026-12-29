@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Transfers between currencies show the exchange rate and take an optional fee, shown as its own **FX fee** entry linked to the transfer and left out of balances and totals. **Plans & features** lists the planned Pro currency features.
+- The family has a main currency, set by the admin in **Settings > Family**; new accounts and the Spending by category widget start with it. Also in Python and the API.
 - Pro: choose in **Settings > Display** which currencies show total cards on Transactions. Also in Python and the API.
 - Pro: the admin can approve, merge or dismiss several pending categories, merchants, banks and companies at once.
 - Pro: change the merchant of many transactions at once, with or without the category.
@@ -178,6 +180,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- INR amounts are grouped in lakhs, such as ₹1,20,000.00.
 - The bar for changing ticked transactions now lines up on one row.
 - What a bulk approval could not do now shows on one row that opens for the full list.
 - Approving a merchant, rule or subcategory no longer also approves its pending category; approve that first.

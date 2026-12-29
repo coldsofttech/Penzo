@@ -80,7 +80,9 @@ class _TransactionStore:
 
     def _check_allowed(self, category_id: str) -> None:
         from ._errors import TransactionError
-        from ._transfer_categories import _family_category
+        from ._transfer_categories import _family_category, _fee_category
 
+        if category_id == _fee_category():
+            raise TransactionError("FX fee is only for the fee of a transfer.")
         if category_id == _family_category() and not self._family.family_transfers:
             raise TransactionError("The admin has not turned on transfers between family accounts.")

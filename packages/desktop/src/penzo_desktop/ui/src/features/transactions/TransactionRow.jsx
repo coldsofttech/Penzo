@@ -10,6 +10,8 @@ import DetailsCells from './DetailsCells.jsx';
 export default function TransactionRow(props) {
   const { row, transfer, icons, parts, shows, selected, onSelect, onEdit, onDelete } = props;
   const other = transferTitle(row.amount_minor > 0, row.transfer_account_name);
+  // A fee entry only records part of its transfer, so it is shown muted and not ticked.
+  const fee = Boolean(row.fee_of_id);
   const title = other || row.merchant || row.description || 'Transaction';
   const actions = row.editable
     ? [
@@ -26,7 +28,7 @@ export default function TransactionRow(props) {
   return (
     <tr>
       <td>
-        {row.editable && (
+        {row.editable && !fee && (
           <input
             type="checkbox"
             aria-label={`Select ${title} on ${show(row.date)}`}
@@ -65,7 +67,7 @@ export default function TransactionRow(props) {
       {shows('note') && <td className="transaction-text-cell">{row.note}</td>}
       {shows('currency') && <td>{row.currency}</td>}
       {shows('amount') && (
-        <td className={`amount ${moneyTone(row.amount_minor, transfer)}`}>
+        <td className={`amount ${fee ? 'muted' : moneyTone(row.amount_minor, transfer)}`}>
           {formatAmount(row.amount_minor, row.currency)}
         </td>
       )}

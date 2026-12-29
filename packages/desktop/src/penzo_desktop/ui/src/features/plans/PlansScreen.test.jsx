@@ -46,6 +46,10 @@ it('compares the plans and leads to the license', async () => {
   expect(onViewLicense).toHaveBeenCalledOnce();
   expect(screen.getByRole('row', { name: /Category icons/ })).toHaveTextContent('2,078');
   expect(screen.getByRole('row', { name: /files at once/ })).toHaveTextContent('Not included');
+  expect(screen.getByRole('row', { name: /fee on your transfers/ })).not.toHaveTextContent(
+    'Not included',
+  );
+  expect(screen.getByRole('row', { name: /Frankfurter/ })).toHaveTextContent('Planned');
   expect(screen.getByRole('row', { name: /built-in categorisation rules/ })).toHaveTextContent(
     'Basic: 26 rules',
   );

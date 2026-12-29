@@ -1,4 +1,4 @@
-import { categoryOptions } from '../../shared/categoryOptions.js';
+import { assignable, categoryOptions } from '../../shared/categoryOptions.js';
 import { transferIds } from './transfer.js';
 
 /** Money in is never spend, unless it is a refund; money out is never income. */
@@ -24,7 +24,8 @@ export const isRefund = (transaction, categories) =>
  */
 export function categoryChoices(categories, transaction, direction, refund, transfer = false) {
   const transfers = transferIds(categories);
-  if (transfer) return categoryOptions(categories).filter(({ value }) => transfers.has(value));
+  if (transfer)
+    return categoryOptions(assignable(categories)).filter(({ value }) => transfers.has(value));
   const own = transaction?.category_id;
   if (refund && direction === 'in') {
     const usual = refundCategoryId(categories);

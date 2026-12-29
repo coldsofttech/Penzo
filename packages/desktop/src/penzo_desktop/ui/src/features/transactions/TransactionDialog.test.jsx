@@ -91,4 +91,44 @@ describe('TransactionDialog transfers', () => {
       }),
     );
   });
+
+  it('offers to link a payment only for a refund', async () => {
+    const { user } = show();
+    const offer = () => screen.queryByRole('button', { name: 'Link to a payment' });
+
+    await user.click(screen.getByRole('button', { name: 'Money in' }));
+    expect(offer()).not.toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox', { name: 'Refund' }));
+    expect(offer()).toBeInTheDocument();
+  });
+});
+
+describe('TransactionDialog between currencies', () => {
+  it('fills the amount from the rate and saves it with the fee', async () => {
+    const onSave = vi.fn();
+    const user = userEvent.setup();
+    const rupees = { id: 'a3', name: 'Rupees', currency: 'INR', type: 'savings' };
+    render(
+      <TransactionDialog
+        accounts={[...accounts, rupees]}
+        categories={categories}
+        onSave={onSave}
+        onCancel={() => {}}
+      />,
+    );
+
+    await user.click(screen.getByRole('checkbox', { name: 'Transfer' }));
+    await user.type(screen.getByRole('textbox', { name: /^Amount$/ }), '1000');
+    await user.click(screen.getByRole('combobox', { name: 'To' }));
+    await user.click(screen.getByRole('option', { name: /Rupees/ }));
+    await user.click(screen.getByText('Fee and exchange rate'));
+    await user.type(screen.getByRole('textbox', { name: /^Fee in GBP/ }), '5');
+    await user.type(screen.getByRole('textbox', { name: /^Exchange rate/ }), '105');
+    expect(screen.getByRole('textbox', { name: 'Amount in INR' })).toHaveValue('104475.00');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(onSave).toHaveBeenCalledWith(
+      expect.objectContaining({ transfer_fee_minor: 500, transfer_rate: '105' }),
+    );
+  });
 });

@@ -54,6 +54,9 @@ export const newRecoveryKey = async (password) =>
 export const setFamilyTaxRegion = (region) =>
   request(`${SESSION}/tax-region`, 'PUT', { tax_region: region });
 
+export const setFamilyMainCurrency = (currency) =>
+  request(`${SESSION}/main-currency`, 'PUT', { main_currency: currency });
+
 export const setFamilyTransfers = (enabled) =>
   request(`${SESSION}/family-transfers`, 'PUT', { enabled });
 

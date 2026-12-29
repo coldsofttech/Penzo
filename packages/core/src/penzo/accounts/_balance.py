@@ -60,6 +60,7 @@ def _balances(
         _TxnRow.account_id == _AccountRow.id,
         or_(_AccountRow.opening_date.is_(None), _TxnRow.date > _AccountRow.opening_date),
         _TxnRow.deleted_at.is_(None),
+        _TxnRow.fee_of_id.is_(None),
     )
     query = (
         select(

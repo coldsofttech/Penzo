@@ -21,6 +21,7 @@ import './styles/avatar.css';
 import './styles/categories.css';
 import './styles/icon-picker.css';
 import './styles/crash.css';
+import './styles/accordion.css';
 import './styles/accounts.css';
 import './styles/account-card.css';
 import './styles/confirm.css';

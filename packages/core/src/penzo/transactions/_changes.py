@@ -8,11 +8,13 @@ from ._base import _TransactionStore
 
 if TYPE_CHECKING:
     from datetime import date
+    from decimal import Decimal
     from types import EllipsisType
     from typing import Any
 
     from sqlalchemy.orm import Session
 
+    from ._fx import _Terms
     from ._model import Transaction
 
 __all__: list[str] = []
@@ -37,11 +39,14 @@ class _TransactionChanges(_TransactionStore):
         note: str | EllipsisType | None = ...,
         transfer_account_id: str | EllipsisType | None = ...,
         transfer_amount_minor: int | None = None,
+        transfer_fee_minor: int | None = None,
+        transfer_rate: Decimal | str | None = None,
     ) -> Transaction:
         """Change a transaction. Details left out stay as they are.
 
         A transfer's date and amount follow on its other side. Naming another account links a new
         other side. None, or a category outside Transfers, removes the link and the entry it made.
+        The fee and rate are as for ``add``; left out they stay, and a fee of 0 removes it.
 
         Raises:
             LockedValueError: If the date or amount of an imported one would change.
@@ -53,8 +58,10 @@ class _TransactionChanges(_TransactionStore):
 
         from ._errors import LockedValueError, TransactionError
         from ._filters import _uncategorised
+        from ._follow import _follow
+        from ._fx import _Terms
         from ._refunds import _check_refunds
-        from ._transfers import _follow, _is_transfer, _partner, _unlink
+        from ._transfers import _is_transfer, _partner, _unlink
         from ._values import _amount, _day, _text
 
         source: dict[str, object] = {}
@@ -66,12 +73,17 @@ class _TransactionChanges(_TransactionStore):
             source["description"] = _text(description, "Description", 500)
         self._check_writable(self.get(transaction_id).account_id)
         locked = _sync_plan(self._family)
+        terms = _Terms(transfer_amount_minor, transfer_fee_minor, transfer_rate)
         with self._family.accounts._write() as session:
             row, line = self._found(session, transaction_id)
             changed = {k: v for k, v in source.items() if getattr(row, k) != v}
             renamed = merchant is not ... and _text(merchant, "Merchant", 60) != row.merchant
-            if row.transfer_received and (changed or renamed or transfer_account_id is not ...):
+            moved = transfer_account_id is not ... or terms.fee is not None or terms.has_fx
+            if row.transfer_received and (changed or renamed or moved):
                 raise LockedValueError("Only the sender can change this transfer.")
+            recategorised = category_id is not ... and category_id != line.category_id
+            if row.fee_of_id and (changed or renamed or moved or recategorised):
+                raise LockedValueError("Change the fee on its transfer.")
             if row.statement_id is not None:
                 if changed.keys() - {"description"}:
                     raise LockedValueError("An imported date and amount are locked.")
@@ -98,27 +110,25 @@ class _TransactionChanges(_TransactionStore):
                 if not found or found[0].account_id != transfer_account_id:
                     _unlink(self._family, session, row)
                     if transfer_account_id:
-                        self._link_to(
-                            session, row, line, transfer_account_id, transfer_amount_minor
-                        )
+                        self._link_to(session, row, line, transfer_account_id, terms)
             mine = row.transfer_id and not row.transfer_received
             if mine and not _is_transfer(session, line.category_id):
                 if transfer_account_id is not ... and transfer_account_id:
                     raise TransactionError("A transfer needs a Transfers category.")
                 _unlink(self._family, session, row)
-            _follow(self._family, session, row, transfer_amount_minor)
+            _follow(self._family, session, row, terms)
             _check_refunds(session, row, line)
         return self.get(transaction_id)
 
     def _link_to(
-        self, session: Session, row: Any, line: Any, account_id: str, received: int | None
+        self, session: Session, row: Any, line: Any, account_id: str, terms: _Terms
     ) -> None:
         from ._transfer_categories import _own_accounts_category
         from ._transfers import _is_transfer, _link
 
         if not _is_transfer(session, line.category_id):
             line.category_id = _own_accounts_category()
-        _link(self._family, session, row, line, account_id, received)
+        _link(self._family, session, row, line, account_id, terms)
 
     def delete(self, transaction_id: str) -> None:
         """Delete a transaction added by hand. Imported ones stay.

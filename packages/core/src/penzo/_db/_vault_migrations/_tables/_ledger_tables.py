@@ -105,6 +105,8 @@ class _TxnRow(_Record, _VaultBase):
     transfer_id: Mapped[str | None] = mapped_column(String(36), index=True, default=None)
     # The side another profile sent: only its note and category can be changed here.
     transfer_received: Mapped[bool] = mapped_column(Boolean(), default=False)
+    # Set on a transfer's fee entry: the sending side it belongs to.
+    fee_of_id: Mapped[str | None] = mapped_column(String(36), index=True, default=None)
 
 
 class _TxnLineRow(_VaultBase):

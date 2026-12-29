@@ -53,6 +53,7 @@ export default function SettingsScreen(props) {
         <div {...panel('family')}>
           <FamilySettings
             taxRegion={session.tax_region}
+            mainCurrency={session.main_currency}
             familyTransfers={session.family_transfers}
             onSession={onSession}
           />

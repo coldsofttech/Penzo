@@ -6,6 +6,8 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Fixed
 
+- INR amounts are grouped in lakhs, such as ₹1,20,000.00.
+- **Link to a payment** now shows only when **Refund** is selected.
 - Calendars and dropdowns near the bottom of a page now open upwards when there is more room there.
 - A thin dark line no longer shows down the left edge of the window on a second screen with different scaling.
 
@@ -27,6 +29,10 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- A transfer's fee is listed as its own **FX fee** entry, linked both ways to the sending side.
+
+- A transfer between currencies has a **Fee and exchange rate** section showing what was converted, and **Plans & features** lists the currency features.
+- **Settings > Family** has a **Main currency** choice, which **Spending by category** starts on.
 - The home banner shows a drawing and lines suited to a junior’s age, and a birthday drawing for juniors and adults.
 - Ready-made periods and quick filters in the Transactions page's Filters menu.
 - A family setting for transfers between profiles, and family accounts in **To account**.

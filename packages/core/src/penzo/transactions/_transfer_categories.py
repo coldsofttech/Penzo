@@ -27,3 +27,9 @@ def _card_category() -> str:
     from penzo.categories._seed import _key_id
 
     return _key_id("transfers.card_payments")
+
+
+def _fee_category() -> str:
+    from penzo.categories._seed import _key_id
+
+    return _key_id("transfers.fx_fee")

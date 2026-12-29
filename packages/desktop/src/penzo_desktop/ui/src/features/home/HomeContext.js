@@ -2,5 +2,10 @@ import { createContext } from 'react';
 
 const nothing = () => {};
 
-/** The app's notifications and its pages, for what the home page links to. */
-export const HomeContext = createContext({ notices: [], onRead: nothing, onOpen: nothing });
+/** What widgets share: notifications, links to the app's pages and the family's main currency. */
+export const HomeContext = createContext({
+  notices: [],
+  onRead: nothing,
+  onOpen: nothing,
+  mainCurrency: '',
+});

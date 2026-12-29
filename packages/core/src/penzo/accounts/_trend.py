@@ -73,6 +73,7 @@ def _movements(family: FamilySession, account_ids: list[str]) -> dict[str, list[
             _TxnRow.account_id.in_(account_ids),
             _TxnRow.date > _AccountRow.opening_date,
             _TxnRow.deleted_at.is_(None),
+            _TxnRow.fee_of_id.is_(None),
         )
         .group_by(_TxnRow.account_id, _TxnRow.date)
         .order_by(_TxnRow.date)

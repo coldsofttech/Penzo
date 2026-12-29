@@ -1,11 +1,11 @@
-import Field from '../../shared/components/Field/Field.jsx';
 import ListSelect from '../../shared/components/ListSelect/ListSelect.jsx';
 import { choiceDetails, choiceValue, transferChoices } from './transferChoices.js';
+import TransferFxFields from './TransferFxFields.jsx';
 
-/** Where a transfer went or came from, and what arrived there when its currency differs. */
+/** Where a transfer went or came from, with its rate and fee when the currency differs. */
 export default function TransferFields(props) {
   const { moneyIn, accounts, merchants, merchantTypes, merchant, other } = props;
-  const { currency, received, onChoose, onReceived } = props;
+  const { currency, values, onChoose, onChange } = props;
   return (
     <>
       <div className="tx-required">
@@ -23,14 +23,7 @@ export default function TransferFields(props) {
         )}
       </div>
       {other && other.currency !== currency && (
-        <Field
-          label={`Amount in ${other.currency}`}
-          inputMode="decimal"
-          placeholder="0.00"
-          required
-          value={received}
-          onChange={onReceived}
-        />
+        <TransferFxFields {...{ values, currency, other, onChange }} />
       )}
     </>
   );

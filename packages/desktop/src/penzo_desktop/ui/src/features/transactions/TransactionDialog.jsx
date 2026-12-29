@@ -11,6 +11,7 @@ import NewRefundLink from './links/NewRefundLink.jsx';
 import RefundLink from './links/RefundLink.jsx';
 import { useNewRefund } from './links/useNewRefund.js';
 import { merchantChoices } from './merchantChoices.js';
+import FeeLink from './links/FeeLink.jsx';
 import { originalDescription, startValues, subtitle, toDetails } from './transactionForm.js';
 import TransactionKind from './TransactionKind.jsx';
 import TransactionPreview from './TransactionPreview.jsx';
@@ -21,7 +22,7 @@ import { useTransactionKind } from './useTransactionKind.js';
 /** Add a transaction by hand, or edit `transaction`. */
 export default function TransactionDialog(props) {
   const { transaction, accounts, categories, onSave, onCancel } = props;
-  const { merchants = [], merchantTypes = [], targets = [], onLinked } = props;
+  const { merchants = [], merchantTypes = [], targets = [], onLinked, onOpen } = props;
   const [values, setValues] = useState(() =>
     startValues(transaction, [...accounts, ...targets], todayIso()),
   );
@@ -36,7 +37,7 @@ export default function TransactionDialog(props) {
   const kind = useTransactionKind({ transaction, categories, others, setValues });
   const { refund, transfer } = kind;
   const [payment, setPayment] = useNewRefund(values);
-  const addsMoneyIn = !transaction && values.direction === 'in' && !transfer;
+  const addsRefund = !transaction && refund && !transfer;
   const choices = categoryChoices(
     categories,
     transaction,
@@ -67,7 +68,7 @@ export default function TransactionDialog(props) {
         const asks = transfer && !received && !isTransfer(transaction, categories);
         if (asks && !other && !values.merchant) throw new Error('Choose where the money went.');
         const details = toDetails(values, currency, transaction, transfer, other);
-        if (addsMoneyIn && payment) details.payment_id = payment.id;
+        if (addsRefund && payment) details.payment_id = payment.id;
         await onSave(details);
       }}
     >
@@ -134,9 +135,9 @@ export default function TransactionDialog(props) {
             merchant={values.merchant}
             other={other}
             currency={currency}
-            received={values.received}
+            values={values}
             onChoose={sendTo}
-            onReceived={set('received')}
+            onChange={(changes) => setValues((last) => ({ ...last, ...changes }))}
           />
         )}
         {!received && !transfer && (
@@ -156,8 +157,9 @@ export default function TransactionDialog(props) {
             onChange={set('description')}
           />
         )}
-        {transaction && onLinked && <RefundLink {...{ transaction, onLinked }} />}
-        {addsMoneyIn && <NewRefundLink {...{ values, currency, payment }} onPick={setPayment} />}
+        {transaction?.fee_id && <FeeLink {...{ transaction, onOpen }} />}
+        {transaction && onLinked && <RefundLink {...{ transaction, refund, onLinked }} />}
+        {addsRefund && <NewRefundLink {...{ values, currency, payment }} onPick={setPayment} />}
         <p className="field tx-wide">
           <label htmlFor={noteId}>Note</label>
           <textarea

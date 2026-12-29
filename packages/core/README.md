@@ -9,7 +9,7 @@ exits, so any front end can reuse it.
   point numbers. `Currency` (from `penzo.money`) lists every supported currency, and a code such as
   `"GBP"` works too. Each one has a short form (`.code`, `GBP`) and a full name (`.full_name`,
   `Great British Pound`). `Money.format()` shows an amount with the currency's usual
-  separators, such as `1,250.00`.
+  separators, such as `1,250.00`, or `1,20,000.00` for INR.
 - **One sign convention**: money out is negative and money in is positive. `direction_of`, `outflow`,
   `inflow` and `to_account_sign` (from `penzo.money`) tell you which way money moves and convert
   bank-style amounts, such as a credit-card purchase shown as positive.

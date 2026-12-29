@@ -48,7 +48,7 @@ name = "Transfers"
 icon = "arrow-left-right"
 type = "excluded"
 system = true
-subcategories = [{ key = "between_my_accounts", name = "Between my accounts", icon = "arrow-repeat", system = true }, { key = "card_payments", name = "Card payments", icon = "credit-card", system = true }, { key = "between_family_accounts", name = "Between family accounts", icon = "heart", system = true }, { key = "with_others", name = "Sent to or from others", icon = "cash-coin", system = true }]
+subcategories = [{ key = "between_my_accounts", name = "Between my accounts", icon = "arrow-repeat", system = true }, { key = "card_payments", name = "Card payments", icon = "credit-card", system = true }, { key = "between_family_accounts", name = "Between family accounts", icon = "heart", system = true }, { key = "with_others", name = "Sent to or from others", icon = "cash-coin", system = true }, { key = "fx_fee", name = "FX fee", icon = "currency-exchange", system = true }]
 
 [[category]]
 key = "cash"

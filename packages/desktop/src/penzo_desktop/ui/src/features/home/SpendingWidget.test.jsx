@@ -5,6 +5,7 @@ import { axe } from 'vitest-axe';
 import { getSpending } from '../../api/transactions/index.js';
 import { RevealContext } from '../../shared/privacy.js';
 import { SPENDING_DEFAULTS } from './sizes.js';
+import { HomeContext } from './HomeContext.js';
 import SpendingWidget from './SpendingWidget.jsx';
 
 vi.mock('../../api/categories/index.js', () => ({
@@ -65,4 +66,24 @@ it('saves the choice', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Chart' }));
   await userEvent.click(screen.getByRole('button', { name: 'Save' }));
   expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ parts: 'chart' }));
+});
+
+it.each([
+  ['the main currency', {}, 'INR', '\u20b93.00'],
+  ['the chosen currency', { currency: 'GBP' }, 'INR', '\u00a375.00'],
+  ['the first currency without the main one', {}, 'USD', '\u00a375.00'],
+])('shows %s', async (_, settings, mainCurrency, amount) => {
+  getSpending.mockResolvedValue([row('Food', 7500), { ...row('Rent', 300), currency: 'INR' }]);
+  render(
+    <HomeContext value={{ mainCurrency }}>
+      <RevealContext value={true}>
+        <SpendingWidget
+          period="last_30_days"
+          settings={{ ...SPENDING_DEFAULTS, ...settings }}
+          onChange={vi.fn()}
+        />
+      </RevealContext>
+    </HomeContext>,
+  );
+  expect((await screen.findAllByText(amount, { exact: false })).length).toBeGreaterThan(0);
 });

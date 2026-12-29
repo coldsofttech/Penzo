@@ -21,6 +21,15 @@ with penzo.client() as client:
 Free allows one family on a computer; an add-on can allow more. If the limit later drops, nothing is
 deleted: the primary family, then the oldest, stay writable.
 
+## Main currency
+
+```python
+session.main_currency  # the tax region's currency until chosen
+session.set_main_currency("EUR")  # admin only
+```
+
+Accounts and transactions keep their own currencies; nothing is converted.
+
 ## Errors
 
 Family errors are subclasses of `FamilyError`, which is a `ValueError`.

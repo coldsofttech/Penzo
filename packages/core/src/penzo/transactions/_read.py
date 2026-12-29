@@ -52,14 +52,25 @@ def _rows(
     from penzo.profiles._table import _ProfileRow
 
     from ._filters import _uncategorised
+    from ._fx import _rate
     from ._model import Transaction
     from ._sort import _order
     from ._totals import _scoped
 
     parent = aliased(_CategoryRow)
     other, there = aliased(_TxnRow), aliased(_AccountRow)
+    # The fee entry of this side, and of the other one.
+    fee, their_fee = aliased(_TxnRow), aliased(_TxnRow)
     query = select(
-        _TxnRow, _TxnLineRow, _CategoryRow.name, parent.name, other, there, _ProfileRow.name
+        _TxnRow,
+        _TxnLineRow,
+        _CategoryRow.name,
+        parent.name,
+        other,
+        there,
+        _ProfileRow.name,
+        fee.id,
+        func.coalesce(fee.amount_minor, their_fee.amount_minor),
     ).select_from(_TxnRow)
     query = _scoped(query, list(accounts), conditions)
     chosen = func.coalesce(_TxnLineRow.category_id, _uncategorised())
@@ -75,14 +86,20 @@ def _rows(
     )
     query = query.outerjoin(there, and_(there.id == other.account_id, there.deleted_at.is_(None)))
     query = query.outerjoin(_ProfileRow, _ProfileRow.id == there.profile_id)
+    for entry, sender in ((fee, _TxnRow), (their_fee, other)):
+        query = query.outerjoin(
+            entry, and_(entry.fee_of_id == sender.id, entry.deleted_at.is_(None))
+        )
     order = (*_order(sort, accounts, _CategoryRow, parent), _TxnRow.id)
     query = query.order_by(*(each.desc() if descending else each.asc() for each in order))
     found = []
     paired = set(session.scalars(select(_PairedRow.transfer_id)))
     for result in session.execute(query.offset(offset).limit(limit)):
-        row, line, name, above, partner, linked, holder = result
+        row, line, name, above, partner, linked, holder, fee_id, charged = result
         account = accounts[row.account_id]
         theirs = linked is not None and linked.profile_id != account.profile_id
+        cost = -charged if linked and charged else None
+        rate = _rate(row, partner if linked else None, cost)
         found.append(
             Transaction(
                 id=row.id,
@@ -104,6 +121,10 @@ def _rows(
                 transfer_account_name=_named(linked, holder if theirs else None),
                 transfer_amount_minor=partner.amount_minor if linked else None,
                 transfer_received=row.transfer_received,
+                transfer_fee_minor=cost,
+                transfer_rate=rate,
+                fee_id=fee_id,
+                fee_of_id=row.fee_of_id,
                 transfer_other_kept=partner is not None
                 and (
                     partner.statement_id is not None

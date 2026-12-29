@@ -70,6 +70,7 @@ class _TransactionRefunds(_TransactionStore):
             *_conditions(wanted, [currency], self._family, everyone=False),
             _TxnRow.currency == currency,
             _TxnRow.transfer_id.is_(None),
+            _TxnRow.fee_of_id.is_(None),
             -_TxnRow.amount_minor - _refunded_of(_TxnRow.id) >= amount_minor,
         ]
         with self._family._sessions()() as session:
@@ -130,7 +131,7 @@ class _TransactionRefunds(_TransactionStore):
                 raise TransactionError("Link money received to a payment.")
             if row.currency != paid.currency:
                 raise TransactionError("A refund must be in the payment's currency.")
-            if row.transfer_id or paid.transfer_id:
+            if row.transfer_id or paid.transfer_id or paid.fee_of_id:
                 raise TransactionError("A transfer cannot be refunded.")
             if session.get(_RefundRow, row.id) is not None:
                 raise TransactionError("This refund is already linked.")

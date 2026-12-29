@@ -5,6 +5,7 @@ Passwords and recovery keys are ``SecretStr`` so they cannot be printed by accid
 
 from datetime import date, datetime
 
+from penzo.money import Currency
 from penzo.profiles import ProfileType, TaxRegion
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
@@ -67,6 +68,10 @@ class _Region(BaseModel):
     tax_region: TaxRegion
 
 
+class _MainCurrency(BaseModel):
+    main_currency: Currency
+
+
 class _FamilyTransfers(BaseModel):
     enabled: bool
 
@@ -88,6 +93,7 @@ class _Session(BaseModel):
     family: _Family
     read_only: bool
     tax_region: TaxRegion
+    main_currency: Currency
     family_transfers: bool
     profile_id: str
     is_admin: bool

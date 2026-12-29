@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import {
-  addTransaction,
   deleteTransaction,
   changeTransactions,
-  updateTransaction,
+  getTransaction,
 } from '../../api/transactions/index.js';
 import { useAction } from '../../hooks/useAction.js';
 import { useTransactionColumns } from '../../hooks/useTransactionColumns.js';
@@ -18,8 +17,7 @@ import { COLUMNS } from './columns.js';
 import DeleteDialog from './DeleteDialog.jsx';
 import EmptyTransactions from './EmptyTransactions.jsx';
 import { NO_FILTERS } from './query.js';
-import { afterSave } from './afterSave.js';
-import TransactionDialog from './TransactionDialog.jsx';
+import EditingDialog from './EditingDialog.jsx';
 import TransactionFilters from './TransactionFilters.jsx';
 import SuggestionBanner from './links/SuggestionBanner.jsx';
 import TransactionTotals from './TransactionTotals.jsx';
@@ -150,33 +148,17 @@ export default function TransactionsBoard(props) {
       )}
       <Pager total={data.total_count} view={view} paging={list.paging} />
       {editing && (
-        <TransactionDialog
-          transaction={editing === 'new' ? undefined : editing}
+        <EditingDialog
+          editing={editing}
           accounts={writable}
-          categories={lookups.categories}
-          merchants={lookups.savedMerchants}
-          merchantTypes={lookups.merchantTypes}
-          targets={lookups.targets}
-          onCancel={() => setEditing(null)}
-          onLinked={() => {
-            setEditing(null);
-            change(() => {});
-          }}
-          onSave={async ({ payment_id: paymentId, ...details }) => {
-            const before = editing === 'new' ? undefined : editing;
-            const saved = before
-              ? await updateTransaction(before.id, details)
-              : await addTransaction(details);
-            setEditing(null);
+          lookups={lookups}
+          change={change}
+          onSaved={() => {
             list.reload();
             onChanged?.();
-            // The transaction is saved by now, so a refusal here is only reported.
-            const { merchant } = details;
-            if (merchant || paymentId) {
-              const merchants = lookups.savedMerchants;
-              change(() => afterSave({ saved, before, merchants, merchant, paymentId }));
-            }
           }}
+          onClose={() => setEditing(null)}
+          onOpen={(id) => action.run(async () => setEditing(await getTransaction(id)))}
         />
       )}
       {deleting && (

@@ -12,12 +12,12 @@ import RefundPicker from './RefundPicker.jsx';
  * What a saved transaction refunds, or has had refunded. Linking or unlinking applies at once,
  * then `onLinked` closes the form, whose values are by then out of date.
  */
-export default function RefundLink({ transaction, onLinked }) {
+export default function RefundLink({ transaction, refund, onLinked }) {
   const [picking, setPicking] = useState(false);
   const action = useAction();
   const { refund_of_id: linked, refunded_minor: refunded, amount_minor: amount } = transaction;
   if (refunded) return <PaymentRefunds {...{ transaction, onLinked }} />;
-  const canLink = amount > 0 && !transaction.transfer_id && transaction.editable;
+  const canLink = refund && amount > 0 && !transaction.transfer_id && transaction.editable;
   if (!linked && !canLink) return null;
   return (
     <div className="field tx-wide">

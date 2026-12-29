@@ -1,4 +1,5 @@
 import { exponentOf, toMinor, toText } from '../../shared/money.js';
+import { fxDetails } from './fx.js';
 import { isHiddenLink } from './transfer.js';
 
 /** The other side's amount, as typed. It is only shown when the currencies differ. */
@@ -6,6 +7,14 @@ function received(transaction, accounts) {
   const { transfer_amount_minor: minor, transfer_account_id: id } = transaction;
   const currency = accounts.find((each) => each.id === id)?.currency;
   return minor && currency ? toText(Math.abs(minor), exponentOf(currency)) : '';
+}
+
+/** The fee, as typed. It is in the currency of the side that sends. */
+function feeText(transaction, accounts) {
+  const { amount_minor: minor, currency, transfer_fee_minor: fee } = transaction;
+  const theirs = accounts.find((each) => each.id === transaction.transfer_account_id);
+  const from = minor < 0 ? currency : theirs?.currency;
+  return fee && from ? toText(fee, exponentOf(from)) : '';
 }
 
 /** What to do about the other side. Nothing is sent when it stays as it is. */
@@ -18,9 +27,7 @@ function linkDetails(values, transaction, other) {
     details.transfer_account_id = chosen;
   }
   if (chosen && values.currency !== other.currency) {
-    const minor = toMinor(values.received, exponentOf(other.currency));
-    if (!minor || minor < 0) throw new Error(`Enter the amount in ${other.currency}.`);
-    details.transfer_amount_minor = minor;
+    Object.assign(details, fxDetails(values, values.currency, other));
   }
   return details;
 }
@@ -39,6 +46,8 @@ export function startValues(transaction, accounts, today) {
       note: '',
       transfer_account_id: '',
       received: '',
+      fee: '',
+      rate: '',
     };
   }
   const { amount_minor: minor, currency } = transaction;
@@ -53,6 +62,8 @@ export function startValues(transaction, accounts, today) {
     note: transaction.note ?? '',
     transfer_account_id: transaction.transfer_account_id ?? '',
     received: received(transaction, accounts),
+    fee: feeText(transaction, accounts),
+    rate: '',
   };
 }
 

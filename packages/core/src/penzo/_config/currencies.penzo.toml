@@ -1,5 +1,6 @@
 # ISO 4217 currencies: full name, symbol (the code where there is no common one), decimal places (minor units) and the default separators
 # used to display an amount. Separators vary by country; these are one default per currency.
+# `digit_groups` is the size of the last group of digits and of those before it, when not all threes.
 
 [currencies]
 AED = { name = "UAE Dirham", symbol = "د.إ", decimals = 2, decimal_separator = ".", thousands_separator = "," }
@@ -68,7 +69,7 @@ HTG = { name = "Haitian Gourde", symbol = "G", decimals = 2, decimal_separator =
 HUF = { name = "Hungarian Forint", symbol = "Ft", decimals = 2, decimal_separator = ",", thousands_separator = " " }
 IDR = { name = "Indonesian Rupiah", symbol = "Rp", decimals = 2, decimal_separator = ",", thousands_separator = "." }
 ILS = { name = "Israeli New Shekel", symbol = "₪", decimals = 2, decimal_separator = ".", thousands_separator = "," }
-INR = { name = "Indian Rupee", symbol = "₹", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+INR = { name = "Indian Rupee", symbol = "₹", decimals = 2, decimal_separator = ".", thousands_separator = ",", digit_groups = [3, 2] }
 IQD = { name = "Iraqi Dinar", symbol = "ع.د", decimals = 3, decimal_separator = ".", thousands_separator = "," }
 IRR = { name = "Iranian Rial", symbol = "﷼", decimals = 2, decimal_separator = ".", thousands_separator = "," }
 ISK = { name = "Icelandic Krona", symbol = "kr", decimals = 0, decimal_separator = ",", thousands_separator = "." }

@@ -11,12 +11,19 @@ export const FILTERS = [
 export const matches = (row, filter) =>
   filter === 'all' || Boolean(filter === 'duplicates' ? row.duplicate : row.problem);
 
+/** Digits split from the right: `last` of them, then `others` at a time. */
+function groupDigits(digits, last, others) {
+  if (digits.length <= last) return [digits];
+  return [...groupDigits(digits.slice(0, -last), others, others), digits.slice(-last)];
+}
+
 /** The amount with the currency's symbol and separators, as the server describes them. */
 export function formatMoney(minor, currency) {
   if (minor === null) return '–';
   const { symbol, exponent, decimal_separator: mark, thousands_separator: group } = currency;
+  const [last, others] = currency.digit_groups ?? [3, 3];
   const [whole, fraction] = toText(Math.abs(minor), exponent).split('.');
-  const grouped = whole.replace(/\B(?=(\d{3})+$)/g, group);
+  const grouped = groupDigits(whole, last, others).join(group);
   // A symbol ending in a letter or full stop would run into the digits.
   const gap = /[\p{L}.]$/u.test(symbol) ? ' ' : '';
   const amount = fraction ? `${grouped}${mark}${fraction}` : grouped;

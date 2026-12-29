@@ -1,11 +1,22 @@
 """Request and response models for transactions."""
 
 import datetime as dt
+from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 _ID = Field(max_length=36)
 _RECEIVED = Field(default=None, description="The size in the other account's currency.")
+_FEE = Field(
+    default=None,
+    ge=0,
+    description="Between currencies: minor units of the sending account, inside the amount sent.",
+)
+_RATE = Field(
+    default=None,
+    gt=0,
+    description="What one unit sent buys. Give it instead of the other account's amount.",
+)
 _AMOUNT = Field(description="Minor units. Money out is negative, money in is positive.")
 
 
@@ -19,6 +30,8 @@ class _TransactionCreate(BaseModel):
     note: str | None = Field(default=None, max_length=500)
     transfer_account_id: str | None = Field(default=None, max_length=36)
     transfer_amount_minor: int | None = _RECEIVED
+    transfer_fee_minor: int | None = _FEE
+    transfer_rate: Decimal | None = _RATE
 
 
 class _TransactionUpdate(BaseModel):
@@ -32,6 +45,8 @@ class _TransactionUpdate(BaseModel):
     note: str | None = Field(default=None, max_length=500)
     transfer_account_id: str | None = Field(default=None, max_length=36)
     transfer_amount_minor: int | None = _RECEIVED
+    transfer_fee_minor: int | None = _FEE
+    transfer_rate: Decimal | None = _RATE
 
 
 class _Transaction(BaseModel):
@@ -57,6 +72,10 @@ class _Transaction(BaseModel):
     transfer_amount_minor: int | None
     transfer_other_kept: bool
     transfer_received: bool
+    transfer_fee_minor: int | None
+    transfer_rate: Decimal | None
+    fee_id: str | None
+    fee_of_id: str | None
     refund_of_id: str | None
     refund_of_name: str | None
     refund_of_date: dt.date | None

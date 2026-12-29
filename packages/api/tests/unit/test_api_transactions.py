@@ -44,3 +44,33 @@ def test_transactions_over_http(client: TestClient, auth: dict[str, str]) -> Non
     assert client.get("/api/v1/transactions/merchants", headers=auth).status_code == 200
     assert client.delete(url, headers=auth).status_code == 204
     assert client.get(url, headers=auth).status_code == 404
+
+
+def test_a_transfer_between_currencies_over_http(client: TestClient, auth: dict[str, str]) -> None:
+    ids = [
+        client.post(
+            "/api/v1/accounts",
+            json={"name": name, "type": "cash", "currency": currency},
+            headers=auth,
+        ).json()["id"]
+        for name, currency in (("Pounds", "GBP"), ("Rupees", "INR"))
+    ]
+    body = {
+        "account_id": ids[0],
+        "date": "2026-01-02",
+        "amount_minor": -100_000,
+        "transfer_account_id": ids[1],
+        "transfer_rate": "105",
+        "transfer_fee_minor": 500,
+    }
+
+    added = client.post("/api/v1/transactions", json=body, headers=auth).json()
+
+    assert (added["transfer_amount_minor"], added["transfer_rate"]) == (10_447_500, "105")
+    fee = client.get(f"/api/v1/transactions/{added['fee_id']}", headers=auth).json()
+    assert (fee["amount_minor"], fee["fee_of_id"]) == (-500, added["id"])
+    url = f"/api/v1/transactions/{added['id']}"
+    changed = client.patch(url, json={"transfer_fee_minor": 0}, headers=auth).json()
+    assert changed["transfer_fee_minor"] is None
+    bad = client.patch(url, json={"transfer_fee_minor": -1}, headers=auth)
+    assert bad.status_code == 422
