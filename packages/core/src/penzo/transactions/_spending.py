@@ -36,7 +36,8 @@ def _spending(
 
     from ._filters import _uncategorised
     from ._model import CategorySpending
-    from ._read import _accounts, _counted, _scoped
+    from ._read import _accounts
+    from ._totals import _counted, _money_out, _scoped
 
     parent = aliased(_CategoryRow)
     top_id: ColumnElement[str] | InstrumentedAttribute[str] = func.coalesce(
@@ -46,7 +47,7 @@ def _spending(
         parent.name, _CategoryRow.name
     )
     spent = -func.sum(_TxnRow.amount_minor)
-    conditions = [_TxnRow.amount_minor < 0, _counted(everyone)]
+    conditions = [_money_out(), _counted(family, everyone)]
     if date_from is not None:
         conditions.append(_TxnRow.date >= date_from)
     if date_to is not None:

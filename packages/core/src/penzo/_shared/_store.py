@@ -67,8 +67,8 @@ class _Store:
         return row
 
     def _new(self, **values: Any) -> Any:
-        """Build a row. The admin's is for the family; anyone else's waits for the admin."""
+        """Build a row. It is its profile's own until the admin approves it for the family."""
         from penzo.data import new_id, utc_now
 
-        owner = None if self._family.is_admin else self._family.profile_id
+        owner = self._family.profile_id
         return self._table()(id=new_id(), created_at=utc_now(), owner_id=owner, **values)

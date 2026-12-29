@@ -60,7 +60,8 @@ def test_names_and_details_are_checked(session: FamilySession) -> None:
 
 
 def test_only_the_admin_can_change_institutions(c: penzo.Client, session: FamilySession) -> None:
-    made = session.institutions.create("Union", "bank")
+    assert not session.institutions.create("Union", "bank").shared
+    made = session.institutions.approve("Union", "Union", "bank")
     made_id = made.id
     assert made_id is not None
     ravi = session.profiles.create("Ravi", "adult", date_of_birth=date(1990, 1, 1))

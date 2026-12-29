@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-__all__ = ["GettingStarted", "PlanUsage", "StartStep"]
+__all__ = ["GettingStarted", "PlanUsage", "StartStep", "TotalCurrencies"]
 
 
 @dataclass(frozen=True)
@@ -30,3 +30,12 @@ class GettingStarted:
 
     finished: bool
     steps: tuple[StartStep, ...] = ()
+
+
+@dataclass(frozen=True)
+class TotalCurrencies:
+    """Which currencies have total cards. ``available`` is False without Pro."""
+
+    available: bool
+    currencies: tuple[str, ...] = ()
+    hidden: tuple[str, ...] = ()

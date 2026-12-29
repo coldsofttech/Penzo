@@ -30,7 +30,12 @@ class Institutions(_PendingInstitutions):
         from ._plan import _added
 
         with self._family._sessions()() as session:
-            custom = [self._to_info(row) for row in self._rows(session)]
+            me = self._family.profile_id
+            custom = [
+                self._to_info(row)
+                for row in self._rows(session)
+                if row.owner_id is None or row.owner_id == me
+            ]
         shipped = [
             InstitutionInfo(name=member.value, kind=member.kind, countries=member.countries)
             for member in Institution
@@ -55,6 +60,8 @@ class Institutions(_PendingInstitutions):
     ) -> InstitutionInfo:
         """Add an institution that is missing from the list. Admin only.
 
+        Only the admin sees it until it is approved for the family.
+
         Raises:
             InstitutionError: If a detail is not allowed.
             DuplicateInstitutionError: If an institution already has this name.
@@ -65,7 +72,10 @@ class Institutions(_PendingInstitutions):
         from ._rules import _check_country, _check_kind, _clean_institution_name
 
         row = self._new_row(
-            _clean_institution_name(name), _check_kind(kind), _check_country(country)
+            _clean_institution_name(name),
+            _check_kind(kind),
+            _check_country(country),
+            owner_id=self._family.profile_id,
         )
         limit = self.custom_limit()
         with self._write() as session:

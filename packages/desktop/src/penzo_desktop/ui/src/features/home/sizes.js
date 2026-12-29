@@ -57,3 +57,5 @@ export const RECENT_DEFAULTS = {
 };
 
 export const TRANSFERS_DEFAULTS = { size: 'tall', scope: 'own', routes: false, hidden: true };
+
+export const REVIEW_DEFAULTS = { size: 'tall', hidden: true };

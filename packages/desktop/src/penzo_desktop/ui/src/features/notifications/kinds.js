@@ -5,6 +5,10 @@ const KINDS = new Map([
     'category_approval',
     { type: 'Approval', icon: 'tags', action: { label: 'Review', view: 'category-pending' } },
   ],
+  [
+    'merchant_approval',
+    { type: 'Approval', icon: 'shop', action: { label: 'Review', view: 'merchant-pending' } },
+  ],
 ]);
 
 /** A notification from the server, ready to show. A resolved one has nothing left to do. */

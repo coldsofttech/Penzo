@@ -12,10 +12,11 @@ import { NO_MERCHANT_FILTERS } from './merchantList.js';
 import { useCategories } from './useCategories.js';
 
 /** The merchants Penzo ships and those the family added. */
-export default function MerchantsScreen({ session, view = 'rows', pageSize = 10, onReviewed }) {
+export default function MerchantsScreen(props) {
+  const { session, view = 'rows', pageSize = 10, initialTab, onReviewed } = props;
   const admin = session.is_admin;
   const [task, setTask] = useState(null);
-  const [reviewing, setReviewing] = useState(false);
+  const [reviewing, setReviewing] = useState(initialTab === 'pending');
   const list = useListState(NO_MERCHANT_FILTERS, pageSize);
   const { data, load, run, error } = useCategories(admin);
   const full = data ? isMerchantsFull(data) : false;
@@ -44,6 +45,7 @@ export default function MerchantsScreen({ session, view = 'rows', pageSize = 10,
         <PendingApproval
           pending={waiting}
           pageSize={pageSize}
+          lists={data}
           onMerge={(item) => setTask({ type: 'merge', item })}
           onChange={change}
         />

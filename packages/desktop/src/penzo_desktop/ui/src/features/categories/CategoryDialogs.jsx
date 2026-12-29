@@ -1,7 +1,7 @@
 import { categoriesApi, merchantsApi, rulesApi } from '../../api/categories/index.js';
 import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
 import CategoryDialog from './CategoryDialog.jsx';
-import MergeDialog from './MergeDialog.jsx';
+import MergeDialog from '../../shared/components/MergeDialog/MergeDialog.jsx';
 import MerchantDialog from './MerchantDialog.jsx';
 import RuleDialog from './RuleDialog.jsx';
 import { mergeChoices } from './mergeChoices.js';
@@ -45,7 +45,7 @@ export default function CategoryDialogs({ task, data, onDone, onRemove, onCancel
   if (type === 'merge') {
     return (
       <MergeDialog
-        item={item}
+        title={`Merge ${item.name}`}
         choices={mergeChoices(item, data)}
         onSave={(into) => onDone(() => APIS[item.kind].merge(item.id, into))}
         onCancel={onCancel}

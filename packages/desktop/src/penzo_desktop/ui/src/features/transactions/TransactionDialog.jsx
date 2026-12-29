@@ -6,29 +6,25 @@ import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 import Field from '../../shared/components/Field/Field.jsx';
 import ListSelect from '../../shared/components/ListSelect/ListSelect.jsx';
 import DescriptionField from './DescriptionField.jsx';
-import { categoryChoices, isRefund, refundCategoryId } from './categoryChoices.js';
+import { categoryChoices } from './categoryChoices.js';
+import NewRefundLink from './links/NewRefundLink.jsx';
+import RefundLink from './links/RefundLink.jsx';
+import { useNewRefund } from './links/useNewRefund.js';
 import { merchantChoices } from './merchantChoices.js';
 import { originalDescription, startValues, subtitle, toDetails } from './transactionForm.js';
 import TransactionKind from './TransactionKind.jsx';
 import TransactionPreview from './TransactionPreview.jsx';
-import {
-  defaultTransferId,
-  isHiddenLink,
-  isTransfer,
-  transferIds,
-  categoryFor,
-} from './transfer.js';
+import { isHiddenLink, isTransfer, transferIds, categoryFor } from './transfer.js';
 import TransferFields from './TransferFields.jsx';
+import { useTransactionKind } from './useTransactionKind.js';
 
 /** Add a transaction by hand, or edit `transaction`. */
 export default function TransactionDialog(props) {
   const { transaction, accounts, categories, onSave, onCancel } = props;
-  const { merchants = [], merchantTypes = [], targets = [] } = props;
+  const { merchants = [], merchantTypes = [], targets = [], onLinked } = props;
   const [values, setValues] = useState(() =>
     startValues(transaction, [...accounts, ...targets], todayIso()),
   );
-  const [refund, setRefund] = useState(() => isRefund(transaction, categories));
-  const [transfer, setTransfer] = useState(() => isTransfer(transaction, categories));
   const noteId = useId();
   // Another profile sent it: only the note and category are yours to change.
   const received = Boolean(transaction?.transfer_received);
@@ -36,6 +32,11 @@ export default function TransactionDialog(props) {
   const set = (name) => (value) => setValues((last) => ({ ...last, [name]: value }));
   const account = accounts.find((each) => each.id === values.account_id);
   const currency = transaction?.currency ?? account?.currency;
+  const others = [...accounts.filter((each) => each.id !== values.account_id), ...targets];
+  const kind = useTransactionKind({ transaction, categories, others, setValues });
+  const { refund, transfer } = kind;
+  const [payment, setPayment] = useNewRefund(values);
+  const addsMoneyIn = !transaction && values.direction === 'in' && !transfer;
   const choices = categoryChoices(
     categories,
     transaction,
@@ -44,35 +45,7 @@ export default function TransactionDialog(props) {
     // A receiver may file what arrived however they like.
     transfer && !received,
   );
-  const others = [...accounts.filter((each) => each.id !== values.account_id), ...targets];
   const other = transfer ? others.find((each) => each.id === values.transfer_account_id) : null;
-  // A category that no longer suits goes back to where it started.
-  const turn = (direction, isBack, asTransfer = transfer) => {
-    const allowed = categoryChoices(categories, transaction, direction, isBack, asTransfer);
-    const kept = allowed.some((each) => each.value === values.category_id);
-    let category_id = kept ? values.category_id : (transaction?.category_id ?? '');
-    // Switching Refund on or off picks its category, or lets go of it.
-    if (isBack !== refund) {
-      category_id = isBack ? refundCategoryId(categories) : (transaction?.category_id ?? '');
-    }
-    setRefund(isBack);
-    setValues((last) => ({ ...last, direction, category_id }));
-  };
-  const switchTransfer = (on) => {
-    const own = transaction?.category_id;
-    const ids = transferIds(categories);
-    const usual = on ? defaultTransferId(categories) : '';
-    const category_id = own && ids.has(own) === on ? own : usual;
-    const first = transaction?.transfer_account_id ?? '';
-    const target = others.find((each) => each.id === first);
-    setTransfer(on);
-    setRefund(false);
-    setValues((last) => ({
-      ...last,
-      category_id: on ? categoryFor(categories, target, last.merchant, category_id) : category_id,
-      transfer_account_id: on ? first : '',
-    }));
-  };
   const sendTo = (choice) => {
     const target = others.find((each) => each.id === choice.transfer_account_id);
     setValues((last) => ({
@@ -93,7 +66,9 @@ export default function TransactionDialog(props) {
         // A new transfer says where it went; one already filed that way can stay as it is.
         const asks = transfer && !received && !isTransfer(transaction, categories);
         if (asks && !other && !values.merchant) throw new Error('Choose where the money went.');
-        await onSave(toDetails(values, currency, transaction, transfer, other));
+        const details = toDetails(values, currency, transaction, transfer, other);
+        if (addsMoneyIn && payment) details.payment_id = payment.id;
+        await onSave(details);
       }}
     >
       <TransactionPreview
@@ -111,12 +86,9 @@ export default function TransactionDialog(props) {
           refund={refund}
           transfer={transfer}
           canTransfer={!received && transferIds(categories).size > 0}
-          onDirection={(direction) => turn(direction, direction === 'in' && refund)}
-          onRefund={(isBack) => {
-            setTransfer(false);
-            turn('in', isBack, false);
-          }}
-          onTransfer={switchTransfer}
+          onDirection={(direction) => kind.turn(values, direction, direction === 'in' && refund)}
+          onRefund={(isBack) => kind.asRefund(values, isBack)}
+          onTransfer={kind.switchTransfer}
         />
         {!transaction && (
           <div className="tx-required">
@@ -184,6 +156,8 @@ export default function TransactionDialog(props) {
             onChange={set('description')}
           />
         )}
+        {transaction && onLinked && <RefundLink {...{ transaction, onLinked }} />}
+        {addsMoneyIn && <NewRefundLink {...{ values, currency, payment }} onPick={setPayment} />}
         <p className="field tx-wide">
           <label htmlFor={noteId}>Note</label>
           <textarea

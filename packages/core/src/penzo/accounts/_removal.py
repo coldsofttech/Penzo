@@ -44,6 +44,7 @@ def _delete(session: Session, account_ids: list[str]) -> None:
     now = utc_now()
     # A password has no history worth keeping, so it goes for good.
     session.execute(delete(_PasswordRow).where(_PasswordRow.account_id.in_(account_ids)))
+    _forget_links(session, account_ids)
     for table in (_TxnRow, _StatementRow, _ImportBatchRow):
         session.execute(
             update(table)
@@ -55,6 +56,21 @@ def _delete(session: Session, account_ids: list[str]) -> None:
         .where(_AccountRow.id.in_(account_ids))
         .values(deleted_at=now, **dict.fromkeys(_identifiers()))
     )
+
+
+def _forget_links(session: Session, account_ids: list[str]) -> None:
+    """Drop the refund links and dismissed pairs that name these accounts' transactions."""
+    from sqlalchemy import delete, or_, select
+
+    from penzo._db._vault_migrations._tables._ledger_tables import _TxnRow
+    from penzo._db._vault_migrations._tables._link_tables import _DismissedRow, _RefundRow
+
+    gone = select(_TxnRow.id).where(_TxnRow.account_id.in_(account_ids))
+    for table, one, two in (
+        (_RefundRow, _RefundRow.refund_id, _RefundRow.payment_id),
+        (_DismissedRow, _DismissedRow.out_id, _DismissedRow.in_id),
+    ):
+        session.execute(delete(table).where(or_(one.in_(gone), two.in_(gone))))
 
 
 def _settle(session: Session, profile_id: str, transfer_to: str | None, delete: bool) -> None:

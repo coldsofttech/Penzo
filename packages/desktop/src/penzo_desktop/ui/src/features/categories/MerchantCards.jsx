@@ -1,6 +1,6 @@
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import MerchantMenu from './MerchantMenu.jsx';
-import PrivateNote from './PrivateNote.jsx';
+import PrivateNote from '../../shared/components/PrivateNote/PrivateNote.jsx';
 
 /** The merchants as cards, laid out as accounts are. */
 export default function MerchantCards({ rows, ...on }) {
@@ -14,7 +14,7 @@ export default function MerchantCards({ rows, ...on }) {
           <div className="account-text">
             <strong>{merchant.name}</strong>
             <small>{values.category}</small>
-            <PrivateNote category={merchant} />
+            <PrivateNote item={merchant} />
           </div>
           {/* The source comes first, so it sits at the far right. */}
           <div className="account-tags">

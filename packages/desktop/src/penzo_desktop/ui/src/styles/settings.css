@@ -84,3 +84,8 @@
 .page .settings-panel section[aria-label] {
   border-radius: 16px;
 }
+
+/* A list opened from a setting is as wide as its button. */
+.settings-panel .setting-rows .dropdown-list {
+  left: 0;
+}

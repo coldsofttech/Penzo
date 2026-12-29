@@ -63,7 +63,8 @@ def _money(
 
     from ._errors import TransactionError, TransactionLimitError
     from ._model import MoneyFlow
-    from ._read import _accounts, _counted, _scoped
+    from ._read import _accounts
+    from ._totals import _counted, _money_in, _money_out, _scoped
 
     if by not in _BREAKDOWNS:
         raise TransactionError("Unknown breakdown")
@@ -72,7 +73,7 @@ def _money(
     accounts = _accounts(family, everyone)
     key, label, joins = _grouping(by)
     amount = _TxnRow.amount_minor
-    conditions = [_counted(everyone)]
+    conditions = [_counted(family, everyone)]
     if date_from is not None:
         conditions.append(_TxnRow.date >= date_from)
     if date_to is not None:
@@ -81,8 +82,8 @@ def _money(
         _TxnRow.currency,
         key,
         label,
-        func.sum(case((amount > 0, amount), else_=0)),
-        func.sum(case((amount < 0, -amount), else_=0)),
+        func.sum(case((_money_in(), amount), else_=0)),
+        func.sum(case((_money_out(), -amount), else_=0)),
     ).select_from(_TxnRow)
     query = _scoped(query, list(accounts), conditions)
     for table, on in joins or ():

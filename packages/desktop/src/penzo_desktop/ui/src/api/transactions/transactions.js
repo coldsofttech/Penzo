@@ -1,3 +1,4 @@
+import { runAddonAction } from '../addons/index.js';
 import { request } from '../core/index.js';
 
 const TRANSACTIONS = '/api/v1/transactions';
@@ -27,5 +28,10 @@ export function getTransfers(query) {
 export const addTransaction = (details) => request(TRANSACTIONS, 'POST', details);
 export const updateTransaction = (id, changes) => request(one(id), 'PATCH', changes);
 export const deleteTransaction = (id) => request(one(id), 'DELETE');
-export const setTransactionCategories = (ids, categoryId) =>
-  request(`${TRANSACTIONS}/category`, 'POST', { ids, category_id: categoryId });
+/** Gives the transactions a category, a merchant or both; what is left out stays. */
+export const changeTransactions = (ids, { categoryId, merchant }) =>
+  runAddonAction('transactions.set-category', {
+    ids,
+    category_id: categoryId || undefined,
+    merchant: merchant || undefined,
+  });

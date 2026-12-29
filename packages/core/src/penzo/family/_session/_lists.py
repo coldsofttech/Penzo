@@ -99,18 +99,24 @@ class _SessionLists(_SessionSecrets):
         sources = {
             NotificationKind.APPROVAL: self.institutions._approval_entries,
             NotificationKind.CATEGORY_APPROVAL: self._category_entries,
+            NotificationKind.MERCHANT_APPROVAL: self._merchant_entries,
         }
         return Notifications(self._session(), sources)
 
     def _category_entries(self, session: Session) -> list[_Entry] | None:
         """What the admin should be told is waiting; None for every other profile.
 
-        Notifications of one kind are kept in step together, so all three lists are here.
+        Notifications of one kind are kept in step together, so both lists are here.
         """
         if not self._session().is_admin:
             return None
         return [
             *self.categories._entries(session),
-            *self.merchants._entries(session),
             *self.category_rules._entries(session),
         ]
+
+    def _merchant_entries(self, session: Session) -> list[_Entry] | None:
+        """The merchants waiting for the admin; None for every other profile."""
+        if not self._session().is_admin:
+            return None
+        return self.merchants._entries(session)

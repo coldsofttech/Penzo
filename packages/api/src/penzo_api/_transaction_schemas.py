@@ -57,6 +57,10 @@ class _Transaction(BaseModel):
     transfer_amount_minor: int | None
     transfer_other_kept: bool
     transfer_received: bool
+    refund_of_id: str | None
+    refund_of_name: str | None
+    refund_of_date: dt.date | None
+    refunded_minor: int
 
 
 class _CurrencyTotals(BaseModel):
@@ -77,7 +81,6 @@ class _TransactionPage(BaseModel):
     totals: list[_CurrencyTotals]
     page: int
     page_size: int
-    can_change_in_bulk: bool = False
 
 
 class _CategorySpending(BaseModel):
@@ -97,15 +100,6 @@ class _MoneyFlow(BaseModel):
     label: str
     money_in_minor: int
     money_out_minor: int
-
-
-class _BulkCategory(BaseModel):
-    ids: list[str] = Field(min_length=1, max_length=10_000)
-    category_id: str = _ID
-
-
-class _BulkChanged(BaseModel):
-    changed: int
 
 
 class _Transfer(BaseModel):

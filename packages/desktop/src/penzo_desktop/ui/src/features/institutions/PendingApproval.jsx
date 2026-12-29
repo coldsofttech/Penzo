@@ -1,9 +1,22 @@
 import { useState } from 'react';
-import { approvePending, dismissPending, mergePending } from '../../api/institutions/index.js';
+import {
+  approveManyPending,
+  approvePending,
+  dismissManyPending,
+  dismissPending,
+  mergeManyPending,
+  mergePending,
+} from '../../api/institutions/index.js';
 import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
 import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
 import MergePending from './MergePending.jsx';
 import PendingTable from './PendingTable.jsx';
+
+const BULK = {
+  approve: approveManyPending,
+  dismiss: dismissManyPending,
+  merge: mergeManyPending,
+};
 
 /** Reviews names typed on accounts: approve, merge or dismiss. */
 export default function PendingApproval(props) {
@@ -36,9 +49,23 @@ export default function PendingApproval(props) {
       </div>
     );
   }
+  const bulk = async (action, names, detail) => {
+    let refused = null;
+    await onChange(async () => {
+      const { failed } = await BULK[action](names, detail);
+      refused = failed.map(({ item, message }) => ({ key: item, name: item, message }));
+    });
+    return refused;
+  };
+  // Only what the whole family can use.
+  const choices = institutions
+    .filter((each) => each.shared !== false)
+    .map(({ name }) => ({ value: name, label: name }));
   return (
     <>
       <PendingTable
+        choices={choices}
+        onBulk={bulk}
         pending={pending}
         pageSize={pageSize}
         onPick={(picked, each) => setTask({ mode: picked, entry: each })}

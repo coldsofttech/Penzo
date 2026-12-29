@@ -7,8 +7,10 @@ import CheckRecoveryKey from './CheckRecoveryKey.jsx';
 import FamilySettings from './FamilySettings.jsx';
 import LicenseSettings from './license/LicenseSettings.jsx';
 import MoneyColourSettings from './MoneyColourSettings.jsx';
+import TotalCardSettings from './TotalCardSettings.jsx';
 import { DEFAULT_COLOURS } from '../../shared/moneyColours.js';
 import ReplaceRecoveryKey from './ReplaceRecoveryKey.jsx';
+import TransferSettings from './TransferSettings.jsx';
 import UpdateSettings from './UpdateSettings.jsx';
 
 const TABS = [
@@ -68,6 +70,8 @@ export default function SettingsScreen(props) {
           onPageSize={onPageSize}
         />
         <MoneyColourSettings colours={moneyColours} onColours={onMoneyColours} />
+        <TotalCardSettings />
+        <TransferSettings />
       </div>
       {admin && (
         <div {...panel('license')}>

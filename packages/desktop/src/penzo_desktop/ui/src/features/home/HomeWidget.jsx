@@ -3,6 +3,7 @@ import BalanceWidget from './BalanceWidget.jsx';
 import MoneyWidget from './money/MoneyWidget.jsx';
 import NotificationsWidget from './notices/NotificationsWidget.jsx';
 import RecentWidget from './recent/RecentWidget.jsx';
+import ReviewWidget from './review/ReviewWidget.jsx';
 import SpendingWidget from './SpendingWidget.jsx';
 import TransfersWidget from './transfers/TransfersWidget.jsx';
 import UsageWidget from './usage/UsageWidget.jsx';
@@ -17,6 +18,7 @@ export default function HomeWidget({ widget, period, admin, settings, onChange }
   if (type === 'accounts') return <AccountsWidget {...{ period }} {...shared} />;
   if (type === 'recent') return <RecentWidget {...shared} />;
   if (type === 'transfers') return <TransfersWidget {...{ period }} {...shared} />;
+  if (type === 'review') return <ReviewWidget {...{ settings, onChange }} />;
   if (type === 'notifications') return <NotificationsWidget {...shared} />;
   return <UsageWidget {...{ settings, onChange }} />;
 }

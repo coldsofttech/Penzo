@@ -10,7 +10,7 @@ works too.
 | Page | What it covers |
 | --- | --- |
 | [Use an institution](using.md) | Use an institution, Use any other institution |
-| [Your own institutions](own.md) | Add your own institutions, Review names typed on accounts, Errors, Pro institutions |
+| [Your own institutions](own.md) | Add your own institutions, Review what waits for approval, Errors, Pro institutions |
 
 ## Supported institutions
 

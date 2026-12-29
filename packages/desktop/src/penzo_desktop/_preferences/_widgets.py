@@ -35,6 +35,7 @@ _WIDGETS = (
     "money_out",
     "notifications",
     "recent",
+    "review",
     "spending",
     "transfers",
     "usage",

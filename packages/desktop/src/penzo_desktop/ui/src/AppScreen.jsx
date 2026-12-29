@@ -71,9 +71,13 @@ export default function AppScreen(props) {
         onReviewed={notices.refresh}
       />
     );
-  } else if (view === 'merchants') {
+  } else if (view === 'merchants' || view === 'merchant-pending') {
     const shared = { session, pageSize, view: accountsView };
-    return <MerchantsScreen {...shared} onReviewed={notices.refresh} />;
+    const initialTab = view === 'merchants' ? 'all' : 'pending';
+    // Keyed, so Review opens the pending list even from the Merchants page.
+    return (
+      <MerchantsScreen key={view} {...shared} {...{ initialTab }} onReviewed={notices.refresh} />
+    );
   } else if (view === 'categories' || view === 'category-pending') {
     return (
       <CategoriesScreen

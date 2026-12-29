@@ -1,3 +1,4 @@
+import BackPill from '../../shared/components/BackPill/BackPill.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 
@@ -5,6 +6,7 @@ import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 export default function InstitutionsHeader(props) {
   const { formats, formatCount, reviewing, admin, institutions, limit, waiting, onTab, children } =
     props;
+  const back = <BackPill label="All banks & companies" onClick={() => onTab('all')} />;
   if (formats) {
     const count = formatCount === 1 ? '1 format' : `${formatCount} formats`;
     return (
@@ -12,7 +14,9 @@ export default function InstitutionsHeader(props) {
         icon="file-earmark-spreadsheet"
         title="Banks & companies - Statement formats"
         summary={`${formatCount === null ? '' : `${count} · `}Saved column choices for statement imports`}
-      />
+      >
+        {back}
+      </PageHeader>
     );
   }
   if (reviewing) {
@@ -21,7 +25,9 @@ export default function InstitutionsHeader(props) {
         icon="hourglass-split"
         title="Banks & companies - Pending approval"
         summary={waiting === 1 ? '1 name to review' : `${waiting} names to review`}
-      />
+      >
+        {back}
+      </PageHeader>
     );
   }
   const added = institutions?.filter((institution) => institution.custom).length;

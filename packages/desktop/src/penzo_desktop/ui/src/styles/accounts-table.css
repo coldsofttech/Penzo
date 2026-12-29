@@ -341,7 +341,8 @@
   margin-left: auto;
 }
 
-.page .header-actions button {
+/* Dialogs opened from a header button keep their own spacing. */
+.page .header-actions button:not(dialog button) {
   margin: 0;
 }
 
@@ -408,16 +409,23 @@
   text-align: left;
 }
 
-.page .pending-table .approve-menu button {
+/* The kinds to approve as: even rows, wherever the menu opens. */
+.page .dropdown-list.approve-menu button {
+  display: flex;
+  align-items: center;
   justify-content: flex-start;
+  gap: 0.6rem;
   width: 100%;
   margin: 0;
   border: 0;
+  border-radius: 8px;
   background: transparent;
+  white-space: nowrap;
 }
 
-.page .pending-table .approve-menu button:hover {
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+.page .dropdown-list.approve-menu button:hover,
+.page .dropdown-list.approve-menu button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
 }
 
 /* Saved statement formats: rows are not clickable, and the actions sit side by side. */
@@ -453,4 +461,79 @@
   border-radius: 999px;
   font-size: 0.72rem;
   white-space: nowrap;
+}
+
+/* Bulk review: the tick column, the bar above the table and what was refused. */
+.accounts-table .pending-tick {
+  width: 1%;
+}
+
+.pending-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.page .pending-bulk button {
+  width: auto;
+  margin: 0;
+}
+
+.pending-bulk .dropdown {
+  display: inline-block;
+}
+
+/* The bar starts at the left edge, so its menu opens rightwards. */
+.pending-bulk .dropdown-list {
+  right: auto;
+  left: 0;
+}
+
+.pending-failures {
+  margin-bottom: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--border));
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
+  color: var(--danger);
+}
+
+.pending-failures-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  white-space: nowrap;
+}
+
+summary.pending-failures-row {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.pending-failures-row::-webkit-details-marker {
+  display: none;
+}
+
+.pending-failures-first {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pending-failures[open] .pending-failures-first {
+  visibility: hidden;
+}
+
+.pending-failures[open] .bi-chevron-down {
+  transform: rotate(180deg);
+}
+
+.pending-failures ul {
+  max-height: 14rem;
+  margin: 0;
+  padding: 0 0.9rem 0.6rem 2.4rem;
+  overflow-y: auto;
 }

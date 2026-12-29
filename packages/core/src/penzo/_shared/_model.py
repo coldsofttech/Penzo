@@ -19,3 +19,4 @@ class PendingItem:
     name: str
     added_by: str
     added_at: datetime
+    subcategory: bool = False

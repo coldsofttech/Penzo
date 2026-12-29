@@ -1,6 +1,6 @@
 """The screens of the licensed add-ons."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, Path, status
 from fastapi.responses import FileResponse
@@ -33,6 +33,26 @@ def list_addon_ui(client: _ClientDep, signed_in: _SignedInDep) -> _AddonScreens:
             for ui in client.addon_ui()
         ]
     )
+
+
+class _AddonActions(BaseModel):
+    items: list[str]
+
+
+@router.get("/addons/actions", summary="List the Pro actions that can be run")
+def list_addon_actions(client: _ClientDep, signed_in: _SignedInDep) -> _AddonActions:
+    return _AddonActions(items=client.addon_actions())
+
+
+@router.post("/addons/actions/{name}", summary="Run a Pro action of a licensed add-on")
+def run_addon_action(
+    name: Annotated[str, Path(max_length=60)],
+    arguments: dict[str, Any],
+    client: _ClientDep,
+    signed_in: _SignedInDep,
+) -> dict[str, Any]:
+    """Pro. The add-on checks the arguments and what the profile is allowed to do."""
+    return client.run_addon_action(name, signed_in.session, arguments)
 
 
 # A browser cannot send a header with a script it imports, so this asks for no sign-in: it

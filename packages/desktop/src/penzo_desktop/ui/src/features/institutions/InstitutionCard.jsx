@@ -1,4 +1,5 @@
 import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
+import PrivateNote from '../../shared/components/PrivateNote/PrivateNote.jsx';
 import institutionActions from './institutionActions.js';
 import InstitutionSummary from './InstitutionSummary.jsx';
 
@@ -14,6 +15,7 @@ export default function InstitutionCard({ institution, ...on }) {
         onClick={on.onView}
       />
       <InstitutionSummary {...institution} />
+      <PrivateNote item={institution} />
       {/* A system entry cannot be changed. */}
       {institution.custom && on.onEdit && (
         <ActionsMenu label={`Actions for ${institution.name}`} actions={institutionActions(on)} />

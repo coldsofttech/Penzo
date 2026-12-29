@@ -121,6 +121,7 @@ class _Pending(_Out):
     name: str
     added_by: str
     added_at: datetime
+    subcategory: bool
 
 
 class _Merge(BaseModel):

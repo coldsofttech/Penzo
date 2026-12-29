@@ -9,10 +9,12 @@ import InstitutionSummary from './InstitutionSummary.jsx';
 export default function MergePending({ pending, institutions, onMerge, onCancel }) {
   const [into, setInto] = useState('');
   const action = useAction();
-  const target = institutions.find((each) => each.name === into);
+  // Only what the whole family can use.
+  const listed = institutions.filter((each) => each.shared !== false);
+  const target = listed.find((each) => each.name === into);
   const options = [
     { value: '', label: 'Choose a bank or company' },
-    ...institutions.map(({ name }) => ({ value: name, label: name })),
+    ...listed.map(({ name }) => ({ value: name, label: name })),
   ];
   return (
     <Form

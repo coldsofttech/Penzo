@@ -16,6 +16,17 @@ for total in page.totals:  # one for each currency, never added together
     print(total.currency, total.money_in_minor, total.money_out_minor, total.net_minor)
 ```
 
+## Total cards (Pro)
+
+```python
+choice = session.total_currencies()  # available, currencies, hidden
+session.set_hidden_total_currencies(["USD"])  # [] shows them all again
+```
+
+This is the signed-in profile's choice of which currencies the app shows total cards for on
+Transactions. It does not change `page.totals`. The admin's `currencies` are every profile's.
+Without Pro, `available` is false and setting raises `TransactionLimitError`.
+
 ## Add many at once
 
 `add_many` adds a list of transactions to one account in one step, which is much faster than calling
@@ -63,9 +74,14 @@ date.
 ```python
 session.transactions.update(transaction.id, category_id=category.id, note="Birthday")
 session.transactions.delete(transaction.id)  # added by hand only
-session.transactions.set_category([first.id, second.id], category.id)  # Pro
+client.run_addon_action(  # Pro
+    "transactions.set-category",
+    session,
+    {"ids": [first.id, second.id], "category_id": category.id, "merchant": "Tesco"},
+)
 ```
 
+The bulk action takes `category_id`, `merchant` or both, and keeps what you leave out.
 An imported transaction's date and amount are locked: changing one raises `LockedValueError`.
 Its description can be overridden. `original_description` then holds the statement's wording,
 which search still matches and re-imports are checked against; set `description` back to it to
@@ -99,6 +115,34 @@ session.transactions.add(account.id, date(2026, 1, 2), -1000, transfer_account_i
 The category is Transfers, "Between family accounts". The other side has `transfer_received` set:
 its owner can change only its note and category. Each profile counts its side as money out or in,
 and listing with `everyone=True` leaves both out.
+
+### Suggested transfers (Pro)
+
+```python
+for found in session.transactions.transfer_suggestions():  # empty without the add-on
+    session.transactions.confirm_transfer(found.out_id, found.in_id)  # or dismiss_transfer
+session.transactions.set_transfer_days(5)  # 0 to 14, 3 to start, per profile
+```
+
+A suggestion pairs a payment with money received of the same size and currency in another of your
+accounts, or another profile's while family transfers are on (it then shows only the account and
+owner). Confirming keeps both entries: unlinking or deleting one never deletes the other. With the
+add-on, "Card payments" is left out of money in and out even when unlinked. Links stay if it ends.
+
+## Refunds (Pro)
+
+```python
+payments = session.transactions.refund_candidates(money_id)
+# before the money is added:
+session.transactions.refund_candidates_for(account_id, 3000, date(2025, 12, 4))
+session.transactions.link_refund(money_id, payments[0].id)
+session.transactions.refunds_of(payments[0].id)  # works on any plan
+session.transactions.unlink_refund(money_id)  # works on any plan
+```
+
+A refund takes its payment's category and follows it. It is not money in: it reduces money out on
+its own date. The refunds of a payment cannot add up to more than it. `refund_of_id` names the
+payment, and the payment's `refunded_minor` how much has come back.
 
 ## Opening balance
 

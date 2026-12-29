@@ -3,7 +3,10 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from penzo.family import PlanUsage
+import pytest
+
+from penzo.family import PlanUsage, TotalCurrencies
+from penzo.transactions import TransactionLimitError
 
 if TYPE_CHECKING:
     import penzo
@@ -73,3 +76,10 @@ def test_usage_counts_each_limit_of_the_plan(session: FamilySession) -> None:
     assert usage["subcategories"] == PlanUsage("subcategories", 1, 5)
     assert usage["merchants"] == PlanUsage("merchants", 1, 5)
     assert usage["institutions"] == PlanUsage("institutions", 0, 5)
+
+
+def test_choosing_total_cards_needs_pro(session: FamilySession) -> None:
+    session.accounts.create("Cash", "cash", "GBP")
+    assert session.total_currencies() == TotalCurrencies(available=False)
+    with pytest.raises(TransactionLimitError):
+        session.set_hidden_total_currencies(["GBP"])

@@ -93,13 +93,21 @@ class _InstitutionStore:
                 account.institution = new
 
     @staticmethod
-    def _new_row(name: str, kind: str, country: str | None) -> _InstitutionRow:
+    def _new_row(
+        name: str, kind: str, country: str | None, owner_id: str | None = None
+    ) -> _InstitutionRow:
         from penzo.data import new_id, utc_now
 
         from ._table import _InstitutionRow
 
         return _InstitutionRow(
-            id=new_id(), created_at=utc_now(), name=name, kind=kind, country=country
+            id=new_id(),
+            created_at=utc_now(),
+            name=name,
+            kind=kind,
+            country=country,
+            owner_id=owner_id,
+            dismissed=False,
         )
 
     @staticmethod
@@ -116,4 +124,5 @@ class _InstitutionStore:
             country=country,
             countries=() if country is None else (country,),
             id=row.id,
+            shared=row.owner_id is None,
         )

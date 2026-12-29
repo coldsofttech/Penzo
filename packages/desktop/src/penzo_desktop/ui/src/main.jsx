@@ -24,6 +24,7 @@ import './styles/crash.css';
 import './styles/accounts.css';
 import './styles/account-card.css';
 import './styles/confirm.css';
+import './styles/links.css';
 import './styles/accounts-table.css';
 import './styles/skeleton.css';
 import './styles/tabs.css';

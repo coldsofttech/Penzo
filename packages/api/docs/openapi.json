@@ -320,7 +320,8 @@
         "description": "What a notification is about.",
         "enum": [
           "approval",
-          "category_approval"
+          "category_approval",
+          "merchant_approval"
         ],
         "title": "NotificationKind",
         "type": "string"
@@ -979,6 +980,22 @@
         "title": "_AccountUpdate",
         "type": "object"
       },
+      "_AddonActions": {
+        "properties": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "_AddonActions",
+        "type": "object"
+      },
       "_AddonScreen": {
         "properties": {
           "name": {
@@ -1155,43 +1172,6 @@
           "points"
         ],
         "title": "_BalanceTrend",
-        "type": "object"
-      },
-      "_BulkCategory": {
-        "properties": {
-          "category_id": {
-            "maxLength": 36,
-            "title": "Category Id",
-            "type": "string"
-          },
-          "ids": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 10000,
-            "minItems": 1,
-            "title": "Ids",
-            "type": "array"
-          }
-        },
-        "required": [
-          "ids",
-          "category_id"
-        ],
-        "title": "_BulkCategory",
-        "type": "object"
-      },
-      "_BulkChanged": {
-        "properties": {
-          "changed": {
-            "title": "Changed",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "changed"
-        ],
-        "title": "_BulkChanged",
         "type": "object"
       },
       "_Categorisation": {
@@ -1918,6 +1898,24 @@
         "title": "_GettingStarted",
         "type": "object"
       },
+      "_HiddenCurrencies": {
+        "additionalProperties": false,
+        "properties": {
+          "currencies": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Currencies",
+            "type": "array"
+          }
+        },
+        "required": [
+          "currencies"
+        ],
+        "title": "_HiddenCurrencies",
+        "type": "object"
+      },
       "_Icon": {
         "properties": {
           "categories": {
@@ -1997,6 +1995,10 @@
           "name": {
             "title": "Name",
             "type": "string"
+          },
+          "shared": {
+            "title": "Shared",
+            "type": "boolean"
           }
         },
         "required": [
@@ -2005,7 +2007,8 @@
           "kind",
           "country",
           "countries",
-          "custom"
+          "custom",
+          "shared"
         ],
         "title": "_Institution",
         "type": "object"
@@ -2979,13 +2982,18 @@
           "name": {
             "title": "Name",
             "type": "string"
+          },
+          "subcategory": {
+            "title": "Subcategory",
+            "type": "boolean"
           }
         },
         "required": [
           "id",
           "name",
           "added_by",
-          "added_at"
+          "added_at",
+          "subcategory"
         ],
         "title": "_Pending",
         "type": "object"
@@ -3579,6 +3587,42 @@
           "recovery_key"
         ],
         "title": "_RecoveryKey",
+        "type": "object"
+      },
+      "_RefundCandidates": {
+        "properties": {
+          "available": {
+            "description": "Whether the plan links refunds.",
+            "title": "Available",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/_Transaction"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "available",
+          "items"
+        ],
+        "title": "_RefundCandidates",
+        "type": "object"
+      },
+      "_RefundLink": {
+        "properties": {
+          "payment_id": {
+            "maxLength": 36,
+            "title": "Payment Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "payment_id"
+        ],
+        "title": "_RefundLink",
         "type": "object"
       },
       "_Region": {
@@ -4225,6 +4269,35 @@
         "title": "_TemporaryPassword",
         "type": "object"
       },
+      "_TotalCurrencies": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "currencies": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Currencies",
+            "type": "array"
+          },
+          "hidden": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Hidden",
+            "type": "array"
+          }
+        },
+        "required": [
+          "available",
+          "currencies",
+          "hidden"
+        ],
+        "title": "_TotalCurrencies",
+        "type": "object"
+      },
       "_Transaction": {
         "properties": {
           "account_id": {
@@ -4305,6 +4378,44 @@
             ],
             "title": "Original Description"
           },
+          "refund_of_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refund Of Date"
+          },
+          "refund_of_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refund Of Id"
+          },
+          "refund_of_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refund Of Name"
+          },
+          "refunded_minor": {
+            "title": "Refunded Minor",
+            "type": "integer"
+          },
           "transfer_account_id": {
             "anyOf": [
               {
@@ -4378,7 +4489,11 @@
           "transfer_account_name",
           "transfer_amount_minor",
           "transfer_other_kept",
-          "transfer_received"
+          "transfer_received",
+          "refund_of_id",
+          "refund_of_name",
+          "refund_of_date",
+          "refunded_minor"
         ],
         "title": "_Transaction",
         "type": "object"
@@ -4483,11 +4598,6 @@
       },
       "_TransactionPage": {
         "properties": {
-          "can_change_in_bulk": {
-            "default": false,
-            "title": "Can Change In Bulk",
-            "type": "boolean"
-          },
           "items": {
             "items": {
               "$ref": "#/components/schemas/_Transaction"
@@ -4676,6 +4786,41 @@
         "title": "_Transfer",
         "type": "object"
       },
+      "_TransferDays": {
+        "properties": {
+          "days": {
+            "maximum": 14.0,
+            "minimum": 0.0,
+            "title": "Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "title": "_TransferDays",
+        "type": "object"
+      },
+      "_TransferPair": {
+        "properties": {
+          "in_id": {
+            "maxLength": 36,
+            "title": "In Id",
+            "type": "string"
+          },
+          "out_id": {
+            "maxLength": 36,
+            "title": "Out Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "out_id",
+          "in_id"
+        ],
+        "title": "_TransferPair",
+        "type": "object"
+      },
       "_TransferRoute": {
         "properties": {
           "amount_minor": {
@@ -4717,6 +4862,103 @@
           "count"
         ],
         "title": "_TransferRoute",
+        "type": "object"
+      },
+      "_TransferSuggestion": {
+        "properties": {
+          "amount_minor": {
+            "title": "Amount Minor",
+            "type": "integer"
+          },
+          "card_payment": {
+            "title": "Card Payment",
+            "type": "boolean"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "from_account_name": {
+            "title": "From Account Name",
+            "type": "string"
+          },
+          "from_description": {
+            "title": "From Description",
+            "type": "string"
+          },
+          "in_date": {
+            "format": "date",
+            "title": "In Date",
+            "type": "string"
+          },
+          "in_id": {
+            "title": "In Id",
+            "type": "string"
+          },
+          "out_id": {
+            "title": "Out Id",
+            "type": "string"
+          },
+          "to_account_name": {
+            "title": "To Account Name",
+            "type": "string"
+          },
+          "to_description": {
+            "title": "To Description",
+            "type": "string"
+          },
+          "to_family": {
+            "title": "To Family",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "out_id",
+          "in_id",
+          "date",
+          "in_date",
+          "from_account_name",
+          "to_account_name",
+          "from_description",
+          "to_description",
+          "amount_minor",
+          "currency",
+          "card_payment",
+          "to_family"
+        ],
+        "title": "_TransferSuggestion",
+        "type": "object"
+      },
+      "_TransferSuggestions": {
+        "properties": {
+          "available": {
+            "description": "Whether the plan suggests transfers.",
+            "title": "Available",
+            "type": "boolean"
+          },
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/_TransferSuggestion"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "available",
+          "days",
+          "items"
+        ],
+        "title": "_TransferSuggestions",
         "type": "object"
       },
       "_TransferSummary": {
@@ -5483,6 +5725,107 @@
         "summary": "Reopen a closed account",
         "tags": [
           "accounts"
+        ]
+      }
+    },
+    "/api/v1/addons/actions": {
+      "get": {
+        "operationId": "list_addon_actions_api_v1_addons_actions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_AddonActions"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the Pro actions that can be run",
+        "tags": [
+          "addons"
+        ]
+      }
+    },
+    "/api/v1/addons/actions/{name}": {
+      "post": {
+        "description": "Pro. The add-on checks the arguments and what the profile is allowed to do.",
+        "operationId": "run_addon_action_api_v1_addons_actions__name__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 60,
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Arguments",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Run Addon Action Api V1 Addons Actions  Name  Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Run a Pro action of a licensed add-on",
+        "tags": [
+          "addons"
         ]
       }
     },
@@ -10093,6 +10436,85 @@
         ]
       }
     },
+    "/api/v1/total-currencies": {
+      "get": {
+        "description": "Without Pro, ``available`` is false and nothing is hidden.",
+        "operationId": "get_total_currencies_api_v1_total_currencies_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_TotalCurrencies"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Currencies with total cards, and the hidden ones",
+        "tags": [
+          "home"
+        ]
+      }
+    },
+    "/api/v1/total-currencies/hidden": {
+      "put": {
+        "description": "Needs Pro. A currency not named is shown.",
+        "operationId": "put_hidden_total_currencies_api_v1_total_currencies_hidden_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_HiddenCurrencies"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Hide currencies' total cards",
+        "tags": [
+          "home"
+        ]
+      }
+    },
     "/api/v1/transactions": {
       "get": {
         "description": "Return one page, with the count and the totals by currency of everything that matches.\n\nWith ``everyone``, the admin gets every profile's transactions.",
@@ -10430,59 +10852,6 @@
         ]
       }
     },
-    "/api/v1/transactions/category": {
-      "post": {
-        "description": "Pro. All of them are changed, or none.",
-        "operationId": "set_transaction_categories_api_v1_transactions_category_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/_BulkCategory"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/_BulkChanged"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "description": "Authentication failed."
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "APIKeyHeader": []
-          },
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "summary": "Change the category of many transactions",
-        "tags": [
-          "transactions"
-        ]
-      }
-    },
     "/api/v1/transactions/merchants": {
       "get": {
         "description": "To filter by.",
@@ -10658,6 +11027,99 @@
         ]
       }
     },
+    "/api/v1/transactions/refund-candidates": {
+      "get": {
+        "description": "Pro. The same, for money received that is not added yet.",
+        "operationId": "get_new_refund_candidates_api_v1_transactions_refund_candidates_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "maxLength": 36,
+              "title": "Account Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "amount_minor",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9223372036854775807,
+              "title": "Amount Minor",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_RefundCandidates"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Payments a new refund could return",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
     "/api/v1/transactions/spending": {
       "get": {
         "description": "Money out by currency and top-level category, the largest first.\n\nWith ``category_id``, by that category's subcategories instead.",
@@ -10763,6 +11225,177 @@
           }
         ],
         "summary": "Spending by category",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/transfer-suggestions": {
+      "get": {
+        "description": "Pro. Nothing is linked until confirmed. ``available`` is false without it.",
+        "operationId": "get_transfer_suggestions_api_v1_transactions_transfer_suggestions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_TransferSuggestions"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Pairs that look like transfers",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/transfer-suggestions/confirm": {
+      "post": {
+        "description": "Pro. Both entries are kept and linked.",
+        "operationId": "confirm_transfer_api_v1_transactions_transfer_suggestions_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_TransferPair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Confirm a transfer",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/transfer-suggestions/days": {
+      "put": {
+        "description": "Pro. From 0 to 14 days.",
+        "operationId": "set_transfer_days_api_v1_transactions_transfer_suggestions_days_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_TransferDays"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set how far apart sides can be",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/transfer-suggestions/dismiss": {
+      "post": {
+        "description": "Pro. The pair is not suggested again.",
+        "operationId": "dismiss_transfer_api_v1_transactions_transfer_suggestions_dismiss_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_TransferPair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Dismiss a suggestion",
         "tags": [
           "transactions"
         ]
@@ -11042,6 +11675,251 @@
           }
         ],
         "summary": "Change a transaction",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/{transaction_id}/refund": {
+      "delete": {
+        "description": "The refund gets its own category back.",
+        "operationId": "unlink_refund_api_v1_transactions__transaction_id__refund_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transaction_id",
+            "required": true,
+            "schema": {
+              "title": "Transaction Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Transaction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Unlink a refund",
+        "tags": [
+          "transactions"
+        ]
+      },
+      "put": {
+        "description": "Pro. The refund takes the payment's category.",
+        "operationId": "link_refund_api_v1_transactions__transaction_id__refund_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transaction_id",
+            "required": true,
+            "schema": {
+              "title": "Transaction Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_RefundLink"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Transaction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Link a refund to a payment",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/{transaction_id}/refund-candidates": {
+      "get": {
+        "description": "Pro. Payments that money received could be a refund of.",
+        "operationId": "get_refund_candidates_api_v1_transactions__transaction_id__refund_candidates_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transaction_id",
+            "required": true,
+            "schema": {
+              "title": "Transaction Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_RefundCandidates"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Payments to refund",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/{transaction_id}/refunds": {
+      "get": {
+        "description": "The refunds linked to a payment, newest first.",
+        "operationId": "get_refunds_api_v1_transactions__transaction_id__refunds_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transaction_id",
+            "required": true,
+            "schema": {
+              "title": "Transaction Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_Transaction"
+                  },
+                  "title": "Response Get Refunds Api V1 Transactions  Transaction Id  Refunds Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Refunds of a payment",
         "tags": [
           "transactions"
         ]

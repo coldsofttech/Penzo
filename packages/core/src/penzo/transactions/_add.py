@@ -62,7 +62,8 @@ class _TransactionAdd(_TransactionStore):
 
         from ._errors import TransactionError
         from ._model import NewTransaction
-        from ._transfers import _is_transfer, _link, _own_accounts_category
+        from ._transfer_categories import _own_accounts_category
+        from ._transfers import _is_transfer, _link
         from ._values import _checked
 
         given = NewTransaction(date, amount_minor, description, merchant, category_id, note)
