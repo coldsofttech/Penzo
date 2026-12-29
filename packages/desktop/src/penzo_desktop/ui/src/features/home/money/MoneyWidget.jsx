@@ -4,7 +4,7 @@ import AddonSlot from '../../../shared/components/AddonSlot/AddonSlot.jsx';
 import EmptyState from '../../../shared/components/EmptyState/EmptyState.jsx';
 import ErrorBanner from '../../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../../shared/components/Skeleton/Skeleton.jsx';
-import { periodFilters, periodLabel } from '../../transactions/periods.js';
+import { monthStartDay, periodFilters, periodLabel } from '../../transactions/periods.js';
 import { useMoney } from '../useMoney.js';
 import { usePro } from '../usePro.js';
 import { useCategoryIcons } from '../useSpending.js';
@@ -65,6 +65,7 @@ export default function MoneyWidget({ title, period: pagePeriod, settings, admin
           view,
           show,
           load: getMoney,
+          monthStartDay: monthStartDay(),
           format,
         }}
       />

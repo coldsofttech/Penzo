@@ -19,7 +19,7 @@ _BREAKDOWNS = (None, "account", "institution", *_PRO)
 _CASH = "\0cash"
 
 
-def _grouping(by: str | None) -> tuple[Any, Any, Any]:
+def _grouping(by: str | None, month_start: int = 1) -> tuple[Any, Any, Any]:
     """Return what to group by: its key, its label, and the joins it needs."""
     from sqlalchemy import func, literal
     from sqlalchemy.orm import aliased
@@ -30,7 +30,8 @@ def _grouping(by: str | None) -> tuple[Any, Any, Any]:
     from .._query._filters import _uncategorised
 
     if by == "month":
-        month = func.strftime("%Y-%m", _TxnRow.date)
+        # Moved back, the family's first day of a month falls on the 1st.
+        month = func.strftime("%Y-%m", _TxnRow.date, f"-{month_start - 1} days")
         return month, month, None
     if by == "merchant":
         name = func.coalesce(_TxnRow.merchant, "")
@@ -49,12 +50,29 @@ def _grouping(by: str | None) -> tuple[Any, Any, Any]:
     return literal(""), literal(""), None
 
 
+def _within(category_id: str) -> Any:
+    """Return the condition for money filed on a category or its subcategories."""
+    from sqlalchemy import func, or_, select
+
+    from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
+    from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow
+
+    from .._query._filters import _uncategorised
+
+    within = select(_CategoryRow.id).where(
+        or_(_CategoryRow.id == category_id, _CategoryRow.parent_id == category_id)
+    )
+    return func.coalesce(_TxnLineRow.category_id, _uncategorised()).in_(within)
+
+
 def _money(
     family: FamilySession,
     date_from: dt.date | None,
     date_to: dt.date | None,
     everyone: bool,
     by: str | None,
+    category_id: str | None = None,
+    account_id: str | None = None,
 ) -> tuple[MoneyFlow, ...]:
     """Sum money in and out by currency, and by ``by`` when given."""
     from sqlalchemy import case, func, select
@@ -71,13 +89,17 @@ def _money(
     if by in _PRO and not family._families._money_breakdowns():
         raise TransactionLimitError("Money by month, category and merchant needs Pro.")
     accounts = _accounts(family, everyone)
-    key, label, joins = _grouping(by)
+    key, label, joins = _grouping(by, family.month_start_day if by == "month" else 1)
     amount = _TxnRow.amount_minor
     conditions = [_counted(family, everyone)]
     if date_from is not None:
         conditions.append(_TxnRow.date >= date_from)
     if date_to is not None:
         conditions.append(_TxnRow.date <= date_to)
+    if category_id is not None:
+        conditions.append(_within(category_id))
+    if account_id is not None:
+        conditions.append(_TxnRow.account_id == account_id)
     query = select(
         _TxnRow.currency,
         key,

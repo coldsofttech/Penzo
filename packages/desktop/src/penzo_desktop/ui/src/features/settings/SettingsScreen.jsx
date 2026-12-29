@@ -59,6 +59,8 @@ export default function SettingsScreen(props) {
             taxRegion={session.tax_region}
             mainCurrency={session.main_currency}
             familyTransfers={session.family_transfers}
+            monthStartDay={session.month_start_day}
+            weekStartDay={session.week_start_day}
             onSession={onSession}
           />
           {/* Pro: how each pair of currencies gets its rate. */}

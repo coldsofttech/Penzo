@@ -28,6 +28,16 @@ export const BALANCE_DEFAULTS = {
 
 export const SIZE_DEFAULTS = { size: 'tall', hidden: false };
 
+export const NOTIFICATION_DEFAULTS = { ...SIZE_DEFAULTS, count: 5 };
+
+export const CHART_DEFAULTS = {
+  ...SIZE_DEFAULTS,
+  kind: 'donut',
+  by: 'category',
+  currency: '',
+  details: true,
+};
+
 export const MONEY_DEFAULTS = {
   size: 'tall',
   view: 'both',

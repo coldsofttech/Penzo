@@ -12,6 +12,7 @@ import './styles/home.css';
 import './styles/home-layout.css';
 import './styles/home-cards.css';
 import './styles/money-widget.css';
+import './styles/reporting.css';
 import './styles/greeting.css';
 import './styles/picker.css';
 import './styles/intro.css';

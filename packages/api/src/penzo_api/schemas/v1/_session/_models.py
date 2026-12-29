@@ -72,6 +72,8 @@ class _Session(BaseModel):
     tax_region: TaxRegion
     main_currency: Currency
     family_transfers: bool
+    month_start_day: int
+    week_start_day: int
     profile_id: str
     is_admin: bool
     must_change_password: bool

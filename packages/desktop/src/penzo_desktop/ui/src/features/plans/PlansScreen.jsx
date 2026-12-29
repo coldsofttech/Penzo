@@ -5,7 +5,7 @@ import Icon from '../../shared/components/Icon/Icon.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import PlanTable from './PlanTable.jsx';
-import { contentRows, featureRows, limitRows } from './rows.js';
+import { contentRows, featureRows, limitRows, reportingRows } from './rows.js';
 
 /** What Free and Pro give, side by side. For the admin. */
 export default function PlansScreen({ onViewLicense }) {
@@ -49,6 +49,12 @@ export default function PlansScreen({ onViewLicense }) {
             title="Features"
             icon="stars"
             rows={featureRows(data.plans.content)}
+            pro={data.pro}
+          />
+          <PlanTable
+            title="Views and reporting"
+            icon="bar-chart"
+            rows={reportingRows()}
             pro={data.pro}
           />
           <p className="plans-note">

@@ -1,6 +1,7 @@
 # Statement importers
 
 Profiles for the Pro banks (American Express, Barclaycard, Bandhan, Ikano, Nationwide, Revolut,
+Tide,
 Santander, Starling, and MBNA's own card layout) and their sample files come with Penzo Pro, not
 with this repository. Tables below that mention them describe what Pro reads. On the Free plan
 such a file is read from its headings where possible, or you choose the columns.

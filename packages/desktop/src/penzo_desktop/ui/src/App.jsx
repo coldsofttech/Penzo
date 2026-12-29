@@ -12,6 +12,7 @@ import { UpgradeContext } from './shared/upgrade.js';
 import AppScreen from './AppScreen.jsx';
 import Rail from './shared/components/Rail/Rail.jsx';
 import ThemeToggle from './shared/components/ThemeToggle/ThemeToggle.jsx';
+import { setMonthStartDay, setWeekStartDay } from './features/transactions/periods.js';
 import AuthScreen from './features/auth/AuthScreen.jsx';
 import ChoosePassword from './features/auth/ChoosePassword.jsx';
 import NotificationToast from './features/notifications/NotificationToast.jsx';
@@ -48,6 +49,9 @@ export default function App() {
   const { run, error } = useAction();
   const notices = useNotifications(profileId, visit);
   const own = useOwnProfile(session, view);
+  // Set while rendering, so pages drawn below already count months from it.
+  setMonthStartDay(session?.month_start_day);
+  setWeekStartDay(session?.week_start_day);
 
   const signedOut = useCallback(() => {
     setToken(null);

@@ -62,7 +62,9 @@ def _cells(line: _Line, header: list[_Phrase]) -> list[str]:
 def _under_headings(pages: list[list[_Line]]) -> tuple[list[str], list[list[str]]] | None:
     """Return the headings and rows of the table they head, or None when no line has them."""
     from .._reading._detect import _plain
-    from ._lines import _is_date, _is_money
+    from ._lines import _is_date
+    from ._panel import _without_panel
+    from ._wrapped import _amounts, _is_wrap, _join, _starts_next
 
     header: list[_Phrase] = []
     names: list[str] = []
@@ -72,13 +74,13 @@ def _under_headings(pages: list[list[_Line]]) -> tuple[list[str], list[list[str]
         headed = [i for i, line in enumerate(lines) if _is_header(line)]
         # Lines above a page's headings are its letterhead.
         if headed:
-            lines = lines[headed[0] :]
+            lines = _without_panel(lines[headed[0] :])
         last_top: float | None = None
         after = None if headed or not rows else _after_letterhead(lines)
         if after:
             # The last row of the page before may run on to this one.
             lines, last_top = after, after[0].top
-        # A description's first line can sit just above the line with its date and amount.
+        # A description's first lines can sit just above the line with its date and amount.
         above: tuple[float, str] | None = None
         for i, line in enumerate(lines):
             if _is_header(line):
@@ -94,24 +96,37 @@ def _under_headings(pages: list[list[_Line]]) -> tuple[list[str], list[list[str]
             if not header:
                 continue
             cells = _cells(line, header)
-            near = last_top is not None and line.top - last_top <= line.height * 2.5
+            close = last_top is not None and line.top - last_top <= line.height * 2.5
+            headed_by = above and line.top - above[0] <= line.height * 1.5
             dated = _is_date(cells[date_at])
-            money = any(_is_money(cell) for i, cell in enumerate(cells) if i != text_at)
-            if dated or (money and near and not _is_summary(cells[text_at])):
-                if above and line.top - above[0] <= line.height * 1.5:
-                    cells[text_at] = f"{above[1]} {cells[text_at]}".strip()
-                rows.append(cells)
-                last_top = line.top
-            alone = bool(cells[text_at]) and sum(map(bool, cells)) == 1
-            below = alone and near and not dated
-            if (
-                below
-                and last_top is not None
-                and not _starts_next(line, lines[i + 1 : i + 2], last_top, header, date_at)
+            money = _amounts(cells, text_at)
+            # An amount with a running balance is a transaction however far down it is.
+            full = bool(rows and cells[text_at]) and money > 1
+            if dated or (
+                money and (close or headed_by or full) and not _is_summary(cells[text_at])
             ):
-                rows[-1][text_at] = f"{rows[-1][text_at]} {cells[text_at]}".strip()
-                last_top, alone = line.top, False
-            above = (line.top, cells[text_at]) if alone and not dated else None
+                if above and headed_by:
+                    cells[text_at] = f"{above[1]} {cells[text_at]}".strip()
+                # An amount may sit on the last line of the row it belongs to.
+                if close and not (dated or headed_by or _amounts(rows[-1], text_at)):
+                    _join(rows[-1], cells)
+                else:
+                    rows.append(cells)
+                last_top, above = line.top, None
+                continue
+            alone = bool(cells[text_at]) and sum(map(bool, cells)) == 1
+            wraps = close and _is_wrap(cells, rows[-1], date_at, text_at)
+            if last_top is not None and (wraps or (alone and close)):
+                following = lines[i + 1 : i + 4]
+                if not _starts_next(line, following, last_top, header, _cells, date_at, text_at):
+                    _join(rows[-1], cells)
+                    last_top, above = line.top, None
+                    continue
+            if alone:
+                joined = f"{above[1]} {cells[text_at]}" if above and headed_by else cells[text_at]
+                above = (line.top, joined)
+            else:
+                above = None
     return (names, rows) if header else None
 
 
@@ -121,19 +136,6 @@ def _is_summary(text: str) -> bool:
     from .._reading._detect import _plain
 
     return _plain(text) in _load_table(_IMPORTERS_FILE, "rows")["not_transactions"]
-
-
-def _starts_next(
-    line: _Line, following: list[_Line], last_top: float, header: list[_Phrase], date_at: int
-) -> bool:
-    """Whether a line of text sits clearly closer to the dated line below than to the row above."""
-    from ._lines import _is_date
-
-    return any(
-        next_line.top - line.top < line.top - last_top - 2
-        and _is_date(_cells(next_line, header)[date_at])
-        for next_line in following
-    )
 
 
 def _widened(header: list[_Phrase], date_at: int, text_at: int) -> list[_Phrase]:

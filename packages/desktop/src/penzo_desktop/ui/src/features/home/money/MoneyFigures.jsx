@@ -3,7 +3,7 @@ export default function MoneyFigures({ currency, moneyIn, moneyOut, view, money 
   const figures = [
     view !== 'out' && ['In', moneyIn, 'money-in'],
     view !== 'in' && ['Out', moneyOut, 'money-out'],
-    view === 'both' && ['Net', moneyIn - moneyOut, ''],
+    view === 'both' && ['Left', moneyIn - moneyOut, ''],
   ].filter(Boolean);
   return (
     <dl className="money-figures">

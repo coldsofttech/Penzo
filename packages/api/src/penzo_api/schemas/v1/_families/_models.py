@@ -13,6 +13,14 @@ class _MainCurrency(BaseModel):
     main_currency: Currency
 
 
+class _MonthStartDay(BaseModel):
+    month_start_day: int = Field(ge=1, le=28)
+
+
+class _WeekStartDay(BaseModel):
+    week_start_day: int = Field(ge=0, le=6, description="0 is Monday, 6 is Sunday.")
+
+
 class _FamilyTransfers(BaseModel):
     enabled: bool
 

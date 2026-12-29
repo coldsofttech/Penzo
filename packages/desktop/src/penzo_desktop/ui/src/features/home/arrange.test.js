@@ -23,5 +23,5 @@ it('lets a widget be dropped into the space under another', () => {
 it('moves a widget across columns with the arrow keys', () => {
   const next = stepped(saved, arrange(saved, heights), 'spending', 'ArrowLeft');
   expect(next.spending.column).toBe(1);
-  expect(next.order).toHaveLength(12);
+  expect(next.order).toHaveLength(14);
 });

@@ -5,6 +5,7 @@ name = "home_widgets"
 ids = [
     "accounts",
     "balance",
+    "chart",
     "currency",
     "money",
     "money_2",
@@ -15,6 +16,7 @@ ids = [
     "recent",
     "review",
     "spending",
+    "summary",
     "transfers",
     "usage",
 ]

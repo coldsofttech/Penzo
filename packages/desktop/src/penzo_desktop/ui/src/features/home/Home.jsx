@@ -9,6 +9,7 @@ import { onPlan } from './newWidgets.js';
 import GettingStarted from './started/GettingStarted.jsx';
 import { useFree } from './useFree.js';
 import { useHomeWidgets } from './useHomeWidgets.js';
+import { useAddon } from '../../shared/components/AddonSlot/useAddon.js';
 import { addable, added } from './widgets.js';
 
 const NONE = [];
@@ -18,6 +19,7 @@ const nothing = () => {};
 export default function Home({ profile, familyName, admin, profileId, mainCurrency, ...links }) {
   const free = useFree();
   const converts = useAddonActions()('currency.totals');
+  const charts = useAddon('reporting-widget') !== null;
   const { saved, change, replace } = useHomeWidgets(profileId, free);
   const { notices = NONE, onRead = nothing, onOpen = nothing } = links;
   const context = useMemo(
@@ -44,7 +46,7 @@ export default function Home({ profile, familyName, admin, profileId, mainCurren
         {...{ period, editing }}
         onPeriod={setPeriod}
         onEditing={setEditing}
-        addable={onPlan(addable(saved), free, converts)}
+        addable={onPlan(addable(saved), free, converts, charts)}
         onAdd={(id) => replace(added(saved, id))}
       />
       <GettingStarted admin={admin} />

@@ -98,3 +98,17 @@ export const featureRows = ({ rules }) => [
   ['Rules engine: files repeating payments', NO, YES],
   ['Your own merchant keywords', NO, YES],
 ];
+
+/** `[name, free, pro]` rows of views and reporting. */
+export const reportingRows = () => [
+  ['Home summary: income, spending, left and top categories', YES, YES],
+  ['Report by month and year', YES, YES],
+  ['Spending by category and subcategory table', YES, YES],
+  ['Choose the day months start on', YES, YES],
+  ['Views follow profile visibility', YES, YES],
+  ['Report by day, week or custom range', NO, YES],
+  ['Choose the day weeks start on', NO, YES],
+  ['Calendar with daily totals', NO, YES],
+  ['Donut, pie and bar charts, with a Home widget', NO, YES],
+  ['Charts that open into subcategories and merchants', NO, YES],
+];

@@ -42,6 +42,7 @@ export default function Rail(props) {
         {page('home', 'Overview', 'house-door')}
         {page('accounts', 'Accounts', 'wallet2')}
         {page('transactions', 'Transactions', 'receipt')}
+        {page('reporting', 'Reporting', 'bar-chart')}
       </RailGroup>
       <RailGroup label="Manage" expanded={expanded}>
         {page('institutions', 'Banks & companies', 'bank')}

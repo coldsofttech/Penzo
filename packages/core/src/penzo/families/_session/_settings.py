@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ._calendar import _SessionCalendar
+
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
@@ -24,7 +26,7 @@ _MAIN_CURRENCY = "main_currency"
 _MOST_HIDDEN = 50
 
 
-class _SessionSettings:
+class _SessionSettings(_SessionCalendar):
     """Mixin for the settings of ``FamilySession``."""
 
     if TYPE_CHECKING:

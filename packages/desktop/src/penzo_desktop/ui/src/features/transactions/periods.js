@@ -6,12 +6,38 @@ import {
   toDate,
 } from '../../shared/components/DateField/dates.js';
 
+// The family's month start day, which every month, quarter and year period counts from.
+let startDay = 1;
+
+export const setMonthStartDay = (day = 1) => {
+  startDay = day;
+};
+
+// The family's week start day, from 0 for Monday to 6 for Sunday.
+let firstWeekday = 0;
+
+export const setWeekStartDay = (day = 0) => {
+  firstWeekday = day;
+};
+
+export const monthStartDay = () => startDay;
+
+/** The day `month` (`yyyy-mm`) starts on. */
+export const monthStartIn = (month) => `${month}-${String(startDay).padStart(2, '0')}`;
+
 /** The first day of the month `back` months before the one `today` is in. */
-const monthStart = (today, back = 0) => addMonths(`${today.slice(0, 7)}-01`, -back);
-/** Monday of the week `today` is in. */
-const weekStart = (today) => addDays(today, -((toDate(today).getUTCDay() + 6) % 7));
-const quarterStart = (today) => monthStart(today, toDate(today).getUTCMonth() % 3);
-const yearStart = (today) => `${today.slice(0, 4)}-01-01`;
+export const monthStart = (today, back = 0) => {
+  const early = Number(today.slice(8)) < startDay ? 1 : 0;
+  return addMonths(monthStartIn(today.slice(0, 7)), -back - early);
+};
+/** The first day of the week `today` is in. */
+export const weekStart = (today) =>
+  addDays(today, -((toDate(today).getUTCDay() + 6 - firstWeekday) % 7));
+const quarterStart = (today) => {
+  const start = monthStart(today);
+  return addMonths(start, -(toDate(start).getUTCMonth() % 3));
+};
+const yearStart = (today) => monthStartIn(`${monthStart(today).slice(0, 4)}-01`);
 
 const lastDays = (days) => (today) => [addDays(today, 1 - days), today];
 const lastMonths = (months) => (today) => [addDays(addMonths(today, -months), 1), today];
