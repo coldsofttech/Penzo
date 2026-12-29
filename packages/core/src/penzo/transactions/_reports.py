@@ -1,0 +1,87 @@
+"""Figures over a period: spending, money in and out, and transfers."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ._base import _TransactionStore
+
+if TYPE_CHECKING:
+    import datetime as dt
+
+    from ._model import CategorySpending, MoneyFlow
+    from ._transfer_model import TransferSummary
+
+__all__: list[str] = []
+
+
+class _TransactionReports(_TransactionStore):
+    """Mixin for figures."""
+
+    def spending(
+        self,
+        *,
+        date_from: dt.date | None = None,
+        date_to: dt.date | None = None,
+        everyone: bool = False,
+        category_id: str | None = None,
+    ) -> tuple[CategorySpending, ...]:
+        """Return money out by currency and top-level category, the largest first.
+
+        With ``category_id``, return it for that category's subcategories instead;
+        money filed on the category itself is listed under its own id.
+
+        Transfers between your own accounts are not spending. A linked refund takes away
+        from its category, which can then be negative.
+
+        Raises:
+            NotAllowedError: If ``everyone`` is asked for by someone other than the admin.
+        """
+        from ._spending import _spending
+
+        return _spending(self._family, date_from, date_to, everyone, category_id)
+
+    def money(
+        self,
+        *,
+        date_from: dt.date | None = None,
+        date_to: dt.date | None = None,
+        everyone: bool = False,
+        by: str | None = None,
+    ) -> tuple[MoneyFlow, ...]:
+        """Return money in and out by currency, in total or broken down.
+
+        Args:
+            by: ``"account"``, ``"institution"``, or with Pro ``"month"``, ``"category"``
+                or ``"merchant"``. Totals only when None.
+
+        Raises:
+            TransactionError: If ``by`` is none of these.
+            TransactionLimitError: If the plan does not include the breakdown.
+            NotAllowedError: If ``everyone`` is asked for by someone other than the admin.
+        """
+        from ._money import _money
+
+        return _money(self._family, date_from, date_to, everyone, by)
+
+    def transfers(
+        self,
+        *,
+        date_from: dt.date | None = None,
+        date_to: dt.date | None = None,
+        everyone: bool = False,
+        limit: int = 10,
+        by_route: bool = False,
+    ) -> TransferSummary:
+        """Return the transfers between your own accounts, newest first, and their totals.
+
+        With ``everyone``, those between any of the family's accounts. ``by_route``, with
+        Pro, also adds them up for each pair of accounts.
+
+        Raises:
+            TransactionLimitError: If the plan does not include the totals by route.
+            NotAllowedError: If ``everyone`` is asked for by someone other than the admin.
+        """
+        from ._transfer_list import _transfers
+
+        return _transfers(self._family, date_from, date_to, everyone, limit, by_route)

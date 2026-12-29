@@ -15,14 +15,17 @@ def account(session: FamilySession) -> Account:
 
 
 @pytest.fixture
-def pro(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Stand in for an add-on that unlocks the bulk change."""
+def linking(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Stand in for the add-ons that suggest transfers and link refunds."""
 
     class _Addon:
         def family_limit(self) -> int:
             return 1
 
-        def bulk_category_change(self) -> bool:
+        def transfer_suggestions(self) -> bool:
+            return True
+
+        def refund_links(self) -> bool:
             return True
 
     monkeypatch.setattr("penzo.addons._discover._load_addons", lambda _host: [_Addon()])

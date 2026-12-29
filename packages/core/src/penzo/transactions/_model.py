@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from datetime import date
+    from datetime import date as _Day
     from decimal import Decimal
 
 __all__ = ["CurrencyTotals", "Transaction", "TransactionFilter", "TransactionPage"]
@@ -41,6 +42,9 @@ class Transaction:
     ``transfer_other_kept`` means deleting this one only unlinks the other side, which was
     imported or is in an account that isn't yours.
     ``transfer_received`` means another profile sent it, so only its note and category change.
+
+    ``refund_of_`` fields name the payment a linked refund returns. ``refunded_minor`` is how
+    much of a payment has come back.
     """
 
     id: str
@@ -63,6 +67,10 @@ class Transaction:
     transfer_amount_minor: int | None = field(default=None, repr=False)
     transfer_other_kept: bool = False
     transfer_received: bool = False
+    refund_of_id: str | None = None
+    refund_of_name: str | None = field(default=None, repr=False)
+    refund_of_date: _Day | None = None
+    refunded_minor: int = field(default=0, repr=False)
 
 
 @dataclass(frozen=True)
@@ -103,7 +111,8 @@ class TransactionFilter:
 class CurrencyTotals:
     """The totals of the filtered transactions in one currency. Currencies are never added.
 
-    Transfers between your own accounts are counted, but are not money in or out.
+    Transfers between your own accounts are counted, but are not money in or out. A linked
+    refund is not money in: it reduces money out.
     """
 
     currency: str

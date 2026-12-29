@@ -3,11 +3,12 @@ import { categoriesApi, merchantsApi, rulesApi } from '../../api/categories/inde
 import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
 import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
 import PendingTable from './PendingTable.jsx';
+import { bulkReview } from './bulkReview.js';
 
 const APIS = { category: categoriesApi, merchant: merchantsApi, rule: rulesApi };
 
 /** Reviews what members added: approve, merge or dismiss. */
-export default function PendingApproval({ pending, pageSize, onMerge, onChange }) {
+export default function PendingApproval({ pending, pageSize, lists, onMerge, onChange }) {
   const [dismissing, setDismissing] = useState(null);
   if (!pending.length) {
     return (
@@ -21,9 +22,22 @@ export default function PendingApproval({ pending, pageSize, onMerge, onChange }
     else if (mode === 'dismiss') setDismissing(entry);
     else onChange(() => APIS[entry.kind].approve(entry.id));
   };
+  const bulk = async (action, picked, into) => {
+    let refused = null;
+    await onChange(async () => {
+      refused = await bulkReview(action, picked, into);
+    });
+    return refused;
+  };
   return (
     <>
-      <PendingTable pending={pending} pageSize={pageSize} onPick={pick} />
+      <PendingTable
+        pending={pending}
+        pageSize={pageSize}
+        lists={lists}
+        onPick={pick}
+        onBulk={bulk}
+      />
       {dismissing && (
         <ConfirmDialog
           title={`Dismiss ${dismissing.name}`}

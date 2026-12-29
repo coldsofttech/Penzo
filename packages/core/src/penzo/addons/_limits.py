@@ -77,11 +77,6 @@ def _multi_file_import(addons: list[Addon]) -> bool:
     return _unlocked(addons, "multi_file_import")
 
 
-def _bulk_category_change(addons: list[Addon]) -> bool:
-    """Say whether any add-on unlocks changing many transactions' category at once."""
-    return _unlocked(addons, "bulk_category_change")
-
-
 def _money_breakdowns(addons: list[Addon]) -> bool:
     """Say whether any add-on unlocks money by month, category and merchant."""
     return _unlocked(addons, "money_breakdowns")
@@ -95,6 +90,16 @@ def _learns_categories(addons: list[Addon]) -> bool:
 def _detects_recurring(addons: list[Addon]) -> bool:
     """Say whether any add-on unlocks filing repeating payments."""
     return _unlocked(addons, "detects_recurring")
+
+
+def _transfer_suggestions(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks suggesting transfers."""
+    return _unlocked(addons, "transfer_suggestions")
+
+
+def _refund_links(addons: list[Addon]) -> bool:
+    """Say whether any add-on unlocks linking refunds to payments."""
+    return _unlocked(addons, "refund_links")
 
 
 def _unlocked(addons: list[Addon], method: str, *args: str) -> bool:

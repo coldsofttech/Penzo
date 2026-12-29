@@ -11,7 +11,7 @@ from ._errors import (
     ReadOnlyFamilyError,
     TooManyAttemptsError,
 )
-from ._home_model import GettingStarted, PlanUsage, StartStep
+from ._home_model import GettingStarted, PlanUsage, StartStep, TotalCurrencies
 from ._model import Family, NewFamily, SignInProfile
 from ._repo import Families
 from ._session import FamilySession
@@ -34,4 +34,5 @@ __all__ = [
     "SignInProfile",
     "StartStep",
     "TooManyAttemptsError",
+    "TotalCurrencies",
 ]

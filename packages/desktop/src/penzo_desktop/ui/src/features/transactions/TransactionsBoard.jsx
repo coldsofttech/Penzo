@@ -2,27 +2,30 @@ import { useState } from 'react';
 import {
   addTransaction,
   deleteTransaction,
-  setTransactionCategories,
+  changeTransactions,
   updateTransaction,
 } from '../../api/transactions/index.js';
 import { useAction } from '../../hooks/useAction.js';
 import { useTransactionColumns } from '../../hooks/useTransactionColumns.js';
 import ColumnPicker from '../../shared/components/ColumnPicker/ColumnPicker.jsx';
+import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import Pager from '../../shared/components/Pager/Pager.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
+import { useAddonActions } from '../../hooks/useAddonActions.js';
 import BulkBar from './BulkBar.jsx';
 import { COLUMNS } from './columns.js';
 import DeleteDialog from './DeleteDialog.jsx';
 import EmptyTransactions from './EmptyTransactions.jsx';
 import { NO_FILTERS } from './query.js';
-import { saveMerchant } from './saveMerchant.js';
+import { afterSave } from './afterSave.js';
 import TransactionDialog from './TransactionDialog.jsx';
 import TransactionFilters from './TransactionFilters.jsx';
+import SuggestionBanner from './links/SuggestionBanner.jsx';
 import TransactionTotals from './TransactionTotals.jsx';
 import TransactionsTable from './TransactionsTable.jsx';
 import { targetFilters, useOpenTarget } from './useOpenTarget.js';
-import { useSelection } from './useSelection.js';
+import { useSelection } from '../../hooks/useSelection.js';
 import { useTransactions } from './useTransactions.js';
 
 /**
@@ -39,6 +42,7 @@ export default function TransactionsBoard(props) {
   useOpenTarget(data, target, setEditing);
   const [deleting, setDeleting] = useState(null);
   const action = useAction();
+  const unlocked = useAddonActions();
   const [columns, chooseColumns] = useTransactionColumns(session.profile_id);
   const selection = useSelection(
     JSON.stringify([list.filters, list.sort, list.paging.page, list.paging.size, everyone]),
@@ -68,13 +72,19 @@ export default function TransactionsBoard(props) {
     </button>
   );
 
-  const header = heading(data, add && !blank ? add : null);
+  const actions = (
+    <>
+      {!accountId && <SuggestionBanner onChanged={() => change(() => {})} />}
+      {!blank && add}
+    </>
+  );
+  const header = heading(data, accountId ? !blank && add : actions);
   const error = list.error || action.error;
   if (!data || !lookups) {
     return (
       <>
         {header}
-        {error ? <p role="alert">{error}</p> : <Skeleton />}
+        {error ? <ErrorBanner message={error} /> : <Skeleton />}
       </>
     );
   }
@@ -89,7 +99,7 @@ export default function TransactionsBoard(props) {
   return (
     <>
       {header}
-      {error && <p role="alert">{error}</p>}
+      <ErrorBanner message={error} onClose={list.error ? undefined : action.clear} />
       <div className="accounts-toolbar">
         <TransactionFilters
           fixedAccount={Boolean(accountId)}
@@ -101,14 +111,18 @@ export default function TransactionsBoard(props) {
         </TransactionFilters>
         <ColumnPicker columns={COLUMNS} shown={columns} onChange={chooseColumns} />
       </div>
-      <TransactionTotals totals={data.totals} />
+      <TransactionTotals totals={data.totals} choosable={!accountId} />
       <BulkBar
+        // Starts afresh once nothing is ticked.
+        key={selection.ids.size > 0 ? 'ticked' : 'none'}
         count={selection.ids.size}
-        allowed={data.can_change_in_bulk}
+        allowed={unlocked('transactions.set-category')}
         categories={lookups.categories}
-        onChange={(category) =>
+        merchants={lookups.savedMerchants}
+        merchantTypes={lookups.merchantTypes}
+        onChange={(changes) =>
           change(async () => {
-            await setTransactionCategories([...selection.ids], category);
+            await changeTransactions([...selection.ids], changes);
             selection.set([]);
           })
         }
@@ -144,7 +158,11 @@ export default function TransactionsBoard(props) {
           merchantTypes={lookups.merchantTypes}
           targets={lookups.targets}
           onCancel={() => setEditing(null)}
-          onSave={async (details) => {
+          onLinked={() => {
+            setEditing(null);
+            change(() => {});
+          }}
+          onSave={async ({ payment_id: paymentId, ...details }) => {
             const before = editing === 'new' ? undefined : editing;
             const saved = before
               ? await updateTransaction(before.id, details)
@@ -153,9 +171,10 @@ export default function TransactionsBoard(props) {
             list.reload();
             onChanged?.();
             // The transaction is saved by now, so a refusal here is only reported.
-            // Only a merchant that was chosen is kept, not one Penzo filled in.
-            if (details.merchant) {
-              change(() => saveMerchant(lookups.savedMerchants, before, saved));
+            const { merchant } = details;
+            if (merchant || paymentId) {
+              const merchants = lookups.savedMerchants;
+              change(() => afterSave({ saved, before, merchants, merchant, paymentId }));
             }
           }}
         />

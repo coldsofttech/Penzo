@@ -31,7 +31,7 @@ with penzo.client() as client, client.family.login("Smith", "green-lantern-eveni
 | `custom_limit()` | How many merchants of your own the plan allows. `None` is no limit. |
 | `keywords_allowed()` | Whether the plan lets you add your own keywords. |
 
-The admin also has `pending()`, `approve`, `merge` and `dismiss` for what other profiles add. See
+The admin also has `pending()`, `approve`, `merge` and `dismiss` for what profiles add. See
 [who can change what](categories.md#who-can-change-what). Errors are the
 [category errors](categories.md#errors).
 

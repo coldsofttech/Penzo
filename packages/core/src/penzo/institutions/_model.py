@@ -23,6 +23,8 @@ class InstitutionInfo:
     id: str | None = None
     # Where it is offered. Empty means everywhere.
     countries: tuple[Country, ...] = ()
+    # False while an added one is still only the admin's.
+    shared: bool = True
 
     @property
     def custom(self) -> bool:

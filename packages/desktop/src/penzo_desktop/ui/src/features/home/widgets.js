@@ -3,6 +3,7 @@ import {
   BALANCE_DEFAULTS,
   MONEY_DEFAULTS,
   RECENT_DEFAULTS,
+  REVIEW_DEFAULTS,
   SIZE_DEFAULTS,
   SIZES,
   SPENDING_DEFAULTS,
@@ -36,6 +37,7 @@ export const WIDGETS = [
   { id: 'usage', type: 'usage', title: 'Plan usage', icon: 'speedometer2', height: 500 },
   { id: 'accounts', type: 'accounts', title: 'Account balances', icon: 'bank', height: 300 },
   { id: 'transfers', type: 'transfers', title: 'Transfers', icon: 'arrow-left-right', height: 300 },
+  { id: 'review', type: 'review', title: 'Transfers to review', icon: 'shuffle', height: 200 },
 ];
 
 const DEFAULTS = new Map([
@@ -49,6 +51,7 @@ const DEFAULTS = new Map([
   ['recent', RECENT_DEFAULTS],
   ['accounts', ACCOUNTS_DEFAULTS],
   ['transfers', TRANSFERS_DEFAULTS],
+  ['review', REVIEW_DEFAULTS],
 ]);
 
 export const settingsFor = (saved, id) => ({

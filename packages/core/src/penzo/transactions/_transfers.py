@@ -8,6 +8,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ._transfer_categories import (
+    _family_category,
+    _others_category,
+    _own_accounts_category,
+)
+
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
 
@@ -16,22 +22,11 @@ if TYPE_CHECKING:
 __all__: list[str] = []
 
 
-def _own_accounts_category() -> str:
-    from penzo.categories._seed import _key_id
+def _is_paired(session: Session, transfer_id: str) -> bool:
+    """Say whether a transfer joined two entries that were already there."""
+    from penzo._db._vault_migrations._tables._link_tables import _PairedRow
 
-    return _key_id("transfers.between_my_accounts")
-
-
-def _family_category() -> str:
-    from penzo.categories._seed import _key_id
-
-    return _key_id("transfers.between_family_accounts")
-
-
-def _others_category() -> str:
-    from penzo.categories._seed import _key_id
-
-    return _key_id("transfers.with_others")
+    return session.get(_PairedRow, transfer_id) is not None
 
 
 def _is_transfer(session: Session, category_id: str | None) -> bool:
@@ -168,12 +163,13 @@ def _unlink(family: FamilySession, session: Session, row: Any) -> None:
     from penzo.data import utc_now
 
     found = _partner(session, row)
+    paired = row.transfer_id is not None and _is_paired(session, row.transfer_id)
     row.transfer_id = None
     if found is None:
         return
     other = found[0]
     made = other.transfer_received or _owned(family, session, other.account_id)
-    if other.statement_id is None and made:
+    if other.statement_id is None and made and not paired:
         _check_other(family, session, other.account_id)
         other.deleted_at = utc_now()
     other.transfer_id = None
@@ -183,7 +179,7 @@ def _unlink(family: FamilySession, session: Session, row: Any) -> None:
 def _follow(family: FamilySession, session: Session, row: Any, received: int | None) -> None:
     """Carry a changed date or amount over to the other side. Imported values stay."""
     found = _partner(session, row)
-    if found is None or row.transfer_received:
+    if found is None or row.transfer_received or _is_paired(session, row.transfer_id):
         return
     other, line = found
     made = other.transfer_received or _owned(family, session, other.account_id)

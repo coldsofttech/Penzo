@@ -186,6 +186,7 @@ class Categories(_Limited):
         return [row for row in self._rows(session) if row.parent_id == parent_id]
 
     def _check_approvable(self, session: Session, row: Any) -> None:
+        super()._check_approvable(session, row)
         from penzo._shared._names import _check_unused
 
         shared = [r for r in self._siblings(session, row.parent_id) if r.owner_id is None]

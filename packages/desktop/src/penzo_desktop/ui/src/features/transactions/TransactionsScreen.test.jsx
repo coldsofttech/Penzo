@@ -39,7 +39,6 @@ const routes = (extra) => ({
     totals: [
       { currency: 'GBP', money_in_minor: 0, money_out_minor: -1250, net_minor: -1250, count: 1 },
     ],
-    can_change_in_bulk: false,
   },
   ...extra,
 });
@@ -53,7 +52,7 @@ describe('TransactionsScreen', () => {
     show();
 
     expect(await screen.findByRole('rowheader', { name: /Tesco/ })).toBeInTheDocument();
-    expect(screen.getByRole('list', { name: 'Totals' })).toHaveTextContent('-£12.50');
+    expect(await screen.findByRole('list', { name: 'Totals' })).toHaveTextContent('-£12.50');
     await click('Actions for Tesco on 02/01/2026');
     expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
   });
@@ -185,7 +184,7 @@ describe('TransactionsScreen', () => {
     mockApi(routes());
     show();
     await userEvent.click(await screen.findByRole('checkbox', { name: /Select Tesco/ }));
-    await click(/Change category/);
+    await click(/Apply changes/);
 
     expect(screen.getByText('Sorting many at once?')).toBeInTheDocument();
   });

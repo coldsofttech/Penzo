@@ -9,8 +9,6 @@ from penzo.transactions import TransactionFilter
 from penzo_api._deps import _SignedInDep
 from penzo_api._routing import _CoreRoute
 from penzo_api._transaction_schemas import (
-    _BulkCategory,
-    _BulkChanged,
     _CategorySpending,
     _MoneyFlow,
     _Transaction,
@@ -81,9 +79,7 @@ def list_transactions(
         descending=descending,
         everyone=everyone,
     )
-    answer = _TransactionPage.model_validate(found)
-    answer.can_change_in_bulk = transactions.can_change_in_bulk()
-    return answer
+    return _TransactionPage.model_validate(found)
 
 
 @router.post("/transactions", summary="Add a transaction", status_code=status.HTTP_201_CREATED)
@@ -150,13 +146,6 @@ def transaction_transfers(
         by_route=by == "route",
     )
     return _TransferSummary.model_validate(found)
-
-
-@router.post("/transactions/category", summary="Change the category of many transactions")
-def set_transaction_categories(body: _BulkCategory, signed_in: _SignedInDep) -> _BulkChanged:
-    """Pro. All of them are changed, or none."""
-    changed = signed_in.session.transactions.set_category(body.ids, body.category_id)
-    return _BulkChanged(changed=changed)
 
 
 @router.get("/transactions/{transaction_id}", summary="Get a transaction")

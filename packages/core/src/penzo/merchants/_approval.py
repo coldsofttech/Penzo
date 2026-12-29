@@ -15,6 +15,9 @@ __all__: list[str] = []
 class _MerchantReview(_Reviewable):
     """Merging and approving pending merchants."""
 
+    _notice = "merchant_approval"
+    _notice_entries = "_merchant_entries"
+
     def merge(self, item_id: str, into: str) -> None:
         """Replace a pending merchant with one the family has. Admin only."""
         from penzo.categories._errors import CategoryError
@@ -29,6 +32,7 @@ class _MerchantReview(_Reviewable):
             row.deleted_at = utc_now()
 
     def _check_approvable(self, session: Session, row: Any) -> None:
+        super()._check_approvable(session, row)
         from penzo._shared._names import _check_unused
 
         shared = [each for each in self._rows(session) if each.owner_id is None]

@@ -76,7 +76,7 @@ def test_free_allows_five_custom_institutions(session: FamilySession) -> None:
     session.accounts.create(CurrentAccount("Main", "GBP", "Typed", country="GB"))
     with pytest.raises(InstitutionLimitError):
         institutions.approve("Typed", "Typed", "bank")
-    assert [each.name for each in institutions.pending()] == ["Typed"]
+    assert "Typed" in [each.name for each in institutions.pending()]
 
     _install(session, True)
     assert institutions.custom_limit() is None

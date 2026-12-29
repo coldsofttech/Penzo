@@ -34,7 +34,12 @@ export const PROFILE_LIMIT = {
   text: 'The free plan includes 2 adults and 1 junior. Pro gives everyone their own profile, with no limit.',
 };
 
+export const BULK_REVIEW = {
+  title: 'Lots waiting for approval?',
+  text: 'With Pro, you can approve, merge or dismiss every entry you tick in one go. Free reviews them one at a time.',
+};
+
 export const BULK_CATEGORY = {
   title: 'Sorting many at once?',
-  text: 'With Pro, you can change the category of every transaction you tick in one go. Free changes them one at a time.',
+  text: 'With Pro, you can change the category or merchant of every transaction you tick in one go. Free changes them one at a time.',
 };

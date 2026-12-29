@@ -1,7 +1,7 @@
 import CategoryMenu from './CategoryMenu.jsx';
 import CategoryToggle from './CategoryToggle.jsx';
 import CategoryIcon from '../../shared/components/CategoryIcon/CategoryIcon.jsx';
-import PrivateNote from './PrivateNote.jsx';
+import PrivateNote from '../../shared/components/PrivateNote/PrivateNote.jsx';
 import { valuesOf } from './filters.js';
 import { sortRows } from '../../shared/sortRows.js';
 
@@ -26,7 +26,7 @@ export default function CategoryTableRows(props) {
       >
         <th scope="row">
           <CategoryToggle category={category} open={open} onToggle={onToggle}>
-            <PrivateNote category={category} />
+            <PrivateNote item={category} />
           </CategoryToggle>
         </th>
         {cells(values)}
@@ -38,7 +38,7 @@ export default function CategoryTableRows(props) {
         <tr key={child.id} className="category-child">
           <th scope="row">
             <CategoryIcon name={child.icon} />
-            {child.name} <PrivateNote category={child} />
+            {child.name} <PrivateNote item={child} />
           </th>
           {cells(own)}
           <td>

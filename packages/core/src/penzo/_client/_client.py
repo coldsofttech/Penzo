@@ -5,9 +5,10 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     import os
     from pathlib import Path
+    from typing import Any
 
     from penzo.addons._ui import _AddonUi
-    from penzo.family import Families
+    from penzo.family import Families, FamilySession
     from penzo.feed import Feed
     from penzo.licensing import Licensing
 
@@ -76,6 +77,24 @@ class Client:
         from penzo.addons._ui import _addon_ui_file
 
         return _addon_ui_file(self._host, name, path)
+
+    def addon_actions(self) -> list[str]:
+        """Get the names of the Pro actions that licensed add-ons carry out."""
+        from penzo.addons._actions import _addon_actions
+
+        return sorted(_addon_actions(self._host))
+
+    def run_addon_action(
+        self, name: str, session: FamilySession, arguments: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Run a Pro action for a signed-in profile.
+
+        Raises:
+            NotAllowedError: If no licensed add-on carries out ``name``.
+        """
+        from penzo.addons._actions import _run_addon_action
+
+        return _run_addon_action(self._host, name, session, arguments)
 
     def close(self) -> None:
         """Log out every family and close the database connections."""

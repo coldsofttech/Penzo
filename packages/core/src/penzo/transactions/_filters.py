@@ -54,18 +54,15 @@ def _amounts(wanted: TransactionFilter, currencies: list[str]) -> list[Any]:
     return [or_(false(), *each)]
 
 
-def _direction(direction: str | None, everyone: bool) -> list[Any]:
-    from penzo._db._vault_migrations._tables._ledger_tables import _TxnRow
-
+def _direction(family: FamilySession, direction: str | None, everyone: bool) -> list[Any]:
     from ._errors import TransactionError
-    from ._read import _counted
+    from ._totals import _counted, _money_in, _money_out
 
     if direction is None:
         return []
     if direction not in ("in", "out"):
         raise TransactionError('The direction to filter by must be "in" or "out".')
-    amount = _TxnRow.amount_minor
-    return [_counted(everyone), amount > 0 if direction == "in" else amount < 0]
+    return [_counted(family, everyone), _money_in() if direction == "in" else _money_out()]
 
 
 def _conditions(
@@ -86,7 +83,7 @@ def _conditions(
 
     found: list[Any] = _amounts(wanted, currencies)
     found += _search(wanted.search, currencies, family)
-    found += _direction(wanted.direction, everyone)
+    found += _direction(family, wanted.direction, everyone)
     chosen = func.coalesce(_TxnLineRow.category_id, _uncategorised())
     if wanted.uncategorised:
         found.append(chosen == _uncategorised())

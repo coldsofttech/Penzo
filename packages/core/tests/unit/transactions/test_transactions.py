@@ -9,7 +9,6 @@ from penzo.transactions import (
     LockedValueError,
     TransactionError,
     TransactionFilter,
-    TransactionLimitError,
     TransactionNotFoundError,
 )
 
@@ -137,20 +136,6 @@ def test_removing_a_category_moves_its_transactions(
     session.categories.delete(gone)
 
     assert session.transactions.get(added.id).category_id != gone
-
-
-def test_bulk_change_needs_pro(session: FamilySession, account: Account) -> None:
-    with pytest.raises(TransactionLimitError):
-        session.transactions.set_category([], _category(session, "Treats"))
-
-
-@pytest.mark.usefixtures("pro")
-def test_bulk_change(session: FamilySession, account: Account) -> None:
-    food = _category(session, "Treats")
-    ids = [session.transactions.add(account.id, date(2026, 1, 2), -1).id for _ in range(3)]
-
-    assert session.transactions.set_category(ids, food) == 3
-    assert session.transactions.list(TransactionFilter(category_id=food)).total_count == 3
 
 
 def test_refund(session: FamilySession, account: Account) -> None:

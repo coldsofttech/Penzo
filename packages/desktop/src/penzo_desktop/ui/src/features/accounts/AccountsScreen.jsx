@@ -26,6 +26,7 @@ import { useAccountsScope } from '../../hooks/useAccountsScope.js';
 import ImportButton from './import/ImportButton.jsx';
 import ImportPanel from './import/ImportPanel.jsx';
 import { useImporting } from './import/useImporting.js';
+import ViewingActions from './ViewingActions.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** The signed-in profile's accounts; the admin can also look at everyone else's. */
@@ -136,7 +137,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
       >
         {dialogs}
       </AccountPanel>,
-      !editing && <ImportButton accounts={[viewed]} onClick={() => start(viewed.id)} />,
+      !editing && <ViewingActions {...{ account: viewed, start, setViewing }} />,
       account?.name,
     );
   }

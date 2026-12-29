@@ -100,11 +100,17 @@ class _PlanLimits:
 
         return _detects_recurring(self._loaded_addons())
 
-    def _bulk_category_change(self) -> bool:
-        """Say whether the plan changes many transactions' category at once."""
-        from penzo.addons._limits import _bulk_category_change
+    def _transfer_suggestions(self) -> bool:
+        """Say whether the plan suggests transfers and leaves card payments out."""
+        from penzo.addons._limits import _transfer_suggestions
 
-        return _bulk_category_change(self._loaded_addons())
+        return _transfer_suggestions(self._loaded_addons())
+
+    def _refund_links(self) -> bool:
+        """Say whether the plan links refunds to payments."""
+        from penzo.addons._limits import _refund_links
+
+        return _refund_links(self._loaded_addons())
 
     def _money_breakdowns(self) -> bool:
         """Say whether the plan breaks money down by month, category and merchant."""

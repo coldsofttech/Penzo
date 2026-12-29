@@ -18,7 +18,8 @@
 }
 
 /* A form popup shares the confirm popup's header, body and footer. */
-.page .edit-dialog :is(input, select) {
+.page .edit-dialog :is(input, select),
+.page .edit-dialog .type-select {
   max-width: none;
 }
 

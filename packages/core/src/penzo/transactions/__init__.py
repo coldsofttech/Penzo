@@ -8,6 +8,7 @@ from ._errors import (
     TransactionLimitError,
     TransactionNotFoundError,
 )
+from ._link_model import TransferSuggestion
 from ._model import (
     CategorySpending,
     CurrencyTotals,
@@ -35,6 +36,7 @@ __all__ = [
     "Transactions",
     "Transfer",
     "TransferRoute",
+    "TransferSuggestion",
     "TransferSummary",
     "TransferTotal",
 ]

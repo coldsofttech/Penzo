@@ -40,24 +40,26 @@ export default function Donut(props) {
         {...(alone ? { role: 'group', 'aria-label': 'Spending chart' } : { 'aria-hidden': true })}
       >
         <circle className="track" {...ring} />
-        {slices.map((slice) => {
-          const drawn = Math.max(slice.share - (slices.length > 1 ? GAP : 0), 0.2);
-          return (
-            <circle
-              key={slice.name}
-              className={`slice tone-${slice.tone}${chosen && chosen !== slice ? ' dim' : ''}${
-                chosen === slice ? ' lift' : ''
-              }`}
-              {...ring}
-              // The dash and its gap must add up to the circle, or the slice cannot wrap round.
-              strokeDasharray={`${drawn} ${100 - drawn}`}
-              strokeDashoffset={25 - slice.before}
-              onPointerEnter={() => onActive(slice.name)}
-              onPointerLeave={() => onActive('')}
-              {...(alone && reachable(slice, money, onActive, onCategory))}
-            />
-          );
-        })}
+        {slices
+          .filter((slice) => slice.share > 0)
+          .map((slice) => {
+            const drawn = Math.max(slice.share - (slices.length > 1 ? GAP : 0), 0.2);
+            return (
+              <circle
+                key={slice.name}
+                className={`slice tone-${slice.tone}${chosen && chosen !== slice ? ' dim' : ''}${
+                  chosen === slice ? ' lift' : ''
+                }`}
+                {...ring}
+                // The dash and its gap must add up to the circle, or the slice cannot wrap round.
+                strokeDasharray={`${drawn} ${100 - drawn}`}
+                strokeDashoffset={25 - slice.before}
+                onPointerEnter={() => onActive(slice.name)}
+                onPointerLeave={() => onActive('')}
+                {...(alone && reachable(slice, money, onActive, onCategory))}
+              />
+            );
+          })}
       </svg>
       <p>
         <small className="muted">{chosen ? chosen.name : 'Total spent'}</small>

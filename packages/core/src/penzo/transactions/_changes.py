@@ -53,6 +53,7 @@ class _TransactionChanges(_TransactionStore):
 
         from ._errors import LockedValueError, TransactionError
         from ._filters import _uncategorised
+        from ._refunds import _check_refunds
         from ._transfers import _follow, _is_transfer, _partner, _unlink
         from ._values import _amount, _day, _text
 
@@ -106,12 +107,14 @@ class _TransactionChanges(_TransactionStore):
                     raise TransactionError("A transfer needs a Transfers category.")
                 _unlink(self._family, session, row)
             _follow(self._family, session, row, transfer_amount_minor)
+            _check_refunds(session, row, line)
         return self.get(transaction_id)
 
     def _link_to(
         self, session: Session, row: Any, line: Any, account_id: str, received: int | None
     ) -> None:
-        from ._transfers import _is_transfer, _link, _own_accounts_category
+        from ._transfer_categories import _own_accounts_category
+        from ._transfers import _is_transfer, _link
 
         if not _is_transfer(session, line.category_id):
             line.category_id = _own_accounts_category()
@@ -128,6 +131,7 @@ class _TransactionChanges(_TransactionStore):
         from penzo.data import utc_now
 
         from ._errors import LockedValueError
+        from ._refunds import _forget_refunds
         from ._transfers import _unlink
 
         self._check_writable(self.get(transaction_id).account_id)
@@ -138,4 +142,5 @@ class _TransactionChanges(_TransactionStore):
             if row.transfer_received:
                 raise LockedValueError("Only the sender can delete this transfer.")
             _unlink(self._family, session, row)
+            _forget_refunds(session, row.id)
             row.deleted_at = utc_now()

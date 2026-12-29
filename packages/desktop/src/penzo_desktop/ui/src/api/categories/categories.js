@@ -1,8 +1,10 @@
+import { runAddonAction } from '../addons/index.js';
 import { request } from '../core/index.js';
 
 /** The three lists share their routes: add, change, remove and review. */
 const list = (path, changeMethod = 'PATCH') => {
   const url = `/api/v1/${path}`;
+  const bulk = (action, body) => runAddonAction(`${path}.bulk-${action}`, body);
   const one = (id) => `${url}/${encodeURIComponent(id)}`;
   return {
     list: () => request(url),
@@ -13,6 +15,9 @@ const list = (path, changeMethod = 'PATCH') => {
     approve: (id) => request(`${one(id)}/approve`, 'POST'),
     dismiss: (id) => request(`${one(id)}/dismiss`, 'POST'),
     merge: (id, into) => request(`${one(id)}/merge`, 'POST', { into }),
+    approveMany: (ids) => bulk('approve', { ids }),
+    dismissMany: (ids) => bulk('dismiss', { ids }),
+    mergeMany: (ids, into) => bulk('merge', { ids, into }),
   };
 };
 

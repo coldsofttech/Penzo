@@ -1,4 +1,4 @@
-"""The admin's review of what other profiles added."""
+"""The admin's review of what profiles added."""
 
 from __future__ import annotations
 
@@ -19,6 +19,10 @@ __all__: list[str] = []
 class _Reviewable(_Store):
     """``pending``, ``approve`` and ``dismiss`` for one kind. Admin only."""
 
+    # The notification the admin gets, and the family's list of what it should say.
+    _notice = "category_approval"
+    _notice_entries = "_category_entries"
+
     def pending(self) -> list[PendingItem]:
         """Return what waits for approval, newest first."""
         self._family.require_admin()
@@ -31,7 +35,7 @@ class _Reviewable(_Store):
             row = self._waiting(session, item_id)
             self._check_approvable(session, row)
             self._settle(session, row, "Approved", "was approved")
-            self._share(session, row)
+            row.owner_id = None
 
     def dismiss(self, item_id: str) -> None:
         """Stop offering it for approval. The profile that added it keeps using it."""
@@ -46,18 +50,22 @@ class _Reviewable(_Store):
         return name
 
     def _check_approvable(self, session: Session, row: Any) -> None:
-        """Refuse an approval that would give the family two of the same name."""
-
-    def _share(self, session: Session, row: Any) -> None:
-        """Make a row the family's, along with the category it depends on."""
+        """Refuse while the category it depends on is not the family's yet."""
+        linked = getattr(row, "parent_id", None) or getattr(row, "category_id", None)
+        if not linked:
+            return
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
 
-        row.owner_id = None
-        linked = getattr(row, "parent_id", None) or getattr(row, "category_id", None)
-        if linked:
-            category = session.get(_CategoryRow, linked)
-            if category is not None and category.owner_id is not None:
-                self._share(session, category)
+        category = session.get(_CategoryRow, linked)
+        if category is None or category.owner_id is None:
+            return
+        from penzo.categories._errors import CategoryError
+
+        kind = "subcategory" if category.parent_id else "category"
+        if category.dismissed:
+            named = f'The {kind} "{category.name}"'
+            raise CategoryError(f"{named} was dismissed, so this cannot be shared.")
+        raise CategoryError(f'Approve the {kind} "{category.name}" first.')
 
     def _waiting_rows(self, session: Session) -> list[Any]:
         from sqlalchemy import select
@@ -89,7 +97,9 @@ class _Reviewable(_Store):
         for row in self._waiting_rows(session):
             profile = session.get(_ProfileRow, row.owner_id)
             who = "a removed profile" if profile is None else profile.name
-            items.append(PendingItem(row.id, self._title(session, row), who, row.created_at))
+            title = self._title(session, row)
+            child = getattr(row, "parent_id", None) is not None
+            items.append(PendingItem(row.id, title, who, row.created_at, child))
         return items
 
     def _entries(self, session: Session) -> list[_Entry]:
@@ -111,8 +121,8 @@ class _Reviewable(_Store):
         from penzo.notifications._kind_enum import NotificationKind
         from penzo.notifications._store import _resolve, _sync
 
-        admin, kind = self._family.profile_id, NotificationKind.CATEGORY_APPROVAL
+        admin, kind = self._family.profile_id, NotificationKind(self._notice)
         # Made first if it was never read, so the history still has it.
-        _sync(session, admin, kind, self._family._category_entries(session) or [])
+        _sync(session, admin, kind, getattr(self._family, self._notice_entries)(session) or [])
         session.flush()
         _resolve(session, admin, kind, row.id, outcome, f"{self._title(session, row)} {verb}")

@@ -6,7 +6,10 @@ Part of the [institution guide](README.md).
 
 The family's admin can add institutions that are missing from the list. A name and kind are required,
 and a country (`Country`, such as `Country.GB`) is optional. `session.institutions.list()` returns shipped and custom ones
-together; everyone can list them.
+together.
+
+What the admin adds is theirs alone, with `shared` as `False`, until they approve it for the family.
+It then appears in `pending()` and in their notifications, like a name typed on an account.
 
 ```python
 import penzo
@@ -32,10 +35,10 @@ with penzo.client() as client:
 
 A name must differ from every shipped and custom institution, ignoring case.
 
-## Review names typed on accounts
+## Review what waits for approval
 
-An account accepts any institution name. The admin can review the ones that are not listed. Each has
-its name, the countries of the accounts using it and the profiles' names.
+An account accepts any institution name. The admin can review the ones that are not listed, along with
+the institutions they added and have not approved. Each has its name, the countries of the accounts using it and the profiles' names.
 
 ```python
 # Inside the `with` block of the example above.

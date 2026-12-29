@@ -17,6 +17,7 @@ from penzo_api.routers import (
     _importers,
     _institutions,
     _license,
+    _links,
     _notifications,
     _profiles,
     _session,
@@ -34,6 +35,7 @@ router.include_router(_families.router)
 router.include_router(_session.router)
 router.include_router(_profiles.router)
 router.include_router(_accounts.router)
+router.include_router(_links.router)
 router.include_router(_transactions.router)
 router.include_router(_importers.router)
 router.include_router(_import_jobs.router)

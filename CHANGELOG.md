@@ -6,11 +6,19 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Pro: choose in **Settings > Display** which currencies show total cards on Transactions. Also in Python and the API.
+- Pro: the admin can approve, merge or dismiss several pending categories, merchants, banks and companies at once.
+- Pro: change the merchant of many transactions at once, with or without the category.
+- Errors on Transactions now show as a clear warning banner that you can dismiss.
+- Pro: changing the category of many transactions now runs from the Pro add-on. The `set_category` method and `/transactions/category` route are replaced by add-on actions.
+- Pro: suggested transfers between accounts, including credit card payments, to confirm or dismiss, with a **Transfers to review** home widget. Also in Python and the API.
+- Pro: link a refund or reimbursement to its payment, so totals show what you actually spent. Also in Python and the API.
 - **Account balances** and **Transfers** home page widgets; Pro adds balance trends, grouping by bank and transfer totals by route. Also in Python and the API.
 - A **Recent transactions** home page widget, in place of Recent activity.
 - A **Getting started** card on the home page, with your first steps. It goes once all are done.
 - **Notifications** and, on Free, **Plan usage** home page widgets. Also in Python and the API.
 - A **Custom** home page period, with From and To dates.
+- Pick categories or subcategories on the categories pending approval page. Python and the API say which each one is.
 - Pro: Money in / Money out is compared with the period before.
 - **Spending by category** can show its chart, its details or both.
 - A **Money in / Money out** home page widget, with breakdowns by account or bank; a monthly trend, top categories and merchants are Pro. Also in Python and the API.
@@ -99,6 +107,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The pending approval pages for categories, banks and companies, the statement formats page and account details now have a button back to the full list.
 - Banks & companies, Merchants and Categories moved to a new **Manage** group in the menu.
 - Built-in categories and subcategories can no longer be renamed, given a different icon or removed.
 - Banks, companies and merchants are shown as cards in the same bank-card style as accounts, and cards in a list are all the same height.
@@ -169,6 +178,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- The bar for changing ticked transactions now lines up on one row.
+- What a bulk approval could not do now shows on one row that opens for the full list.
+- Approving a merchant, rule or subcategory no longer also approves its pending category; approve that first.
+- The **Approve** menu on pending approval screens now shows even, aligned rows.
+- Categories, subcategories, merchants, rules and banks & companies added by the admin now wait for approval too: only the admin sees them until they are approved for the family.
+- Dropdowns with icons, such as **Type** when adding a merchant, now fill the width of their dialog.
+- **Categories** no longer counts or lists waiting merchants; they are on **Merchants**, with their own approval notification.
 - Recognising merchants is much faster with Pro’s merchant list, when importing and adding transactions.
 - **Go to Transactions** after importing a statement now opens the Transactions page.
 - Calendars and dropdown lists in popups are no longer cut off.

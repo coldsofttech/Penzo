@@ -1,3 +1,4 @@
+import BackPill from '../../shared/components/BackPill/BackPill.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
@@ -12,11 +13,7 @@ export default function MerchantsHeader(props) {
         title="Merchants - Pending approval"
         summary={waiting === 1 ? '1 entry to review' : `${waiting} entries to review`}
       >
-        <div className="header-actions">
-          <button type="button" className="approvals-pill" onClick={onBack}>
-            <Icon name="chevron-left" /> All merchants
-          </button>
-        </div>
+        <BackPill label="All merchants" onClick={onBack} />
       </PageHeader>
     );
   }

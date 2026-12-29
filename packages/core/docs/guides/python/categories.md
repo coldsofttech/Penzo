@@ -62,11 +62,13 @@ Anything already chosen stays.
 
 ## Who can change what
 
-- What the admin adds is for the whole family.
-- What another profile adds is its own until the admin decides. `shared` is `False` meanwhile.
+- What any profile adds, the admin included, is its own until the admin approves it for the
+  family. `shared` is `False` meanwhile.
 - On categories, merchants and rules, the admin's `pending()` returns what waits, as `PendingItem`s with
-  `id`, `name`, `added_by` and `added_at`. The admin then approves it (`approve`), replaces it with a
+  `id`, `name`, `added_by`, `added_at` and `subcategory`. The admin then approves it (`approve`), replaces it with a
   shared one (`merge`, not for rules) or leaves it with that profile (`dismiss`).
+- Each needs its own approval. Approving a merchant or rule whose category is still pending, or a
+  subcategory whose parent is, raises `CategoryError` naming what to approve first.
 - Only the admin can rename or remove something the family shares.
 - `Cash`, `Cash withdrawals`, `Transfers`, `Between my accounts`, `Card payments`, `Other` and
   `Uncategorised` cannot be renamed or removed. You can still add subcategories of your own under them.

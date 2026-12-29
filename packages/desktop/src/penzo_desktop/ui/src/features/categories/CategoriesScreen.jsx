@@ -19,13 +19,16 @@ export default function CategoriesScreen(props) {
   const [task, setTask] = useState(null);
   const list = useListState(NO_FILTERS, pageSize);
   const { data, load, run, error } = useCategories(admin);
+  // Merchants are reviewed on their own page.
+  const waiting = data?.pending.filter((each) => each.kind !== 'merchant') ?? [];
   const header = (
     <CategoriesHeader
       reviewing={reviewing}
       categories={data?.categories}
-      waiting={data?.pending.length ?? 0}
+      waiting={waiting.length}
       full={data ? isFull(data) : false}
       onReview={() => setReviewing(true)}
+      onBack={() => setReviewing(false)}
       onAdd={() => setTask({ type: 'category' })}
     />
   );
@@ -53,8 +56,9 @@ export default function CategoriesScreen(props) {
       {error && <p role="alert">{error}</p>}
       {reviewing ? (
         <PendingApproval
-          pending={data.pending}
+          pending={waiting}
           pageSize={pageSize}
+          lists={data}
           onMerge={(item) => setTask({ type: 'merge', item })}
           onChange={change}
         />

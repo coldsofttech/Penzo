@@ -1,17 +1,20 @@
+import BackPill from '../../shared/components/BackPill/BackPill.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 
 /** The top of the list of categories, or of what is waiting to join it. */
 export default function CategoriesHeader(props) {
-  const { reviewing, categories, waiting, full, onReview, onAdd } = props;
+  const { reviewing, categories, waiting, full, onReview, onBack, onAdd } = props;
   if (reviewing) {
     return (
       <PageHeader
         icon="hourglass-split"
         title="Categories - Pending approval"
         summary={waiting === 1 ? '1 entry to review' : `${waiting} entries to review`}
-      />
+      >
+        <BackPill label="All categories" onClick={onBack} />
+      </PageHeader>
     );
   }
   const subs = categories?.filter((each) => each.parent_id).length;

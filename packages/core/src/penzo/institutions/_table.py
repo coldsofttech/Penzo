@@ -4,12 +4,12 @@ from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from penzo._db._base import _VaultBase
-from penzo._db._vault_migrations._tables._ledger_tables import _Record
+from penzo._db._vault_migrations._tables._category_tables import _Shareable
 
 __all__: list[str] = []
 
 
-class _InstitutionRow(_Record, _VaultBase):
+class _InstitutionRow(_Shareable, _VaultBase):
     __tablename__ = "institution"
 
     name: Mapped[str] = mapped_column(String(60))

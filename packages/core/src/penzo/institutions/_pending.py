@@ -5,10 +5,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ._store import _InstitutionStore
+from ._waiting import _added_row, _waiting_names
 
 if TYPE_CHECKING:
-    from datetime import datetime
-
     from sqlalchemy.orm import Session
 
     from penzo.countries import Country
@@ -61,13 +60,20 @@ class _PendingInstitutions(_InstitutionStore):
         limit = _custom_limit(self._family)
         with self._write() as session:
             typed = self._waiting(session, pending)
+            added = _added_row(self._rows(session), typed)
             clean = _clean_institution_name(name)
-            if clean.casefold() in self._names(session):
+            if clean.casefold() in self._names(session, excluding=added.id if added else None):
                 raise DuplicateInstitutionError("A bank or company with this name already exists.")
             renamed = "" if clean == typed else f" as {clean}"
             self._settle(session, typed, "Approved", f"{typed} was approved{renamed}")
-            row = self._new_row(clean, _check_kind(kind), _check_country(country))
-            self._add(session, row, limit)
+            checked_kind, checked_country = _check_kind(kind), _check_country(country)
+            if added is None:
+                row = self._new_row(clean, checked_kind, checked_country)
+                self._add(session, row, limit)
+            else:
+                row = added
+                row.name, row.kind, row.country = clean, checked_kind, checked_country
+                row.owner_id = None
             self._move_accounts(session, typed, clean)
         return self._to_info(row)
 
@@ -77,6 +83,8 @@ class _PendingInstitutions(_InstitutionStore):
         Raises:
             InstitutionError: If the name is not pending or ``into`` is not listed.
         """
+        from penzo.data import utc_now
+
         from ._errors import InstitutionError
         from ._plan import _check_unlocked, _locked_names
 
@@ -84,11 +92,14 @@ class _PendingInstitutions(_InstitutionStore):
         with self._write() as session:
             typed = self._waiting(session, pending)
             listed = self._names(session).get(into.strip().casefold())
-            if listed is None:
+            added = _added_row(self._rows(session), typed)
+            if listed is None or _added_row(self._rows(session), listed) is not None:
                 raise InstitutionError("Choose a listed bank or company.")
             _check_unlocked(listed, locked)
             self._settle(session, typed, f"Merged into {listed}", f"{typed} was merged")
             self._move_accounts(session, typed, listed)
+            if added is not None:
+                added.deleted_at = utc_now()
 
     def dismiss(self, pending: str) -> None:
         """Stop offering a pending name. Accounts keep it as typed text.
@@ -101,7 +112,11 @@ class _PendingInstitutions(_InstitutionStore):
         with self._write() as session:
             typed = self._waiting(session, pending)
             self._settle(session, typed, "Dismissed", f"{typed} was dismissed")
-            session.add(_DismissedNameRow(name_key=typed.casefold()))
+            added = _added_row(self._rows(session), typed)
+            if added is None:
+                session.add(_DismissedNameRow(name_key=typed.casefold()))
+            else:
+                added.dismissed = True
 
     def _approval_entries(self, session: Session) -> list[_Entry] | None:
         """What the admin should be told is waiting; None for every other profile."""
@@ -117,7 +132,7 @@ class _PendingInstitutions(_InstitutionStore):
                     [
                         f"Added by {', '.join(_who(each))}",
                         ", ".join(country.full_name for country in each.countries),
-                    ]
+                    ][: 2 if each.countries else 1]
                 ),
                 added_at=each.added_at,
             )
@@ -145,50 +160,4 @@ class _PendingInstitutions(_InstitutionStore):
         raise InstitutionError("This name is not waiting for approval.")
 
     def _pending(self, session: Session) -> list[PendingInstitution]:
-        from sqlalchemy import select
-
-        from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
-        from penzo.countries import Country
-        from penzo.profiles._table import _ProfileRow
-
-        from ._model import PendingInstitution
-        from ._table import _DismissedNameRow
-
-        known = set(self._names(session))
-        known.update(session.scalars(select(_DismissedNameRow.name_key)))
-        query = (
-            select(
-                _AccountRow.institution,
-                _AccountRow.country,
-                _AccountRow.created_at,
-                _ProfileRow.name,
-            )
-            .join(_ProfileRow, _ProfileRow.id == _AccountRow.profile_id)
-            .where(
-                _AccountRow.institution.is_not(None),
-                _AccountRow.deleted_at.is_(None),
-                _ProfileRow.deleted_at.is_(None),
-            )
-            .order_by(_AccountRow.created_at)
-        )
-        me = session.get(_ProfileRow, self._family.profile_id)
-        mine = None if me is None else me.name
-        found: dict[str, tuple[str, set[str], set[str], datetime]] = {}
-        for typed, country, added, profile in session.execute(query):
-            name = (typed or "").strip()
-            key = name.casefold()
-            if key and key not in known:
-                entry = found.setdefault(key, (name, set(), set(), added))
-                entry[1].add(country)
-                entry[2].add(profile)
-        waiting = [
-            PendingInstitution(
-                name,
-                tuple(Country(code) for code in sorted(countries)),
-                tuple(sorted(profiles, key=str.casefold)),
-                added,
-                mine if mine in profiles else None,
-            )
-            for name, countries, profiles, added in found.values()
-        ]
-        return sorted(waiting, key=lambda each: each.added_at, reverse=True)
+        return _waiting_names(session, self._family, self._rows(session), self._names(session))

@@ -1,5 +1,6 @@
 import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
+import PrivateNote from '../../shared/components/PrivateNote/PrivateNote.jsx';
 import institutionActions from './institutionActions.js';
 import { kindIcon } from './types.js';
 
@@ -21,6 +22,7 @@ export default function InstitutionTableRow({ institution, values, columns, ...o
             <button type="button" className="account-open" onClick={on.onView}>
               <strong>{institution.name}</strong>
             </button>
+            <PrivateNote item={institution} />
           </span>
         </div>
       </th>

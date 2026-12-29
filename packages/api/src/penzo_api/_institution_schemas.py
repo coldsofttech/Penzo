@@ -30,6 +30,7 @@ class _Institution(BaseModel):
     country: Country | None
     countries: list[Country]
     custom: bool
+    shared: bool
 
 
 class _InstitutionPlan(BaseModel):
