@@ -89,7 +89,7 @@ def test_share_note_has_the_code_and_address() -> None:
     note = _serve._share_note("https://penzo.test", "ABCD2345")
 
     assert "ABCD2345" in note
-    assert "https://penzo.test" in note
+    assert note.endswith("open https://penzo.test and enter: ABCD2345")
 
 
 class FakeShell:

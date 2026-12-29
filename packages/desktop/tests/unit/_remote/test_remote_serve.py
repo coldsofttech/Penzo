@@ -35,6 +35,7 @@ def test_forwarder_carries_bytes_over_tls(tmp_path: Path) -> None:
         forwarder._start()
         try:
             context = ssl.create_default_context(cafile=str(cert))
+            context.minimum_version = ssl.TLSVersion.TLSv1_2
             with (
                 socket.create_connection(("127.0.0.1", forwarder._port), timeout=5) as raw,
                 context.wrap_socket(raw, server_hostname="127.0.0.1") as device,

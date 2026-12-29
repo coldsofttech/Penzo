@@ -36,6 +36,7 @@ class _Forwarder:
         from penzo_desktop._settings import _FORWARDER
 
         context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
         context.load_cert_chain(self._cert, self._key)
         self._server = self._loop.run_until_complete(
             asyncio.start_server(
