@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 @pytest.fixture(autouse=True)
@@ -38,8 +38,8 @@ def c(folder: Path) -> Iterator[penzo.Client]:
 
 @pytest.fixture
 def session(c: penzo.Client) -> Iterator[FamilySession]:
-    c.family.create("Smith", "password123456", "Admin", date(1990, 1, 1))
-    with c.family.login("Smith", "password123456") as logged_in:
+    c.families.create("Smith", "password123456", "Admin", date(1990, 1, 1))
+    with c.families.login("Smith", "password123456") as logged_in:
         yield logged_in
 
 

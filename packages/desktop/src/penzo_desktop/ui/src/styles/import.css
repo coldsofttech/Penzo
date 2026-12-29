@@ -618,9 +618,30 @@
   margin: 0;
 }
 
-/* Where the columns came from, with its button at the right. */
+/* Where the columns came from. */
 .import-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0 0 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--surface));
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  font-size: 0.9rem;
+}
+
+.import-layout__icon {
+  color: var(--accent);
+}
+
+.import-layout__name {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent);
+  overflow-wrap: anywhere;
 }
 
 .import-balance {

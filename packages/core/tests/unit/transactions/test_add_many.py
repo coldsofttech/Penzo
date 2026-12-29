@@ -9,7 +9,7 @@ from penzo.accounts import CashAccount
 from penzo.transactions import NewTransaction, TransactionError
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def test_adds_the_same_as_one_at_a_time(session: FamilySession) -> None:

@@ -9,13 +9,11 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from pathlib import Path
 
-_CHUNK = 65536
-_MAX_CONNECTIONS = 100
-_TIMEOUT = 10.0
-
 
 async def _copy(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
-    while data := await reader.read(_CHUNK):
+    from penzo_desktop._settings import _FORWARDER
+
+    while data := await reader.read(_FORWARDER["chunk_bytes"]):
         writer.write(data)
         await writer.drain()
 
@@ -35,6 +33,8 @@ class _Forwarder:
         """Listen, or raise ``OSError`` if the port cannot be used."""
         import ssl
 
+        from penzo_desktop._settings import _FORWARDER
+
         context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
         context.load_cert_chain(self._cert, self._key)
         self._server = self._loop.run_until_complete(
@@ -43,17 +43,19 @@ class _Forwarder:
                 self._address,
                 self._port,
                 ssl=context,
-                ssl_handshake_timeout=_TIMEOUT,
+                ssl_handshake_timeout=_FORWARDER["timeout_seconds"],
             )
         )
         self._port = self._server.sockets[0].getsockname()[1]
         self._thread.start()
 
     async def _serve(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        from penzo_desktop._settings import _FORWARDER
+
         inner: asyncio.StreamWriter | None = None
         self._connections += 1
         try:
-            if self._connections > _MAX_CONNECTIONS:
+            if self._connections > _FORWARDER["max_connections"]:
                 return
             answer, inner = await asyncio.open_connection("127.0.0.1", self._target)
             copies = [
@@ -76,6 +78,8 @@ class _Forwarder:
         if not self._thread.is_alive():
             return
         self._loop.call_soon_threadsafe(self._loop.stop)
-        self._thread.join(_TIMEOUT)
+        from penzo_desktop._settings import _FORWARDER
+
+        self._thread.join(_FORWARDER["timeout_seconds"])
         if self._server is not None:
             self._server.close()

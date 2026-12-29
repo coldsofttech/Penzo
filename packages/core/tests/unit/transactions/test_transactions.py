@@ -14,7 +14,7 @@ from penzo.transactions import (
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _category(session: FamilySession, name: str) -> str:

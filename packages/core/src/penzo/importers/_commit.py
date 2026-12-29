@@ -21,7 +21,7 @@ def _checked(rows: tuple[ImportRow, ...]) -> list[ImportRow]:
     from datetime import date, datetime
 
     from ._errors import StatementError
-    from ._values import _LARGEST
+    from ._rows._values import _LARGEST
 
     chosen = [row for row in rows if row.include]
     for row in chosen:

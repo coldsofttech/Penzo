@@ -16,7 +16,7 @@ from penzo.profiles import (
 )
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def years_ago(years: int) -> date:

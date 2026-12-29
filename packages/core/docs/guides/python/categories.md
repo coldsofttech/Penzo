@@ -7,7 +7,7 @@ inside its `with` block.
 ```python
 import penzo
 
-with penzo.client() as client, client.family.login("Smith", "green-lantern-evening") as session:
+with penzo.client() as client, client.families.login("Smith", "green-lantern-evening") as session:
     groceries = next(c for c in session.categories.list() if c.name == "Groceries")
     markets = session.categories.create("Farm shops", parent_id=groceries.id)
     print([c.name for c in session.categories.list() if c.parent_id == groceries.id])
@@ -57,7 +57,7 @@ categories add-on, `from penzo_addon_categories import ProIcon` gives the Pro on
 
 The free plan can choose 41 icons and 10 of the 20 profile avatars; the Pro categories add-on adds the rest of the icons.
 `session.categories.icons()` lists every icon installed, and
-`session.categories.locked_icons()` and `client.family.locked_avatars()` say what is left out.
+`session.categories.locked_icons()` and `client.families.locked_avatars()` say what is left out.
 Anything already chosen stays.
 
 ## Who can change what

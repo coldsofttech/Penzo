@@ -23,7 +23,8 @@ repeat stored values.
 
 ## Local data
 
-- Everything stays on the computer. The package makes no network calls.
+- Your data stays on the computer. The only network calls are the HTTPS downloads of the
+  [profile and release feed](feeds.md).
 - Family databases hold no plaintext on disk, and temporary data stays in memory.
 - New folders and files are created for their owner only. On Windows, the folder's access rules
   apply.
@@ -51,8 +52,8 @@ fails is logged and skipped, and the Free limit still applies.
 
 ## Supply chain
 
-The runtime dependencies are `sqlalchemy`, `alembic`, `sqlcipher3-wheels`, `argon2-cffi` and
-`cryptography`, locked in `uv.lock`, which is committed.
+The runtime dependencies are `sqlalchemy`, `alembic`, `sqlcipher3-wheels`, `argon2-cffi`,
+`cryptography` and `pdfplumber`, locked in `uv.lock`, which is committed.
 [security.yml](../../../.github/workflows/security.yml) scans the repository with Semgrep, and
 [dependency review](../../../.github/workflows/dependency-review.yml) checks pull requests.
 Dependabot and [audit.yml](../../../.github/workflows/audit.yml) only cover the root lock file, not

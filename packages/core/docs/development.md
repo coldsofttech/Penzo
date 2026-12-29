@@ -48,14 +48,14 @@ uv run mypy
 
 ## Changing the database
 
-1. Change the table class, for example `family/_table.py`.
+1. Change the table class, for example `_db/_migrations/_tables/_family_tables.py`.
 2. Add a numbered migration in `_db/_migrations/versions/`. Don't edit a released one.
-3. For a new table, import its class in `_db/_migrations/env.py`.
-4. Test the change under `tests/unit/db/`.
+3. For a new table, put it in `_db/_migrations/_tables/` and import it in `_db/_migrations/env.py`.
+4. Test the change under `tests/unit/_db/`.
 
 ## Adding a public name
 
-1. Add it to its area (`money/`, `data/`, `family/` or `addons/`) and that folder's `__all__`.
+1. Add it to its area (for example `money/`, `families/` or `accounts/`) and that folder's `__all__`.
 2. Export it from `penzo/__init__.py` only if it belongs at the top level.
 3. Add tests, and update the [README](../README.md) and the `[Unreleased]` section of the
    [changelog](../CHANGELOG.md).

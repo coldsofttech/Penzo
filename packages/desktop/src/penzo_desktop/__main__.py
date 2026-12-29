@@ -31,8 +31,10 @@ def _note(text: str) -> None:
 def _demo_notice(data: dict[str, Any] | None, data_file: Path | None) -> str:
     """Return what ``--demo data`` says about its sample data."""
     if data is None:
+        from penzo_desktop._settings import _DEMO_FILE
+
         return (
-            "No demo data file, starting empty: create .demo-data.json in this folder, "
+            f"No demo data file, starting empty: create {_DEMO_FILE} in this folder, "
             "or pass --data-file."
         )
     from penzo_desktop._demo import _sign_in_hint
@@ -50,6 +52,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     from penzo_desktop._app import _run_ui
     from penzo_desktop._demo import _demo_data, _DemoDataError, _find_data_file, _read_data_file
     from penzo_desktop._errors import _UiUnavailableError
+    from penzo_desktop._settings import _DEMO_FILE
 
     parser = argparse.ArgumentParser(prog="penzo-desktop", description="Open the app.")
     parser.add_argument("--version", action="version", version=f"penzo-desktop {__version__}")
@@ -78,7 +81,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--data-file",
         type=Path,
         metavar="<path>",
-        help="sample data for --demo data (default: .demo-data.json in this folder, if any)",
+        help=f"sample data for --demo data (default: {_DEMO_FILE} in this folder, if any)",
     )
     parser.add_argument(
         "--mode",

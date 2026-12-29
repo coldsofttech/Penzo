@@ -17,7 +17,7 @@ from penzo.countries import Country
 from penzo.institutions import Institution, InstitutionKind
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         institutions = session.institutions
         union = institutions.create(
             "My Credit Union", InstitutionKind.BUILDING_SOCIETY, country=Country.US
@@ -30,7 +30,7 @@ with penzo.client() as client:
 
 | Change | What happens to accounts |
 | --- | --- |
-| Rename | Every profile's accounts at it, and [saved statement formats](../statements.md#saved-formats) for it, take the new name. |
+| Rename | Every profile's accounts at it, and [saved statement formats](../statements/formats.md) for it, take the new name. |
 | Delete | They keep the name as typed text. |
 
 A name must differ from every shipped and custom institution, ignoring case.

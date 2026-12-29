@@ -202,6 +202,42 @@
   margin-left: auto;
 }
 
+/* Show in is an add-on's section: its picker joins the toolbar, and its totals go underneath. */
+.accounts-toolbar:has(.toolbar-show-in) {
+  flex-wrap: wrap;
+}
+
+.toolbar-show-in,
+.toolbar-show-in > div,
+.toolbar-show-in > div > div,
+.accounts-toolbar .toolbar-show-in section {
+  display: contents;
+}
+
+.accounts-toolbar .toolbar-show-in section > * {
+  order: 1;
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.accounts-toolbar .toolbar-show-in section > .field {
+  display: flex;
+  order: 0;
+  flex-basis: auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.accounts-toolbar .toolbar-show-in select {
+  width: auto;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0 0.6rem;
+  border-radius: 10px;
+}
+
 .account-filters {
   display: flex;
   flex: 1;

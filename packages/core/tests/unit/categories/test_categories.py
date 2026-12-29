@@ -11,12 +11,12 @@ from penzo.categories import (
     CategoryNotFoundError,
     DuplicateCategoryError,
 )
-from penzo.family import NotAllowedError
+from penzo.families import NotAllowedError
 from penzo.icons import list_icons, search_icons
 
 if TYPE_CHECKING:
     import penzo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _find(session: FamilySession, name: str) -> str:
@@ -96,7 +96,7 @@ def test_categorise_in_order(session: FamilySession) -> None:
 def test_member_additions_wait_for_the_admin(c: penzo.Client, session: FamilySession) -> None:
     sam = session.profiles.create("Sam", "adult", date_of_birth=date(1992, 1, 1))
     temporary = session.profiles.reset_password(sam.id)
-    with c.family.login("Smith", temporary, sam.id) as member:
+    with c.families.login("Smith", temporary, sam.id) as member:
         member.change_password(temporary, "another-password-12")
         made = member.categories.create("Boats")
         assert not made.shared

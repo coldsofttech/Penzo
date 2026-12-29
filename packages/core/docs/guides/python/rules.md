@@ -6,7 +6,7 @@ A rule puts a transaction in a category, by its merchant or by words in its desc
 ```python
 import penzo
 
-with penzo.client() as client, client.family.login("Smith", "green-lantern-evening") as session:
+with penzo.client() as client, client.families.login("Smith", "green-lantern-evening") as session:
     groceries = next(c for c in session.categories.list() if c.name == "Groceries")
     rule = session.category_rules.create(groceries.id, text="farm gate", max_amount="50")
 

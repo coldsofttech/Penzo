@@ -8,7 +8,7 @@ those your family added.
 import penzo
 from penzo.merchants import MerchantRegion, MerchantType
 
-with penzo.client() as client, client.family.login("Smith", "green-lantern-evening") as session:
+with penzo.client() as client, client.families.login("Smith", "green-lantern-evening") as session:
     groceries = next(c for c in session.categories.list() if c.name == "Groceries")
     farm = session.merchants.create(
         "Hill Farm", groceries.id, type=MerchantType.SHOP, region=MerchantRegion.UK

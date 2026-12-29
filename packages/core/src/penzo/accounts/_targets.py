@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from penzo.family._session import FamilySession
+    from penzo.families import FamilySession
 
     from ._model import TransferTarget
 

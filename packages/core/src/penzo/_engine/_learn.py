@@ -45,7 +45,7 @@ def _learn(session: Session, changed: Iterable[Any], category_id: str) -> None:
 
     from penzo._db._vault_migrations._tables._category_tables import _LearnedRow
     from penzo.data import new_id, utc_now
-    from penzo.transactions._filters import _uncategorised
+    from penzo.transactions._query._filters import _uncategorised
 
     names = {
         (_direction(row.amount_minor), _name(row.merchant) or _name(row._bank_description))

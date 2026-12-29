@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from datetime import date as _Day
     from decimal import Decimal
 
-__all__ = ["CurrencyTotals", "Transaction", "TransactionFilter", "TransactionPage"]
+__all__ = ["CurrencyTotals", "DailyTotals", "Transaction", "TransactionFilter", "TransactionPage"]
 
 
 @dataclass(frozen=True)
@@ -27,6 +27,7 @@ class NewTransaction:
     merchant: str | None = None
     category_id: str | None = None
     note: str | None = None
+    currency: str | None = None
 
 
 @dataclass(frozen=True)
@@ -69,6 +70,7 @@ class Transaction:
     transfer_account_id: str | None = None
     transfer_account_name: str | None = field(default=None, repr=False)
     transfer_amount_minor: int | None = field(default=None, repr=False)
+    transfer_currency: str | None = None
     transfer_other_kept: bool = False
     transfer_received: bool = False
     transfer_fee_minor: int | None = field(default=None, repr=False)
@@ -132,6 +134,16 @@ class CurrencyTotals:
     def net_minor(self) -> int:
         """Money in plus money out, which is negative."""
         return self.money_in_minor + self.money_out_minor
+
+
+@dataclass(frozen=True)
+class DailyTotals:
+    """Money in and out on one day in one currency. Money out is negative."""
+
+    date: date
+    currency: str
+    money_in_minor: int
+    money_out_minor: int
 
 
 @dataclass(frozen=True)

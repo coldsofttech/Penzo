@@ -10,9 +10,11 @@ closing and deleting stay with the owner.
 
 ```python
 with penzo.client() as client:
-    ravi = next(c for c in client.family.sign_ins(client.family.list()[0].id) if c.name == "Ravi")
+    ravi = next(
+        c for c in client.families.sign_ins(client.families.list()[0].id) if c.name == "Ravi"
+    )
 
-    with client.family.login("Smith", "ravis-own-password", ravi.id) as session:
+    with client.families.login("Smith", "ravis-own-password", ravi.id) as session:
         session.accounts.create(
             "Ravi's current",
             AccountType.CURRENT,
@@ -22,7 +24,7 @@ with penzo.client() as client:
         )
         print([a.name for a in session.accounts.list()])  # ["Ravi's current"]
 
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         print(session.accounts.count_for(ravi.id))  # 1
         print([a.name for a in session.accounts.list(everyone=True)])  # ["Ravi's current"]
 ```
@@ -36,7 +38,7 @@ Either move the accounts to another active profile with `transfer_accounts_to`, 
 from penzo.profiles import ProfileHasAccountsError
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         profiles = session.profiles
         asha, ravi = profiles.list()
 

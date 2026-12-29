@@ -7,8 +7,6 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from pathlib import Path
 
-_DEFAULT_NAME = ".demo-data.json"
-
 # For each kind of object: its required fields, then its optional ones, with their JSON types.
 _Fields = tuple[dict[str, type], dict[str, type]]
 _DATA: _Fields = (
@@ -72,7 +70,9 @@ def _find_data_file(given: Path | None) -> Path | None:
         return given
     from pathlib import Path
 
-    default = Path(_DEFAULT_NAME)
+    from penzo_desktop._settings import _DEMO_FILE
+
+    default = Path(_DEMO_FILE)
     return default if default.is_file() else None
 
 

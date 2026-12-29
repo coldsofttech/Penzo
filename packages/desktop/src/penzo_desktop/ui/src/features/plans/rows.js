@@ -59,8 +59,6 @@ export function contentRows(content) {
 
 const YES = true;
 const NO = false;
-// Agreed for Pro, and not built yet.
-const PLANNED = 'Planned';
 
 /** What the built-in rules cover. Pro's number shows only when the add-on gives it. */
 function ruleRow({ free, pro }) {
@@ -89,12 +87,12 @@ export const featureRows = ({ rules }) => [
   ['Link refunds to their payments', NO, YES],
   ['Family main currency', YES, YES],
   ['Exchange rate and fee on your transfers between currencies', YES, YES],
-  ['Accounts that hold several currencies', NO, PLANNED],
-  ['Show balances and totals converted into one currency', NO, PLANNED],
-  ['Automatic exchange rates (Frankfurter)', NO, PLANNED],
-  ['Past transactions converted at their date’s rate', NO, PLANNED],
-  ['Fixed or manual rates for each currency pair', NO, PLANNED],
-  ['Exchange rates kept for offline use', NO, PLANNED],
+  ['Accounts that hold several currencies', NO, YES],
+  ['Show balances and totals converted into one currency', NO, YES],
+  ['Automatic exchange rates (Frankfurter)', NO, YES],
+  ['Past transactions converted at their date’s rate', NO, YES],
+  ['Fixed or manual rates for each currency pair', NO, YES],
+  ['Exchange rates kept for offline use', NO, YES],
   ruleRow(rules),
   ['Rules engine: learns from your category changes', NO, YES],
   ['Rules engine: files repeating payments', NO, YES],

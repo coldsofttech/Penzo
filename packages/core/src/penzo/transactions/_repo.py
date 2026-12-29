@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ._add import _TransactionAdd
-from ._changes import _TransactionChanges
-from ._matching import _TransactionMatching
-from ._refunding import _TransactionRefunds
-from ._reports import _TransactionReports
+from ._editing._add import _TransactionAdd
+from ._editing._changes import _TransactionChanges
+from ._refunds._refunding import _TransactionRefunds
+from ._reports._reports import _TransactionReports
+from ._transfers._matching import _TransactionMatching
 
 if TYPE_CHECKING:
     from ._model import Transaction, TransactionFilter, TransactionPage
@@ -56,18 +56,19 @@ class Transactions(
         """
         from penzo._config import _LIMITS_FILE, _load_table
 
+        from ._currency import _held_currencies
         from ._errors import TransactionError
-        from ._filters import _conditions
         from ._model import TransactionFilter, TransactionPage
-        from ._read import _accounts, _rows
-        from ._sort import _SORTS
-        from ._totals import _totals
+        from ._query._filters import _conditions
+        from ._query._read import _accounts, _rows
+        from ._query._sort import _SORTS
+        from ._query._totals import _totals
 
         largest = _load_table(_LIMITS_FILE, "most")["page_size"]
         if page < 1 or not 1 <= page_size <= largest or sort not in _SORTS:
             raise TransactionError("That page or sort order is not available.")
         accounts = _accounts(self._family, everyone)
-        currencies = sorted({account.currency for account in accounts.values()})
+        currencies = _held_currencies(accounts.values())
         conditions = _conditions(
             wanted or TransactionFilter(), currencies, self._family, everyone=everyone
         )
@@ -99,7 +100,7 @@ class Transactions(
         from penzo.data import parse_id
 
         from ._errors import TransactionNotFoundError
-        from ._read import _accounts, _rows
+        from ._query._read import _accounts, _rows
 
         accounts = _accounts(self._family, False)
         with self._family._sessions()() as session:
@@ -119,7 +120,7 @@ class Transactions(
 
         from penzo._db._vault_migrations._tables._ledger_tables import _TxnRow
 
-        from ._read import _accounts
+        from ._query._read import _accounts
 
         query = select(_TxnRow.merchant).where(
             _TxnRow.account_id.in_(list(_accounts(self._family, everyone))),

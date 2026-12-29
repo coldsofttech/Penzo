@@ -188,4 +188,14 @@ describe('TransactionsScreen', () => {
 
     expect(screen.getByText('Sorting many at once?')).toBeInTheDocument();
   });
+
+  it('imports a statement from the header', async () => {
+    mockApi(routes({ 'GET /api/v1/institutions': [] }));
+    show();
+    await userEvent.click(await screen.findByRole('button', { name: /Import statement/ }));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Transactions - Import statement' }),
+    ).toBeInTheDocument();
+  });
 });

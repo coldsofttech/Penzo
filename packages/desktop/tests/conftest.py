@@ -2,8 +2,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from penzo_api._state import logout_all
-from penzo_api.config import get_settings
+from penzo_api import get_settings, logout_all
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:

@@ -8,7 +8,7 @@ from penzo.accounts import CurrentAccount
 from penzo.institutions import Institution, InstitutionError, InstitutionLimitError
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 class _AddOn:

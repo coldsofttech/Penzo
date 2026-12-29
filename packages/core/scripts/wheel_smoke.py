@@ -25,7 +25,7 @@ def _main() -> int:
     from datetime import date
 
     import penzo
-    from penzo.family import InvalidCredentialsError
+    from penzo.families import InvalidCredentialsError
 
     # Nuitka modules report __file__ as penzo/__init__.py, so check the loader instead.
     loader = type(penzo.__spec__.loader).__name__
@@ -40,12 +40,12 @@ def _main() -> int:
 
     password = secrets.token_urlsafe(24)
     with tempfile.TemporaryDirectory() as folder, penzo.client(folder) as app:
-        app.family.create("Smoke", password, "Ada", date(1990, 1, 1))
-        with app.family.login("smoke", password) as session:
+        app.families.create("Smoke", password, "Ada", date(1990, 1, 1))
+        with app.families.login("smoke", password) as session:
             if session.family.name != "Smoke":
                 return _fail(f"expected the family Smoke, got {session.family!r}")
         try:
-            app.family.login("smoke", password + "x")
+            app.families.login("smoke", password + "x")
         except InvalidCredentialsError:
             pass
         else:

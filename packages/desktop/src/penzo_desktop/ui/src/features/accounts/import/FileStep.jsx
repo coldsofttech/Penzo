@@ -1,6 +1,8 @@
 import FilePicker from '../../../shared/components/FilePicker/FilePicker.jsx';
 import ProBadge from '../../../shared/components/ProBadge/ProBadge.jsx';
 import SelectField from '../../../shared/components/SelectField/SelectField.jsx';
+import { currenciesOf } from '../../../shared/currencies.js';
+import CurrencyField from './CurrencyField.jsx';
 import IconButton from './IconButton.jsx';
 import PdfPassword from './PdfPassword.jsx';
 import StepActions from './StepActions.jsx';
@@ -47,11 +49,12 @@ export default function FileStep({ accounts, flow, queue, onCancel, onNext }) {
             value={flow.accountId}
             options={accounts.map((each) => ({
               value: each.id,
-              label: `${each.name} (${each.currency})`,
+              label: `${each.name} (${currenciesOf(each).join(', ')})`,
             }))}
             onChange={flow.setAccountId}
             required
           />
+          <CurrencyField accounts={accounts} flow={flow} />
           {flow.sections.length > 0 && (
             <SelectField
               label="Section of the file"

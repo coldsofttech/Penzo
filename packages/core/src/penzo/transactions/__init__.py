@@ -8,10 +8,10 @@ from ._errors import (
     TransactionLimitError,
     TransactionNotFoundError,
 )
-from ._link_model import TransferSuggestion
 from ._model import (
     CategorySpending,
     CurrencyTotals,
+    DailyTotals,
     MoneyFlow,
     NewTransaction,
     Transaction,
@@ -19,11 +19,13 @@ from ._model import (
     TransactionPage,
 )
 from ._repo import Transactions
-from ._transfer_model import Transfer, TransferRoute, TransferSummary, TransferTotal
+from ._transfers._link_model import TransferSuggestion
+from ._transfers._transfer_model import Transfer, TransferRoute, TransferSummary, TransferTotal
 
 __all__ = [
     "CategorySpending",
     "CurrencyTotals",
+    "DailyTotals",
     "LockedValueError",
     "MoneyFlow",
     "NewTransaction",

@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from penzo_desktop._errors import _UiUnavailableError
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
+    from collections.abc import Callable, Generator
 
 
 def _lan_address() -> str:
@@ -24,7 +24,7 @@ def _lan_address() -> str:
 
 
 @contextmanager
-def _lan(target: int, port: int, note: Callable[[str], None]) -> Iterator[str]:
+def _lan(target: int, port: int, note: Callable[[str], None]) -> Generator[str]:
     from penzo_desktop._preferences import _preferences_file
     from penzo_desktop._remote._certs import _certificate, _fingerprint
     from penzo_desktop._remote._forwarder import _Forwarder
@@ -48,7 +48,7 @@ def _lan(target: int, port: int, note: Callable[[str], None]) -> Iterator[str]:
 
 
 @contextmanager
-def _tunnel(mode: str, target: int) -> Iterator[str]:
+def _tunnel(mode: str, target: int) -> Generator[str]:
     from penzo_desktop._remote import _tunnels
 
     start = _tunnels._tailscale if mode == "tailscale" else _tunnels._cloudflared

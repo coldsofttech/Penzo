@@ -7,31 +7,54 @@ How the `penzo` package (`packages/core`) is put together. For using it, see the
 ## Overview
 
 `penzo` is the application core. It holds the rules for money, records and families, and keeps data
-in one local SQLite file. It never prints or exits, so any front end can reuse it.
+in local SQLite files: one index, and one encrypted database for each family. It never prints or exits, so any front end can reuse it.
 
 ```mermaid
 flowchart TB
     A[application] --> C[Client]
-    C --> F[penzo.family]
-    F --> D[(SQLite file)]
+    C --> F[Client.families<br/>penzo.families]
+    C --> L[Client.license<br/>penzo.licensing]
+    C --> FE[Client.feed<br/>penzo.feed]
+
+    F -->|login| SE[FamilySession]
+    SE --> FT[signed-in features<br/>profiles, accounts, transactions, importers,<br/>institutions, categories, merchants,<br/>category_rules, notifications]
+
     C -->|opens, migrates| DB[penzo._db]
-    DB --> D
+    F -->|names, wrapped keys,<br/>sign-in list| IDX[(penzo.db<br/>plain SQLite index)]
+    F -->|data key opens,<br/>migrates| DB
+    DB --> IDX
+    DB --> V[(families/&lt;id&gt;.db<br/>SQLCipher, one per family)]
+    FT -->|session| V
+    F --> K[penzo._crypto]
+
     F -->|family limit| AD[penzo.addons]
+    L --> AD
     AD -->|entry points| P[installed add-ons]
     P -.->|reads licence| S[(settings.json)]
-    A --> M[penzo.money]
-    A --> DT[penzo.data]
-    F --> DT
+    FE --> FD[(feed folder)]
 ```
 
 A dashed line is something an add-on does with the host object Penzo passes it. Core does not read
-`settings.json` itself.
+`settings.json` itself. `penzo.money`, `penzo.data` and `penzo.countries` are shared by the features
+above and are left out of the diagram.
+
+### Two kinds of database
+
+- **Index, `penzo.db`**: one per data folder, not encrypted. It holds what is needed before login:
+  family names, wrapped keys and the list of profiles that can sign in.
+- **Family database, `families/<id>.db`**: one per family, encrypted with SQLCipher. It holds the
+  family's records. Profiles of a family share it; there is no separate file per profile.
+
+Only `Families` uses the index. Logging in unwraps the family's data key, opens that family's
+database and returns a `FamilySession`. The features reach the database through the session, and
+logging out wipes the key and closes it.
 
 Names without a leading underscore are public; internal modules, functions and constants start with
 one. `import penzo` gives `Client`, `client`, `Money`, `MoneyError` and `__version__`. The other
-public names are imported from `penzo.money`, `penzo.data`, `penzo.family` and `penzo.addons`.
-Runtime dependencies are SQLAlchemy and Alembic, which load when a client is created, not when
-`penzo` is imported.
+public names are imported from the subpackages without a leading underscore, such as
+`penzo.families` or `penzo.accounts`.
+Runtime dependencies are SQLAlchemy, Alembic, sqlcipher3, argon2-cffi, cryptography and pdfplumber.
+They load when first needed, not when `penzo` is imported.
 
 ## Modules
 
@@ -41,10 +64,25 @@ packages/core/src/penzo/
   _client/          Client, the entry point, and the host object passed to add-ons
   _db/              data paths, engines, column types and Alembic migrations
   _crypto/          password and recovery key derivation, and key wrapping
+  _config/          the data files of the package and the enums built from them
+  _engine/          rule matching, rule checks and description cleaning
+  _shared/          code the category, merchant and rule packages share
+  families/         families: validation, sign-in, sessions, plan limit and storage
+  profiles/         profiles: types, ages, slots, archiving and storage
+  accounts/         the accounts of the signed-in profile
+  transactions/     the transactions of those accounts
+  importers/        importing bank statements into accounts
+  institutions/     who holds or lends the money in an account
+  categories/       categories and subcategories
+  merchants/        who money was paid to
+  rules/            rules that choose a category
+  notifications/    what a profile should know about
   money/            Money, currencies and the sign convention
   data/             ids, UTC timestamps, statement dates and soft deletes
-  family/           families: validation, sign-in, sessions, plan limit and storage
-    profiles/       profiles: types, ages, slots, archiving and storage
+  countries/        countries, as used by accounts and institutions
+  icons/            the icons a category can show
+  feed/             the signed feed of bank profiles and releases
+  licensing/        licences that unlock the installed add-ons
   addons/           the add-on contract, discovery and limits
 ```
 
@@ -57,7 +95,7 @@ packages/core/src/penzo/
 - **Soft deletes**: helpers that work on any dataclass with a `deleted_at` field. They return copies
   and never touch the database. A parent and the children deleted with it share one timestamp, so
   they can be restored together.
-- **Families**: `Client.family` creates, logs in to and recovers families. `Family` records are
+- **Families**: `Client.families` creates, logs in to and recovers families. `Family` records are
   immutable and never carry keys.
 
 ## The data folder
@@ -73,9 +111,10 @@ Unless a path is given, it is:
 An empty or relative environment value is ignored, and the usual folder under the home directory is
 used. It holds:
 
-- `penzo.db`: a plain SQLite index of family names and their wrapped keys.
+- `penzo.db`: a plain SQLite index of family names, their wrapped keys and who can sign in.
 - `families/<id>.db`: one SQLCipher database per family.
 - `settings.json`: settings shared with add-ons.
+- `feed/`: the feed's own settings and downloaded files.
 
 Each family has a random 256-bit data key. It is stored twice, each time encrypted with AES-256-GCM:
 under an Argon2id key from the password, and under a key from the recovery key. Changing the

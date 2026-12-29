@@ -28,6 +28,14 @@ export default function AccountLine({ account, points, money, onOpen }) {
               <strong>{amount(Math.abs(balance))}</strong>
             </>
           )}
+          {(account.other_currencies ?? []).map(
+            (held) =>
+              held.balance_minor !== null && (
+                <small key={held.currency}>
+                  {money(Math.abs(held.balance_minor), held.currency)}
+                </small>
+              ),
+          )}
         </span>
       </button>
     </li>

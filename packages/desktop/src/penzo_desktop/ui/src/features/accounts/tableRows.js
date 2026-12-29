@@ -1,4 +1,5 @@
 import { countryLabel } from '../../shared/countries.js';
+import { currenciesOf } from '../../shared/currencies.js';
 import { detailFields, shownDetails, storedNumbers } from './details.js';
 import { accountFigure } from './opening.js';
 import { typeLabel } from './types.js';
@@ -41,7 +42,7 @@ export function tableRow(account, revealed) {
       institution: account.institution ?? '',
       country: countryLabel(account.country) ?? '',
       type: typeLabel(account.type),
-      currency: account.currency,
+      currency: currenciesOf(account).join(' · '),
       // Signed, so it sorts by value.
       balance: figure?.minor ?? '',
       number: joined(shownNumbers.number),

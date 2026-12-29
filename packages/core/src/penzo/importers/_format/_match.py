@@ -7,10 +7,10 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from penzo.family._session import FamilySession
+    from penzo._db._vault_migrations._tables._format_tables import _FormatRow
+    from penzo.families import FamilySession
 
     from .._model import ColumnMapping, StatementFormat
-    from .._table import _FormatRow
 
 __all__: list[str] = []
 
@@ -48,8 +48,9 @@ def _saved_layout(
 
     from sqlalchemy import select
 
+    from penzo._db._vault_migrations._tables._format_tables import _FormatRow
+
     from .._shared._columns import _renamed, _same_headings
-    from .._table import _FormatRow
 
     query = select(_FormatRow).where(
         _FormatRow.deleted_at.is_(None), _FormatRow.file_type == file_type

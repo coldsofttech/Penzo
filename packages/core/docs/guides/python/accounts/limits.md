@@ -16,7 +16,7 @@ An add-on can raise these. Check for room before you offer to add one:
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         print(session.accounts.has_free_slot(AccountType.CREDIT))  # True
         print(session.accounts.has_free_slot(AccountType.WALLET))  # False: no shared slot left
 ```
@@ -30,7 +30,7 @@ from penzo.accounts import AccountError, AccountLimitError
 from penzo.countries import Country
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         try:
             session.accounts.create(
                 "Holiday",

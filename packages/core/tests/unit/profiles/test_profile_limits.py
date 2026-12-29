@@ -5,13 +5,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from penzo.family import ReadOnlyFamilyError
+from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
+from penzo.families import ReadOnlyFamilyError
 from penzo.profiles import ProfileError, ProfileLimitError, ProfileType, ReadOnlyProfileError
-from penzo.profiles._table import _ProfileRow
 
 if TYPE_CHECKING:
     import penzo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def junior_born(years: int) -> date:
@@ -86,11 +86,11 @@ def test_a_read_only_family_refuses_profile_changes(
     plan: dict[str, int | None], c: penzo.Client
 ) -> None:
     plan["family"] = 2
-    c.family.create("First", "password123456", "Admin", date(1990, 1, 1))
-    c.family.create("Second", "password123456", "Admin", date(1990, 1, 1))
+    c.families.create("First", "password123456", "Admin", date(1990, 1, 1))
+    c.families.create("Second", "password123456", "Admin", date(1990, 1, 1))
     plan["family"] = 1
 
-    with c.family.login("Second", "password123456") as session:
+    with c.families.login("Second", "password123456") as session:
         assert [p.name for p in session.profiles.list()] == ["Admin"]
         with pytest.raises(ReadOnlyFamilyError):
             session.profiles.create("A", "adult", date_of_birth=date(1990, 1, 1))

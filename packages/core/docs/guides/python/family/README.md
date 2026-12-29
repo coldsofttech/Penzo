@@ -13,6 +13,7 @@ them elsewhere, [choose the data folder](../../python.md#client).
 | --- | --- |
 | [Passwords and recovery](passwords.md) | Passwords, Recovery |
 | [Manage families](managing.md) | Manage families, Errors |
+| [Home page figures](home.md) | First steps, plan usage and family settings |
 
 ## Create a family
 
@@ -26,7 +27,7 @@ import penzo
 from penzo.profiles import Avatar
 
 with penzo.client() as client:
-    created = client.family.create(
+    created = client.families.create(
         "Smith",
         "correct-horse-battery",  # the family password, 12 to 60 characters
         "Asha",  # the admin's name
@@ -50,7 +51,7 @@ family name is not case sensitive.
 
 ```python
 with penzo.client() as client:
-    with client.family.login("smith", "correct-horse-battery") as session:
+    with client.families.login("smith", "correct-horse-battery") as session:
         print(session.family.name)  # Smith
         print(session.is_admin)  # True
         print([p.name for p in session.profiles.list()])  # ['Asha']

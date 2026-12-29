@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
     from penzo.importers import StagedImport
 
 
@@ -79,7 +79,7 @@ def test_deleting_an_account_forgets_its_password(
     account: Account,
     make_statement: Callable[..., bytes],
 ) -> None:
-    from penzo.importers._passwords import _remembered
+    from penzo.importers._reading._passwords import _remembered
 
     _read(session, account, make_statement("secret"), password="secret", remember_password=True)
 

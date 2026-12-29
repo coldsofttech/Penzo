@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
+from ._fields._types import MerchantTypeInfo
 from ._merchant import Merchant
 from ._model import MerchantInfo
 from ._region_enum import MerchantRegion
 from ._repo import Merchants
 from ._type_enum import MerchantType
-from ._types import MerchantTypeInfo
 
 __all__ = [
     "Merchant",

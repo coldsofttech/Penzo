@@ -4,6 +4,8 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ## [Unreleased]
 
+- Pro: several currencies in one account, **Show in** converted totals and **Exchange rates** settings.
+
 ### Fixed
 
 - INR amounts are grouped in lakhs, such as ₹1,20,000.00.

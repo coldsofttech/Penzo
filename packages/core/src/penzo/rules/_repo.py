@@ -46,7 +46,7 @@ class CategoryRules(_Reviewable):
         account_id: str | None = None,
     ) -> RuleInfo:
         """Add a rule. It needs a merchant or some text; every condition set must match."""
-        from penzo.categories._plan import _sync_plan
+        from penzo.categories._plans._plan import _sync_plan
 
         locked = _sync_plan(self._family)
         with self._write() as session:
@@ -69,7 +69,7 @@ class CategoryRules(_Reviewable):
         account_id: str | None = None,
     ) -> RuleInfo:
         """Replace a rule's category and conditions."""
-        from penzo.categories._plan import _sync_plan
+        from penzo.categories._plans._plan import _sync_plan
 
         locked = _sync_plan(self._family)
         with self._write() as session:
@@ -123,7 +123,7 @@ class CategoryRules(_Reviewable):
     ) -> dict[str, str | None]:
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._engine._conditions import _conditions
-        from penzo.categories._plan import _check_unlocked
+        from penzo.categories._plans._plan import _check_unlocked
         from penzo.data import parse_id
 
         values = _conditions(merchant, text, min_amount, max_amount)

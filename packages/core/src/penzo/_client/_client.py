@@ -8,7 +8,7 @@ if TYPE_CHECKING:
     from typing import Any
 
     from penzo.addons._ui import _AddonUi
-    from penzo.family import Families, FamilySession
+    from penzo.families import Families, FamilySession
     from penzo.feed import Feed
     from penzo.licensing import Licensing
 
@@ -30,7 +30,7 @@ class Client:
         from penzo._db._engine import _make_engine
         from penzo._db._migrate import _upgrade
         from penzo._db._paths import _default_data_dir
-        from penzo.family import Families
+        from penzo.families import Families
         from penzo.feed import Feed
         from penzo.licensing import Licensing
 
@@ -45,16 +45,16 @@ class Client:
             raise
         self._sessions = sessionmaker(self._engine, expire_on_commit=False)
         host = _host_for(folder)
-        self._family = Families(self._sessions, folder, host)
+        self._families = Families(self._sessions, folder, host)
         self._host = host
         self._license = Licensing(host)
         self._feed = Feed(folder)
         self._feed._load()
 
     @property
-    def family(self) -> Families:
+    def families(self) -> Families:
         """Get the families interface."""
-        return self._family
+        return self._families
 
     @property
     def license(self) -> Licensing:
@@ -98,7 +98,7 @@ class Client:
 
     def close(self) -> None:
         """Log out every family and close the database connections."""
-        self._family._logout_all()
+        self._families._logout_all()
         self._engine.dispose()
 
     def __enter__(self) -> Client:

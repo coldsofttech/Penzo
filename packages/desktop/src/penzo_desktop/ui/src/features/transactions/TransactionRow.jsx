@@ -1,6 +1,7 @@
 import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
 import { show } from '../../shared/components/DateField/dates.js';
 import Icon from '../../shared/components/Icon/Icon.jsx';
+import Converted from '../../shared/components/ShowIn/Converted.jsx';
 import { formatAmount } from '../../shared/money.js';
 import { moneyTone } from '../../shared/moneyColours.js';
 import { transferTitle } from './transfer.js';
@@ -69,6 +70,7 @@ export default function TransactionRow(props) {
       {shows('amount') && (
         <td className={`amount ${fee ? 'muted' : moneyTone(row.amount_minor, transfer)}`}>
           {formatAmount(row.amount_minor, row.currency)}
+          <Converted id={row.id} currency={row.currency} />
         </td>
       )}
       <td>

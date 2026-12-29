@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useAddonActions } from '../../hooks/useAddonActions.js';
 import AdminBadge from '../../shared/components/AdminBadge/AdminBadge.jsx';
 import GreetingBanner from './greeting/GreetingBanner.jsx';
 import { HomeContext } from './HomeContext.js';
@@ -16,6 +17,7 @@ const nothing = () => {};
 /** The dashboard: widgets the profile can arrange. */
 export default function Home({ profile, familyName, admin, profileId, mainCurrency, ...links }) {
   const free = useFree();
+  const converts = useAddonActions()('currency.totals');
   const { saved, change, replace } = useHomeWidgets(profileId, free);
   const { notices = NONE, onRead = nothing, onOpen = nothing } = links;
   const context = useMemo(
@@ -42,7 +44,7 @@ export default function Home({ profile, familyName, admin, profileId, mainCurren
         {...{ period, editing }}
         onPeriod={setPeriod}
         onEditing={setEditing}
-        addable={onPlan(addable(saved), free)}
+        addable={onPlan(addable(saved), free, converts)}
         onAdd={(id) => replace(added(saved, id))}
       />
       <GettingStarted admin={admin} />

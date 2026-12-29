@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ._edit import _ProfileEditing
-from ._lifecycle import _ProfileLifecycle
+from ._changes._edit import _ProfileEditing
+from ._changes._lifecycle import _ProfileLifecycle
 
 if TYPE_CHECKING:
     from datetime import date
@@ -49,7 +49,7 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
             ProfileLimitError: If the plan allows no more profiles of this type.
             ReadOnlyFamilyError: If the plan makes the family read-only.
         """
-        from ._new import _new_row
+        from ._changes._new import _new_row
         from ._validate import _check_avatar_plan
 
         self._family.require_admin()
@@ -95,9 +95,8 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
 
     def get(self, profile_id: str) -> Profile | None:
         """Return a profile, or None when there is none or it was removed."""
+        from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
         from penzo.data import parse_id
-
-        from ._table import _ProfileRow
 
         with self._family._sessions()() as session:
             row = session.get(_ProfileRow, parse_id(profile_id))
@@ -109,7 +108,7 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
         """Return the profiles, oldest first."""
         from sqlalchemy import select
 
-        from ._table import _ProfileRow
+        from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
 
         query = select(_ProfileRow).where(_ProfileRow.deleted_at.is_(None))
         if not include_archived:

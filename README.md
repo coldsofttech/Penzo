@@ -115,7 +115,19 @@ Profile passwords control who can do what in Penzo. They do not encrypt each per
 
 ## Main currency
 
-The admin can choose the family's main currency in **Settings > Family**. Until then it is the currency of the main tax region. New accounts use it when their country has no usual currency, and **Spending by category** starts on it when you have spending in it, unless you choose another in the widget. Accounts and transactions always show in their own currency; nothing is converted.
+The admin can choose the family's main currency in **Settings > Family**. Until then it is the currency of the main tax region. New accounts use it when their country has no usual currency, and **Spending by category** starts on it when you have spending in it, unless you choose another in the widget. Accounts and transactions always show in their own currency; nothing is converted unless you choose a currency under **Show in** (Pro).
+
+## Currencies and exchange rates (Pro)
+
+**Several currencies in one account.** Edit an account and use **Add other currencies**, optionally with an opening balance and date for each. The account then shows a balance for each currency. When you add a transaction, choose its **Currency**; when importing, choose the **Statement currency**. To exchange money inside one account, record a transfer to the same account and choose the currency received. The account still counts once towards your plan. A currency with transactions cannot be removed.
+
+**Show in.** On Transactions and Accounts, choose a currency under **Show in** to see converted totals, and converted amounts beneath the originals. **Original currencies** is the default, and each profile's choice is remembered. Each transaction is converted at the rate on its date, or the latest one before it; balances use today's rate. Amounts with no rate are named and left out of the total.
+
+**Currency widgets.** On Home, open the gear, then **Add widget**, and pick **Currency overview** (balances, money in and out) or **Net worth** (what you own less what you owe, and how it moved over the period) (Pro). Each widget's settings choose its currency, period and size.
+
+**Rates.** The admin sets them for the family under **Settings > Family > Exchange rates**, for each pair of currencies: **Automatic**, **Fixed** (one rate for every date) or **Manual** (your own dated rates, each applying until the next). Nothing goes online until a pair is set to Automatic. Penzo then asks [Frankfurter](https://frankfurter.dev) for the dates it needs, sending only currency codes and dates, and saves the rates for offline use.
+
+Reference rates are for information only and can differ from what your bank charges.
 
 ## Accounts
 
@@ -123,7 +135,7 @@ Each profile adds its own accounts on the **Accounts** screen: a type, a nicknam
 
 If your bank or company is not listed, you can still type its name. The family admin sees new names under **Pending approval**, reached from the count at the top of that screen, with their country and which profiles use them, and can approve each one, merge it into a listed bank or company, or dismiss it. With Pro, you can handle several at once: tick them (or the box at the top for all on the page) and choose **Approve selected**, **Merge selected** or **Dismiss selected**; any that can't be done stay ticked, with the reason. A **Notifications** bell in the menu tells the admin when names are waiting, counting the unread ones; handled ones stay in the list as history. The full page is a table showing when each was added, which you can search, filter, sort, page through and choose columns for. The admin can also add it on the **Banks & companies** screen, where it stays visible to the admin only until approved, and later rename it or delete it. That screen looks and works like Accounts: it follows your rows or cards choice, and you can search, filter by kind, country or source, sort and choose columns. Built-in entries are marked **System** and can only be viewed; yours are marked **User**.
 
-The free plan includes 15 built-in banks and companies, and 5 of your own for each family. Pro adds more built-in ones and has no limit on your own. Anything already in use keeps working, for example after a Pro licence ends.
+The free plan includes 15 built-in banks and companies, with automatic reading of their statements, and 5 of your own for each family. Pro adds more built-in ones, with their statement formats, and has no limit on your own. Anything already in use keeps working, for example after a Pro licence ends.
 
 Both Accounts and Banks & companies show 10 entries to a page, in rows or cards. Pick 25, 50 or 100 under the list for now, or set your default in **Settings**.
 

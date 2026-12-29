@@ -7,7 +7,7 @@ import pytest
 from penzo.categories import CategoryLimitError
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _PRO = [
     {

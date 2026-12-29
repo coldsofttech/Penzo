@@ -21,6 +21,19 @@ On Windows PowerShell, set the key with `$env:PENZO_API_API_KEYS='["choose-a-lon
 The server listens on `http://127.0.0.1:8000`. Send your key in the `X-API-Key` header on
 every request under `/api/v1`. `/health` and `/ready` tell you whether the server is running.
 
+## Host it inside your own app
+
+`create_router()` returns the `/v1` routes for an app that already signs its users in. It checks
+no API key, so mount it only behind your app's own authentication.
+
+```python
+from fastapi import FastAPI
+from penzo_api import create_router
+
+app = FastAPI()
+app.include_router(create_router(), prefix="/api")
+```
+
 ## Sign in
 
 1. `POST /api/v1/families` with a `name`, `admin_name`,

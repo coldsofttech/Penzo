@@ -1,4 +1,5 @@
 import ListSelect from '../../shared/components/ListSelect/ListSelect.jsx';
+import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import { choiceDetails, choiceValue, transferChoices } from './transferChoices.js';
 import TransferFxFields from './TransferFxFields.jsx';
 
@@ -22,6 +23,14 @@ export default function TransferFields(props) {
           <p className="muted">Add another account to move money between your own.</p>
         )}
       </div>
+      {other?.choices?.length > 1 && (
+        <SelectField
+          label={`${moneyIn ? 'Sent' : 'Received'} in`}
+          value={other.currency}
+          onChange={(their_currency) => onChange({ their_currency, received: '', rate: '' })}
+          options={other.choices.map((code) => ({ value: code, label: code }))}
+        />
+      )}
       {other && other.currency !== currency && (
         <TransferFxFields {...{ values, currency, other, onChange }} />
       )}

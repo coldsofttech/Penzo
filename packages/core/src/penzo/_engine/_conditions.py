@@ -9,7 +9,7 @@ __all__: list[str] = []
 
 def _amount(value: object) -> str | None:
     """Return the stored form of an amount limit, which is never negative."""
-    from penzo.categories._errors import CategoryError
+    from penzo.categories import CategoryError
 
     if value is None or value == "":
         return None
@@ -27,7 +27,7 @@ def _conditions(
 ) -> dict[str, str | None]:
     """Return the stored conditions of a rule, which needs a merchant or some text."""
     from penzo._config import _SETTINGS_FILE, _load_table
-    from penzo.categories._errors import CategoryError
+    from penzo.categories import CategoryError
 
     values = {
         "merchant": (merchant or "").strip() or None,

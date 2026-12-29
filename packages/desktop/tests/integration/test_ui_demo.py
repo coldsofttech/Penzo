@@ -77,22 +77,22 @@ _DATA = {
 
 def test_every_demo_profile_can_sign_in() -> None:
     with _demo._demo_data(_DATA) as folder, penzo.client(folder) as client:
-        family = client.family.list()[0]
-        profiles = client.family.sign_ins(family.id)
+        family = client.families.list()[0]
+        profiles = client.families.sign_ins(family.id)
 
         assert [p.name for p in profiles] == ["Alex", "Sam", "Riley"]
         for profile in profiles:
-            client.family.login(family.name, _PASSWORD, profile.id).profiles.list()
+            client.families.login(family.name, _PASSWORD, profile.id).profiles.list()
 
     assert not folder.exists()
 
 
 def test_demo_adults_have_an_account_in_different_countries() -> None:
     with _demo._demo_data(_DATA) as folder, penzo.client(folder) as client:
-        family = client.family.list()[0]
+        family = client.families.list()[0]
         held = {}
-        for profile in client.family.sign_ins(family.id):
-            session = client.family.login(family.name, _PASSWORD, profile.id)
+        for profile in client.families.sign_ins(family.id):
+            session = client.families.login(family.name, _PASSWORD, profile.id)
             held[profile.name] = [
                 (str(a.type), str(a.currency), a.country.code) for a in session.accounts.list()
             ]
@@ -106,8 +106,8 @@ def test_demo_adults_have_an_account_in_different_countries() -> None:
 
 def test_demo_family_has_its_own_banks_and_nothing_to_approve() -> None:
     with _demo._demo_data(_DATA) as folder, penzo.client(folder) as client:
-        family = client.family.list()[0]
-        institutions = client.family.login(family.name, _PASSWORD).institutions
+        family = client.families.list()[0]
+        institutions = client.families.login(family.name, _PASSWORD).institutions
         own = [each.name for each in institutions.list() if each.custom]
         waiting = institutions.pending()
 
@@ -117,8 +117,8 @@ def test_demo_family_has_its_own_banks_and_nothing_to_approve() -> None:
 
 def test_demo_has_its_own_categories_and_merchants() -> None:
     with _demo._demo_data(_DATA) as folder, penzo.client(folder) as client:
-        family = client.family.list()[0]
-        session = client.family.login(family.name, _PASSWORD)
+        family = client.families.list()[0]
+        session = client.families.login(family.name, _PASSWORD)
         categories = session.categories.list()
         names = {each.id: each.name for each in categories}
         own = {(each.name, names.get(each.parent_id or "")) for each in categories if each.custom}
@@ -134,9 +134,9 @@ def test_demo_has_its_own_categories_and_merchants() -> None:
 
 def test_demo_transactions_cover_two_years() -> None:
     with _demo._demo_data(_DATA) as folder, penzo.client(folder) as client:
-        family = client.family.list()[0]
-        riley = client.family.sign_ins(family.id)[2]
-        session = client.family.login(family.name, _PASSWORD, riley.id)
+        family = client.families.list()[0]
+        riley = client.families.sign_ins(family.id)[2]
+        session = client.families.login(family.name, _PASSWORD, riley.id)
         account = session.accounts.list()[0]
 
     # Pocket money on the 1st of this month and the 23 before it, and the one comic.

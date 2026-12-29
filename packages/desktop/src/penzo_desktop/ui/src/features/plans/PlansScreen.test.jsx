@@ -49,7 +49,7 @@ it('compares the plans and leads to the license', async () => {
   expect(screen.getByRole('row', { name: /fee on your transfers/ })).not.toHaveTextContent(
     'Not included',
   );
-  expect(screen.getByRole('row', { name: /Frankfurter/ })).toHaveTextContent('Planned');
+  expect(screen.getByRole('row', { name: /Frankfurter/ })).toHaveTextContent('Included');
   expect(screen.getByRole('row', { name: /built-in categorisation rules/ })).toHaveTextContent(
     'Basic: 26 rules',
   );

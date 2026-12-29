@@ -10,7 +10,7 @@ import pytest
 from penzo.importers import ColumnMapping, StatementError
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _FILE = b"Date,Description,Amount,ID\n01/09/2026,Coffee,-3.00,tx_1\n"
 _MAPPING = ColumnMapping("Date", "Description", amount="Amount", transaction_id="ID")

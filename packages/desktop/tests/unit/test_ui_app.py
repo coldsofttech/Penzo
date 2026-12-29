@@ -9,6 +9,7 @@ import cornea
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from penzo_api import create_router
 
 from penzo_desktop import __version__, _settings
 from penzo_desktop import _app as ui_app
@@ -134,7 +135,7 @@ def test_native_action_is_registered(shell_on_windows: type[FakeShell]) -> None:
 
 def test_api_router_is_mounted_under_cornea_prefix() -> None:
     app = FastAPI()
-    app.include_router(ui_app._api_router(), prefix="/api")
+    app.include_router(create_router(), prefix="/api")
 
     response = TestClient(app).get("/api/v1/avatars")
 
@@ -145,12 +146,12 @@ def test_api_router_leaves_authentication_to_cornea(monkeypatch: pytest.MonkeyPa
     monkeypatch.setenv("PENZO_API_AUTH_MODE", "api_key")
     monkeypatch.setenv("PENZO_API_API_KEYS", '["s3cret"]')
     app = FastAPI()
-    app.include_router(ui_app._api_router(), prefix="/api")
+    app.include_router(create_router(), prefix="/api")
 
     response = TestClient(app).get("/api/v1/whoami")
 
     assert response.status_code == 200
-    assert response.json()["method"] == "none"
+    assert response.json()["method"] == "cornea"
 
 
 def test_run_without_callback_just_runs(shell_on_windows: type[FakeShell]) -> None:

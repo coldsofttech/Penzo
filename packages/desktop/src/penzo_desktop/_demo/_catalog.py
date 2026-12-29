@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from penzo.categories import CategoryInfo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _add_catalog(session: FamilySession, data: dict[str, Any]) -> None:

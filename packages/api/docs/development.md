@@ -7,7 +7,7 @@ How to work on the `penzo-api` package (`packages/api`). For how it is built, se
 
 ```text
 src/penzo_api/      the API (typed)
-tests/              unit/ and integration/ tests, with a shared conftest.py
+tests/              unit/ (mirrors src/penzo_api/) and integration/, with a shared conftest.py
 scripts/            export_openapi.py, which writes docs/openapi.json
 docs/               package documentation and the generated openapi.json
 pyproject.toml      package metadata and tool configuration
@@ -56,7 +56,8 @@ unless you pass `--no-cov`. Integration tests are left out of the default run.
 
 ## Tests
 
-- **Unit tests** call the app through FastAPI's test client.
+- **Unit tests** call the app through FastAPI's test client. They sit in the folder that matches
+  the code they test, such as `unit/routers/v1/_accounts/`.
 - **Integration tests** run against a real server and include the Schemathesis contract test. They
   need no network.
 
@@ -67,8 +68,9 @@ run it from, and prints the 25 slowest tests.
 
 ## Changing the API
 
-1. Add the route in `routers/` and its models in a schema module. Handlers stay thin and return a
-   schema.
+1. Add the route in `routers/v1/_<area>/` and its models in `schemas/v1/_<area>/`. Handlers stay
+   thin and return a schema. Include a new router in `routers/v1/__init__.py`, keeping fixed paths
+   ahead of paths with an ID that would also match them.
 2. Regenerate the contract and commit it:
    `uv run python packages/api/scripts/export_openapi.py` (from the repository root).
 3. Add a test, and update the README and the `[Unreleased]` section of `CHANGELOG.md`.
@@ -81,6 +83,8 @@ for breaking changes; those go in a new `/api/v2` router.
 ## Rules to keep
 
 - Logic stays in `penzo`, which never imports the API.
+- Other packages import only from `penzo_api`. Export a new name there when a host needs it.
+- New modules and folders are private (`_` prefix), and every folder has an `__init__.py`.
 - Settings are read through `get_settings()`, never `os.environ`, and are documented in the README.
 - Never log keys or request bodies, and never return the text of an unexpected error.
 - Use `def` for handlers that may block and `async def` only when everything inside is awaited.

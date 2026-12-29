@@ -4,15 +4,11 @@ Cornea serves the built frontend, gates every mounted router behind its session 
 registers the native actions. It never prints or exits; the entry point does both.
 """
 
-import os
 import sys
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from fastapi import APIRouter
-from penzo_api import logout_all
-from penzo_api.config import AuthMode, get_settings
-from penzo_api.routers import v1
+from penzo_api import create_router, logout_all
 
 from penzo_desktop import _settings
 from penzo_desktop._actions import _ACTIONS
@@ -21,19 +17,6 @@ from penzo_desktop._errors import _UiUnavailableError
 
 if TYPE_CHECKING:
     from cornea import Shell
-
-
-def _api_router() -> APIRouter:
-    """Return the ``penzo_api`` routes as Cornea mounts them: ``/api/v1/...``.
-
-    Cornea adds the ``/api`` prefix itself and its session gate has already authenticated the
-    request, so the standalone API key check is switched off for this process.
-    """
-    os.environ["PENZO_API_AUTH_MODE"] = AuthMode.NONE
-    get_settings.cache_clear()
-    router = APIRouter(prefix="/v1")
-    router.include_router(v1.router)
-    return router
 
 
 def _build_shell(*, dev: bool = False, window: bool = True, shared: bool = False) -> "Shell":
@@ -76,7 +59,7 @@ def _build_shell(*, dev: bool = False, window: bool = True, shared: bool = False
     icon = _settings._ICON if _settings._ICON.is_file() else None
     shell = Shell(
         source,
-        routers=[_api_router()],
+        routers=[create_router()],
         security=security,
         window=(
             # Downloads let the app save files; Windows asks where.

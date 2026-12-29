@@ -2,8 +2,6 @@
 
 from alembic import context
 
-import penzo.family._sign_in._table
-import penzo.family._table  # noqa: F401
 from penzo._db._base import _Base
 
 connection = context.config.attributes.get("connection")

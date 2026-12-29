@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ._info import _check_icon, _to_info
-from ._limited import _Limited
+from ._plans._limited import _Limited
+from ._rows._info import _check_icon, _to_info
 
 if TYPE_CHECKING:
     import builtins
@@ -35,7 +35,7 @@ class Categories(_Limited):
 
     def list(self) -> builtins.list[CategoryInfo]:
         """Return the categories and subcategories the signed-in profile can use."""
-        from ._plan import _hidden, _switched_off, _sync_plan
+        from ._plans._plan import _hidden, _switched_off, _sync_plan
 
         locked = _sync_plan(self._family)
         with self._family._sessions()() as session:
@@ -63,7 +63,7 @@ class Categories(_Limited):
         from penzo._shared._names import _check_unused, _clean
         from penzo.categories._errors import CategoryError
 
-        from ._plan import _check_room, _check_unlocked, _sync_plan
+        from ._plans._plan import _check_room, _check_unlocked, _sync_plan
         from ._type_enum import CategoryType
 
         clean, icon = (
@@ -125,8 +125,8 @@ class Categories(_Limited):
         from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
         from penzo.data import utc_now
 
-        from ._lines import _linked, _move_lines
-        from ._seed import _key_id
+        from ._rows._lines import _linked, _move_lines
+        from ._rows._seed import _key_id
 
         with self._write() as session:
             row = self._unlocked(session, category_id)
@@ -156,8 +156,8 @@ class Categories(_Limited):
         from penzo.categories._errors import CategoryError
         from penzo.data import utc_now
 
-        from ._lines import _linked, _move_lines
-        from ._plan import _check_unlocked, _sync_plan
+        from ._plans._plan import _check_unlocked, _sync_plan
+        from ._rows._lines import _linked, _move_lines
 
         locked = _sync_plan(self._family)
         limit = self.subcategory_limit()

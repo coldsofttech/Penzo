@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session
 
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 __all__: list[str] = []
 
@@ -49,7 +49,7 @@ def _file_recurring(
 
     from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-    from penzo.transactions._filters import _uncategorised
+    from penzo.transactions._query._filters import _uncategorised
 
     from ._learn import _name
 

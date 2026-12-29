@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 __all__: list[str] = []
 
@@ -28,7 +28,7 @@ def _addon_actions(host: object | None) -> dict[str, Callable[..., dict[str, Any
 def _run_addon_action(
     host: object | None, name: str, session: FamilySession, arguments: dict[str, Any]
 ) -> dict[str, Any]:
-    from penzo.family import NotAllowedError
+    from penzo.families import NotAllowedError
 
     action = _addon_actions(host).get(name)
     if action is None:

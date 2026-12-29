@@ -6,7 +6,7 @@ from typing import Literal
 import pytest
 
 from penzo.importers import BalanceCheck, ImportRow
-from penzo.importers._balances import _check_balances
+from penzo.importers._rows._balances import _check_balances
 
 
 def _rows(*values: tuple[int | None, int | None], start: int = 1) -> list[ImportRow]:

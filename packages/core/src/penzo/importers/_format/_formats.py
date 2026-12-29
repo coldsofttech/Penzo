@@ -10,10 +10,10 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session
 
-    from penzo.family._session import FamilySession
+    from penzo._db._vault_migrations._tables._format_tables import _FormatRow
+    from penzo.families import FamilySession
 
     from .._model import ColumnMapping, StatementFormat
-    from .._table import _FormatRow
 
 __all__ = ["StatementFormats"]
 
@@ -30,7 +30,7 @@ class StatementFormats:
 
     def can_save(self) -> bool:
         """Say whether the signed-in profile may create formats: juniors may not."""
-        from penzo.profiles._table import _ProfileRow
+        from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
 
         with self._family._sessions()() as db:
             row = db.get(_ProfileRow, self._family.profile_id)
@@ -80,12 +80,12 @@ class StatementFormats:
         import json
         from dataclasses import asdict, replace
 
+        from penzo._db._vault_migrations._tables._format_tables import _FormatRow
         from penzo.data import new_id, utc_now
 
         from ..._config import _IMPORTERS_FILE, _SETTINGS_FILE, _load_table
         from .._errors import StatementError
-        from .._normalise import _check_mapping
-        from .._table import _FormatRow
+        from .._rows._normalise import _check_mapping
         from ._checks import _account_kind, _check_file_type, _format_name
 
         name = _format_name(name)
@@ -158,8 +158,9 @@ class StatementFormats:
             self._owned(db, format_id).deleted_at = utc_now()
 
     def _owned(self, db: Session, format_id: str) -> _FormatRow:
+        from penzo._db._vault_migrations._tables._format_tables import _FormatRow
+
         from .._errors import StatementError
-        from .._table import _FormatRow
 
         row = db.get(_FormatRow, format_id)
         if row is None or row.deleted_at is not None:
@@ -180,7 +181,7 @@ class StatementFormats:
     def _rows(self, db: Session) -> Sequence[_FormatRow]:
         from sqlalchemy import select
 
-        from .._table import _FormatRow
+        from penzo._db._vault_migrations._tables._format_tables import _FormatRow
 
         query = select(_FormatRow).where(_FormatRow.deleted_at.is_(None))
         return db.scalars(query.order_by(_FormatRow.name)).all()

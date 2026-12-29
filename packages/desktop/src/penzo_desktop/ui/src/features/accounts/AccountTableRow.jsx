@@ -1,6 +1,8 @@
 import Icon from '../../shared/components/Icon/Icon.jsx';
+import Converted from '../../shared/components/ShowIn/Converted.jsx';
 import accountActions from './accountActions.js';
 import AccountTags from './AccountTags.jsx';
+import OtherFigures from './OtherFigures.jsx';
 import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
 import { DETAIL_COLUMNS } from './columns.js';
 import { moneyTone } from '../../shared/moneyColours.js';
@@ -48,6 +50,10 @@ export default function AccountTableRow({ row, columns, ...on }) {
             {figure && <span className={moneyTone(figure.minor)}>{figure.amount}</span>}
             {/* The column says Balance, so only other wordings need saying. */}
             {figure && figure.label !== 'Balance' && <small> {figure.label}</small>}
+            {figure && (
+              <Converted id={`${account.id}:${account.currency}`} currency={account.currency} />
+            )}
+            <OtherFigures account={account} />
           </td>
         ) : (
           <td key={column}>{Reflect.get(values, column)}</td>

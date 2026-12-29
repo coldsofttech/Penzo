@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import {
   closeAccount,
-  createAccount,
   deleteAccount,
   getAccountContents,
   reopenAccount,
-  updateAccount,
 } from '../../api/accounts/index.js';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
@@ -27,6 +25,7 @@ import ImportButton from './import/ImportButton.jsx';
 import ImportPanel from './import/ImportPanel.jsx';
 import { useImporting } from './import/useImporting.js';
 import ViewingActions from './ViewingActions.jsx';
+import { saveAccount } from './otherCurrencies.js';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 
 /** The signed-in profile's accounts; the admin can also look at everyone else's. */
@@ -111,8 +110,7 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
   if (editing || viewed) {
     const account = editing === 'new' ? undefined : (editing ?? viewed);
     const save = async (details) => {
-      if (account) await updateAccount(account.id, details);
-      else await createAccount(details);
+      await saveAccount(account, details);
       await load();
       setEditing(null);
       // A newly typed name is something for the admin to hear about.

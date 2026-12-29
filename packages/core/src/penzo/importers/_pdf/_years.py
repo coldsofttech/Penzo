@@ -19,7 +19,7 @@ _FULL = (
 
 
 def _parsed(text: str, formats: tuple[str, ...]) -> date | None:
-    from .._values import _date
+    from .._rows._values import _date
 
     return next((found for each in formats if (found := _date(text, each))), None)
 

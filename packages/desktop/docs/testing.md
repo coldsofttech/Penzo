@@ -8,12 +8,16 @@ packages/desktop/tests/integration/   the real command, window and built app
 src/penzo_desktop/ui/src/             front end tests, beside the sources
 ```
 
+`unit/` uses the same folders as the source (`_demo/`, `_preferences/`, `_remote/`); tests of
+top-level modules sit directly in it.
+
 ## Python
 
 From `packages/desktop`:
 
 ```bash
 uv run pytest tests/unit --no-cov            # unit tests
+uv run pytest tests/unit/_remote --no-cov    # one folder
 uv run pytest -m integration tests --no-cov  # integration tests
 uv run pytest                                # all unit tests, with coverage (80% minimum)
 ```

@@ -1,3 +1,4 @@
+import { perCurrency } from '../../../shared/currencies.js';
 import { bankKey, bankName } from '../banks.js';
 
 const byName = (a, b) => a.name.localeCompare(b.name);
@@ -14,7 +15,7 @@ export const listed = (accounts, { excluded, sort }) =>
 /** What `accounts` hold, one subtotal for each currency; unknown balances are left out. */
 function subtotals(accounts) {
   const totals = new Map();
-  for (const { currency, balance_minor: minor } of accounts) {
+  for (const { currency, balance_minor: minor } of perCurrency(accounts)) {
     if (minor !== null) totals.set(currency, (totals.get(currency) ?? 0) + minor);
   }
   return [...totals].sort(([a], [b]) => a.localeCompare(b));

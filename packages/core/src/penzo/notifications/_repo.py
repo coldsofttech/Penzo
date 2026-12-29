@@ -10,11 +10,11 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session
 
-    from penzo.family._session import FamilySession
+    from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
+    from penzo.families import FamilySession
 
     from ._kind_enum import NotificationKind
     from ._model import Notification, _Entry
-    from ._table import _NotificationRow
 
     # What is true now for the signed-in profile, or None if this kind is not for them.
     _Source = Callable[[Session], list[_Entry] | None]
@@ -47,10 +47,10 @@ class Notifications:
         Raises:
             NotificationNotFoundError: If the profile has no such notification.
         """
+        from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
         from penzo.data import parse_id, utc_now
 
         from ._errors import NotificationNotFoundError
-        from ._table import _NotificationRow
 
         with self._family._sessions().begin() as session:
             row = session.get(_NotificationRow, parse_id(notification_id))
@@ -69,7 +69,7 @@ class Notifications:
     def _rows(self, session: Session) -> builtins.list[_NotificationRow]:
         from sqlalchemy import select
 
-        from ._table import _NotificationRow
+        from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
 
         query = select(_NotificationRow).where(
             _NotificationRow.recipient_id == self._family.profile_id

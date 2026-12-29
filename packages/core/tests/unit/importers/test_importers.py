@@ -17,7 +17,7 @@ from penzo.importers import (
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
     from penzo.importers import StagedImport
 
 _CSV = (

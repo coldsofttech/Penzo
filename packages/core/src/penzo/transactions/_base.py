@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
 
-    from penzo.family._session import FamilySession
+    from penzo.families import FamilySession
 
 __all__: list[str] = []
 
@@ -28,14 +28,14 @@ class _TransactionStore:
         """Remember a changed category for later transactions, where the plan does."""
         from penzo._engine._learn import _learn
 
-        from ._filters import _uncategorised
+        from ._query._filters import _uncategorised
 
         if self._family._families._learns_categories():
             _learn(session, rows, category_id or _uncategorised())
 
     def _mark_reviewed(self, session: Session) -> None:
         """Remember that the profile corrected a merchant or category itself."""
-        from penzo.family._started import _mark_reviewed
+        from penzo.families._home._started import _mark_reviewed
 
         _mark_reviewed(session, self._family.profile_id)
 
@@ -71,7 +71,7 @@ class _TransactionStore:
     def _category(self, session: Session, category_id: str, locked: frozenset[str]) -> str:
         """Return the id of a category the profile can put a transaction in."""
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
-        from penzo.categories._plan import _check_unlocked
+        from penzo.categories._plans._plan import _check_unlocked
 
         row = self._family.category_rules._row(session, category_id, _CategoryRow)
         _check_unlocked(row, locked)
@@ -80,7 +80,7 @@ class _TransactionStore:
 
     def _check_allowed(self, category_id: str) -> None:
         from ._errors import TransactionError
-        from ._transfer_categories import _family_category, _fee_category
+        from ._transfers._transfer_categories import _family_category, _fee_category
 
         if category_id == _fee_category():
             raise TransactionError("FX fee is only for the fee of a transfer.")

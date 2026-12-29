@@ -28,8 +28,8 @@ def _age(born: date, on: date) -> int:
 
 def _clean_profile_name(name: object) -> str:
     """Clean a profile name by the same rules as a family name."""
-    from penzo.family._errors import FamilyError
-    from penzo.family._validate import _clean_name
+    from penzo.families import FamilyError
+    from penzo.families._validate import _clean_name
 
     from ._errors import ProfileError
 

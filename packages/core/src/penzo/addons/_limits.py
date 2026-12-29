@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from ._contract import Addon
+    from ._contracts._contract import Addon
 
 __all__: list[str] = []
 

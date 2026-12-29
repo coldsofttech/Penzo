@@ -10,6 +10,8 @@ import ColumnPicker from '../../shared/components/ColumnPicker/ColumnPicker.jsx'
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import Pager from '../../shared/components/Pager/Pager.jsx';
+import { ConvertedContext } from '../../shared/components/ShowIn/ConvertedContext.js';
+import { useShowIn } from '../../shared/components/ShowIn/useShowIn.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import { useAddonActions } from '../../hooks/useAddonActions.js';
 import BulkBar from './BulkBar.jsx';
@@ -17,6 +19,7 @@ import { COLUMNS } from './columns.js';
 import DeleteDialog from './DeleteDialog.jsx';
 import EmptyTransactions from './EmptyTransactions.jsx';
 import { NO_FILTERS } from './query.js';
+import { showInRequest } from './showInRequest.js';
 import EditingDialog from './EditingDialog.jsx';
 import TransactionFilters from './TransactionFilters.jsx';
 import SuggestionBanner from './links/SuggestionBanner.jsx';
@@ -54,6 +57,9 @@ export default function TransactionsBoard(props) {
     !accountId || own.some((each) => each.id === accountId)
       ? [...own].sort((a, b) => (b.id === accountId) - (a.id === accountId))
       : [];
+  const [showIn, converted] = useShowIn(
+    showInRequest(data?.items, list.filters, everyone, accountId),
+  );
   const change = (work) =>
     action.run(async () => {
       await work();
@@ -76,7 +82,7 @@ export default function TransactionsBoard(props) {
       {!blank && add}
     </>
   );
-  const header = heading(data, accountId ? !blank && add : actions);
+  const header = heading(data, accountId ? !blank && add : actions, writable);
   const error = list.error || action.error;
   if (!data || !lookups) {
     return (
@@ -107,6 +113,7 @@ export default function TransactionsBoard(props) {
         >
           {scopeToggle?.(list.paging)}
         </TransactionFilters>
+        <div className="toolbar-show-in">{showIn}</div>
         <ColumnPicker columns={COLUMNS} shown={columns} onChange={chooseColumns} />
       </div>
       <TransactionTotals totals={data.totals} choosable={!accountId} />
@@ -126,16 +133,18 @@ export default function TransactionsBoard(props) {
         }
       />
       {data.items.length ? (
-        <TransactionsTable
-          items={data.items}
-          columns={columns}
-          lookups={lookups}
-          sort={list.sort}
-          onSort={list.sortBy}
-          selection={selection}
-          onEdit={setEditing}
-          onDelete={setDeleting}
-        />
+        <ConvertedContext value={converted}>
+          <TransactionsTable
+            items={data.items}
+            columns={columns}
+            lookups={lookups}
+            sort={list.sort}
+            onSort={list.sortBy}
+            selection={selection}
+            onEdit={setEditing}
+            onDelete={setDeleting}
+          />
+        </ConvertedContext>
       ) : (
         <EmptyTransactions
           filtered={filtered}

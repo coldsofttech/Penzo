@@ -4,12 +4,14 @@ from alembic import context
 
 # Importing the table modules registers every table on the metadata.
 import penzo._db._vault_migrations._tables._category_tables
+import penzo._db._vault_migrations._tables._currency_tables
+import penzo._db._vault_migrations._tables._format_tables
+import penzo._db._vault_migrations._tables._institution_tables
 import penzo._db._vault_migrations._tables._ledger_tables
-import penzo._db._vault_migrations._tables._vault_tables
-import penzo.importers._table
-import penzo.institutions._table
-import penzo.notifications._table
-import penzo.profiles._table  # noqa: F401
+import penzo._db._vault_migrations._tables._link_tables
+import penzo._db._vault_migrations._tables._notification_tables
+import penzo._db._vault_migrations._tables._profile_tables
+import penzo._db._vault_migrations._tables._vault_tables  # noqa: F401
 from penzo._db._base import _VaultBase
 
 connection = context.config.attributes.get("connection")

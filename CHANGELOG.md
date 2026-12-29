@@ -6,7 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- Transfers between currencies show the exchange rate and take an optional fee, shown as its own **FX fee** entry linked to the transfer and left out of balances and totals. **Plans & features** lists the planned Pro currency features.
+- Python: apps can host the API inside their own process with `penzo_api.create_router()`.
+- Transfers between currencies show the exchange rate and take an optional fee, shown as its own **FX fee** entry linked to the transfer and left out of balances and totals. **Plans & features** lists the currency features.
+- Pro: one account can hold several currencies, each with its own balance. Also in Python and the API.
+- **Import statement** is also on the Transactions screen.
+- Pro: **Show in** converts balances and totals on Transactions and Accounts, using the rate on each transaction's date.
+- Pro: **Currency overview** and **Net worth** widgets for Home, in a currency of your choice.
+- Pro: automatic (Frankfurter), fixed or manual exchange rates for each pair of currencies, saved for offline use.
 - The family has a main currency, set by the admin in **Settings > Family**; new accounts and the Spending by category widget start with it. Also in Python and the API.
 - Pro: choose in **Settings > Display** which currencies show total cards on Transactions. Also in Python and the API.
 - Pro: the admin can approve, merge or dismiss several pending categories, merchants, banks and companies at once.
@@ -109,6 +115,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- `client.family` is now `client.families`, and the `penzo.family` package is now `penzo.families`.
+- Statement profiles for Pro banks, such as Starling and Santander, now come with Pro. Add-ons can supply bank profiles.
+- Statement import shows where the columns came from as a clearer banner, with the saved format name highlighted.
 - The pending approval pages for categories, banks and companies, the statement formats page and account details now have a button back to the full list.
 - Banks & companies, Merchants and Categories moved to a new **Manage** group in the menu.
 - Built-in categories and subcategories can no longer be renamed, given a different icon or removed.
@@ -180,6 +189,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- HDFC credit card PDF statements that show a time beside each date now import.
+- HDFC savings account PDF statements now import, with whole descriptions across pages.
+- Axis savings account PDF statements now import, with each description on its own transaction.
+- HSBC PDF statements now import correctly: current and savings accounts read every transaction, and credit cards are recognised.
 - INR amounts are grouped in lakhs, such as ₹1,20,000.00.
 - The bar for changing ticked transactions now lines up on one row.
 - What a bulk approval could not do now shows on one row that opens for the full list.

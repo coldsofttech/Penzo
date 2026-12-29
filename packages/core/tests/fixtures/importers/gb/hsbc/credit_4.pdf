@@ -1,0 +1,99 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 330 >>
+stream
+BT /F1 9 Tf 54 740 Td (Example Bank card statement, made up for tests) Tj ET
+BT /F1 9 Tf 361 510 Td (Transaction Balance) Tj ET
+BT /F1 9 Tf 517.5 510 Td (120.00) Tj ET
+BT /F1 9 Tf 361 461 Td (Payment to be credited by) Tj ET
+BT /F1 9 Tf 492 461 Td (10 Dec 2026) Tj ET
+BT /F1 9 Tf 57 320 Td (Statement Date 15 November 2026) Tj ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 7 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 956 >>
+stream
+BT /F1 9 Tf 54 605 Td (Your Transaction Details) Tj ET
+BT /F1 9 Tf 518 598 Td (Amount) Tj ET
+BT /F1 9 Tf 44 591 Td (Received By Us) Tj ET
+BT /F1 9 Tf 114 591 Td (Transaction Date) Tj ET
+BT /F1 9 Tf 198 591 Td (Details) Tj ET
+BT /F1 9 Tf 54 553.0 Td (15 Oct 26) Tj ET
+BT /F1 9 Tf 119 553.0 Td (14 Oct 26) Tj ET
+BT /F1 9 Tf 198 553.0 Td (\)\)\) EXAMPLE GROCERS) Tj ET
+BT /F1 9 Tf 527.5 553.0 Td (4.28) Tj ET
+BT /F1 9 Tf 54 541.5 Td (15 Oct 26) Tj ET
+BT /F1 9 Tf 119 541.5 Td (14 Oct 26) Tj ET
+BT /F1 9 Tf 198 541.5 Td (IAP SAMPLE RAIL APP) Tj ET
+BT /F1 9 Tf 522.5 541.5 Td (13.80) Tj ET
+BT /F1 9 Tf 54 530.0 Td (16 Oct 26) Tj ET
+BT /F1 9 Tf 119 530.0 Td (15 Oct 26) Tj ET
+BT /F1 9 Tf 198 530.0 Td (Sample*Example Home Sampleton) Tj ET
+BT /F1 9 Tf 522.5 530.0 Td (24.98) Tj ET
+BT /F1 9 Tf 54 518.5 Td (16 Oct 26) Tj ET
+BT /F1 9 Tf 119 518.5 Td (15 Oct 26) Tj ET
+BT /F1 9 Tf 198 518.5 Td (PAYMENT - THANK YOU) Tj ET
+BT /F1 9 Tf 517.5 518.5 Td (100.00CR) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 9 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 821 >>
+stream
+BT /F1 9 Tf 382 754 Td (Your Card statement) Tj ET
+BT /F1 9 Tf 52 702 Td (Statement Date) Tj ET
+BT /F1 9 Tf 123 702 Td (15 November 2026) Tj ET
+BT /F1 9 Tf 478 702 Td (Sheet number 3 of 4) Tj ET
+BT /F1 9 Tf 54 642.0 Td (19 Oct 26) Tj ET
+BT /F1 9 Tf 119 642.0 Td (17 Oct 26) Tj ET
+BT /F1 9 Tf 198 642.0 Td (\)\)\) EXAMPLE TRAVEL EXAMPLE.COM/CP) Tj ET
+BT /F1 9 Tf 527.5 642.0 Td (3.50) Tj ET
+BT /F1 9 Tf 54 630.5 Td (13 Nov 26) Tj ET
+BT /F1 9 Tf 119 630.5 Td (12 Nov 26) Tj ET
+BT /F1 9 Tf 198 630.5 Td (Example Membership example.com) Tj ET
+BT /F1 9 Tf 527.5 630.5 Td (0.50CR) Tj ET
+BT /F1 9 Tf 54 600 Td (Instalment Plan) Tj ET
+BT /F1 9 Tf 119 600 Td (2026-08-31) Tj ET
+BT /F1 9 Tf 198 600 Td (14 Feb) Tj ET
+BT /F1 9 Tf 198 588 Td (Active) Tj ET
+BT /F1 9 Tf 360 588 Td (500.00) Tj ET
+BT /F1 9 Tf 430 588 Td (100.00) Tj ET
+
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000000704 00000 n 
+0000000830 00000 n 
+0000001837 00000 n 
+0000001963 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+2835
+%%EOF

@@ -66,10 +66,10 @@ import penzo
 
 with penzo.client() as client:
     # Asha is the admin and must be 18 or over.
-    created = client.family.create("Smith", "a-long-password", "Asha", date(1990, 5, 17))
+    created = client.families.create("Smith", "a-long-password", "Asha", date(1990, 5, 17))
     print(created.recovery_key)  # save it: it is shown only once
 
-    with client.family.login("smith", "a-long-password") as session:
+    with client.families.login("smith", "a-long-password") as session:
         print(session.family.name)
 ```
 
@@ -79,11 +79,11 @@ Each person in a family has a profile: an adult, or a junior (under 18). Each ne
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "a-long-password") as session:
+    with client.families.login("Smith", "a-long-password") as session:
         ravi = session.profiles.create("Ravi", "adult", date_of_birth=date(1992, 3, 1))
         temporary = session.profiles.reset_password(ravi.id)  # show it to Ravi once
 
-    with client.family.login("Smith", temporary, ravi.id) as session:
+    with client.families.login("Smith", temporary, ravi.id) as session:
         session.change_password(temporary, "ravis-own-password")
 ```
 

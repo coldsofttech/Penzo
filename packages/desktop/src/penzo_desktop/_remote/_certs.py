@@ -7,9 +7,6 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from pathlib import Path
 
-_DAYS = 397  # longer lived certificates are refused by some phones
-_RENEW_DAYS = 7
-
 
 def _still_good(cert_file: Path, address: str) -> bool:
     """Whether the saved certificate is for ``address`` and does not expire soon."""
@@ -18,12 +15,14 @@ def _still_good(cert_file: Path, address: str) -> bool:
 
     from cryptography import x509
 
+    from penzo_desktop._settings import _CERT_RENEW_DAYS
+
     try:
         cert = x509.load_pem_x509_certificate(cert_file.read_bytes())
         names = cert.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
     except (OSError, ValueError, x509.ExtensionNotFound):
         return False
-    soon = datetime.now(UTC) + timedelta(days=_RENEW_DAYS)
+    soon = datetime.now(UTC) + timedelta(days=_CERT_RENEW_DAYS)
     return cert.not_valid_after_utc > soon and ip_address(address) in names.get_values_for_type(
         x509.IPAddress
     )
@@ -43,6 +42,8 @@ def _certificate(folder: Path, address: str) -> tuple[Path, Path]:
     from cryptography.hazmat.primitives.asymmetric import ec
     from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
+    from penzo_desktop._settings import _CERT_DAYS
+
     key = ec.generate_private_key(ec.SECP384R1())
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Penzo on your network")])
     now = datetime.now(UTC)
@@ -53,7 +54,7 @@ def _certificate(folder: Path, address: str) -> tuple[Path, Path]:
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - timedelta(days=1))
-        .not_valid_after(now + timedelta(days=_DAYS))
+        .not_valid_after(now + timedelta(days=_CERT_DAYS))
         .add_extension(
             x509.SubjectAlternativeName([x509.IPAddress(ip_address(address))]), critical=False
         )

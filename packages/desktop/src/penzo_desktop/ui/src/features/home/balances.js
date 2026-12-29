@@ -1,4 +1,5 @@
 import { TYPE_ICONS } from '../../shared/accountIcons.js';
+import { perCurrency } from '../../shared/currencies.js';
 import { ACCOUNT_TYPES } from '../accounts/types.js';
 import { bankIcon, bankKey, bankName } from './banks.js';
 
@@ -56,7 +57,7 @@ export const chosenAccounts = (accounts, { excluded }) =>
  */
 export function summarise(accounts, settings, group) {
   const opened = group === undefined ? undefined : GROUPS.get(settings.show);
-  const chosen = chosenAccounts(accounts, settings);
+  const chosen = perCurrency(chosenAccounts(accounts, settings));
   const known = chosen.filter(
     (each) => each.balance_minor !== null && (!opened || opened.of(each) === group),
   );

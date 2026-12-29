@@ -12,7 +12,7 @@ from penzo.transactions import TransactionFilter
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 pytestmark = pytest.mark.slow
 

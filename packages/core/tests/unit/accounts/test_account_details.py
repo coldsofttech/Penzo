@@ -19,7 +19,7 @@ from penzo.institutions import Institution
 from penzo.money import Currency
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 @pytest.mark.parametrize(

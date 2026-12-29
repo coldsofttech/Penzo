@@ -12,10 +12,10 @@ from penzo.accounts import (
     CurrentAccount,
     WalletAccount,
 )
-from penzo.accounts._identifiers import _clean_identifier
+from penzo.accounts._validation._identifiers import _clean_identifier
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def test_identifiers_are_tidied_saved_and_hidden_when_printed(session: FamilySession) -> None:
