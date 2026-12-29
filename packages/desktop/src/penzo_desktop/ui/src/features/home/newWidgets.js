@@ -33,9 +33,17 @@ export function keptLayout(saved, next, free) {
 // Drawn by the currency add-on, so offered only with it.
 const CONVERTED = ['currency', 'net_worth'];
 
-/** What can be added on this plan; `converts` says the currency add-on is there. */
-export const onPlan = (options, free, converts = false) =>
+// Drawn by the reporting add-on.
+const CHARTED = 'chart';
+
+/** What can be added on this plan; `converts` and `charts` say those add-ons are there. */
+export const onPlan = (options, free, converts = false, charts = false) =>
   options
     .filter((option) => free || option.value !== FREE_ONLY)
     .filter((option) => converts || !CONVERTED.includes(option.value))
-    .map((option) => (CONVERTED.includes(option.value) ? { ...option, pro: true } : option));
+    .filter((option) => charts || option.value !== CHARTED)
+    .map((option) =>
+      CONVERTED.includes(option.value) || option.value === CHARTED
+        ? { ...option, pro: true }
+        : option,
+    );

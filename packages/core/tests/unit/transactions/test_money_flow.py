@@ -41,3 +41,32 @@ def test_cash_with_no_bank_is_apart_from_other_accounts_with_none(session: Famil
         ("\0cash", "Cash", 1000, 849),
         ("Acme", "Acme", 200, 0),
     ]
+
+
+@pytest.fixture
+def _breakdowns(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Stand in for an add-on that unlocks the breakdowns."""
+
+    class _Addon:
+        def family_limit(self) -> int:
+            return 1
+
+        def money_breakdowns(self) -> bool:
+            return True
+
+    monkeypatch.setattr("penzo.addons._discover._load_addons", lambda _host: [_Addon()])
+
+
+@pytest.mark.usefixtures("_breakdowns")
+def test_months_follow_the_start_day_and_a_category_narrows_them(session: FamilySession) -> None:
+    session.set_month_start_day(25)
+    account = session.accounts.create("Purse", "cash", "GBP")
+    for day, amount in ((date(2026, 1, 24), -100), (date(2026, 1, 25), -200)):
+        session.transactions.add(account.id, day, amount, description="Spend")
+
+    flows = session.transactions.money(by="month")
+
+    assert [(f.key, f.money_out_minor) for f in flows] == [("2025-12", 100), ("2026-01", 200)]
+    (category,) = session.transactions.spending()
+    assert session.transactions.money(category_id=category.category_id)[0].money_out_minor == 300
+    assert session.transactions.money(category_id="unknown") == ()

@@ -157,6 +157,15 @@ class CategorySpending:
 
 
 @dataclass(frozen=True)
+class MerchantSpending:
+    """Money out at one merchant in one currency. ``merchant`` is empty when none is named."""
+
+    currency: str
+    merchant: str
+    spent_minor: int
+
+
+@dataclass(frozen=True)
 class MoneyFlow:
     """Money in and out in one currency, both as positive amounts.
 

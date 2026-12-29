@@ -40,7 +40,7 @@ text, to check the columns against.
 
 | Country | Banks |
 | --- | --- |
-| UK | American Express, Barclaycard, Barclays, Capital One, Chase, Halifax, HSBC, Ikano, Lloyds, MBNA, Monzo, Nationwide, NatWest, Revolut, Santander, Starling |
+| UK | American Express, Barclaycard, Barclays, Capital One, Chase, Halifax, HSBC, Ikano, Lloyds, MBNA, Monzo, Nationwide, NatWest, Revolut, Santander, Starling, Tide |
 | India | American Express, Axis, HDFC, ICICI, Kotak, SBI |
 | US | American Express, Bank of America, Capital One, Chase, Citi, Wells Fargo |
 

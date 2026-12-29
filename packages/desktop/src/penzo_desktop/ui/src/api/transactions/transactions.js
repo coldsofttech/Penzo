@@ -11,11 +11,16 @@ export function listTransactions(query) {
 }
 export const listTransactionMerchants = (everyone = false) =>
   request(`${TRANSACTIONS}/merchants${everyone ? '?everyone=true' : ''}`);
-export function getSpending({ date_from, date_to, category_id, everyone }) {
-  const set = Object.entries({ date_from, date_to, category_id, everyone }).filter(
-    ([, value]) => value,
+export function getSpending({ date_from, date_to, category_id, merchant, everyone }) {
+  const set = Object.entries({ date_from, date_to, category_id, merchant, everyone }).filter(
+    // An empty merchant asks for the money that names none.
+    ([key, value]) => value || (key === 'merchant' && value === ''),
   );
   return request(`${TRANSACTIONS}/spending?${new URLSearchParams(set)}`);
+}
+export function getMerchantSpending({ date_from, date_to, everyone }) {
+  const set = Object.entries({ date_from, date_to, everyone }).filter(([, value]) => value);
+  return request(`${TRANSACTIONS}/spending/merchants?${new URLSearchParams(set)}`);
 }
 export function getMoney(query) {
   const set = Object.entries(query).filter(([, value]) => value);

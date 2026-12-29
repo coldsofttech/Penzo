@@ -118,6 +118,14 @@ class _CategorySpending(BaseModel):
     spent_minor: int
 
 
+class _MerchantSpending(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    currency: str
+    merchant: str
+    spent_minor: int
+
+
 class _MoneyFlow(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

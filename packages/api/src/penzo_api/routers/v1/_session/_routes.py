@@ -10,7 +10,9 @@ from penzo_api.routers.v1._session._answer import (
 from penzo_api.schemas.v1._families._models import (
     _FamilyTransfers,
     _MainCurrency,
+    _MonthStartDay,
     _Region,
+    _WeekStartDay,
 )
 from penzo_api.schemas.v1._session._models import (
     _Password,
@@ -63,6 +65,18 @@ def set_tax_region(body: _Region, signed_in: _SignedInDep) -> None:
 def set_main_currency(body: _MainCurrency, signed_in: _SignedInDep) -> None:
     """Admin only. Nothing already recorded is converted."""
     signed_in.session.set_main_currency(body.main_currency)
+
+
+@router.put("/month-start-day", summary="Set the month start day", status_code=_NO_CONTENT)
+def set_month_start_day(body: _MonthStartDay, signed_in: _SignedInDep) -> None:
+    """Admin only. Months, quarters and years are counted from this day."""
+    signed_in.session.set_month_start_day(body.month_start_day)
+
+
+@router.put("/week-start-day", summary="Set the week start day", status_code=_NO_CONTENT)
+def set_week_start_day(body: _WeekStartDay, signed_in: _SignedInDep) -> None:
+    """Admin only. Weeks are counted from this day."""
+    signed_in.session.set_week_start_day(body.week_start_day)
 
 
 @router.put("/family-transfers", summary="Allow transfers between family", status_code=_NO_CONTENT)

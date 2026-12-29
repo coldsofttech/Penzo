@@ -2609,6 +2609,10 @@
           "main_currency": {
             "$ref": "#/components/schemas/Currency"
           },
+          "month_start_day": {
+            "title": "Month Start Day",
+            "type": "integer"
+          },
           "must_change_password": {
             "title": "Must Change Password",
             "type": "boolean"
@@ -2628,6 +2632,10 @@
             "description": "Send it as 'Authorization: Bearer <token>'.",
             "title": "Token",
             "type": "string"
+          },
+          "week_start_day": {
+            "title": "Week Start Day",
+            "type": "integer"
           }
         },
         "required": [
@@ -2636,6 +2644,8 @@
           "tax_region",
           "main_currency",
           "family_transfers",
+          "month_start_day",
+          "week_start_day",
           "profile_id",
           "is_admin",
           "must_change_password",
@@ -2963,6 +2973,29 @@
         "title": "_MerchantPlan",
         "type": "object"
       },
+      "_MerchantSpending": {
+        "properties": {
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "merchant": {
+            "title": "Merchant",
+            "type": "string"
+          },
+          "spent_minor": {
+            "title": "Spent Minor",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "merchant",
+          "spent_minor"
+        ],
+        "title": "_MerchantSpending",
+        "type": "object"
+      },
       "_MerchantType": {
         "properties": {
           "available": {
@@ -3109,6 +3142,21 @@
           "money_out_minor"
         ],
         "title": "_MoneyFlow",
+        "type": "object"
+      },
+      "_MonthStartDay": {
+        "properties": {
+          "month_start_day": {
+            "maximum": 28.0,
+            "minimum": 1.0,
+            "title": "Month Start Day",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month_start_day"
+        ],
+        "title": "_MonthStartDay",
         "type": "object"
       },
       "_NewFamily": {
@@ -4335,6 +4383,10 @@
           "main_currency": {
             "$ref": "#/components/schemas/Currency"
           },
+          "month_start_day": {
+            "title": "Month Start Day",
+            "type": "integer"
+          },
           "must_change_password": {
             "title": "Must Change Password",
             "type": "boolean"
@@ -4349,6 +4401,10 @@
           },
           "tax_region": {
             "$ref": "#/components/schemas/TaxRegion"
+          },
+          "week_start_day": {
+            "title": "Week Start Day",
+            "type": "integer"
           }
         },
         "required": [
@@ -4357,6 +4413,8 @@
           "tax_region",
           "main_currency",
           "family_transfers",
+          "month_start_day",
+          "week_start_day",
           "profile_id",
           "is_admin",
           "must_change_password"
@@ -5626,6 +5684,22 @@
           "valid"
         ],
         "title": "_Valid",
+        "type": "object"
+      },
+      "_WeekStartDay": {
+        "properties": {
+          "week_start_day": {
+            "description": "0 is Monday, 6 is Sunday.",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Week Start Day",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "week_start_day"
+        ],
+        "title": "_WeekStartDay",
         "type": "object"
       }
     },
@@ -10947,6 +11021,52 @@
         ]
       }
     },
+    "/api/v1/session/month-start-day": {
+      "put": {
+        "description": "Admin only. Months, quarters and years are counted from this day.",
+        "operationId": "set_month_start_day_api_v1_session_month_start_day_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_MonthStartDay"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set the month start day",
+        "tags": [
+          "session"
+        ]
+      }
+    },
     "/api/v1/session/password": {
       "post": {
         "description": "Change the signed-in profile's password and log out its other sessions.",
@@ -11113,6 +11233,52 @@
           }
         ],
         "summary": "Set the main tax region",
+        "tags": [
+          "session"
+        ]
+      }
+    },
+    "/api/v1/session/week-start-day": {
+      "put": {
+        "description": "Admin only. Weeks are counted from this day.",
+        "operationId": "set_week_start_day_api_v1_session_week_start_day_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_WeekStartDay"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set the week start day",
         "tags": [
           "session"
         ]
@@ -11664,6 +11830,39 @@
               ],
               "title": "By"
             }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account Id"
+            }
           }
         ],
         "responses": {
@@ -11821,7 +12020,7 @@
     },
     "/api/v1/transactions/spending": {
       "get": {
-        "description": "Money out by currency and top-level category, the largest first.\n\nWith ``category_id``, by that category's subcategories instead.",
+        "description": "Money out by currency and top-level category, the largest first.\n\nWith ``category_id``, by that category's subcategories instead. ``merchant`` keeps\nthat merchant's money, or when empty the money naming none.",
         "operationId": "transaction_spending_api_v1_transactions_spending_get",
         "parameters": [
           {
@@ -11884,6 +12083,23 @@
               ],
               "title": "Category Id"
             }
+          },
+          {
+            "in": "query",
+            "name": "merchant",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Merchant"
+            }
           }
         ],
         "responses": {
@@ -11924,6 +12140,99 @@
           }
         ],
         "summary": "Spending by category",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/spending/merchants": {
+      "get": {
+        "description": "Money out by currency and merchant, the largest first. The name is empty for none.",
+        "operationId": "transaction_merchant_spending_api_v1_transactions_spending_merchants_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "everyone",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Everyone",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/_MerchantSpending"
+                  },
+                  "title": "Response Transaction Merchant Spending Api V1 Transactions Spending Merchants Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Spending by merchant",
         "tags": [
           "transactions"
         ]

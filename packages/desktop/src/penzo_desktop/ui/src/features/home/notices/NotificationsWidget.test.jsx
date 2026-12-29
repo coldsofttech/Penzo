@@ -45,3 +45,13 @@ it('keeps updates to the admin', async () => {
   await screen.findByRole('button', { name: /Main has no opening balance/ });
   expect(screen.queryByRole('button', { name: /Penzo 9.0.0/ })).toBeNull();
 });
+
+it('lists no more than the chosen number', async () => {
+  render(
+    <HomeContext value={{ notices }}>
+      <NotificationsWidget admin settings={{ size: 'tall', count: 1 }} onChange={() => {}} />
+    </HomeContext>,
+  );
+  await screen.findByRole('button', { name: /Pen is waiting/ });
+  expect(screen.queryByRole('button', { name: /Penzo 9.0.0/ })).toBeNull();
+});

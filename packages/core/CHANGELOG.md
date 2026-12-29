@@ -4,11 +4,14 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+- `transactions.merchant_spending()`, `merchant` on `transactions.spending()` and `account_id` on `transactions.money()`.
 - Add-on hooks: `session.addon_data()`, `transactions.daily_totals()` and the `multi_currency_accounts` add-on method.
 - Pro: `accounts.set_currencies()`, `Account.other_currencies`, and a `currency` for transactions and statement imports.
 
 ### Added
 
+- `month_start_day` and `set_month_start_day` on the session.
+- `week_start_day` and `set_week_start_day` on the session, and `category_id` on `transactions.money()`. Money by month follows the month start day.
 - `transfer_fee_minor` and `transfer_rate` on transfers between currencies. The fee also has its own linked entry (`fee_id`, `fee_of_id`), left out of balances and totals.
 - A family main currency: `main_currency` and `set_main_currency` on the session, and `TaxRegion.currency`.
 - Imported descriptions can be overridden; `original_description` keeps the statement's wording.
@@ -61,6 +64,9 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Fixed
 
+- More NatWest current account PDF layouts now import.
+- PDF rows that wrap over several lines no longer lose or mix up transactions.
+- PDF statements with a side panel beside the table, or with dates like `1-Apr`, now import.
 - HDFC credit card PDF statements that show a time beside each date now import.
 - HDFC savings account PDF statements now import, with whole descriptions across pages.
 - Axis savings account PDF statements now import, with each description on its own transaction.

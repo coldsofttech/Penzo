@@ -8,19 +8,16 @@ from penzo.transactions import TransactionFilter
 
 from penzo_api._deps import _SignedInDep
 from penzo_api._routing import _CoreRoute
+from penzo_api.routers.v1._transactions._figures import _Text
+from penzo_api.routers.v1._transactions._figures import router as figures
 from penzo_api.schemas.v1._transactions._models import (
-    _CategorySpending,
-    _MoneyFlow,
     _Transaction,
     _TransactionCreate,
     _TransactionPage,
     _TransactionUpdate,
-    _TransferSummary,
 )
 
 router = APIRouter(route_class=_CoreRoute, tags=["transactions"])
-
-_Text = Annotated[str | None, Query(max_length=200)]
 
 
 @router.get("/transactions", summary="List transactions")
@@ -95,57 +92,8 @@ def transaction_merchants(signed_in: _SignedInDep, everyone: bool = False) -> li
     return list(signed_in.session.transactions.merchant_names(everyone=everyone))
 
 
-@router.get("/transactions/spending", summary="Spending by category")
-def transaction_spending(
-    signed_in: _SignedInDep,
-    date_from: dt.date | None = None,
-    date_to: dt.date | None = None,
-    everyone: bool = False,
-    category_id: _Text = None,
-) -> list[_CategorySpending]:
-    """Money out by currency and top-level category, the largest first.
-
-    With ``category_id``, by that category's subcategories instead.
-    """
-    found = signed_in.session.transactions.spending(
-        date_from=date_from, date_to=date_to, everyone=everyone, category_id=category_id
-    )
-    return [_CategorySpending.model_validate(each) for each in found]
-
-
-@router.get("/transactions/money", summary="Money in and out")
-def transaction_money(
-    signed_in: _SignedInDep,
-    date_from: dt.date | None = None,
-    date_to: dt.date | None = None,
-    everyone: bool = False,
-    by: Literal["month", "account", "institution", "category", "merchant"] | None = None,
-) -> list[_MoneyFlow]:
-    """Totals by currency, or a breakdown. By month, category and merchant needs Pro."""
-    found = signed_in.session.transactions.money(
-        date_from=date_from, date_to=date_to, everyone=everyone, by=by
-    )
-    return [_MoneyFlow.model_validate(each) for each in found]
-
-
-@router.get("/transactions/transfers", summary="Transfers between your own accounts")
-def transaction_transfers(
-    signed_in: _SignedInDep,
-    date_from: dt.date | None = None,
-    date_to: dt.date | None = None,
-    everyone: bool = False,
-    limit: Annotated[int, Query(ge=1, le=50)] = 10,
-    by: Literal["route"] | None = None,
-) -> _TransferSummary:
-    """The latest, with the period's totals. By route, the totals of each pair, needs Pro."""
-    found = signed_in.session.transactions.transfers(
-        date_from=date_from,
-        date_to=date_to,
-        everyone=everyone,
-        limit=limit,
-        by_route=by == "route",
-    )
-    return _TransferSummary.model_validate(found)
+# Before the routes by ID, which would otherwise take these paths.
+router.include_router(figures)
 
 
 @router.get("/transactions/{transaction_id}", summary="Get a transaction")

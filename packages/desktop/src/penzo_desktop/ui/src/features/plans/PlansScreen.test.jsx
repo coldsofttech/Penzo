@@ -54,8 +54,8 @@ it('compares the plans and leads to the license', async () => {
     'Basic: 26 rules',
   );
   expect(screen.getByRole('row', { name: /profiles per family/ })).toHaveTextContent('2 / 1');
-  expect(screen.getAllByRole('table')).toHaveLength(3);
-  expect(screen.getAllByRole('columnheader', { name: /Your plan/ })).toHaveLength(3);
+  expect(screen.getAllByRole('table')).toHaveLength(4);
+  expect(screen.getAllByRole('columnheader', { name: /Your plan/ })).toHaveLength(4);
   expect(await axe(container)).toHaveNoViolations();
 });
 

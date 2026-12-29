@@ -4,10 +4,16 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ## [Unreleased]
 
+- The **Notifications** widget lists the top 5 or top 10, chosen in its settings.
+- Pro: **Reporting** can group by account on every tab, with more chart types.
+- The Reporting **Calendar** offers Week, Month and Year.
+- **Reporting** can list spending by category or merchant, and its periods run Day, Week, Month, Year, Custom.
 - Pro: several currencies in one account, **Show in** converted totals and **Exchange rates** settings.
+- The **Spending chart** widget's chart type, grouping and currency moved into its settings, with a new **Show details** choice.
 
 ### Fixed
 
+- Without Pro, **Reporting** no longer shows the Day, Week and Custom buttons.
 - INR amounts are grouped in lakhs, such as ₹1,20,000.00.
 - **Link to a payment** now shows only when **Refund** is selected.
 - Calendars and dropdowns near the bottom of a page now open upwards when there is more room there.
@@ -31,6 +37,8 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- **Reporting** page, **Summary** widget and **Month starts on day** setting.
+- Reporting **Calendar** and **Charts** tabs, Pro period choices, the **Spending chart** widget and **Week starts on** setting.
 - A transfer's fee is listed as its own **FX fee** entry, linked both ways to the sending side.
 
 - A transfer between currencies has a **Fee and exchange rate** section showing what was converted, and **Plans & features** lists the currency features.

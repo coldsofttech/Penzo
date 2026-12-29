@@ -5,6 +5,7 @@ import CategoriesScreen from './features/categories/CategoriesScreen.jsx';
 import PlansScreen from './features/plans/PlansScreen.jsx';
 import MerchantsScreen from './features/categories/MerchantsScreen.jsx';
 import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
+import ReportingScreen from './features/reporting/ReportingScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import SettingsScreen from './features/settings/SettingsScreen.jsx';
 import Skeleton from './shared/components/Skeleton/Skeleton.jsx';
@@ -49,6 +50,14 @@ export default function AppScreen(props) {
     );
   } else if (view === 'transactions') {
     return <TransactionsScreen session={session} pageSize={pageSize} target={target} />;
+  } else if (view === 'reporting') {
+    return (
+      <ReportingScreen
+        admin={session.is_admin}
+        mainCurrency={session.main_currency}
+        weekStartDay={session.week_start_day}
+      />
+    );
   } else if (view === 'notifications') {
     return (
       <NotificationsScreen

@@ -117,6 +117,16 @@ Profile passwords control who can do what in Penzo. They do not encrypt each per
 
 The admin can choose the family's main currency in **Settings > Family**. Until then it is the currency of the main tax region. New accounts use it when their country has no usual currency, and **Spending by category** starts on it when you have spending in it, unless you choose another in the widget. Accounts and transactions always show in their own currency; nothing is converted unless you choose a currency under **Show in** (Pro).
 
+## Month start day
+
+If your money month does not start on the 1st, for example because you are paid on the 25th, the admin can choose the day (1 to 28) in **Settings > Family > Month starts on day**. Month, quarter and year periods across Penzo then count from that day. A month is named after the month it starts in.
+
+## Reporting
+
+**Reporting** shows what came in, went out and was left for a month or a year, with spending by category or by merchant; choose a category to see its subcategories, or a merchant to see its categories. Each currency is shown on its own. Transfers between your own accounts are not counted, and a linked refund reduces the spending it belongs to. The admin can switch between their own figures and every profile's.
+
+With Pro, you can also report on a **day**, **week** or **custom** range, see your money in and out by week, month or year on the **Calendar** tab, and view spending as a donut, pie, bar, column, treemap, trend or stacked chart on the **Charts** tab, opening categories into subcategories and merchants. You can also group every tab by account. The **Spending chart** home widget shows the same charts; its **⋮** button sets the chart type, whether it groups by categories or merchants, and the currency, and for donut and pie whether **Show details** lists the amounts below the chart. The admin can choose the day weeks start on in **Settings > Family > Week starts on**. **Plans & features** lists what Free and Pro include.
+
 ## Currencies and exchange rates (Pro)
 
 **Several currencies in one account.** Edit an account and use **Add other currencies**, optionally with an opening balance and date for each. The account then shows a balance for each currency. When you add a transaction, choose its **Currency**; when importing, choose the **Statement currency**. To exchange money inside one account, record a transfer to the same account and choose the currency received. The account still counts once towards your plan. A currency with transactions cannot be removed.
@@ -155,7 +165,7 @@ Accounts over the limit, for example after a Pro licence ends, are read-only but
 
 **Getting started** sits at the top until you have done your first steps: add profiles (the admin only), add an account, import or add transactions, and correct one merchant or category. Each step opens the page where you do it. Once all are done it goes for good.
 
-**Notifications** lists what Penzo has to tell you, such as approvals waiting, updates (for the admin) and accounts with no opening balance. Choose one to open the page that deals with it; it goes once it no longer applies.
+**Notifications** lists what Penzo has to tell you, such as approvals waiting, updates (for the admin) and accounts with no opening balance. Choose one to open the page that deals with it; it goes once it no longer applies. The widget lists the top 5, or the top 10 if you choose that in its settings.
 
 **Plan usage**, on the Free plan, shows how much of each limit you have used. The admin can go from it to **Plans & features**.
 
@@ -169,6 +179,8 @@ New profiles start with both widgets. If you have already arranged your page, ad
 
 The admin can show the whole family's in all three, and amounts stay hidden until you turn on **Show details**.
 
+**Summary** shows income, spending, what is left and the top three categories together; add it with the gear and then **+**.
+
 **Money in / Money out** shows what came in, went out and was left over the period, as totals, or by account or bank; Pro adds a monthly trend, top categories and merchants, and compares each figure with the period before. Set a card to money in, money out or both, and add a second one if you like. To add a widget, use the gear and then **+**.
 
 **Total balance** adds up your open accounts, one total for each currency, broken down by account type; choose a type to see its accounts. Its **⋮** button can show just the total, your top 3 or 5 accounts or all of them, choose which accounts count, and set the size and currency; the admin can include the whole family. Accounts without an opening balance are left out, and credit card debt is subtracted.
@@ -179,7 +191,7 @@ The home page shows **Spending by category**: money out from your own accounts a
 
 ## Transactions
 
-The **Transactions** page lists the money in and out of your accounts, newest first, with money in, money out and net for each currency. Search by anything about a transaction: description, merchant, note, category, account, bank, account or merchant type, profile, currency, amount (`36.54`) or date (`28/01/2026`, `Jan 2026`); with several words, each must match. You can also filter by account, category, merchant, date or amount; the totals follow what you filter. **Filters** also has ready-made periods under **Period** (such as today, the last 30 days, month to date or last quarter; weeks start on Monday), **Money in or out**, and **Missing details** for transactions with no category or merchant. To see merchants and descriptions in separate columns, tick either one in **Columns**. Under **Settings > Display**, each profile can choose the colours for money in, money out and transfers; they start as green, grey and blue. With Pro, each profile can also pick there which currencies show these totals as cards; all do to begin with. Amounts are in their account's currency and are never converted.
+The **Transactions** page lists the money in and out of your accounts, newest first, with money in, money out and net for each currency. Search by anything about a transaction: description, merchant, note, category, account, bank, account or merchant type, profile, currency, amount (`36.54`) or date (`28/01/2026`, `Jan 2026`); with several words, each must match. You can also filter by account, category, merchant, date or amount; the totals follow what you filter. **Filters** also has ready-made periods under **Period** (such as today, the last 30 days, month to date or last quarter; weeks start on Monday unless your family chooses another day), **Money in or out**, and **Missing details** for transactions with no category or merchant. To see merchants and descriptions in separate columns, tick either one in **Columns**. Under **Settings > Display**, each profile can choose the colours for money in, money out and transfers; they start as green, grey and blue. With Pro, each profile can also pick there which currencies show these totals as cards; all do to begin with. Amounts are in their account's currency and are never converted.
 
 **Add a transaction** records cash or anything no statement holds. Imported transactions get a category and merchant automatically; you can change both and add a note, but their date and amount stay as the bank gave them. You can reword a description too: Penzo keeps the bank's wording, shows it while you edit, and lets you restore it. Only transactions you added yourself can be deleted. Money in goes under income, neutral or excluded categories. Mark it as a **Refund** and it starts under **Income - Refunds**; pick a spend category instead to take it off that spending.
 

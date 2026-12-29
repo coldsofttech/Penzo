@@ -57,6 +57,12 @@ export const setFamilyTaxRegion = (region) =>
 export const setFamilyMainCurrency = (currency) =>
   request(`${SESSION}/main-currency`, 'PUT', { main_currency: currency });
 
+export const setFamilyMonthStartDay = (day) =>
+  request(`${SESSION}/month-start-day`, 'PUT', { month_start_day: day });
+
+export const setFamilyWeekStartDay = (day) =>
+  request(`${SESSION}/week-start-day`, 'PUT', { week_start_day: day });
+
 export const setFamilyTransfers = (enabled) =>
   request(`${SESSION}/family-transfers`, 'PUT', { enabled });
 

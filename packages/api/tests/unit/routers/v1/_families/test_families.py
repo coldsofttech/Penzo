@@ -71,6 +71,15 @@ def test_main_currency(client: TestClient, auth: dict[str, str]) -> None:
     assert client.get("/api/v1/session", headers=auth).json()["main_currency"] == "INR"
 
 
+def test_month_start_day(client: TestClient, auth: dict[str, str]) -> None:
+    url = "/api/v1/session/month-start-day"
+    assert client.get("/api/v1/session", headers=auth).json()["month_start_day"] == 1
+
+    assert client.put(url, headers=auth, json={"month_start_day": 29}).status_code == 422
+    assert client.put(url, headers=auth, json={"month_start_day": 25}).status_code == 204
+    assert client.get("/api/v1/session", headers=auth).json()["month_start_day"] == 25
+
+
 def test_profile_lifecycle(client: TestClient, auth: dict[str, str]) -> None:
     url = "/api/v1/profiles"
     body = {"name": "Asha", "type": "adult", "date_of_birth": "1990-05-17"}

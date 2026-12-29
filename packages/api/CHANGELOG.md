@@ -4,12 +4,15 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+- `GET /transactions/spending/merchants`, `merchant` on `GET /transactions/spending` and `account_id` on `GET /transactions/money`.
 - `penzo_api` offers `create_router`, `get_settings`, `is_upload` and `MAX_UPLOAD_BYTES` to apps that host the API themselves.
 
 - Pro: `PUT /accounts/{id}/currencies`, `other_currencies` on accounts, and `currency` fields on transactions, imports and refund candidates.
 
 ### Added
 
+- `PUT /session/month-start-day`, and `month_start_day` on the session.
+- `PUT /session/week-start-day`, `week_start_day` on the session, and `category_id` on `GET /transactions/money`.
 - Transactions accept and report `transfer_fee_minor` and `transfer_rate`, and report `fee_id` and `fee_of_id`.
 - The session reports `main_currency`; `PUT /session/main-currency` sets it (admin).
 - Transactions report `original_description`, and an imported description can be changed.

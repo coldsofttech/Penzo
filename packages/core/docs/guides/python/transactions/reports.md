@@ -16,7 +16,8 @@ session.transactions.daily_totals()  # money in and out by day
 | Method | Returns |
 | --- | --- |
 | `money` | `MoneyFlow`: `currency`, `key`, `label`, `money_in_minor`, `money_out_minor`. Both amounts are positive. |
-| `spending` | `CategorySpending`: `currency`, `category_id`, `category_name`, `spent_minor`. Pass `category_id` to narrow it. |
+| `spending` | `CategorySpending`: `currency`, `category_id`, `category_name`, `spent_minor`. Pass `category_id` or `merchant` to narrow it; `merchant=""` is the money naming none. |
+| `merchant_spending` | `MerchantSpending`: `currency`, `merchant` (empty when none is named), `spent_minor`. |
 | `daily_totals` | `DailyTotals`: `date`, `currency`, `money_in_minor`, `money_out_minor` (negative). Takes a `TransactionFilter`. |
 | `transfers` | `TransferSummary`: `items`, `totals` and `routes`. |
 

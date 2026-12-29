@@ -4,8 +4,10 @@ import {
   getSession,
   makePrimary,
   setFamilyMainCurrency,
+  setFamilyMonthStartDay,
   setFamilyTaxRegion,
   setFamilyTransfers,
+  setFamilyWeekStartDay,
 } from '../../api/families/index.js';
 import { useAction } from '../../hooks/useAction.js';
 import { TAX_REGIONS } from '../../shared/regions.js';
@@ -13,6 +15,7 @@ import CardHeading from '../../shared/components/CardHeading/CardHeading.jsx';
 import SegmentedToggle from '../../shared/components/SegmentedToggle/SegmentedToggle.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import SuccessBanner from '../../shared/components/SuccessBanner/SuccessBanner.jsx';
+import { useAddon } from '../../shared/components/AddonSlot/useAddon.js';
 import { useAnswer } from '../home/useAnswer.js';
 
 const ON_OFF = [
@@ -20,8 +23,26 @@ const ON_OFF = [
   ['off', 'Off'],
 ];
 
+const WEEK_DAYS = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+].map((label, day) => ({ value: String(day), label }));
+
+const START_DAYS = Array.from({ length: 28 }, (_, at) => ({
+  value: String(at + 1),
+  label: String(at + 1),
+}));
+
 export default function FamilySettings(props) {
   const { taxRegion, mainCurrency, familyTransfers, onSession } = props;
+  const { monthStartDay = 1, weekStartDay = 0 } = props;
+  // Choosing the week start comes with the Reporting add-on.
+  const reporting = useAddon('reporting-calendar');
   const currencies = useAnswer('currencies', listCurrencies);
   const [message, setMessage] = useState('');
   const { run, error } = useAction();
@@ -71,6 +92,30 @@ export default function FamilySettings(props) {
             }, 'Saved.')
           }
         />
+        <SelectField
+          label="Month starts on day"
+          value={String(monthStartDay)}
+          options={START_DAYS}
+          onChange={(day) =>
+            perform(async () => {
+              await setFamilyMonthStartDay(Number(day));
+              onSession(await getSession());
+            }, 'Saved.')
+          }
+        />
+        {reporting && (
+          <SelectField
+            label="Week starts on"
+            value={String(weekStartDay)}
+            options={WEEK_DAYS}
+            onChange={(day) =>
+              perform(async () => {
+                await setFamilyWeekStartDay(Number(day));
+                onSession(await getSession());
+              }, 'Saved.')
+            }
+          />
+        )}
         <p className="field">
           <span>Default family</span>
           <button

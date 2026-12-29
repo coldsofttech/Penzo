@@ -1,11 +1,13 @@
 import AccountsWidget from './accounts/AccountsWidget.jsx';
 import BalanceWidget from './BalanceWidget.jsx';
+import ChartWidget from './ChartWidget.jsx';
 import CurrencyWidget from './currency/CurrencyWidget.jsx';
 import MoneyWidget from './money/MoneyWidget.jsx';
 import NotificationsWidget from './notices/NotificationsWidget.jsx';
 import RecentWidget from './recent/RecentWidget.jsx';
 import ReviewWidget from './review/ReviewWidget.jsx';
 import SpendingWidget from './SpendingWidget.jsx';
+import SummaryWidget from './summary/SummaryWidget.jsx';
 import TransfersWidget from './transfers/TransfersWidget.jsx';
 import UsageWidget from './usage/UsageWidget.jsx';
 
@@ -16,6 +18,8 @@ export default function HomeWidget({ widget, period, admin, settings, onChange }
   if (type === 'currency' || type === 'net_worth')
     return <CurrencyWidget {...{ type, title, period }} {...shared} />;
   if (type === 'money') return <MoneyWidget {...{ title, period }} {...shared} />;
+  if (type === 'chart') return <ChartWidget {...{ period }} {...shared} />;
+  if (type === 'summary') return <SummaryWidget {...{ period }} {...shared} />;
   if (type === 'spending') return <SpendingWidget {...{ period }} {...shared} />;
   if (type === 'balance') return <BalanceWidget {...shared} />;
   if (type === 'accounts') return <AccountsWidget {...{ period }} {...shared} />;

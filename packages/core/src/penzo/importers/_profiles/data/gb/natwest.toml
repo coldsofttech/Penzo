@@ -59,3 +59,31 @@ date_format = "%d %b %Y"
 date = "Date"
 description = "Description"
 amount = "Amount"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current"]
+header = ["Date", "Type", "Description", "Paid in", "Paid out", "Balance"]
+date_format = "%d %b %Y"
+fill_dates = true
+
+[profile.columns]
+date = "Date"
+description = "Description"
+credit = "Paid in"
+debit = "Paid out"
+balance = "Balance"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["current"]
+header = ["Date", "Description", "Paid In(£)", "Withdrawn(£)", "Balance(£)"]
+date_format = "%d %b %Y"
+fill_dates = true
+
+[profile.columns]
+date = "Date"
+description = "Description"
+credit = "Paid In(£)"
+debit = "Withdrawn(£)"
+balance = "Balance(£)"

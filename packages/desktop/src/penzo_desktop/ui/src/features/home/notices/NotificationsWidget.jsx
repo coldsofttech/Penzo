@@ -1,19 +1,21 @@
-import { useContext, useSyncExternalStore } from 'react';
+import { useContext, useState, useSyncExternalStore } from 'react';
 import { foundFeed, subscribeFeed } from '../../../api/feed/index.js';
 import EmptyState from '../../../shared/components/EmptyState/EmptyState.jsx';
 import ErrorBanner from '../../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Icon from '../../../shared/components/Icon/Icon.jsx';
 import Skeleton from '../../../shared/components/Skeleton/Skeleton.jsx';
 import { HomeContext } from '../HomeContext.js';
-import SizedWidget from '../SizedWidget.jsx';
 import { useAccounts } from '../useAccounts.js';
+import Widget from '../Widget.jsx';
 import { noticeList } from './noticeList.js';
+import NotificationsSettings from './NotificationsSettings.jsx';
 
 /** What Penzo has to tell the profile; choosing one opens the page that deals with it. */
 export default function NotificationsWidget({ settings, admin, onChange }) {
   const { notices, onRead, onOpen } = useContext(HomeContext);
   const feed = useSyncExternalStore(subscribeFeed, foundFeed);
   const { accounts, error } = useAccounts(false);
+  const [editing, setEditing] = useState(false);
   const items = accounts
     ? noticeList({ notices, onRead, accounts, feed: admin ? feed : null })
     : null;
@@ -31,7 +33,7 @@ export default function NotificationsWidget({ settings, admin, onChange }) {
   } else {
     body = (
       <ul className="widget-list">
-        {items.map((item) => (
+        {items.slice(0, settings.count).map((item) => (
           <li key={item.id}>
             <button
               type="button"
@@ -57,8 +59,16 @@ export default function NotificationsWidget({ settings, admin, onChange }) {
   }
 
   return (
-    <SizedWidget icon="bell" title="Notifications" {...{ settings, onChange }}>
+    <Widget
+      icon="bell"
+      title="Notifications"
+      className={`size-${settings.size}`}
+      onSettings={() => setEditing(true)}
+    >
       {body}
-    </SizedWidget>
+      {editing && (
+        <NotificationsSettings {...{ settings, onChange }} onClose={() => setEditing(false)} />
+      )}
+    </Widget>
   );
 }

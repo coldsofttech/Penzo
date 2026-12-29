@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- The **Notifications** widget lists the top 5 or top 10, chosen in its settings.
+- Pro: Treemap, Column, Trend and Stacked charts, and grouping by account, in Reporting.
+- **Reporting** can show spending by category or by merchant.
+- A **Reporting** page: money in, out and left by month or year, with spending by category and subcategory.
+- Pro: day, week and custom ranges in Reporting, a calendar by week, month or year, donut, pie and bar charts that open into subcategories and merchants, and a **Spending chart** home widget, whose settings choose the chart type, grouping, currency and whether details show.
+- Pro: the admin can choose the day weeks start on.
+- **Plans & features** compares Free and Pro views and reporting.
+- A **Summary** home page widget: income, spending, left and top categories together.
+- The admin can choose the day the family's months start on. Also in Python and the API.
+- **Net** on Money in / Money out is now called **Left**.
 - Python: apps can host the API inside their own process with `penzo_api.create_router()`.
 - Transfers between currencies show the exchange rate and take an optional fee, shown as its own **FX fee** entry linked to the transfer and left out of balances and totals. **Plans & features** lists the currency features.
 - Pro: one account can hold several currencies, each with its own balance. Also in Python and the API.
@@ -189,6 +199,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- More NatWest current account PDF layouts now import.
+- PDF rows that wrap over several lines no longer lose or mix up transactions.
+- PDF statements with a side panel beside the table, or with dates like `1-Apr`, now import.
 - HDFC credit card PDF statements that show a time beside each date now import.
 - HDFC savings account PDF statements now import, with whole descriptions across pages.
 - Axis savings account PDF statements now import, with each description on its own transaction.

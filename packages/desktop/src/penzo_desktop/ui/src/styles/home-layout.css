@@ -17,7 +17,7 @@
 .size-square .spending {
   grid-template-columns: 1fr;
 }
-.size-square .spending:not(.only-details) .spending-list {
+.size-square:not(.chart-widget) .spending:not(.only-details) .spending-list {
   display: none;
 }
 .size-square .donut {

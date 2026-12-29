@@ -88,7 +88,7 @@ def _rows(table: _Table, mapping: ColumnMapping, currency: str) -> list[ImportRo
 
         description = " ".join(_cell(mapping.description).split())[:500]
         written = _cell(mapping.date)
-        date = _date(written, mapping.date_format or "")
+        date = _date(written, mapping.date_format or "") or _date(written, "%Y-%m-%d")
         if mapping.fill_dates and not written:
             date = previous
         previous = date

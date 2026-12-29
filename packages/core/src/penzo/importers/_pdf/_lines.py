@@ -32,7 +32,8 @@ class _Line(NamedTuple):
 
 
 def _is_money(text: str) -> bool:
-    return bool(_MONEY.match(text))
+    # A bracket closed but never opened ends a remark, such as "(fee of 1.00)".
+    return bool(_MONEY.match(text)) and (")" not in text or "(" in text)
 
 
 def _is_date(text: str) -> bool:
