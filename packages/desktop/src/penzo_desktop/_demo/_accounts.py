@@ -9,11 +9,8 @@ if TYPE_CHECKING:
     from datetime import date
 
     from penzo.categories import CategoryInfo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
     from penzo.transactions import NewTransaction
-
-# How far back a monthly transaction goes when the file does not say.
-_MONTHS = 24
 
 
 def _add_accounts(session: FamilySession, profile: dict[str, Any]) -> None:
@@ -73,11 +70,13 @@ def _dates(transaction: dict[str, Any], today: date) -> Iterator[date]:
     """Yield the dates of a transaction, counted back from ``today`` so the data stays recent."""
     from datetime import date, timedelta
 
+    from penzo_desktop._settings import _DEMO_MONTHS
+
     if "days_ago" in transaction:
         yield today - timedelta(days=transaction["days_ago"])
         return
     this_month = today.year * 12 + today.month - 1
-    for back in range(transaction.get("months", _MONTHS)):
+    for back in range(transaction.get("months", _DEMO_MONTHS)):
         year, month = divmod(this_month - back, 12)
         day = date(year, month + 1, transaction["day_of_month"])
         if day <= today:

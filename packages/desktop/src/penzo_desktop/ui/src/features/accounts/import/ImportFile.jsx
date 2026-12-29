@@ -56,7 +56,7 @@ export default function ImportFile({ accounts, institutions, initial, queue, ...
 
   return (
     <>
-      <ImportHeader account={account}>
+      <ImportHeader account={account} page={on.page}>
         {/* Only earlier steps can be clicked, and none once the statement is saved. */}
         <StepBar
           current={current}

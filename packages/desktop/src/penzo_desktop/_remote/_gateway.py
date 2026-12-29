@@ -15,20 +15,6 @@ if TYPE_CHECKING:
 
     from penzo_desktop._remote._pairing import _Pairing
 
-_MAX_BODY = 1_048_576
-_GUESSABLE = (
-    "/api/v1/families/login",
-    "/api/v1/families/recover",
-    "/api/v1/families/recovery-key/check",
-)
-_PAGE_HEADERS = (
-    (b"content-type", b"text/html; charset=utf-8"),
-    (b"cache-control", b"no-store"),
-    (b"referrer-policy", b"no-referrer"),
-    (b"content-security-policy", b"default-src 'none'; form-action 'self'"),
-    (b"x-content-type-options", b"nosniff"),
-)
-
 
 def _headers(scope: Any) -> dict[str, str]:
     return {k.decode("latin-1"): v.decode("latin-1") for k, v in scope.get("headers", ())}
@@ -47,9 +33,17 @@ async def _refuse(send: Any, status: int, message: str) -> None:
 
 def _limit(path: str) -> int:
     """The largest body for a path. Only statement uploads carry a whole file."""
-    from penzo_api.security import MAX_UPLOAD_BYTES, _is_upload
+    from penzo_api import MAX_UPLOAD_BYTES, is_upload
 
-    return MAX_UPLOAD_BYTES if _is_upload(path) else _MAX_BODY
+    from penzo_desktop._settings import _GATEWAY
+
+    return MAX_UPLOAD_BYTES if is_upload(path) else _GATEWAY["max_body_bytes"]
+
+
+def _page_headers() -> list[tuple[bytes, bytes]]:
+    from penzo_desktop._settings import _GATEWAY
+
+    return [(k.encode(), v.encode()) for k, v in _GATEWAY["page_headers"].items()]
 
 
 def _window_or_unknown_action(path: str) -> bool:
@@ -76,6 +70,8 @@ class _Gateway:
         if scope["type"] != "http":
             await send({"type": "websocket.close", "code": 1008})  # Penzo uses no websockets
             return
+        from penzo_desktop._settings import _GATEWAY
+
         headers = _headers(scope)
         path = scope["path"]
         length = headers.get("content-length", "0")
@@ -92,7 +88,7 @@ class _Gateway:
                 await _respond(send, 303, b"", [(b"location", b"/pair")])
             else:
                 await _refuse(send, 401, "This device is not paired")
-        elif scope["method"] == "POST" and path.rstrip("/") in _GUESSABLE:
+        elif scope["method"] == "POST" and path.rstrip("/") in _GATEWAY["guessable_paths"]:
             await self._guess(scope, receive, send)
         else:
             await self.app(scope, receive, send)
@@ -101,15 +97,15 @@ class _Gateway:
         assert self._pairing is not None  # noqa: S101
         code = parse_qs(scope.get("query_string", b"").decode("latin-1")).get("code", [""])[0]
         if not code:
-            await _respond(send, 200, _page(), _PAGE_HEADERS)
+            await _respond(send, 200, _page(), _page_headers())
             return
         if self._throttle._blocked():
-            await _respond(send, 429, _page("Too many tries. Wait a few minutes."), _PAGE_HEADERS)
+            await _respond(send, 429, _page("Too many tries. Wait a few minutes."), _page_headers())
             return
         cookie = self._pairing._redeem(code)
         if cookie is None:
             self._throttle._failed()
-            await _respond(send, 403, _page("That code is not right."), _PAGE_HEADERS)
+            await _respond(send, 403, _page("That code is not right."), _page_headers())
             return
         headers = [(b"location", b"/"), (b"set-cookie", cookie.encode("latin-1"))]
         await _respond(send, 303, b"", headers)

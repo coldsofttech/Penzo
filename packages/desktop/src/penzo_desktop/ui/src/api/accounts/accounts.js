@@ -17,6 +17,8 @@ export const listTransferTargets = () => request(`${ACCOUNTS}/transfer-targets`)
 export const getAccountRoom = () => request(`${ACCOUNTS}/availability`);
 export const createAccount = (details) => request(ACCOUNTS, 'POST', details);
 export const updateAccount = (id, changes) => request(one(id), 'PATCH', changes);
+export const setAccountCurrencies = (id, currencies) =>
+  request(`${one(id)}/currencies`, 'PUT', { currencies });
 export const getAccountContents = (id) => request(`${one(id)}/contents`);
 export const deleteAccount = (id) => request(one(id), 'DELETE');
 export const closeAccount = (id) => request(`${one(id)}/close`, 'POST');

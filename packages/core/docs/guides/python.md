@@ -22,7 +22,7 @@ Use it as a context manager, or call `close()`, which also logs out every family
 import penzo
 
 with penzo.client() as client:
-    client.family.list()  # your families, oldest first
+    client.families.list()  # your families, oldest first
 ```
 
 The folder is optional. Without a path, the client uses your user data folder (see
@@ -32,12 +32,14 @@ you run your script in.
 
 ```python
 with penzo.client("penzo-data") as client:  # keeps everything in ./penzo-data
-    client.family.list()
+    client.families.list()
 ```
 
 | On a `Client` | What it does |
 | --- | --- |
-| `family` | Creates, logs in to and manages families. |
+| `families` | Creates, logs in to and manages families. |
+| `license` | Unlocks installed add-ons. See [Licensing](python/licensing.md). |
+| `feed` | Updates bank layouts. See [Feed](python/feed.md). |
 | `close()` | Logs out every family and closes the data. |
 
 A problem with a database file can raise SQLAlchemy or operating system errors.
@@ -48,16 +50,17 @@ Read the first three in order, as their examples follow on from each other.
 
 | Guide | What it covers | Import from |
 | --- | --- | --- |
-| [Families and sign-in](python/family/README.md) | Creating a family, signing in, passwords and recovery | `penzo.family` |
+| [Families and sign-in](python/family/README.md) | Creating a family, signing in, passwords and recovery | `penzo.families` |
 | [Profiles](python/profiles/README.md) | Adults and juniors, member sign-in, archiving and removing | `penzo.profiles` |
 | [Accounts](python/accounts/README.md) | Account types and classes, account numbers and plan limits | `penzo.accounts` |
 | [Institutions](python/institutions/README.md) | Known banks and companies, and adding your own | `penzo.institutions` |
-| [Statements](python/statements.md) | Importing CSV and PDF bank statements, and saved formats | `penzo.importers` |
-| [Transactions](python/transactions.md) | Listing, adding and changing transactions, and opening balances | `penzo.transactions` |
+| [Statements](python/statements/README.md) | Importing CSV and PDF bank statements, and saved formats | `penzo.importers` |
+| [Transactions](python/transactions/README.md) | Listing, adding and changing transactions, transfers, refunds, reports and opening balances | `penzo.transactions` |
 | [Categories](python/categories.md) | Categories and icons | `penzo.categories`, `penzo.icons` |
 | [Merchants](python/merchants.md) | Shipped merchants and your own, types and regions | `penzo.merchants` |
 | [Rules](python/rules.md) | Rules and how a category is chosen | `penzo.rules` |
 | [Notifications](python/notifications.md) | What needs the signed-in profile's attention | `penzo.notifications` |
+| [Feed](python/feed.md) | Bank layout updates and new releases. Needs no family | `penzo.feed` |
 | [Licensing](python/licensing.md) | Unlocking installed add-ons | `penzo.licensing` |
 | [Countries](python/countries.md) | Country codes and names. Needs no family | `penzo.countries` |
 | [Money](python/money.md) | Currencies, amounts and money in and out. Needs no family | `penzo.money` |

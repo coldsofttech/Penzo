@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from penzo.importers import ColumnMapping
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _DATA = b"DATE,Description,Amount,Note\n01/02/2025,Shop,-5.00,x\n"
 _COLUMNS = ["Date", "Description", "Amount", "Note"]

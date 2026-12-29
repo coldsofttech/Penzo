@@ -49,3 +49,17 @@ date_format = "%d/%m/%Y"
 date = "Date"
 description = "Transaction Details"
 amount = "Amount (Rs.)"
+
+# Statements that print "Br" on a line of its own below "Init.".
+[[profile]]
+file_type = "pdf"
+account_types = ["current", "savings"]
+header = ["Tran Date", "Chq No", "Particulars", "Debit", "Credit", "Balance", "Init."]
+date_format = "%d-%m-%Y"
+
+[profile.columns]
+date = "Tran Date"
+description = "Particulars"
+debit = "Debit"
+credit = "Credit"
+balance = "Balance"

@@ -21,6 +21,19 @@ On Windows PowerShell, set the key with `$env:PENZO_API_API_KEYS='["choose-a-lon
 The server listens on `http://127.0.0.1:8000`. Send your key in the `X-API-Key` header on
 every request under `/api/v1`. `/health` and `/ready` tell you whether the server is running.
 
+## Host it inside your own app
+
+`create_router()` returns the `/v1` routes for an app that already signs its users in. It checks
+no API key, so mount it only behind your app's own authentication.
+
+```python
+from fastapi import FastAPI
+from penzo_api import create_router
+
+app = FastAPI()
+app.include_router(create_router(), prefix="/api")
+```
+
 ## Sign in
 
 1. `POST /api/v1/families` with a `name`, `admin_name`,
@@ -73,6 +86,8 @@ accounts, and `/api/v1/currencies` lists the currencies they can use. The admin 
 `profile_id` says whose it is. Only the owner can change an account. Each account has a `country`
 (an ISO code such as `GB`; `/api/v1/countries` lists them). Current, savings, credit and wallet accounts need it, and an `institution`; other
 accounts default to the profile's tax region.
+The session reports the family's `main_currency`; the admin sets it with
+`PUT /api/v1/session/main-currency`.
 
 An account can also hold `account_number`, `sort_code` (UK), `ifsc` (India), `routing_number` (US),
 `card_ending` and `email`, depending on its type and country. Send `null` to clear one.

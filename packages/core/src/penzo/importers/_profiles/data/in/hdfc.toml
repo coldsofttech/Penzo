@@ -57,3 +57,14 @@ date_format = "%d/%m/%Y"
 date = "Date"
 description = "Transaction Description"
 amount = "Amount (in Rs.)"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["DATE & TIME", "TRANSACTION DESCRIPTION", "REWARDS", "AMOUNT", "PI"]
+date_format = "%d/%m/%Y"
+
+[profile.columns]
+date = "DATE & TIME"
+description = "TRANSACTION DESCRIPTION"
+amount = "AMOUNT"

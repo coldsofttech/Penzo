@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
     from fastapi import FastAPI
     from penzo import Client
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _MAX_SESSIONS = 16
 

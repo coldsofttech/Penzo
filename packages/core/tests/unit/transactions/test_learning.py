@@ -7,7 +7,7 @@ import pytest
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _add(session: FamilySession, account: Account, amount: int, **more: Any) -> Any:

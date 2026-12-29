@@ -10,6 +10,17 @@ header_search = 30
 delimiters = ",;\t|"
 
 [pdf]
+# The heading that marks HSBC's card statement layout, and the marks its descriptions may start with.
+card_statement_heading = "received by us"
+card_marks = [")))", "IAP"]
+# For rows dated with a time, such as HDFC's: the badges to leave out, and the letter its rupee
+# sign is read as.
+timed_badges = ["EMI"]
+rupee_glyph = "C"
+# The last line of a letterhead that repeats on later pages without the column headings.
+letterhead_ends = ["statement of account"]
+# Description headings of statements that start each entry with a payment type code.
+type_code_headings = ["payment type and details"]
 # The largest file, in bytes (10 MB), and the most pages and words it may hold.
 max_bytes = 10485760
 max_pages = 200
@@ -27,7 +38,7 @@ sections = [
 # The headings that name each column, in order of preference. They are compared in
 # lower case, without punctuation, digits or anything in brackets.
 [headings]
-date = ["date", "tran date", "trans date", "date of transaction", "transaction date", "txn date", "posting date", "posted date", "value date"]
+date = ["date", "tran date", "trans date", "date of transaction", "transaction date", "txn date", "posting date", "posted date", "value date", "date time"]
 description = [
     "description", "details", "transaction details", "narration", "particulars",
     "merchant", "payee", "name", "memo", "reference", "transaction description", "payment type and details", "transaction",
@@ -79,6 +90,7 @@ month_named = ["%b %d %Y", "%B %d %Y"]
 # A line with no amount whose description holds one of these, in lower case, is not a transaction.
 not_transactions = [
     "brought forward", "carried forward", "opening balance", "closing balance", "beginning balance",
+    "transaction total",
 ]
 # How many of a file's first rows are returned to check the columns against.
 sample_rows = 20

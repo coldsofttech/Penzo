@@ -6,25 +6,23 @@ Each profile has its own choices. The last theme chosen is also kept for the sig
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-_FILE_NAME = "desktop.json"
-_THEMES = ("light", "dark")
-_ACCOUNTS_VIEWS = ("rows", "cards")
-_ACCOUNTS_SCOPES = ("own", "all")
-# A profile id is a UUID. The limits stop the page from growing the file without end.
-_PROFILE_LIMIT = 500
-_PROFILE_ID_LENGTH = 36
+
+def _setting(name: str) -> Any:
+    from penzo_desktop._settings import _PREFERENCES
+
+    return _PREFERENCES[name]
 
 
 def _preferences_file() -> Path:
     from penzo._db._paths import _default_data_dir
-    from penzo_api.config import get_settings
+    from penzo_api import get_settings
 
-    return (get_settings().data_dir or _default_data_dir()) / _FILE_NAME
+    return (get_settings().data_dir or _default_data_dir()) / str(_setting("file_name"))
 
 
 def _read_all() -> dict[str, object]:
@@ -44,7 +42,7 @@ def _section(saved: object, name: str) -> dict[str, object]:
 
 
 def _check_profile(profile: object) -> None:
-    if not isinstance(profile, str) or not 0 < len(profile) <= _PROFILE_ID_LENGTH:
+    if not isinstance(profile, str) or not 0 < len(profile) <= _setting("profile_id_length"):
         raise ValueError("Unknown profile")
 
 
@@ -65,7 +63,7 @@ def _save(name: str, value: object, profile: str | None) -> None:
     else:
         _check_profile(profile)
         profiles = _section(saved, "profiles")
-        if profile not in profiles and len(profiles) >= _PROFILE_LIMIT:
+        if profile not in profiles and len(profiles) >= _setting("profile_limit"):
             raise ValueError("Too many profiles")
         profiles[profile] = {**_section(profiles, profile), name: value}
         saved["profiles"] = profiles
@@ -74,14 +72,15 @@ def _save(name: str, value: object, profile: str | None) -> None:
     path.write_text(json.dumps(saved, indent=2), encoding="utf-8")
 
 
-def _one_of(value: object, choices: tuple[str, ...]) -> str | None:
+def _one_of(value: object, choices: list[str]) -> str | None:
     return next((known for known in choices if known == value), None)
 
 
 def _read_theme(profile: str | None = None) -> str:
     """Return the profile's theme, else the last one chosen, else the first."""
-    own = _one_of(_read("theme", profile), _THEMES)
-    return own or _one_of(_read_all().get("theme"), _THEMES) or _THEMES[0]
+    themes = _setting("themes")
+    own = _one_of(_read("theme", profile), themes)
+    return own or _one_of(_read_all().get("theme"), themes) or str(themes[0])
 
 
 def _save_theme(theme: str, profile: str | None = None) -> None:
@@ -90,7 +89,7 @@ def _save_theme(theme: str, profile: str | None = None) -> None:
     Raises:
         ValueError: If the theme or the profile is not usable.
     """
-    if theme not in _THEMES:
+    if theme not in _setting("themes"):
         raise ValueError("Unknown theme")
     if profile is not None:
         _save("theme", theme, profile)
@@ -115,7 +114,8 @@ def _save_rail_expanded(expanded: bool, profile: str | None = None) -> None:
 
 def _read_accounts_view(profile: str | None = None) -> str:
     """Return how the profile lists accounts: rows unless cards were chosen."""
-    return _one_of(_read("accounts_view", profile), _ACCOUNTS_VIEWS) or _ACCOUNTS_VIEWS[0]
+    views = _setting("accounts_views")
+    return _one_of(_read("accounts_view", profile), views) or str(views[0])
 
 
 def _save_accounts_view(view: str, profile: str | None = None) -> None:
@@ -124,14 +124,15 @@ def _save_accounts_view(view: str, profile: str | None = None) -> None:
     Raises:
         ValueError: If the view or the profile is not usable.
     """
-    if view not in _ACCOUNTS_VIEWS:
+    if view not in _setting("accounts_views"):
         raise ValueError("Unknown accounts view")
     _save("accounts_view", view, profile)
 
 
 def _read_accounts_scope(profile: str | None = None) -> str:
     """Return whose accounts the profile lists: its own unless all were chosen."""
-    return _one_of(_read("accounts_scope", profile), _ACCOUNTS_SCOPES) or _ACCOUNTS_SCOPES[0]
+    scopes = _setting("accounts_scopes")
+    return _one_of(_read("accounts_scope", profile), scopes) or str(scopes[0])
 
 
 def _save_accounts_scope(scope: str, profile: str | None = None) -> None:
@@ -140,6 +141,6 @@ def _save_accounts_scope(scope: str, profile: str | None = None) -> None:
     Raises:
         ValueError: If the scope or the profile is not usable.
     """
-    if scope not in _ACCOUNTS_SCOPES:
+    if scope not in _setting("accounts_scopes"):
         raise ValueError("Unknown accounts scope")
     _save("accounts_scope", scope, profile)

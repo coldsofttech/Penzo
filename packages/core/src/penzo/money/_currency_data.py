@@ -34,3 +34,9 @@ class _CurrencyText(_ConfigEnum):
         """The default mark between groups of three digits, such as ``,`` for GBP."""
         mark: str = self._row()["thousands_separator"]
         return mark
+
+    @property
+    def digit_groups(self) -> tuple[int, int]:
+        """The size of the last group of digits and of those before it: ``(3, 2)`` for lakhs."""
+        last, others = self._row().get("digit_groups", (3, 3))
+        return last, others

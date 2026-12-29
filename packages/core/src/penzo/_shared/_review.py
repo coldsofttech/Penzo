@@ -59,7 +59,7 @@ class _Reviewable(_Store):
         category = session.get(_CategoryRow, linked)
         if category is None or category.owner_id is None:
             return
-        from penzo.categories._errors import CategoryError
+        from penzo.categories import CategoryError
 
         kind = "subcategory" if category.parent_id else "category"
         if category.dismissed:
@@ -78,7 +78,7 @@ class _Reviewable(_Store):
 
     def _waiting(self, session: Session, item_id: str) -> Any:
         """Return one row the admin may decide on."""
-        from penzo.categories._errors import CategoryNotFoundError
+        from penzo.categories import CategoryNotFoundError
         from penzo.data import parse_id
 
         self._family.require_admin()
@@ -89,7 +89,7 @@ class _Reviewable(_Store):
         raise CategoryNotFoundError(f"{self._label} is not waiting for approval.")
 
     def _pending(self, session: Session) -> list[PendingItem]:
-        from penzo.profiles._table import _ProfileRow
+        from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
 
         from ._model import PendingItem
 

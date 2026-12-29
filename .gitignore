@@ -68,3 +68,6 @@ test-report/
 # Local sample data of penzo-desktop --demo data
 .demo-data*.json
 *.lic
+
+# Private values for tools/pdf_redactor/pdf_redact.py
+.private.txt

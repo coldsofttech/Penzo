@@ -11,7 +11,7 @@ const HINT = 'Take this refund off what you spent.';
 /** The payment that money being added refunds. It is only linked once the money is saved. */
 export default function NewRefundLink({ values, currency, payment, onPick }) {
   const [picking, setPicking] = useState(false);
-  const { account_id, amount, date } = values;
+  const { account_id, amount, date, own_currency: other } = values;
   const size = toMinor(amount, exponentOf(currency));
   const ready = Boolean(account_id && date && size > 0);
   return (
@@ -39,7 +39,14 @@ export default function NewRefundLink({ values, currency, payment, onPick }) {
       {picking && (
         <RefundPicker
           load={(search) =>
-            getNewRefundCandidates({ account_id, amount_minor: size, date, search })
+            getNewRefundCandidates({
+              account_id,
+              amount_minor: size,
+              date,
+              search,
+              // Named only when not the account's main currency.
+              ...(other ? { currency } : {}),
+            })
           }
           onChoose={(chosen) => {
             onPick(chosen);

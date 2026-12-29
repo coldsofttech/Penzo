@@ -2,6 +2,6 @@
 
 from __future__ import annotations
 
-from ._contract import Addon
+from ._contracts._contract import Addon
 
 __all__ = ["Addon"]

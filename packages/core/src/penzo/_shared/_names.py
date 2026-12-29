@@ -12,9 +12,9 @@ __all__: list[str] = []
 
 def _clean(value: object, label: str) -> str:
     """Clean a name by the same rules as a profile's name."""
-    from penzo.categories._errors import CategoryError
-    from penzo.family._errors import FamilyError
-    from penzo.family._validate import _clean_name
+    from penzo.categories import CategoryError
+    from penzo.families import FamilyError
+    from penzo.families._validate import _clean_name
 
     try:
         return _clean_name(value)
@@ -24,7 +24,7 @@ def _clean(value: object, label: str) -> str:
 
 def _check_unused(name: str, rows: Iterable[Any], label: str, excluding: str | None = None) -> None:
     """Refuse a name that one of ``rows`` already has, ignoring case."""
-    from penzo.categories._errors import DuplicateCategoryError
+    from penzo.categories import DuplicateCategoryError
 
     wanted = name.casefold()
     if any(row.name.casefold() == wanted and row.id != excluding for row in rows):

@@ -46,7 +46,7 @@ MAX_UPLOAD_BYTES = 14_100_000
 _UPLOADS = ("/importers/suggest", "/importers/read", "/importers/jobs/read")
 
 
-def _is_upload(path: str) -> bool:
+def is_upload(path: str) -> bool:
     return path.startswith("/api/") and path.endswith(_UPLOADS)
 
 
@@ -66,7 +66,7 @@ class BodyLimitMiddleware(BaseHTTPMiddleware):
     ) -> Response:
         declared = request.headers.get("content-length", "")
         limit = self._max_bytes
-        if _is_upload(request.url.path):
+        if is_upload(request.url.path):
             limit = max(limit, MAX_UPLOAD_BYTES)
         if declared.isdigit() and int(declared) > limit:
             return problem(413, f"Request body is larger than {limit} bytes.")

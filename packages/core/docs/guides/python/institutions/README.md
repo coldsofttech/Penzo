@@ -25,7 +25,7 @@ Pro adds more. They have no `Institution` member: `session.institutions.list()` 
 when licensed.
 
 An institution being listed does not mean Penzo knows how its statements are laid out; see
-[Import statements](../statements.md#banks-with-a-known-layout).
+[Import statements](../statements/columns.md#banks-with-a-known-layout).
 
 ## Kind of institution
 

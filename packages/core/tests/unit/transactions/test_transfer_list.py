@@ -10,7 +10,7 @@ from penzo.transactions import TransactionLimitError
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _OPENED = date(2026, 1, 1)
 

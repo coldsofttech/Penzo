@@ -18,12 +18,14 @@ export function toMinor(text, exponent) {
 }
 
 const formats = new Map();
+// Currencies whose digits are not grouped in threes, and the locale that groups them.
+const LOCALES = new Map([['INR', 'en-IN']]);
 
 function formatOf(currency) {
   if (!formats.has(currency)) {
     formats.set(
       currency,
-      new Intl.NumberFormat('en-GB', {
+      new Intl.NumberFormat(LOCALES.get(currency) ?? 'en-GB', {
         style: 'currency',
         currency,
         currencyDisplay: 'narrowSymbol',
@@ -39,3 +41,7 @@ export const exponentOf = (currency) => formatOf(currency).resolvedOptions().max
 /** Minor units with the currency's symbol, such as `-£12.50`. */
 export const formatAmount = (minor, currency) =>
   formatOf(currency).format(minor / 10 ** exponentOf(currency));
+
+/** The first of `preferred` that `available` holds, or else the first available. */
+export const pickCurrency = (available, ...preferred) =>
+  preferred.find((code) => available.includes(code)) ?? available[0];

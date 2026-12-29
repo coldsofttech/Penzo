@@ -9,7 +9,7 @@ from penzo._engine._recurring import _monthly
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _START = date(2026, 1, 5)
 

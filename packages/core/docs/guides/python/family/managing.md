@@ -8,18 +8,27 @@ Part of the [family guide](README.md).
 import penzo
 
 with penzo.client() as client:
-    for family in client.family.list():  # oldest first
-        print(family.name, family.is_primary, client.family.is_read_only(family.id))
+    for family in client.families.list():  # oldest first
+        print(family.name, family.is_primary, client.families.is_read_only(family.id))
 
-    print(client.family.can_create())  # False: Free allows one family
+    print(client.families.can_create())  # False: Free allows one family
 
-    family = client.family.list()[0]
-    client.family.set_primary(family.id)
-    print(client.family.get(family.id).name)  # Smith
+    family = client.families.list()[0]
+    client.families.set_primary(family.id)
+    print(client.families.get(family.id).name)  # Smith
 ```
 
 Free allows one family on a computer; an add-on can allow more. If the limit later drops, nothing is
 deleted: the primary family, then the oldest, stay writable.
+
+## Main currency
+
+```python
+session.main_currency  # the tax region's currency until chosen
+session.set_main_currency("EUR")  # admin only
+```
+
+Accounts and transactions keep their own currencies; nothing is converted.
 
 ## Errors
 
@@ -28,16 +37,16 @@ Family errors are subclasses of `FamilyError`, which is a `ValueError`.
 ```python
 from datetime import date
 
-from penzo.family import FamilyLimitError, InvalidCredentialsError, TooManyAttemptsError
+from penzo.families import FamilyLimitError, InvalidCredentialsError, TooManyAttemptsError
 
 with penzo.client() as client:
     try:
-        client.family.create("Jones", "another-long-password", "Sam", date(1985, 1, 1))
+        client.families.create("Jones", "another-long-password", "Sam", date(1985, 1, 1))
     except FamilyLimitError as error:
         print(error)
 
     try:
-        client.family.login("Smith", "not-the-password")
+        client.families.login("Smith", "not-the-password")
     except InvalidCredentialsError as error:
         print(error)  # Wrong family name or password.
     except TooManyAttemptsError as error:  # after five wrong attempts

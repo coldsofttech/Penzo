@@ -51,7 +51,11 @@ export default function RecentWidget({ settings, admin, onChange }) {
                     <span className="row-category"> · {row.category_name}</span>
                   </small>
                 </span>
-                <strong className={moneyTone(row.amount_minor, Boolean(row.transfer_id))}>
+                <strong
+                  className={
+                    row.fee_of_id ? 'muted' : moneyTone(row.amount_minor, Boolean(row.transfer_id))
+                  }
+                >
                   {money(row.amount_minor, row.currency)}
                 </strong>
               </button>

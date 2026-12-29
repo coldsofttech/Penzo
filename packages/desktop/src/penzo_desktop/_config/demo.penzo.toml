@@ -1,0 +1,9 @@
+# The settings of demo mode, `--demo`.
+# How far back a monthly transaction goes when the data file does not say.
+months = 24
+# The data file read from the current folder when --data-file is not given.
+data_file = ".demo-data.json"
+# The name prefix of the temporary data folder.
+folder_prefix = "penzo-demo-"
+# The environment variable that points the API at that folder; the name is penzo_api's.
+data_dir_variable = "PENZO_API_DATA_DIR"

@@ -9,7 +9,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from penzo.accounts import Account
-    from penzo.family._session import FamilySession
+    from penzo.families import FamilySession
 
     from ._format import StatementFormats
     from ._model import BalanceCheck, ColumnMapping, ImportRow, ImportSummary, StagedImport
@@ -47,6 +47,7 @@ class Importers:
         remember_password: bool = False,
         section: str | None = None,
         year: int | None = None,
+        currency: str | None = None,
         progress: Callable[[int, int], None] | None = None,
         cancelled: Callable[[], bool] | None = None,
     ) -> StagedImport:
@@ -61,6 +62,7 @@ class Importers:
             remember_password: Keep ``password`` for the account once it has opened the file.
             section: Which account's part of a PDF covering several to read.
             year: The year a PDF ends in, used only when none of its dates say.
+            currency: One of the account's currencies the statement is in; its main one if None.
             progress: Called with the PDF pages read so far and the total.
             cancelled: Called before each PDF page; return True to stop.
 
@@ -74,7 +76,7 @@ class Importers:
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
-        from ._read import _stage
+        from ._reading._read import _stage
 
         return _stage(
             self._family,
@@ -86,6 +88,7 @@ class Importers:
             remember_password=remember_password,
             section=section,
             year=year,
+            currency=currency,
             progress=progress,
             cancelled=cancelled,
         )
@@ -96,7 +99,7 @@ class Importers:
         Raises:
             AccountNotFoundError: If the profile has no such account.
         """
-        from ._passwords import _remembered
+        from ._reading._passwords import _remembered
 
         return _remembered(self._family, self._family.accounts.get(account_id).id) is not None
 
@@ -106,7 +109,7 @@ class Importers:
         Raises:
             AccountNotFoundError: If the profile has no such account.
         """
-        from ._passwords import _forget
+        from ._reading._passwords import _forget
 
         _forget(self._family, self._family.accounts.get(account_id).id)
 
@@ -117,7 +120,7 @@ class Importers:
         Raises:
             StatementError: If the file cannot be read.
         """
-        from ._suggest import _suggest_from_file
+        from ._reading._suggest import _suggest_from_file
 
         return _suggest_from_file(self._family.accounts.list(), data)
 
@@ -131,8 +134,8 @@ class Importers:
         Returns:
             The check, with status ``"locked"`` when the plan does not include the warning.
         """
-        from ._balances import _check_balances
         from ._model import BalanceCheck
+        from ._rows._balances import _check_balances
 
         check = _check_balances(rows, invert)
         if self._family._families._balance_warnings():
@@ -161,21 +164,23 @@ class Importers:
         """
         from penzo._engine._categorise import _Categoriser, _prepare
         from penzo._engine._recurring import _file_recurring
+        from penzo.transactions._currency import _chosen_currency
 
         from ._commit import _checked, _save
-        from ._duplicates import _refuse_repeats
         from ._model import ImportSummary
+        from ._rows._duplicates import _refuse_repeats
 
         account = self._account(staged.account_id)
+        currency = _chosen_currency(self._family, account, staged.currency or None)
         rows = _checked(staged.rows)
         accounts = self._family.accounts
         rules = self._family.category_rules
         _prepare(rules)
         with accounts._write() as session:
             accounts._row(session, account.id)
-            _refuse_repeats(session, account.id, rows)
+            _refuse_repeats(session, account.id, rows, currency)
             categorise = _Categoriser(rules, session)
-            added = _save(session, staged, rows, account.currency, categorise, progress, cancelled)
+            added = _save(session, staged, rows, currency, categorise, progress, cancelled)
             _file_recurring(self._family, session, account.id, added)
         return ImportSummary(
             rows_read=len(staged.rows),

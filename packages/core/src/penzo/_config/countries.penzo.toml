@@ -252,8 +252,8 @@ ZM = { name = "Zambia" }
 ZW = { name = "Zimbabwe" }
 
 # Where a profile pays tax. A region is not always a country: its code is what profiles save,
-# `country` is where it is, and `member` is the Python name when it differs from the code.
+# `country` is where it is, `currency` is the usual one there, and `member` is the Python name when it differs from the code.
 [tax_regions]
-UK = { name = "United Kingdom", country = "GB" }
-IN = { name = "India", country = "IN", member = "INDIA" }
-US = { name = "United States", country = "US" }
+UK = { name = "United Kingdom", country = "GB", currency = "GBP" }
+IN = { name = "India", country = "IN", currency = "INR", member = "INDIA" }
+US = { name = "United States", country = "US", currency = "USD" }

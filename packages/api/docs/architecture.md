@@ -7,8 +7,9 @@ How the `penzo_api` package is put together. For running it and its settings, se
 
 `penzo-api` is a thin HTTP layer over the `penzo` package. It checks input, signs callers in,
 calls `penzo` and shapes the response. It holds no business logic, and `penzo` never imports it.
-The same app runs on its own (`python -m penzo_api`), or inside a host that already authenticates
-every request (`create_app(embedded=True)`).
+It runs on its own (`python -m penzo_api`), or inside a host that already authenticates every
+request: as a whole app (`create_app(embedded=True)`), or as routes mounted in the host's own app
+(`create_router()`).
 
 ```mermaid
 flowchart LR
@@ -26,7 +27,7 @@ FastAPI, pydantic-settings and uvicorn.
 
 ```text
 packages/api/src/penzo_api/
-  __init__.py       the public names: __version__ and logout_all
+  __init__.py       the public names, for a host that embeds the API
   __main__.py       serve(): starts uvicorn
   main.py           create_app(): middleware, error handlers and routers
   auth.py           API key check, and the principal used when embedded
@@ -37,17 +38,42 @@ packages/api/src/penzo_api/
   _routing.py       turns penzo's errors into HTTP errors
   _state.py         the penzo client and the logged in families, in memory
   _deps.py          what handlers ask for: client, sessions, signed in family
-  _session_answer.py  the answer to a login
-  routers/          health.py, v1.py and one module per area
-  schemas.py, _*_schemas.py   request and response models
+  routers/
+    health.py       /health and /ready, not versioned
+    v1/             builds the /api/v1 router, in the order routes are matched
+      _<area>/      the handlers of one area, and the logic only they need
+  schemas/
+    _health.py      models of the health checks
+    v1/
+      _<area>/      request and response models of one area
 ```
+
+The areas are `accounts`, `addons`, `categories` (with category rules and reviews), `families`,
+`feed`, `home`, `importers` (with import jobs), `institutions`, `licensing`, `notifications`,
+`profiles`, `session` and `transactions` (with transfer and refund links). Not every area has models
+of its own. Modules shared by all areas stay at the top of the package and are not versioned.
+
+## Embedding
+
+A host imports only from `penzo_api`, never from a module inside it, so the folders can change
+without breaking it.
+
+| Name | What it is for |
+| --- | --- |
+| `create_router()` | The `/v1` routes, with no API key check: the host authenticates |
+| `get_settings()` | The settings, read once per process |
+| `is_upload()`, `MAX_UPLOAD_BYTES` | Which paths take a whole file, and their size limit |
+| `logout_all()` | Log out every signed in family |
+
+`create_router()` adds no middleware, error handlers or lifespan; those belong to `create_app()`.
+The desktop app uses `create_router()`.
 
 ## A request
 
 1. Middleware applies CORS (only when origins are set), sets a request ID, adds security headers
    and rejects a body larger than the limit.
 2. Every `/api/v1` route checks the `X-API-Key` header, unless authentication is off or the app is
-   embedded. `/health` and `/ready` are open.
+   embedded or mounted with `create_router()`. `/health` and `/ready` are open.
 3. Routes that work with a family also need `Authorization: Bearer <token>`. The registry keeps one
    logged in family per token, stores only the token's hash and holds up to 16, logging out the
    oldest first. Stopping the server logs out all of them.
@@ -75,7 +101,7 @@ Logs are JSON on stderr with the request ID, and never include keys or request b
 ## Tests
 
 Tests live in `packages/api/tests`: `unit/` runs by default and `integration/` runs a real server
-and a contract test, run with `-m integration`.
+and a contract test, run with `-m integration`. `unit/` mirrors the folders of the package.
 
 ## Packaging
 

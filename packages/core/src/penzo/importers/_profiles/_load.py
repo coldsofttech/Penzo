@@ -125,6 +125,19 @@ def _check(profile_id: str, data: bytes) -> None:
     _parse(profile_id, data)
 
 
+def _added_profiles(entries: list[dict[str, Any]]) -> list[_Profile]:
+    """Read the profiles add-ons give. A file that does not follow the schema is left out."""
+    import logging
+
+    found: list[_Profile] = []
+    for entry in entries:
+        try:
+            found += _parse(str(entry["id"]), str(entry["content"]).encode("utf-8"))
+        except (KeyError, TypeError, ValueError):
+            logging.getLogger(__name__).warning("An add-on's bank profile could not be read.")
+    return found
+
+
 def _data_dir() -> Path:
     from pathlib import Path
 

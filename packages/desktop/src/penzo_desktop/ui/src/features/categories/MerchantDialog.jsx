@@ -5,12 +5,13 @@ import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 import KeywordsField from './KeywordsField.jsx';
 import { REGIONS } from './filters.js';
+import { assignable } from '../../shared/categoryOptions.js';
 import { categoryOptions, NO_TYPE_ICON, typeOptions } from './options.js';
 
 /** Add a merchant, or change `merchant`. A System one only changes category and added keywords. */
 export default function MerchantDialog(props) {
   const { merchant, categories, types, keywordsAllowed = false, onSave, onCancel } = props;
-  const options = categoryOptions(categories);
+  const options = categoryOptions(assignable(categories));
   const [name, setName] = useState(merchant?.name ?? '');
   const [category, setCategory] = useState(merchant?.category_id ?? options[0]?.value ?? '');
   const [type, setType] = useState(merchant?.type ?? '');

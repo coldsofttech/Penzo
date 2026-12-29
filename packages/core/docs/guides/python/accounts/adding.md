@@ -17,7 +17,7 @@ from penzo.money import Currency
 from penzo.institutions import Institution
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         accounts = session.accounts
         accounts.create(
             "Everyday",
@@ -145,7 +145,7 @@ examples = [
 ]
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         card = session.accounts.create(examples[3])  # returns the saved Account
         print(card.name, card.type, card.institution)  # Card credit Barclays
         print(card.card_ending)  # 1005

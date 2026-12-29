@@ -16,7 +16,7 @@ A password is 12 to 60 characters.
 import penzo
 
 with penzo.client() as client:
-    with client.family.login("Smith", "correct-horse-battery") as session:
+    with client.families.login("Smith", "correct-horse-battery") as session:
         session.change_password("correct-horse-battery", "blue-kettle-morning")
 ```
 
@@ -35,10 +35,10 @@ or without dashes and spaces, in any case.
 
 ```python
 with penzo.client() as client:
-    print(client.family.check_recovery_key("Smith", recovery_key))  # True; changes nothing
-    client.family.recover("Smith", recovery_key, "green-lantern-evening")
+    print(client.families.check_recovery_key("Smith", recovery_key))  # True; changes nothing
+    client.families.recover("Smith", recovery_key, "green-lantern-evening")
 
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         # The old key still works until you replace it.
         recovery_key = session.new_recovery_key("green-lantern-evening")
         print(recovery_key)  # show this once; the old key no longer works

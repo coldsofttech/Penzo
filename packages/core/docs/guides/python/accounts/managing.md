@@ -8,7 +8,7 @@ Details you leave out stay as they are.
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         accounts = session.accounts
         everyday = next(a for a in accounts.list() if a.name == "Everyday")
 
@@ -19,7 +19,7 @@ with penzo.client() as client:
 The currency of an account that has transactions cannot be changed.
 
 To set an opening balance and read the current one, see
-[Transactions](../transactions.md#opening-balance).
+[Transactions](../transactions/README.md#opening-balance).
 
 ## Close and reopen
 
@@ -27,7 +27,7 @@ Closing keeps the history and frees the slot.
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         accounts = session.accounts
         wallet = next(a for a in accounts.list() if a.name == "Wallet")
 
@@ -44,7 +44,7 @@ confirmation first.
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         accounts = session.accounts
         wallet = next(a for a in accounts.list() if a.name == "Wallet")
 

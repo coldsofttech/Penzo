@@ -21,6 +21,23 @@ report a vulnerability, see [SECURITY.md](../../../SECURITY.md).
 - `--no-window` prints an address that signs a browser in. Treat it as a secret.
 - `--dev` is for development only.
 
+## Protections for other devices
+
+In every `--mode`, each request is checked before it reaches the app:
+
+- Only the expected host names are answered.
+- Request bodies are limited in size.
+- Controlling the computer's window, and actions Penzo did not add, are refused.
+- Repeated wrong passwords, recovery keys or pairing codes are refused for a few minutes. All
+  devices share one count.
+- With `--qr`, a device must enter the code of this run. The cookie it gets is sent over HTTPS only
+  and is not readable by the page, and only a limited number of devices stay paired.
+- `--mode lan` uses HTTPS with a self-signed certificate, renewed before it expires. Compare the
+  fingerprint shown before you trust it.
+
+The limits are in `src/penzo_desktop/_config/remote.penzo.toml`. Changing them can weaken these
+protections without any code change, so review edits to that file as you would code.
+
 ## Release files
 
 - Releases attach SHA-256 checksums; compare them with your download.

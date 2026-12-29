@@ -7,11 +7,23 @@ How the `penzo` tests are organised and how to run them.
 Tests are in `packages/core/tests/unit`, one folder per area:
 
 ```text
-tests/unit/addons/   add-on discovery and family limits
-tests/unit/data/     ids, dates, timestamps and soft deletes
-tests/unit/db/       the database file, migrations and default path
-tests/unit/family/   creating, verifying and limiting families
-tests/unit/money/    currencies, amounts and the sign convention
+tests/unit/_db/             the database file, migrations and default path
+tests/unit/accounts/        accounts
+tests/unit/addons/          add-on discovery and family limits
+tests/unit/categories/      categories and subcategories
+tests/unit/countries/       countries
+tests/unit/data/            ids, dates, timestamps and soft deletes
+tests/unit/families/        creating, verifying and limiting families
+tests/unit/feed/            the signed feed
+tests/unit/icons/           the icon catalogue
+tests/unit/importers/       statement import
+tests/unit/institutions/    institutions
+tests/unit/licensing/       device ids and licence errors
+tests/unit/merchants/       merchants
+tests/unit/money/           currencies, amounts and the sign convention
+tests/unit/notifications/   notifications
+tests/unit/profiles/        profiles
+tests/unit/transactions/    transactions
 ```
 
 ## Running
@@ -40,7 +52,7 @@ tests. A later run overwrites the report.
 - Tests can run in any order and in parallel, so they must not share state.
 - Mark a test `integration` if it needs the network or a built wheel.
 - Test through the public names where possible.
-- Replace installed add-ons with a stand-in (see `tests/unit/family/test_family_limit.py`), so results
+- Replace installed add-ons with a stand-in (see `tests/unit/families/test_family_limit.py`), so results
   don't depend on what is installed.
 - Keep every test file to 200 lines or fewer; split by topic instead of growing a file.
 - Add a test for every bug fix and new behaviour.

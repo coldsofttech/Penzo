@@ -42,7 +42,7 @@ def test_a_profile_outside_the_schema_is_refused(change: dict[str, Any]) -> None
 def test_the_banks_own_profile_gives_the_formats() -> None:
     header = ["date", "description", "amount"]
 
-    mapping = _profile_mapping(header, country="GB", account_type="credit", bank="American Express")
+    mapping = _profile_mapping(header, country="GB", account_type="credit", bank="HSBC")
 
     assert mapping is not None
     assert (mapping.amount, mapping.date_format) == ("amount", "%d/%m/%Y")

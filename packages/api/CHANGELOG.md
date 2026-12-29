@@ -4,8 +4,14 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+- `penzo_api` offers `create_router`, `get_settings`, `is_upload` and `MAX_UPLOAD_BYTES` to apps that host the API themselves.
+
+- Pro: `PUT /accounts/{id}/currencies`, `other_currencies` on accounts, and `currency` fields on transactions, imports and refund candidates.
+
 ### Added
 
+- Transactions accept and report `transfer_fee_minor` and `transfer_rate`, and report `fee_id` and `fee_of_id`.
+- The session reports `main_currency`; `PUT /session/main-currency` sets it (admin).
 - Transactions report `original_description`, and an imported description can be changed.
 - Accounts with no opening balance report the net of their transactions.
 - `GET /transactions` filters by `direction`, `uncategorised` and `no_merchant`.
@@ -32,3 +38,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 ### Security
 
 - Validation errors no longer repeat what was sent, such as passwords.
+
+### Fixed
+
+- A staged statement reports `digit_groups`, so INR is grouped in lakhs.

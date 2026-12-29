@@ -6,7 +6,8 @@ How the `penzo` library (`packages/core`) is packaged. For working on it, see
 ## The package
 
 The distribution is named `penzo` and holds the importable package `penzo`. It has no command and no
-extras, depends on `sqlalchemy` and `alembic`, and supports Python 3.11 and newer. The name and
+extras, depends on `sqlalchemy`, `alembic`,
+`sqlcipher3-wheels`, `argon2-cffi`, `cryptography` and `pdfplumber`, and supports Python 3.11 and newer. The name and
 dependencies come from `pyproject.toml`, the version from `__version__` in `src/penzo/__init__.py`,
 and the description from the [README](../README.md).
 
@@ -23,7 +24,7 @@ Both write to `dist/`. The compiled build needs a C compiler.
 
 With `PYD_BUILD=1`, `setup.py` compiles `penzo` with Nuitka into one extension module (`.pyd` on
 Windows, `.so` elsewhere). Beside it is a `penzo/` folder with `.pyi` stubs made by mypy's
-`stubgen`, a `py.typed` marker, the currency list and the database migrations. The folder has no
+`stubgen`, a `py.typed` marker, the TOML data files and the database migrations. The folder has no
 `__init__.py`, so Python loads the binary. The only `.py` sources left are the migrations, which
 Alembic reads from disk.
 

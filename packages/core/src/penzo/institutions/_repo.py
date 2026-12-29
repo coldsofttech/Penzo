@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ._pending import _PendingInstitutions
+from ._approval._pending import _PendingInstitutions
 
 if TYPE_CHECKING:
     from types import EllipsisType
@@ -25,9 +25,9 @@ class Institutions(_PendingInstitutions):
 
     def list(self) -> list[InstitutionInfo]:
         """Return every institution, shipped and custom, in name order."""
+        from ._custom._plan import _added
         from ._institution import Institution
         from ._model import InstitutionInfo
-        from ._plan import _added
 
         with self._family._sessions()() as session:
             me = self._family.profile_id
@@ -51,7 +51,7 @@ class Institutions(_PendingInstitutions):
 
     def custom_limit(self) -> int | None:
         """Return how many custom institutions the plan allows. None is no limit."""
-        from ._plan import _custom_limit
+        from ._custom._plan import _custom_limit
 
         return _custom_limit(self._family)
 
@@ -68,8 +68,8 @@ class Institutions(_PendingInstitutions):
             InstitutionLimitError: If the plan allows no more custom institutions.
             NotAllowedError: If the signed-in profile is not the admin.
         """
+        from ._custom._rules import _check_country, _check_kind, _clean_institution_name
         from ._errors import DuplicateInstitutionError
-        from ._rules import _check_country, _check_kind, _clean_institution_name
 
         row = self._new_row(
             _clean_institution_name(name),
@@ -100,8 +100,8 @@ class Institutions(_PendingInstitutions):
             InstitutionNotFoundError: If there is no such custom institution.
             DuplicateInstitutionError: If another institution has the new name.
         """
+        from ._custom._rules import _check_country, _check_kind, _clean_institution_name
         from ._errors import DuplicateInstitutionError
-        from ._rules import _check_country, _check_kind, _clean_institution_name
 
         with self._write() as session:
             row = self._row(session, institution_id)

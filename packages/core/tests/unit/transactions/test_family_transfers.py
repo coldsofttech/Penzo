@@ -12,7 +12,7 @@ from penzo.transactions import LockedValueError
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
     from penzo.transactions import Transaction
 
 _DAY = date(2026, 1, 2)

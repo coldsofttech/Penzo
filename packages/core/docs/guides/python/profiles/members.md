@@ -15,18 +15,18 @@ from penzo.profiles import Avatar, ProfileType, TaxRegion
 
 # 1. The admin creates a temporary password and hands it to Ravi.
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         ravi = next(p for p in session.profiles.list() if p.name == "Ravi")
         temporary = session.profiles.reset_password(ravi.id)
         print(temporary)  # shown once
 
 # 2. Ravi chooses their profile and signs in.
 with penzo.client() as client:
-    family = client.family.list()[0]
-    choices = client.family.sign_ins(family.id)  # readable before anyone signs in
+    family = client.families.list()[0]
+    choices = client.families.sign_ins(family.id)  # readable before anyone signs in
     ravi = next(c for c in choices if c.name == "Ravi")
 
-    with client.family.login(family.name, temporary, ravi.id) as session:
+    with client.families.login(family.name, temporary, ravi.id) as session:
         print(session.must_change_password)  # True
         session.change_password(temporary, "ravis-own-password")
         print(session.must_change_password)  # False
@@ -50,7 +50,7 @@ region and date of birth. Anything reserved for the admin raises
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         profiles = session.profiles
         mia = next(p for p in profiles.list() if p.name == "Mia")
 

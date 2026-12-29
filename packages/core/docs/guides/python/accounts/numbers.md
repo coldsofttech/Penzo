@@ -16,7 +16,7 @@ keywords, and `AccountDetails` accepts any that suit its type.
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         accounts = session.accounts
         bills = next(a for a in accounts.list() if a.name == "Everyday")
 

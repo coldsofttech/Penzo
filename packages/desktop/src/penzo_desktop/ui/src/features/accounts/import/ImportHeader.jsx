@@ -1,9 +1,10 @@
 import Icon from '../../../shared/components/Icon/Icon.jsx';
 import PageHeader from '../../../shared/components/PageHeader/PageHeader.jsx';
 import { TYPE_ICONS } from '../types.js';
+import { ACCOUNTS_PAGE } from './importPage.js';
 
 /** The page's title, the account as badges and, as `children`, the steps. */
-export default function ImportHeader({ account, children }) {
+export default function ImportHeader({ account, page = ACCOUNTS_PAGE, children }) {
   const badges = (
     <span className="account-tags import-badges">
       <span className="tag import-badge-account">
@@ -14,7 +15,7 @@ export default function ImportHeader({ account, children }) {
     </span>
   );
   return (
-    <PageHeader icon="wallet2" title="Accounts - Import statement" summary={badges}>
+    <PageHeader {...page} summary={badges}>
       {children}
     </PageHeader>
   );

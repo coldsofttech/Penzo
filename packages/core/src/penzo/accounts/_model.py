@@ -10,7 +10,20 @@ if TYPE_CHECKING:
 
     from ._account_type_enum import AccountType
 
-__all__ = ["Account", "AccountContents", "TransferTarget"]
+__all__ = ["Account", "AccountContents", "CurrencyBalance", "TransferTarget"]
+
+
+@dataclass(frozen=True)
+class CurrencyBalance:
+    """What an account holds in one of its other currencies. The fields are as ``Account``'s."""
+
+    currency: str
+    opening_balance_minor: int | None = None
+    opening_date: date | None = None
+    balance_minor: int | None = None
+    balance_date: date | None = None
+    net_minor: int | None = None
+    net_date: date | None = None
 
 
 @dataclass(frozen=True)
@@ -42,6 +55,13 @@ class Account:
     # With no opening balance, what the transactions add up to. None when there are none.
     net_minor: int | None = None
     net_date: date | None = None
+    # Currencies held besides ``currency``, each with its own balance.
+    other_currencies: tuple[CurrencyBalance, ...] = ()
+
+    @property
+    def currencies(self) -> tuple[str, ...]:
+        """Every currency the account holds, the main one first."""
+        return (self.currency, *(each.currency for each in self.other_currencies))
 
 
 @dataclass(frozen=True)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from ._edit import _AccountEditing
+from ._changes._edit import _AccountEditing
 
 if TYPE_CHECKING:
     from datetime import date
@@ -13,9 +13,9 @@ if TYPE_CHECKING:
     from penzo.money import Currency
 
     from ._account_type_enum import AccountType
-    from ._details import AccountDetails
+    from ._balances._trend import BalanceTrend
     from ._model import Account, TransferTarget
-    from ._trend import BalanceTrend
+    from ._validation._details import AccountDetails
 
 __all__ = ["Accounts"]
 
@@ -58,14 +58,14 @@ class Accounts(_AccountEditing):
         """
         from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
         from penzo.data import new_id, utc_now
-        from penzo.institutions._plan import _check_unlocked, _locked_names
+        from penzo.institutions._custom._plan import _check_unlocked, _locked_names
         from penzo.profiles import ProfileNotFoundError
 
-        from ._balance import _check_opening
-        from ._details import AccountDetails
+        from ._balances._balance import _check_opening
         from ._errors import AccountError
-        from ._identifiers import _check_allowed, _clean_identifier, _identifiers
-        from ._rules import (
+        from ._validation._details import AccountDetails
+        from ._validation._identifiers import _check_allowed, _clean_identifier, _identifiers
+        from ._validation._rules import (
             _check_country,
             _check_currency,
             _check_type,
@@ -162,7 +162,7 @@ class Accounts(_AccountEditing):
         self, *, date_from: date | None = None, date_to: date | None = None, everyone: bool = False
     ) -> tuple[BalanceTrend, ...]:
         """Return how open balances moved over a period. Pro, else ``AccountLimitError``."""
-        from ._trend import _trends
+        from ._balances._trend import _trends
 
         return _trends(self._family, date_from, date_to, everyone)
 
@@ -174,7 +174,7 @@ class Accounts(_AccountEditing):
 
     def has_free_slot(self, account_type: AccountType | str) -> bool:
         """Return whether the plan allows another open account of a type."""
-        from ._rules import _check_type, _group_of
+        from ._validation._rules import _check_type, _group_of
 
         group = _group_of(_check_type(account_type))
         limit = self._limit(group)
@@ -190,7 +190,7 @@ class Accounts(_AccountEditing):
         """
         from penzo.data import parse_id
 
-        from ._removal import _count
+        from ._changes._removal import _count
 
         self._family.require_admin()
         with self._family._sessions()() as session:

@@ -11,7 +11,7 @@ from penzo.transactions import TransactionError, TransactionLimitError
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _PAID, _BACK = date(2025, 11, 3), date(2025, 12, 4)
 

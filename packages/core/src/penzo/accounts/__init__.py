@@ -3,7 +3,16 @@
 from __future__ import annotations
 
 from ._account_type_enum import AccountType
-from ._details import (
+from ._balances._trend import BalancePoint, BalanceTrend
+from ._errors import (
+    AccountError,
+    AccountLimitError,
+    AccountNotFoundError,
+    ReadOnlyAccountError,
+)
+from ._model import Account, AccountContents, CurrencyBalance, TransferTarget
+from ._repo import Accounts
+from ._validation._details import (
     AccountDetails,
     CashAccount,
     CreditAccount,
@@ -12,16 +21,7 @@ from ._details import (
     SavingsAccount,
     WalletAccount,
 )
-from ._errors import (
-    AccountError,
-    AccountLimitError,
-    AccountNotFoundError,
-    ReadOnlyAccountError,
-)
-from ._identifier_rules import identifier_rules
-from ._model import Account, AccountContents, TransferTarget
-from ._repo import Accounts
-from ._trend import BalancePoint, BalanceTrend
+from ._validation._identifier_rules import identifier_rules
 
 __all__ = [
     "Account",
@@ -36,6 +36,7 @@ __all__ = [
     "BalanceTrend",
     "CashAccount",
     "CreditAccount",
+    "CurrencyBalance",
     "CurrentAccount",
     "OtherAccount",
     "ReadOnlyAccountError",

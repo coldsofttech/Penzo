@@ -7,6 +7,7 @@ import {
   suggestAccount,
 } from '../../../api/importers/index.js';
 import { useAction } from '../../../hooks/useAction.js';
+import { currenciesOf } from '../../../shared/currencies.js';
 import { encodeFile, toReview, toSave } from './rows.js';
 import { useJob } from './useJob.js';
 import { usePdfPassword } from './usePdfPassword.js';
@@ -20,6 +21,10 @@ export function useImport(accounts, initial) {
   const from = accounts.find((each) => each.id === initial)?.id;
   const [accountId, setAccountId] = useState(from ?? accounts[0]?.id ?? '');
   const [file, setFile] = useState(null);
+  // One of the account's currencies, when it holds several; empty for its main one.
+  const [picked, setCurrency] = useState('');
+  const account = accounts.find((each) => each.id === accountId);
+  const currency = account && currenciesOf(account).includes(picked) ? picked : '';
   const [staged, setStaged] = useState(null);
   const [readFrom, setReadFrom] = useState('');
   const pdf = usePdfPassword();
@@ -34,7 +39,7 @@ export function useImport(accounts, initial) {
   const [summary, setSummary] = useState(null);
   const action = useAction();
   const { job, track, cancel } = useJob();
-  const source = `${accountId}:${section}:${year}:${file?.content}`;
+  const source = `${accountId}:${currency}:${section}:${year}:${file?.content}`;
 
   /** Run `task`, saying whether it worked. */
   const attempt = async (task) => {
@@ -75,6 +80,7 @@ export function useImport(accounts, initial) {
     const worked = await attempt(async () => {
       const details = {
         account_id: accountId,
+        currency: currency || undefined,
         file_name: file.name,
         content: file.content,
         mapping,
@@ -116,6 +122,7 @@ export function useImport(accounts, initial) {
         : rows;
       const details = {
         account_id: accountId,
+        currency: staged.currency,
         file_name: staged.file_name,
         file_sha256: staged.file_sha256,
         rows: toSave(kept, staged.exponent),
@@ -125,6 +132,7 @@ export function useImport(accounts, initial) {
     });
 
   return {
+    ...{ currency, setCurrency },
     ...{ accountId, setAccountId, file, chooseFile, read, staged, pdf },
     // Whether the chosen account and file are not the ones `staged` came from.
     stale: !staged || source !== readFrom,

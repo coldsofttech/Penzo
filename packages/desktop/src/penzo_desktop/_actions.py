@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from penzo_desktop._money_colours import _read_money_colours, _save_money_colours
 from penzo_desktop._preferences import (
     _read_account_columns,
     _read_accounts_scope,
@@ -31,6 +30,7 @@ from penzo_desktop._preferences import (
     _save_theme,
     _save_transaction_columns,
 )
+from penzo_desktop._preferences._money_colours import _read_money_colours, _save_money_colours
 from penzo_desktop._preferences._widgets import _WIDGET_ACTIONS
 from penzo_desktop._settings import _TITLE, _VERSION
 

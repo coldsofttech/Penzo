@@ -9,6 +9,7 @@ packages/addon-api/    the contract with licensed add-ons (src, tests)
 packages/api/          the HTTP API (src, tests, scripts, docs)
 packages/core/         the penzo package (src, tests, scripts, docs)
 packages/desktop/      the Windows app (src, tests, scripts, installer, docs)
+tools/                 developer scripts, such as PDF redaction (see tools/README.md)
 pyproject.toml         workspace members, dev dependencies and tool configuration
 uv.lock                locked dependencies (commit this file)
 .python-version        Python version used for development

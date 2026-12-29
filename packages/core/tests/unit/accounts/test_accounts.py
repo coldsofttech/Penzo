@@ -13,12 +13,12 @@ from penzo.accounts import (
     AccountNotFoundError,
     ReadOnlyAccountError,
 )
-from penzo.family import NotAllowedError
+from penzo.families import NotAllowedError
 from penzo.profiles import ProfileError, ProfileHasAccountsError
 
 if TYPE_CHECKING:
     import penzo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _member(c: penzo.Client, session: FamilySession) -> tuple[str, str]:
@@ -95,7 +95,7 @@ def test_accounts_are_private_and_settled_on_removal(
 ) -> None:
     mine = session.accounts.create("Mine", "current", "GBP", institution="Acme", country="GB")
     ravi, temporary = _member(c, session)
-    with c.family.login("Smith", temporary, ravi) as member:
+    with c.families.login("Smith", temporary, ravi) as member:
         member.change_password(temporary, "ravis-own-password")
         with pytest.raises(AccountNotFoundError):
             member.accounts.get(mine.id)
@@ -120,7 +120,7 @@ def test_accounts_are_private_and_settled_on_removal(
 
 def test_removal_can_delete_accounts(c: penzo.Client, session: FamilySession) -> None:
     ravi, temporary = _member(c, session)
-    with c.family.login("Smith", temporary, ravi) as member:
+    with c.families.login("Smith", temporary, ravi) as member:
         member.change_password(temporary, "ravis-own-password")
         member.accounts.create("Theirs", "cash", "GBP")
 
@@ -151,7 +151,7 @@ def test_cash_needs_an_institution_to_become_a_held_account(session: FamilySessi
 
 def test_only_the_admin_reads_everyones_accounts(c: penzo.Client, session: FamilySession) -> None:
     ravi, password = _member(c, session)
-    with c.family.login("Smith", password, ravi) as member:
+    with c.families.login("Smith", password, ravi) as member:
         member.change_password(password, "ravis-own-password")
         theirs = member.accounts.create("Ravi's cash", "cash", "GBP")
         with pytest.raises(NotAllowedError):

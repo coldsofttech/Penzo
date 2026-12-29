@@ -8,12 +8,12 @@ from typing import Any, NamedTuple
 __all__: list[str] = []
 
 _MONEY = re.compile(
-    r"^[(\-+]?(?:[£$€₹]|Rs\.?)?-?\d[\d,.' ]*[.,]\d{2}\)?-?(?:\s?(?:CR|DR|C|D))?$", re.IGNORECASE
+    r"^[(\-+]?(?:[£$€₹]|Rs\.?|INR)?-?\d[\d,.' ]*[.,]\d{2}\)?-?(?:\s?(?:CR|DR|C|D))?$", re.IGNORECASE
 )
 _MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
 _DATE = re.compile(
     rf"^(?:\d{{1,2}}[/.\-]\d{{1,2}}(?:[/.\-]\d{{2,4}})?|\d{{4}}-\d{{2}}-\d{{2}}"
-    rf"|\d{{1,2}}[ \-]{_MONTH}(?:[ \-]\d{{2,4}})?|{_MONTH} \d{{1,2}}(?:,? \d{{4}})?)$",
+    rf"|\d{{1,2}}[ \-]{_MONTH}(?:[ \-]\d{{2,4}})?|{_MONTH} ?\d{{1,2}}(?:,? \d{{4}})?)$",
     re.IGNORECASE,
 )
 _YEAR = re.compile(r"^(?:\d{2}|\d{4})$")

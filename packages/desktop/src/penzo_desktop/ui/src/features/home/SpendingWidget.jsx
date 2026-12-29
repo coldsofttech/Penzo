@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
+import { pickCurrency } from '../../shared/money.js';
 import { periodLabel } from '../transactions/periods.js';
 import Donut from './Donut.jsx';
+import { HomeContext } from './HomeContext.js';
 import SpendingList from './SpendingList.jsx';
 import SpendingSettings from './SpendingSettings.jsx';
 import { toSlices } from './slices.js';
@@ -19,6 +21,7 @@ const unfiled = (parent) => (row) =>
 
 /** Money out in the period by category; choosing one shows its subcategories. */
 export default function SpendingWidget({ period: pagePeriod, settings, admin, onChange }) {
+  const { mainCurrency } = useContext(HomeContext);
   const format = useMoney();
   const period = settings.period || pagePeriod;
   const [parent, setParent] = useState(null);
@@ -32,7 +35,7 @@ export default function SpendingWidget({ period: pagePeriod, settings, admin, on
   const [active, setActive] = useState('');
   const icons = useCategoryIcons();
   const currencies = [...new Set((rows ?? []).map((row) => row.currency))];
-  const currency = currencies.includes(settings.currency) ? settings.currency : currencies[0];
+  const currency = pickCurrency(currencies, settings.currency, mainCurrency);
   const money = (minor) => format(minor, currency);
 
   // Fewer rows must not shorten the page, which would make it jump.

@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from datetime import date as _Day
     from decimal import Decimal
 
-__all__ = ["CurrencyTotals", "Transaction", "TransactionFilter", "TransactionPage"]
+__all__ = ["CurrencyTotals", "DailyTotals", "Transaction", "TransactionFilter", "TransactionPage"]
 
 
 @dataclass(frozen=True)
@@ -27,6 +27,7 @@ class NewTransaction:
     merchant: str | None = None
     category_id: str | None = None
     note: str | None = None
+    currency: str | None = None
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,10 @@ class Transaction:
     ``transfer_other_kept`` means deleting this one only unlinks the other side, which was
     imported or is in an account that isn't yours.
     ``transfer_received`` means another profile sent it, so only its note and category change.
+    Between currencies, ``transfer_fee_minor`` is the fee, part of the amount sent, and
+    ``transfer_rate`` is what one unit sent bought after it. The fee also has its own entry,
+    which counts towards nothing: the sending side names it in ``fee_id``, and the entry names
+    the sending side in ``fee_of_id``.
 
     ``refund_of_`` fields name the payment a linked refund returns. ``refunded_minor`` is how
     much of a payment has come back.
@@ -65,8 +70,13 @@ class Transaction:
     transfer_account_id: str | None = None
     transfer_account_name: str | None = field(default=None, repr=False)
     transfer_amount_minor: int | None = field(default=None, repr=False)
+    transfer_currency: str | None = None
     transfer_other_kept: bool = False
     transfer_received: bool = False
+    transfer_fee_minor: int | None = field(default=None, repr=False)
+    transfer_rate: Decimal | None = field(default=None, repr=False)
+    fee_id: str | None = None
+    fee_of_id: str | None = None
     refund_of_id: str | None = None
     refund_of_name: str | None = field(default=None, repr=False)
     refund_of_date: _Day | None = None
@@ -111,8 +121,8 @@ class TransactionFilter:
 class CurrencyTotals:
     """The totals of the filtered transactions in one currency. Currencies are never added.
 
-    Transfers between your own accounts are counted, but are not money in or out. A linked
-    refund is not money in: it reduces money out.
+    Transfers between your own accounts and their fee entries are counted, but are not money
+    in or out. A linked refund is not money in: it reduces money out.
     """
 
     currency: str
@@ -124,6 +134,16 @@ class CurrencyTotals:
     def net_minor(self) -> int:
         """Money in plus money out, which is negative."""
         return self.money_in_minor + self.money_out_minor
+
+
+@dataclass(frozen=True)
+class DailyTotals:
+    """Money in and out on one day in one currency. Money out is negative."""
+
+    date: date
+    currency: str
+    money_in_minor: int
+    money_out_minor: int
 
 
 @dataclass(frozen=True)

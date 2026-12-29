@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _FIXTURES = Path(__file__).parents[2] / "fixtures" / "importers"
 _Page = list[tuple[float, float, str]]

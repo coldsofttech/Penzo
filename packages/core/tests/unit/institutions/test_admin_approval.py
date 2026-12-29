@@ -13,14 +13,14 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
     import penzo
-    from penzo.family._session import FamilySession
+    from penzo.families import FamilySession
 
 
 @pytest.fixture
 def member(c: penzo.Client, session: FamilySession) -> Generator[FamilySession]:
     sam = session.profiles.create("Sam", "adult", date_of_birth=date(1992, 1, 1))
     temporary = session.profiles.reset_password(sam.id)
-    with c.family.login("Smith", temporary, sam.id) as signed_in:
+    with c.families.login("Smith", temporary, sam.id) as signed_in:
         signed_in.change_password(temporary, "another-password-12")
         yield signed_in
 

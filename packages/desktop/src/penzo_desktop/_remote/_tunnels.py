@@ -9,9 +9,6 @@ from penzo_desktop._errors import _UiUnavailableError
 if TYPE_CHECKING:
     import subprocess
 
-_TIMEOUT = 30.0
-_QUICK_URL = r"https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com"
-
 
 def _program(name: str) -> str:
     import shutil
@@ -39,6 +36,8 @@ def _cloudflared(port: int) -> tuple[str, subprocess.Popen[str]]:
     import subprocess
     import threading
 
+    from penzo_desktop._settings import _TUNNELS
+
     command = [_program("cloudflared"), "tunnel", "--no-autoupdate"]
     process = subprocess.Popen(  # noqa: S603
         [*command, "--url", f"http://127.0.0.1:{port}"],
@@ -53,13 +52,13 @@ def _cloudflared(port: int) -> tuple[str, subprocess.Popen[str]]:
     def read() -> None:
         # Keeps draining after the address is found, so cloudflared never blocks on a full pipe.
         for line in process.stderr or ():
-            if match := re.search(_QUICK_URL, line):
+            if match := re.search(_TUNNELS["quick_url_pattern"], line):
                 found.put(match.group())
         found.put(None)
 
     threading.Thread(target=read, daemon=True).start()
     try:
-        url = found.get(timeout=_TIMEOUT)
+        url = found.get(timeout=_TUNNELS["timeout_seconds"])
     except queue.Empty:
         url = None
     if url is None:
@@ -73,6 +72,8 @@ def _tailscale(port: int) -> tuple[str, subprocess.Popen[str]]:
     import json
     import subprocess
 
+    from penzo_desktop._settings import _TUNNELS
+
     program = _program("tailscale")
     try:
         status = json.loads(
@@ -81,7 +82,7 @@ def _tailscale(port: int) -> tuple[str, subprocess.Popen[str]]:
                 capture_output=True,
                 check=True,
                 encoding="utf-8",
-                timeout=_TIMEOUT,
+                timeout=_TUNNELS["timeout_seconds"],
             ).stdout
         )
         name = status["Self"]["DNSName"].rstrip(".")

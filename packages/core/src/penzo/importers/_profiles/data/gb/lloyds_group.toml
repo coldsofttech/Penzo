@@ -56,14 +56,3 @@ date_format = "%d %b %y"
 date = "Date"
 description = "Description"
 amount = "Amount"
-
-[[profile]]
-file_type = "pdf"
-account_types = ["credit"]
-header = ["Date", "Posting Date", "Rate Code", "Description of Transactions", "Amount (£)"]
-date_format = "%d %b %Y"
-
-[profile.columns]
-date = "Date"
-description = "Description of Transactions"
-amount = "Amount (£)"

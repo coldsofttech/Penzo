@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from sqlalchemy.orm import Session
 
     from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
-    from penzo.family._session import FamilySession
+    from penzo.families import FamilySession
 
     from ._model import Account
 
@@ -52,7 +52,7 @@ class _AccountStore:
 
     def _limit(self, group: str, profile_id: str | None = None) -> int | None:
         """Return the plan's limit for a profile, by default the signed-in one. None is no limit."""
-        from penzo.profiles._table import _ProfileRow
+        from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
 
         with self._family._sessions()() as session:
             profile = session.get_one(_ProfileRow, profile_id or self._family.profile_id)
@@ -64,7 +64,7 @@ class _AccountStore:
 
         from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
 
-        from ._rules import _types_in
+        from ._validation._rules import _types_in
 
         query = (
             select(_AccountRow.id)
@@ -81,7 +81,7 @@ class _AccountStore:
     def _claim_slot(self, session: Session, group: str, limit: int | None) -> None:
         """Refuse a change that leaves more open accounts in a group than the plan allows."""
         from ._errors import AccountLimitError
-        from ._rules import _groups
+        from ._validation._rules import _groups
 
         session.flush()
         if limit is not None and len(self._active_ids(session, group)) > limit:
@@ -95,10 +95,10 @@ class _AccountStore:
         from penzo.countries import Country
 
         from ._account_type_enum import AccountType
-        from ._balance import _balances
-        from ._identifiers import _identifiers
+        from ._balances._balance import _balances, _other_balances
         from ._model import Account
-        from ._rules import _group_of, _groups
+        from ._validation._identifiers import _identifiers
+        from ._validation._rules import _group_of, _groups
 
         read_only_profiles: set[str] = set()
         limits: dict[str, dict[str, int | None]] = {}
@@ -108,6 +108,7 @@ class _AccountStore:
             limits[owner] = {group: self._limit(group, owner) for group in _groups()}
         with self._family._sessions()() as session:
             balances, nets = _balances(session, [row.id for row in rows])
+            others = _other_balances(session, [row.id for row in rows])
             writable = {
                 account_id
                 for owner, groups in limits.items()
@@ -139,6 +140,7 @@ class _AccountStore:
                 balance_date=balances.get(row.id, (None, None))[1],
                 net_minor=nets.get(row.id, (None, None))[0],
                 net_date=nets.get(row.id, (None, None))[1],
+                other_currencies=others.get(row.id, ()),
                 **{name: getattr(row, name) for name in _identifiers()},
             )
             for row in rows

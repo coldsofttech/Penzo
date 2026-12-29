@@ -281,6 +281,192 @@
         "title": "Country",
         "type": "string"
       },
+      "Currency": {
+        "description": "An ISO currency code. Each member is also its code: ``Currency.GBP == \"GBP\"``.",
+        "enum": [
+          "AED",
+          "AFN",
+          "ALL",
+          "AMD",
+          "ANG",
+          "AOA",
+          "ARS",
+          "AUD",
+          "AWG",
+          "AZN",
+          "BAM",
+          "BBD",
+          "BDT",
+          "BGN",
+          "BHD",
+          "BIF",
+          "BMD",
+          "BND",
+          "BOB",
+          "BOV",
+          "BRL",
+          "BSD",
+          "BTN",
+          "BWP",
+          "BYN",
+          "BZD",
+          "CAD",
+          "CDF",
+          "CHE",
+          "CHF",
+          "CHW",
+          "CLF",
+          "CLP",
+          "CNY",
+          "COP",
+          "COU",
+          "CRC",
+          "CUC",
+          "CUP",
+          "CVE",
+          "CZK",
+          "DJF",
+          "DKK",
+          "DOP",
+          "DZD",
+          "EGP",
+          "ERN",
+          "ETB",
+          "EUR",
+          "FJD",
+          "FKP",
+          "GBP",
+          "GEL",
+          "GHS",
+          "GIP",
+          "GMD",
+          "GNF",
+          "GTQ",
+          "GYD",
+          "HKD",
+          "HNL",
+          "HRK",
+          "HTG",
+          "HUF",
+          "IDR",
+          "ILS",
+          "INR",
+          "IQD",
+          "IRR",
+          "ISK",
+          "JMD",
+          "JOD",
+          "JPY",
+          "KES",
+          "KGS",
+          "KHR",
+          "KMF",
+          "KPW",
+          "KRW",
+          "KWD",
+          "KYD",
+          "KZT",
+          "LAK",
+          "LBP",
+          "LKR",
+          "LRD",
+          "LSL",
+          "LYD",
+          "MAD",
+          "MDL",
+          "MGA",
+          "MKD",
+          "MMK",
+          "MNT",
+          "MOP",
+          "MRU",
+          "MUR",
+          "MVR",
+          "MWK",
+          "MXN",
+          "MXV",
+          "MYR",
+          "MZN",
+          "NAD",
+          "NGN",
+          "NIO",
+          "NOK",
+          "NPR",
+          "NZD",
+          "OMR",
+          "PAB",
+          "PEN",
+          "PGK",
+          "PHP",
+          "PKR",
+          "PLN",
+          "PYG",
+          "QAR",
+          "RON",
+          "RSD",
+          "RUB",
+          "RWF",
+          "SAR",
+          "SBD",
+          "SCR",
+          "SDG",
+          "SEK",
+          "SGD",
+          "SHP",
+          "SLL",
+          "SOS",
+          "SRD",
+          "SSP",
+          "STN",
+          "SVC",
+          "SYP",
+          "SZL",
+          "THB",
+          "TJS",
+          "TMT",
+          "TND",
+          "TOP",
+          "TRY",
+          "TTD",
+          "TWD",
+          "TZS",
+          "UAH",
+          "UGX",
+          "USD",
+          "USN",
+          "UYI",
+          "UYU",
+          "UYW",
+          "UZS",
+          "VES",
+          "VND",
+          "VUV",
+          "WST",
+          "XAF",
+          "XAG",
+          "XAU",
+          "XBA",
+          "XBB",
+          "XBC",
+          "XBD",
+          "XCD",
+          "XDR",
+          "XOF",
+          "XPD",
+          "XPF",
+          "XPT",
+          "XSU",
+          "XTS",
+          "XUA",
+          "XXX",
+          "YER",
+          "ZAR",
+          "ZMW",
+          "ZWL"
+        ],
+        "title": "Currency",
+        "type": "string"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -587,6 +773,13 @@
             ],
             "title": "Opening Date"
           },
+          "other_currencies": {
+            "items": {
+              "$ref": "#/components/schemas/_CurrencyBalance"
+            },
+            "title": "Other Currencies",
+            "type": "array"
+          },
           "profile_id": {
             "title": "Profile Id",
             "type": "string"
@@ -639,7 +832,8 @@
           "balance_minor",
           "balance_date",
           "net_minor",
-          "net_date"
+          "net_date",
+          "other_currencies"
         ],
         "title": "_Account",
         "type": "object"
@@ -1405,6 +1599,18 @@
             "title": "Account Id",
             "type": "string"
           },
+          "currency": {
+            "anyOf": [
+              {
+                "maxLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
           "file_name": {
             "maxLength": 255,
             "minLength": 1,
@@ -1456,6 +1662,95 @@
           "recovery_key"
         ],
         "title": "_Created",
+        "type": "object"
+      },
+      "_CurrencyBalance": {
+        "description": "What an account holds in one of its other currencies.",
+        "properties": {
+          "balance_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balance Date"
+          },
+          "balance_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balance Minor"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "net_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Date"
+          },
+          "net_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Minor"
+          },
+          "opening_balance_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opening Balance Minor"
+          },
+          "opening_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opening Date"
+          }
+        },
+        "required": [
+          "currency",
+          "opening_balance_minor",
+          "opening_date",
+          "balance_minor",
+          "balance_date",
+          "net_minor",
+          "net_date"
+        ],
+        "title": "_CurrencyBalance",
         "type": "object"
       },
       "_CurrencyTotals": {
@@ -2311,6 +2606,9 @@
             "title": "Is Admin",
             "type": "boolean"
           },
+          "main_currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
           "must_change_password": {
             "title": "Must Change Password",
             "type": "boolean"
@@ -2336,6 +2634,7 @@
           "family",
           "read_only",
           "tax_region",
+          "main_currency",
           "family_transfers",
           "profile_id",
           "is_admin",
@@ -2343,6 +2642,18 @@
           "token"
         ],
         "title": "_LoggedIn",
+        "type": "object"
+      },
+      "_MainCurrency": {
+        "properties": {
+          "main_currency": {
+            "$ref": "#/components/schemas/Currency"
+          }
+        },
+        "required": [
+          "main_currency"
+        ],
+        "title": "_MainCurrency",
         "type": "object"
       },
       "_Mapping": {
@@ -2908,6 +3219,63 @@
           "several_files"
         ],
         "title": "_Options",
+        "type": "object"
+      },
+      "_OtherCurrencies": {
+        "properties": {
+          "currencies": {
+            "items": {
+              "$ref": "#/components/schemas/_OtherCurrency"
+            },
+            "maxItems": 20,
+            "title": "Currencies",
+            "type": "array"
+          }
+        },
+        "required": [
+          "currencies"
+        ],
+        "title": "_OtherCurrencies",
+        "type": "object"
+      },
+      "_OtherCurrency": {
+        "properties": {
+          "currency": {
+            "examples": [
+              "INR"
+            ],
+            "maxLength": 3,
+            "title": "Currency",
+            "type": "string"
+          },
+          "opening_balance_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opening Balance Minor"
+          },
+          "opening_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opening Date"
+          }
+        },
+        "required": [
+          "currency"
+        ],
+        "title": "_OtherCurrency",
         "type": "object"
       },
       "_Password-Input": {
@@ -3481,6 +3849,18 @@
             "title": "Content",
             "type": "string"
           },
+          "currency": {
+            "anyOf": [
+              {
+                "maxLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
           "file_name": {
             "maxLength": 255,
             "minLength": 1,
@@ -3952,6 +4332,9 @@
             "title": "Is Admin",
             "type": "boolean"
           },
+          "main_currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
           "must_change_password": {
             "title": "Must Change Password",
             "type": "boolean"
@@ -3972,6 +4355,7 @@
           "family",
           "read_only",
           "tax_region",
+          "main_currency",
           "family_transfers",
           "profile_id",
           "is_admin",
@@ -4065,6 +4449,24 @@
             "default": ".",
             "title": "Decimal Separator",
             "type": "string"
+          },
+          "digit_groups": {
+            "default": [
+              3,
+              3
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Digit Groups",
+            "type": "array"
           },
           "exponent": {
             "default": 2,
@@ -4337,6 +4739,28 @@
             "title": "Editable",
             "type": "boolean"
           },
+          "fee_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fee Id"
+          },
+          "fee_of_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fee Of Id"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -4449,6 +4873,28 @@
             ],
             "title": "Transfer Amount Minor"
           },
+          "transfer_currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Currency"
+          },
+          "transfer_fee_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Fee Minor"
+          },
           "transfer_id": {
             "anyOf": [
               {
@@ -4463,6 +4909,17 @@
           "transfer_other_kept": {
             "title": "Transfer Other Kept",
             "type": "boolean"
+          },
+          "transfer_rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Rate"
           },
           "transfer_received": {
             "title": "Transfer Received",
@@ -4488,8 +4945,13 @@
           "transfer_account_id",
           "transfer_account_name",
           "transfer_amount_minor",
+          "transfer_currency",
           "transfer_other_kept",
           "transfer_received",
+          "transfer_fee_minor",
+          "transfer_rate",
+          "fee_id",
+          "fee_of_id",
           "refund_of_id",
           "refund_of_name",
           "refund_of_date",
@@ -4521,6 +4983,19 @@
               }
             ],
             "title": "Category Id"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "maxLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One of the account's currencies.",
+            "title": "Currency"
           },
           "date": {
             "format": "date",
@@ -4586,6 +5061,48 @@
             ],
             "description": "The size in the other account's currency.",
             "title": "Transfer Amount Minor"
+          },
+          "transfer_currency": {
+            "anyOf": [
+              {
+                "maxLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The other account's currency.",
+            "title": "Transfer Currency"
+          },
+          "transfer_fee_minor": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Between currencies: minor units of the sending account, inside the amount sent.",
+            "title": "Transfer Fee Minor"
+          },
+          "transfer_rate": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What one unit sent buys. Give it instead of the other account's amount.",
+            "title": "Transfer Rate"
           }
         },
         "required": [
@@ -4661,6 +5178,19 @@
             ],
             "title": "Category Id"
           },
+          "currency": {
+            "anyOf": [
+              {
+                "maxLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One of the account's currencies.",
+            "title": "Currency"
+          },
           "date": {
             "anyOf": [
               {
@@ -4732,6 +5262,48 @@
             ],
             "description": "The size in the other account's currency.",
             "title": "Transfer Amount Minor"
+          },
+          "transfer_currency": {
+            "anyOf": [
+              {
+                "maxLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The other account's currency.",
+            "title": "Transfer Currency"
+          },
+          "transfer_fee_minor": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Between currencies: minor units of the sending account, inside the amount sent.",
+            "title": "Transfer Fee Minor"
+          },
+          "transfer_rate": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What one unit sent buys. Give it instead of the other account's amount.",
+            "title": "Transfer Rate"
           }
         },
         "title": "_TransactionUpdate",
@@ -5669,6 +6241,70 @@
           }
         ],
         "summary": "What deleting an account removes",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/accounts/{account_id}/currencies": {
+      "put": {
+        "description": "Replaces the currencies held besides the main one. Adding one needs Pro.",
+        "operationId": "set_account_currencies_api_v1_accounts__account_id__currencies_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "title": "Account Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_OtherCurrencies"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Account"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set an account's other currencies (Pro)",
         "tags": [
           "accounts"
         ]
@@ -10265,6 +10901,52 @@
         ]
       }
     },
+    "/api/v1/session/main-currency": {
+      "put": {
+        "description": "Admin only. Nothing already recorded is converted.",
+        "operationId": "set_main_currency_api_v1_session_main_currency_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_MainCurrency"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set the main currency",
+        "tags": [
+          "session"
+        ]
+      }
+    },
     "/api/v1/session/password": {
       "post": {
         "description": "Change the signed-in profile's password and log out its other sessions.",
@@ -11078,6 +11760,23 @@
                 }
               ],
               "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 3,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Currency"
             }
           }
         ],

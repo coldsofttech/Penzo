@@ -7,7 +7,7 @@ import pytest
 
 from penzo.accounts import CurrentAccount
 from penzo.countries import Country
-from penzo.family import NotAllowedError
+from penzo.families import NotAllowedError
 from penzo.institutions import (
     DuplicateInstitutionError,
     InstitutionError,
@@ -17,7 +17,7 @@ from penzo.institutions import (
 
 if TYPE_CHECKING:
     import penzo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _account_institution(session: FamilySession) -> str | None:
@@ -66,7 +66,7 @@ def test_only_the_admin_can_change_institutions(c: penzo.Client, session: Family
     assert made_id is not None
     ravi = session.profiles.create("Ravi", "adult", date_of_birth=date(1990, 1, 1))
     temporary = session.profiles.reset_password(ravi.id)
-    with c.family.login("Smith", temporary, ravi.id) as member:
+    with c.families.login("Smith", temporary, ravi.id) as member:
         member.change_password(temporary, "another-password-12")
         assert made in member.institutions.list()
         for change in (

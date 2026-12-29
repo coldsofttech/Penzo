@@ -1,4 +1,7 @@
 import Pager from '../../shared/components/Pager/Pager.jsx';
+import { ConvertedContext } from '../../shared/components/ShowIn/ConvertedContext.js';
+import { useShowIn } from '../../shared/components/ShowIn/useShowIn.jsx';
+import { balanceItems } from '../../shared/currencies.js';
 import { paginate } from '../../shared/paginate.js';
 import AccountFilters from './AccountFilters.jsx';
 import AccountRow from './AccountRow.jsx';
@@ -28,6 +31,11 @@ export default function AccountList({
     </AccountFilters>
   );
   const cards = paginate(matches, paging);
+  const [showIn, converted] = useShowIn({
+    page: 'accounts',
+    items: balanceItems(matches),
+    balances: true,
+  });
 
   // The admin has none of their own, but still needs the way to everyone's.
   if (!accounts.length) {
@@ -40,7 +48,7 @@ export default function AccountList({
   }
 
   return (
-    <>
+    <ConvertedContext value={converted}>
       {view === 'rows' ? (
         <AccountsTable
           accounts={matches}
@@ -51,10 +59,14 @@ export default function AccountList({
           paging={paging}
         >
           {bar}
+          <div className="toolbar-show-in">{showIn}</div>
         </AccountsTable>
       ) : (
         <>
-          <div className="accounts-toolbar">{bar}</div>
+          <div className="accounts-toolbar">
+            {bar}
+            <div className="toolbar-show-in">{showIn}</div>
+          </div>
           <ul className="accounts accounts--cards">
             {cards.shown.map((account) => (
               <AccountRow key={account.id} account={account} {...actionsFor(account)} />
@@ -66,6 +78,6 @@ export default function AccountList({
       {!matches.length && (
         <NoMatches total={accounts.length} family={!!me} onClear={() => setFilters(NO_FILTERS)} />
       )}
-    </>
+    </ConvertedContext>
   );
 }

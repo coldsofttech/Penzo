@@ -46,7 +46,7 @@ class _Categoriser:
 
     def __init__(self, rules: CategoryRules, session: Session) -> None:
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow, _MerchantRow
-        from penzo.merchants._types import _all_types
+        from penzo.merchants._fields._types import _all_types
 
         from ._builtin import _compile
         from ._learn import _learned
@@ -94,7 +94,7 @@ class _Categoriser:
         A hand entry (``typed``) that names no known merchant gets a general one, so that
         what was typed is not turned into a merchant.
         """
-        from penzo.merchants._seed import _merchant_id
+        from penzo.merchants._shipped._seed import _merchant_id
 
         from ._builtin import _builtin
         from ._clean import _find_bundled, _tidy
@@ -158,8 +158,8 @@ class _Categoriser:
 
 def _prepare(rules: CategoryRules) -> None:
     """Bring the shipped categories and merchants up to date before categorising."""
-    from penzo.categories._plan import _sync_plan
-    from penzo.merchants._seed import _sync_merchants
+    from penzo.categories._plans._plan import _sync_plan
+    from penzo.merchants._shipped._seed import _sync_merchants
 
     _sync_plan(rules._family)
     _sync_merchants(rules._family)

@@ -10,6 +10,8 @@ import AccountSummary from './AccountSummary.jsx';
 import DetailsFields from './DetailsFields.jsx';
 import InstitutionField from './InstitutionField.jsx';
 import OpeningFields from './OpeningFields.jsx';
+import OtherCurrencies from './OtherCurrencies.jsx';
+import { heldChanges, heldText } from './otherCurrencies.js';
 import { openingChanges, openingText, preview } from './opening.js';
 import TypeSelect from './TypeSelect.jsx';
 import ViewActions from './ViewActions.jsx';
@@ -27,6 +29,7 @@ export default function AccountForm(props) {
     institutions,
     countries,
     taxRegion,
+    mainCurrency = 'GBP',
     rules,
     onSave,
     onCancel,
@@ -46,12 +49,13 @@ export default function AccountForm(props) {
   const home = REGION_COUNTRY.get(taxRegion) ?? 'GB';
   const [picked, setCountry] = useState(account?.country ?? home);
   const [currency, setCurrency] = useState(
-    account?.currency ?? COUNTRY_CURRENCY.get(picked) ?? 'GBP',
+    account?.currency ?? COUNTRY_CURRENCY.get(picked) ?? mainCurrency,
   );
   const [limited, setLimited] = useState(false);
   const [opening, setOpening] = useState(() => openingText(account));
   const [asOf, setAsOf] = useState(account?.opening_date ?? '');
   const [numbers, setNumbers] = useState(() => storedNumbers(account));
+  const [others, setOthers] = useState(() => heldText(account));
   const action = useAction();
   const held = HELD_TYPES.has(type);
   // Only a type that is not held anywhere may leave its country blank.
@@ -97,6 +101,7 @@ export default function AccountForm(props) {
           country: country || null,
           ...numberChanges(fields, numbers, Boolean(account)),
           ...openingChanges(opening, asOf, type, currency, account),
+          other_currencies: heldChanges(others, type, account, currency),
         })
       }
       aside={
@@ -146,6 +151,7 @@ export default function AccountForm(props) {
                 onChange={setCurrency}
                 options={currencies.map((code) => ({ value: code, label: code }))}
               />
+              <OtherCurrencies {...{ currencies, currency, others, setOthers }} />
             </div>
             {limited && (
               <UpgradePrompt title={ACCOUNT_LIMIT.title} onClose={() => setLimited(false)}>

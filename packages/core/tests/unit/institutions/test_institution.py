@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from penzo.accounts._rules import _clean_institution
+from penzo.accounts._validation._rules import _clean_institution
 from penzo.institutions import Institution, InstitutionKind
 
 

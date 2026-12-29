@@ -7,9 +7,10 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
 
+    from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
+
     from ._kind_enum import NotificationKind
     from ._model import _Entry
-    from ._table import _NotificationRow
 
 __all__: list[str] = []
 
@@ -19,7 +20,7 @@ def _open_rows(
 ) -> dict[str, _NotificationRow]:
     from sqlalchemy import select
 
-    from ._table import _NotificationRow
+    from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
 
     query = select(_NotificationRow).where(
         _NotificationRow.recipient_id == recipient,
@@ -40,9 +41,8 @@ def _close(row: _NotificationRow, outcome: str) -> None:
 
 def _sync(session: Session, recipient: str, kind: NotificationKind, entries: list[_Entry]) -> None:
     """Add what is new, refresh what changed and close what is no longer true."""
+    from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
     from penzo.data import new_id
-
-    from ._table import _NotificationRow
 
     open_rows = _open_rows(session, recipient, kind)
     for entry in entries:

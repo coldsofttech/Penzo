@@ -20,7 +20,7 @@ Pass a member wherever an account takes an institution. This example follows on 
 import penzo
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         account = session.accounts.list()[0]
         print(
             session.accounts.update(account.id, institution=Institution.CAPITAL_ONE).institution
@@ -33,7 +33,7 @@ Type its name. Names that aren't in the list are stored as they are.
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         account = session.accounts.list()[0]
         updated = session.accounts.update(account.id, institution="My Credit Union")
         print(updated.institution)  # My Credit Union

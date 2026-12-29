@@ -11,7 +11,7 @@ export default function TransactionsTable(props) {
   const shows = (column) => columns.includes(column);
   const iconsOf = rowIcons(lookups);
   const partsOf = categoryParts(lookups.categories);
-  const editable = items.filter((each) => each.editable);
+  const editable = items.filter((each) => each.editable && !each.fee_of_id);
   const all = editable.length > 0 && editable.every((each) => selection.ids.has(each.id));
   const header = (column, label) => (
     <SortHeader column={column} label={label} sort={sort} onSort={onSort} />

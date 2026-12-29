@@ -8,7 +8,7 @@ import pytest
 from penzo.profiles import ProfileError, ProfileLimitError
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 class _AddOn:

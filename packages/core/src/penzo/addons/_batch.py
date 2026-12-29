@@ -14,7 +14,7 @@ _MOST = 500
 
 def _invalid(message: str) -> ValueError:
     """An error the API answers as a bad request."""
-    from penzo.categories._errors import CategoryError
+    from penzo.categories import CategoryError
 
     return CategoryError(message)
 
@@ -40,8 +40,8 @@ def _text(arguments: dict[str, Any], key: str) -> str:
 
 def _for_each(items: list[str], act: Callable[[str], object]) -> dict[str, Any]:
     """Do ``act`` for each item. One refused does not stop the others."""
-    from penzo.categories._errors import CategoryError
-    from penzo.institutions._errors import InstitutionError
+    from penzo.categories import CategoryError
+    from penzo.institutions import InstitutionError
 
     done: list[str] = []
     failed: list[dict[str, str]] = []

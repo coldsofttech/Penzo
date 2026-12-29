@@ -106,6 +106,8 @@ def _create() -> None:
         sa.Column("transfer_received", sa.Boolean(), nullable=False, server_default="0"),
         # The bank's wording, kept when the description is overridden.
         sa.Column("original_description", sa.String(500), nullable=True),
+        # On a fee entry, the sending side of the transfer it belongs to.
+        sa.Column("fee_of_id", sa.String(36), nullable=True),
         _link("txn", "account_id", "account"),
         _link("txn", "statement_id", "statement"),
     )
@@ -114,6 +116,7 @@ def _create() -> None:
     # Newest first is how transactions are paged.
     _index("txn", "date", "id")
     _index("txn", "transfer_id")
+    _index("txn", "fee_of_id")
     _table(
         "txn_line",
         sa.Column("id", sa.String(36), nullable=False),

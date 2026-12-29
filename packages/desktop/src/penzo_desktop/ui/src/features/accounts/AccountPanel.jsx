@@ -24,6 +24,7 @@ export default function AccountPanel(props) {
           countries={data.countries}
           rules={data.rules}
           taxRegion={session.tax_region}
+          mainCurrency={session.main_currency}
           onSave={props.onSave}
           onEdit={props.onEdit}
           onReopen={props.onReopen}

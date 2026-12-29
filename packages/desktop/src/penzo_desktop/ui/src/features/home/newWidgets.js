@@ -30,6 +30,12 @@ export function keptLayout(saved, next, free) {
   return kept;
 }
 
-/** What can be added on this plan. */
-export const onPlan = (options, free) =>
-  free ? options : options.filter((option) => option.value !== FREE_ONLY);
+// Drawn by the currency add-on, so offered only with it.
+const CONVERTED = ['currency', 'net_worth'];
+
+/** What can be added on this plan; `converts` says the currency add-on is there. */
+export const onPlan = (options, free, converts = false) =>
+  options
+    .filter((option) => free || option.value !== FREE_ONLY)
+    .filter((option) => converts || !CONVERTED.includes(option.value))
+    .map((option) => (CONVERTED.includes(option.value) ? { ...option, pro: true } : option));

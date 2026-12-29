@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useAddonActions } from '../../hooks/useAddonActions.js';
 import AdminBadge from '../../shared/components/AdminBadge/AdminBadge.jsx';
 import GreetingBanner from './greeting/GreetingBanner.jsx';
 import { HomeContext } from './HomeContext.js';
@@ -14,11 +15,15 @@ const NONE = [];
 const nothing = () => {};
 
 /** The dashboard: widgets the profile can arrange. */
-export default function Home({ profile, familyName, admin, profileId, ...links }) {
+export default function Home({ profile, familyName, admin, profileId, mainCurrency, ...links }) {
   const free = useFree();
+  const converts = useAddonActions()('currency.totals');
   const { saved, change, replace } = useHomeWidgets(profileId, free);
   const { notices = NONE, onRead = nothing, onOpen = nothing } = links;
-  const context = useMemo(() => ({ notices, onRead, onOpen }), [notices, onRead, onOpen]);
+  const context = useMemo(
+    () => ({ notices, onRead, onOpen, mainCurrency }),
+    [notices, onRead, onOpen, mainCurrency],
+  );
   const [editing, setEditing] = useState(false);
   const [period, setPeriod] = useState('last_30_days');
   // A name such as "Demo Family" already says what it is.
@@ -39,7 +44,7 @@ export default function Home({ profile, familyName, admin, profileId, ...links }
         {...{ period, editing }}
         onPeriod={setPeriod}
         onEditing={setEditing}
-        addable={onPlan(addable(saved), free)}
+        addable={onPlan(addable(saved), free, converts)}
         onAdd={(id) => replace(added(saved, id))}
       />
       <GettingStarted admin={admin} />

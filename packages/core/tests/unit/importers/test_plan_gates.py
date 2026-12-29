@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from penzo.family import FamilySession
+from penzo.families import FamilySession
 from penzo.importers import ImportRow
 
 _ROWS = [

@@ -21,7 +21,7 @@ from penzo.categories import (
     DuplicateCategoryError,
 )
 from penzo.data import DataError
-from penzo.family import (
+from penzo.families import (
     DuplicateFamilyError,
     FamilyError,
     FamilyLimitError,

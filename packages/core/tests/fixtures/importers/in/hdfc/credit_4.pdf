@@ -1,0 +1,93 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1975 >>
+stream
+BT /F1 9 Tf 27 803 Td (Example Card Statement - every detail is invented) Tj ET
+BT /F1 7 Tf 251 760 Td (Credit Card No. XXXX) Tj ET
+BT /F1 7 Tf 251 745 Td (Statement Date 17 Dec, 2025) Tj ET
+BT /F1 7 Tf 251 730 Td (Billing Period 18 Nov, 2025 - 17 Dec, 2025) Tj ET
+BT /F1 7 Tf 170 165 Td (Domestic Transactions) Tj ET
+BT /F1 7 Tf 170 145 Td (DATE & TIME) Tj ET
+BT /F1 7 Tf 251 145 Td (TRANSACTION DESCRIPTION) Tj ET
+BT /F1 7 Tf 463 145 Td (REWARDS) Tj ET
+BT /F1 7 Tf 530 145 Td (AMOUNT) Tj ET
+BT /F1 7 Tf 568 145 Td (PI) Tj ET
+BT /F1 4 Tf 251 131 Td (SAMPLE HOLDER) Tj ET
+BT /F1 7 Tf 170 116 Td (20/11/2025| 13:29) Tj ET
+BT /F1 7 Tf 251 116 Td (SAMPLE*EXAMPLEAPP) Tj ET
+BT /F1 7 Tf 535.32 116 Td (C) Tj ET
+BT /F1 7 Tf 544.38 116 Td (2.00) Tj ET
+BT /F1 7 Tf 568 116 Td (l) Tj ET
+BT /F1 7 Tf 170 101 Td (24/11/2025| 21:15) Tj ET
+BT /F1 7 Tf 251 101 Td (EXAMPLE BARBECUE SAMPLETON) Tj ET
+BT /F1 7 Tf 521.7 101 Td (C) Tj ET
+BT /F1 7 Tf 530.76 101 Td (5,035.00) Tj ET
+BT /F1 7 Tf 568 101 Td (l) Tj ET
+BT /F1 7 Tf 232 101 Td (EMI) Tj ET
+BT /F1 7 Tf 472 101 Td (+ 66) Tj ET
+BT /F1 7 Tf 170 87 Td (24/11/2025| 00:00) Tj ET
+BT /F1 7 Tf 251 87 Td (SAMPLE*EXAMPLEAPP) Tj ET
+BT /F1 7 Tf 529.28 87 Td (+ C) Tj ET
+BT /F1 7 Tf 544.38 87 Td (2.00) Tj ET
+BT /F1 7 Tf 568 87 Td (l) Tj ET
+BT /F1 7 Tf 170 73 Td (02/12/2025| 21:34) Tj ET
+BT /F1 7 Tf 251 73 Td (EXAMPLE TELECOM LIMSAMPLETON) Tj ET
+BT /F1 7 Tf 527.5400000000001 73 Td (C) Tj ET
+BT /F1 7 Tf 536.6 73 Td (489.00) Tj ET
+BT /F1 7 Tf 568 73 Td (l) Tj ET
+BT /F1 7 Tf 170 59 Td (09/12/2025| 08:02) Tj ET
+BT /F1 7 Tf 251 59 Td (SAMPLE GROCERS) Tj ET
+BT /F1 7 Tf 521.7 59 Td (C) Tj ET
+BT /F1 7 Tf 530.76 59 Td (1,250.00) Tj ET
+BT /F1 7 Tf 568 59 Td (l) Tj ET
+BT /F1 7 Tf 472 59 Td (+ 16) Tj ET
+BT /F1 7 Tf 170 45 Td (15/12/2025| 10:45) Tj ET
+BT /F1 7 Tf 251 45 Td (PAYMENT RECEIVED) Tj ET
+BT /F1 7 Tf 515.66 45 Td (+ C) Tj ET
+BT /F1 7 Tf 530.76 45 Td (3,000.00) Tj ET
+BT /F1 7 Tf 568 45 Td (l) Tj ET
+BT /F1 6 Tf 27 7 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 341 >>
+stream
+BT /F1 9 Tf 27 803 Td (Example Card Statement - every detail is invented) Tj ET
+BT /F1 7 Tf 27 775 Td (Offers on your card) Tj ET
+BT /F1 7 Tf 27 755 Td (TRANSACTIONS) Tj ET
+BT /F1 7 Tf 251 755 Td (TOTAL AMOUNT) Tj ET
+BT /F1 7 Tf 27 740 Td (1) Tj ET
+BT /F1 7 Tf 251 740 Td (C5,035.00) Tj ET
+BT /F1 7 Tf 27 705 Td (Important Information) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000317 00000 n 
+0000002344 00000 n 
+0000002470 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2862
+%%EOF

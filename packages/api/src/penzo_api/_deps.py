@@ -6,7 +6,7 @@ from typing import Annotated
 from fastapi import Depends, HTTPException, Security, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from penzo import Client
-from penzo.family import FamilySession
+from penzo.families import FamilySession
 
 from penzo_api._state import _get_client, _get_registry, _SessionRegistry
 

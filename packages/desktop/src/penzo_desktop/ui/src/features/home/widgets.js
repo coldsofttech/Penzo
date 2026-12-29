@@ -1,6 +1,7 @@
 import {
   ACCOUNTS_DEFAULTS,
   BALANCE_DEFAULTS,
+  CURRENCY_DEFAULTS,
   MONEY_DEFAULTS,
   RECENT_DEFAULTS,
   REVIEW_DEFAULTS,
@@ -38,6 +39,14 @@ export const WIDGETS = [
   { id: 'accounts', type: 'accounts', title: 'Account balances', icon: 'bank', height: 300 },
   { id: 'transfers', type: 'transfers', title: 'Transfers', icon: 'arrow-left-right', height: 300 },
   { id: 'review', type: 'review', title: 'Transfers to review', icon: 'shuffle', height: 200 },
+  {
+    id: 'currency',
+    type: 'currency',
+    title: 'Currency overview',
+    icon: 'currency-exchange',
+    height: 240,
+  },
+  { id: 'net_worth', type: 'net_worth', title: 'Net worth', icon: 'graph-up-arrow', height: 360 },
 ];
 
 const DEFAULTS = new Map([
@@ -52,6 +61,8 @@ const DEFAULTS = new Map([
   ['accounts', ACCOUNTS_DEFAULTS],
   ['transfers', TRANSFERS_DEFAULTS],
   ['review', REVIEW_DEFAULTS],
+  ['currency', CURRENCY_DEFAULTS],
+  ['net_worth', CURRENCY_DEFAULTS],
 ]);
 
 export const settingsFor = (saved, id) => ({

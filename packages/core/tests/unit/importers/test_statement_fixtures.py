@@ -13,7 +13,7 @@ from penzo.importers._pdf._read import _read_pdf
 from penzo.importers._profiles._match import _profile_mapping
 
 if TYPE_CHECKING:
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _ROOT = Path(__file__).parents[2] / "fixtures" / "importers"
 _EXPECTED: dict[str, dict[str, Any]] = json.loads(

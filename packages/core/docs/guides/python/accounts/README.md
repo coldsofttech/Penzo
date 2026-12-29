@@ -15,6 +15,7 @@ These examples follow on from the [profile guide](../profiles/README.md), so rea
 | [Limits and errors](limits.md) | What Free allows, and what is raised |
 | [Manage accounts](managing.md) | Changing, closing and deleting |
 | [Accounts and profiles](profiles.md) | Privacy, and removing a profile |
+| [Balances](balances.md) | Balance over time, other currencies and transfer targets |
 
 ## Account types
 

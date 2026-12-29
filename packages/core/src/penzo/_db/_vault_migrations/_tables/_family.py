@@ -17,7 +17,11 @@ def _create() -> None:
         sa.Column("name", sa.String(60), nullable=False),
         sa.Column("kind", sa.String(20), nullable=False),
         sa.Column("country", sa.String(2), nullable=True),
+        # Who added it, while it waits for the admin's approval.
+        sa.Column("owner_id", sa.String(36), nullable=True),
+        sa.Column("dismissed", sa.Boolean(), nullable=False, server_default=sa.false()),
     )
+    op.create_index("ix_institution_owner_id", "institution", ["owner_id"])
     # Names typed on accounts that the admin dismissed.
     op.create_table(
         "dismissed_institution",

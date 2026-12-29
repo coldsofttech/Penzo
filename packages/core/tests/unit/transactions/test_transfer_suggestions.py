@@ -11,7 +11,7 @@ from penzo.transactions import TransactionLimitError, TransactionNotFoundError
 
 if TYPE_CHECKING:
     from penzo.accounts import Account
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _day(number: int) -> date:

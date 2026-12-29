@@ -33,19 +33,23 @@ def _read_pdf(
     """
     from .._errors import StatementError
     from .._shared import _settings, _Table
+    from ._card import _card_rows, _joined_headings
     from ._choose import _chosen
     from ._grid import _under_headings
     from ._lines import _lines
     from ._loose import _without_headings
     from ._open import _pages
     from ._sections import _sections
+    from ._stacked import _by_type_code
+    from ._timed import _timed_rows
     from ._years import _add_years
 
     pages = [
-        _lines(words) for words in _pages(data, password, progress=progress, cancelled=cancelled)
+        _timed_rows(_joined_headings(_lines(words)))
+        for words in _pages(data, password, progress=progress, cancelled=cancelled)
     ]
     tables = {
-        name: _under_headings(part) or _without_headings(part)
+        name: _by_type_code(part) or _under_headings(part) or _without_headings(part)
         for name, part in _sections(pages).items()
     }
     columns, rows = _chosen(tables, section)
@@ -60,6 +64,7 @@ def _read_pdf(
     text = "\n".join(
         " ".join(phrase.text for phrase in line.phrases) for lines in pages for line in lines
     )
+    rows = _card_rows(columns, rows)
     _add_years(columns, rows, text, month_first, year)
     return _Table(columns, list(enumerate(rows, start=1)))
 

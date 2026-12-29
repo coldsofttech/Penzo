@@ -6,19 +6,16 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Generator
     from datetime import date
     from pathlib import Path
     from typing import Any
 
     from penzo import Client
 
-_PREFIX = "penzo-demo-"
-_DATA_DIR_VARIABLE = "PENZO_API_DATA_DIR"
-
 
 @contextmanager
-def _demo_data(data: dict[str, Any] | None = None) -> Iterator[Path]:
+def _demo_data(data: dict[str, Any] | None = None) -> Generator[Path]:
     """Keep all data in a new temporary folder, and delete it on the way out.
 
     Families, settings, licence and preferences all live in the data folder, so nothing of the
@@ -36,12 +33,13 @@ def _demo_data(data: dict[str, Any] | None = None) -> Iterator[Path]:
     import tempfile
     from pathlib import Path
 
-    from penzo_api import logout_all
-    from penzo_api.config import get_settings
+    from penzo_api import get_settings, logout_all
 
-    folder = Path(tempfile.mkdtemp(prefix=_PREFIX))
-    before = os.environ.get(_DATA_DIR_VARIABLE)
-    os.environ[_DATA_DIR_VARIABLE] = str(folder)
+    from penzo_desktop._settings import _DEMO_DATA_DIR_VARIABLE, _DEMO_PREFIX
+
+    folder = Path(tempfile.mkdtemp(prefix=_DEMO_PREFIX))
+    before = os.environ.get(_DEMO_DATA_DIR_VARIABLE)
+    os.environ[_DEMO_DATA_DIR_VARIABLE] = str(folder)
     get_settings.cache_clear()
     try:
         if data is not None:
@@ -50,9 +48,9 @@ def _demo_data(data: dict[str, Any] | None = None) -> Iterator[Path]:
     finally:
         logout_all()
         if before is None:
-            os.environ.pop(_DATA_DIR_VARIABLE, None)
+            os.environ.pop(_DEMO_DATA_DIR_VARIABLE, None)
         else:
-            os.environ[_DATA_DIR_VARIABLE] = before
+            os.environ[_DEMO_DATA_DIR_VARIABLE] = before
         get_settings.cache_clear()
         shutil.rmtree(folder, ignore_errors=True)
 
@@ -69,7 +67,7 @@ def _seed(folder: Path, data: dict[str, Any]) -> None:
         _install_license(folder, data["license"])
     try:
         with penzo.client(folder) as client:
-            client.family.create(
+            client.families.create(
                 data["family"], data["password"], admin["name"], _born(admin["age"])
             )
             _add_contents(client, data)
@@ -91,7 +89,7 @@ def _add_contents(client: Client, data: dict[str, Any]) -> None:
     from penzo_desktop._demo._catalog import _add_catalog
 
     family, password = data["family"], data["password"]
-    session = client.family.login(family, password)
+    session = client.families.login(family, password)
     # The admin's own banks and companies come first, so accounts can be held with them.
     for institution in data.get("institutions", []):
         session.institutions.create(
@@ -108,7 +106,7 @@ def _add_contents(client: Client, data: dict[str, Any]) -> None:
         )
         # A new profile starts with a temporary password, which it must replace.
         temporary = session.profiles.reset_password(profile.id)
-        signed_in = client.family.login(family, temporary, profile.id)
+        signed_in = client.families.login(family, temporary, profile.id)
         signed_in.change_password(temporary, password)
         _add_accounts(signed_in, member)
 

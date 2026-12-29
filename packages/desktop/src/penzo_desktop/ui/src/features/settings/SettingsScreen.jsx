@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { runAddonAction } from '../../api/addons/index.js';
+import AddonSlot from '../../shared/components/AddonSlot/AddonSlot.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 import Tabs from '../../shared/components/Tabs/Tabs.jsx';
 import AboutSettings from './AboutSettings.jsx';
@@ -21,6 +23,8 @@ const TABS = [
 ];
 // The tabs holding only what the admin can do.
 const ADMIN_TABS = new Set(['family', 'license']);
+// The add-on has no sign-in of its own, so it is given the call to make.
+const RATE_PROPS = { run: runAddonAction };
 
 export default function SettingsScreen(props) {
   const {
@@ -53,9 +57,12 @@ export default function SettingsScreen(props) {
         <div {...panel('family')}>
           <FamilySettings
             taxRegion={session.tax_region}
+            mainCurrency={session.main_currency}
             familyTransfers={session.family_transfers}
             onSession={onSession}
           />
+          {/* Pro: how each pair of currencies gets its rate. */}
+          <AddonSlot slot="currency-settings" props={RATE_PROPS} />
           <div className="tiles recovery-tiles">
             <CheckRecoveryKey familyName={session.family.name} />
             <ReplaceRecoveryKey familyName={session.family.name} />

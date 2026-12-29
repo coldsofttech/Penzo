@@ -69,8 +69,12 @@ class Money:
         """
         info = _load()[self.currency]
         whole, _, fraction = self.to_string().removeprefix("-").partition(".")
-        head = len(whole) % 3 or 3
-        groups = [whole[:head], *(whole[i : i + 3] for i in range(head, len(whole), 3))]
+        size, others = info.get("digit_groups", (3, 3))
+        groups: list[str] = []
+        while len(whole) > size:
+            groups.insert(0, whole[-size:])
+            whole, size = whole[:-size], others
+        groups.insert(0, whole)
         text = info["thousands_separator"].join(groups)
         if fraction:
             text += info["decimal_separator"] + fraction

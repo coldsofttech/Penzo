@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session
 
-    from penzo.family._session import FamilySession
+    from penzo.families import FamilySession
 
 __all__: list[str] = []
 
@@ -29,7 +29,7 @@ class _Store:
 
     @contextmanager
     def _write(self) -> Generator[Session]:
-        from penzo.family._errors import ReadOnlyFamilyError
+        from penzo.families import ReadOnlyFamilyError
 
         if self._family.read_only:
             raise ReadOnlyFamilyError("This family is read-only on the current plan.")
@@ -46,7 +46,7 @@ class _Store:
 
     def _row(self, session: Session, row_id: str, table: Any = None) -> Any:
         """Return one row the signed-in profile can use."""
-        from penzo.categories._errors import CategoryNotFoundError
+        from penzo.categories import CategoryNotFoundError
         from penzo.data import parse_id
 
         row = session.get(table or self._table(), parse_id(row_id))

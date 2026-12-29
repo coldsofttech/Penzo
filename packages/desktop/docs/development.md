@@ -8,7 +8,7 @@ How to work on the `penzo-desktop` package (`packages/desktop`). For how it is b
 ```text
 src/penzo_desktop/      the Python host
 src/penzo_desktop/ui/   the front end, with its tests beside the sources
-tests/                  unit/ and integration/ tests of the host
+tests/                  unit/ and integration/ tests of the host; unit/ mirrors the source folders
 scripts/                build.py and its helpers
 installer/              PyInstaller and NSIS files
 setup.py                compiles the package with Nuitka when PYD_BUILD=1
@@ -41,6 +41,8 @@ Run only what your change touches. See [Testing](testing.md).
 - Business logic stays in `penzo` and `penzo-api`; the host only opens the window and serves.
 - Import modules inside the function or under `TYPE_CHECKING`.
 - Aim for source files of 200 lines or fewer; 300 is the limit.
+- Put fixed values in the TOML files of `_config/`; see
+  [Settings](architecture.md#settings).
 - Record changes in the `[Unreleased]` section of `CHANGELOG.md`.
 
 ## Building and releasing

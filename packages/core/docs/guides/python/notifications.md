@@ -7,7 +7,7 @@ approval. Other profiles receive none. Each kind has a `.code` (`approval`) and 
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         for each in session.notifications.list():
             print(each.title, each.text, each.read, each.resolved, each.outcome)
             session.notifications.mark_read(each.id)

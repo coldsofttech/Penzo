@@ -54,6 +54,7 @@ select = ["B", "C4", "E", "F", "I", "PT", "RUF", "S", "SIM", "T20", "UP", "W"]
 [tool.ruff.lint.per-file-ignores]
 "packages/*/tests/**" = ["S101", "S603"]  # assert and subprocess are fine in tests
 "scripts/**" = ["S603", "S607", "T201"]  # scripts call trusted tools and print progress
+"tools/**" = ["T201"]  # command-line tools report to the console
 
 [tool.mypy]
 strict = true

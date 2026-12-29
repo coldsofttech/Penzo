@@ -1,11 +1,24 @@
 import { exponentOf, toMinor, toText } from '../../shared/money.js';
+import { fxDetails } from './fx.js';
 import { isHiddenLink } from './transfer.js';
+
+/** The currency of a transfer's other side. */
+const theirCurrency = (transaction, accounts) =>
+  transaction.transfer_currency ??
+  accounts.find((each) => each.id === transaction.transfer_account_id)?.currency;
 
 /** The other side's amount, as typed. It is only shown when the currencies differ. */
 function received(transaction, accounts) {
-  const { transfer_amount_minor: minor, transfer_account_id: id } = transaction;
-  const currency = accounts.find((each) => each.id === id)?.currency;
+  const { transfer_amount_minor: minor } = transaction;
+  const currency = theirCurrency(transaction, accounts);
   return minor && currency ? toText(Math.abs(minor), exponentOf(currency)) : '';
+}
+
+/** The fee, as typed. It is in the currency of the side that sends. */
+function feeText(transaction, accounts) {
+  const { amount_minor: minor, currency, transfer_fee_minor: fee } = transaction;
+  const from = minor < 0 ? currency : theirCurrency(transaction, accounts);
+  return fee && from ? toText(fee, exponentOf(from)) : '';
 }
 
 /** What to do about the other side. Nothing is sent when it stays as it is. */
@@ -14,13 +27,14 @@ function linkDetails(values, transaction, other) {
   const chosen = values.transfer && other ? other.id : null;
   if (values.transfer && isHiddenLink(transaction)) return {};
   const details = {};
-  if (chosen !== before || (!chosen && transaction?.transfer_id)) {
+  const moved =
+    chosen && transaction?.transfer_currency && other.currency !== transaction.transfer_currency;
+  if (chosen !== before || moved || (!chosen && transaction?.transfer_id)) {
     details.transfer_account_id = chosen;
   }
+  if (chosen && other.other_currencies?.length) details.transfer_currency = other.currency;
   if (chosen && values.currency !== other.currency) {
-    const minor = toMinor(values.received, exponentOf(other.currency));
-    if (!minor || minor < 0) throw new Error(`Enter the amount in ${other.currency}.`);
-    details.transfer_amount_minor = minor;
+    Object.assign(details, fxDetails(values, values.currency, other));
   }
   return details;
 }
@@ -39,6 +53,10 @@ export function startValues(transaction, accounts, today) {
       note: '',
       transfer_account_id: '',
       received: '',
+      fee: '',
+      rate: '',
+      own_currency: '',
+      their_currency: '',
     };
   }
   const { amount_minor: minor, currency } = transaction;
@@ -53,6 +71,10 @@ export function startValues(transaction, accounts, today) {
     note: transaction.note ?? '',
     transfer_account_id: transaction.transfer_account_id ?? '',
     received: received(transaction, accounts),
+    fee: feeText(transaction, accounts),
+    rate: '',
+    own_currency: currency,
+    their_currency: transaction.transfer_currency ?? '',
   };
 }
 

@@ -38,7 +38,7 @@ import penzo
 from penzo.profiles import Avatar, ProfileType, TaxRegion
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         profiles = session.profiles
         profiles.create(
             "Ravi", ProfileType.ADULT, date_of_birth=date(1990, 7, 2), avatar=Avatar.MOON
@@ -63,8 +63,8 @@ Pass the enum member, such as `Avatar.MOON`, or its value, such as `"moon"`. `.c
 the name to show, such as `Piggy bank`. `list(Avatar)` gives
 the free ones. With the Pro families add-on, `from penzo_addon_families import ProAvatar` gives the Pro ones, such
 as `ProAvatar.ROCKET`.
-`client.family.avatars()` lists every avatar installed, `client.family.premium_avatars()` those the
-add-ons add, and `client.family.locked_avatars()` those that cannot be chosen.
+`client.families.avatars()` lists every avatar installed, `client.families.premium_avatars()` those the
+add-ons add, and `client.families.locked_avatars()` those that cannot be chosen.
 
 | Group | Values |
 | --- | --- |

@@ -11,7 +11,7 @@ from penzo.importers import ColumnMapping, StatementError
 
 if TYPE_CHECKING:
     import penzo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 _COLUMNS = ["Date", "Description", "Amount"]
 _MAPPING = ColumnMapping("Date", "Description", amount="Amount", date_format="%d/%m/%Y")
@@ -47,7 +47,7 @@ def test_a_junior_uses_but_never_creates(c: penzo.Client, session: FamilySession
     junior = session.profiles.create("Kid", "junior", date_of_birth=born).id
     temporary = session.profiles.reset_password(junior)
 
-    with c.family.login("Smith", temporary, junior) as theirs:
+    with c.families.login("Smith", temporary, junior) as theirs:
         theirs.change_password(temporary, _OWN)
         account = _account(theirs)
         formats = theirs.importers.formats

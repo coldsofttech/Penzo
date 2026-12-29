@@ -12,7 +12,7 @@ from datetime import date
 import penzo
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         profiles = session.profiles
         mia = next(p for p in profiles.list() if p.name == "Mia Rose")
 
@@ -25,7 +25,7 @@ with penzo.client() as client:
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         profiles = session.profiles
         mia = next(p for p in profiles.list() if p.name == "Mia Rose")
 
@@ -40,7 +40,7 @@ A profile with accounts can only be removed once you say what to do with them: s
 
 ```python
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         profiles = session.profiles
         for junior in profiles.due_for_adulthood():  # today, or pass a date
             profiles.convert_to_adult(junior.id)
@@ -58,7 +58,7 @@ Profile errors are subclasses of `ProfileError`, which is a `ValueError`.
 from penzo.profiles import DuplicateProfileError, ProfileLimitError, ProfileType
 
 with penzo.client() as client:
-    with client.family.login("Smith", "green-lantern-evening") as session:
+    with client.families.login("Smith", "green-lantern-evening") as session:
         try:
             session.profiles.create("Kim", ProfileType.ADULT, date_of_birth=date(1995, 1, 1))
         except ProfileLimitError as error:

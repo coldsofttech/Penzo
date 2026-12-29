@@ -4,8 +4,13 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+- Add-on hooks: `session.addon_data()`, `transactions.daily_totals()` and the `multi_currency_accounts` add-on method.
+- Pro: `accounts.set_currencies()`, `Account.other_currencies`, and a `currency` for transactions and statement imports.
+
 ### Added
 
+- `transfer_fee_minor` and `transfer_rate` on transfers between currencies. The fee also has its own linked entry (`fee_id`, `fee_of_id`), left out of balances and totals.
+- A family main currency: `main_currency` and `set_main_currency` on the session, and `TaxRegion.currency`.
 - Imported descriptions can be overridden; `original_description` keeps the statement's wording.
 - Accounts with no opening balance report the net of their transactions.
 - Filter transactions by money in or out, uncategorised or no merchant.
@@ -50,10 +55,16 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Changed
 
+- `client.family` is now `client.families`, and the `penzo.family` package is now `penzo.families`.
+- Statement profiles for Pro banks, such as Starling and Santander, now come with Pro. Add-ons can supply bank profiles.
 - `penzo.client()` now takes a data folder, and data is updated to the latest layout when opened. `penzo-core` depends on SQLAlchemy, Alembic, SQLCipher, argon2-cffi and cryptography.
 
 ### Fixed
 
+- HDFC credit card PDF statements that show a time beside each date now import.
+- HDFC savings account PDF statements now import, with whole descriptions across pages.
+- Axis savings account PDF statements now import, with each description on its own transaction.
+- `Money.format()` groups INR in lakhs; `Currency.digit_groups` says how.
 - Compiled wheels can create and open families.
 - Opening a new data file from several programs at once no longer fails, and a failed update leaves it unchanged.
 - The data file is no longer created in the current folder when the system data folder setting is empty.

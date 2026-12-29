@@ -10,7 +10,7 @@ from penzo.notifications import NotificationKind, NotificationNotFoundError
 
 if TYPE_CHECKING:
     import penzo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _open(session: FamilySession, name: str, kind: type = CurrentAccount) -> None:
@@ -48,14 +48,14 @@ def test_decisions_stay_as_history(session: FamilySession) -> None:
 def test_other_profiles_see_none_of_the_admins(c: penzo.Client, session: FamilySession) -> None:
     ravi = session.profiles.create("Ravi", "adult", date_of_birth=date(1990, 1, 1))
     temporary = session.profiles.reset_password(ravi.id)
-    with c.family.login("Smith", temporary, ravi.id) as member:
+    with c.families.login("Smith", temporary, ravi.id) as member:
         member.change_password(temporary, "another-password-12")
         _open(member, "Jar")
         assert member.notifications.list() == []
     [told] = session.notifications.list()
     assert "Ravi" in told.text
     with (
-        c.family.login("Smith", "another-password-12", ravi.id) as member,
+        c.families.login("Smith", "another-password-12", ravi.id) as member,
         pytest.raises(NotificationNotFoundError),
     ):
         member.notifications.mark_read(told.id)

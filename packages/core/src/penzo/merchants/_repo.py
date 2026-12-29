@@ -12,10 +12,10 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session
 
+    from ._fields._types import MerchantTypeInfo
     from ._model import MerchantInfo
     from ._region_enum import MerchantRegion
     from ._type_enum import MerchantType
-    from ._types import MerchantTypeInfo
 
 __all__ = ["Merchants"]
 
@@ -36,11 +36,11 @@ class Merchants(_MerchantReview):
 
     def list(self) -> list[MerchantInfo]:
         """Return the merchants the signed-in profile can use, in name order."""
-        from penzo.categories._plan import _sync_plan
+        from penzo.categories._plans._plan import _sync_plan
 
-        from ._info import _merchant_info
-        from ._keywords import _shipped_words
-        from ._seed import _sync_merchants
+        from ._fields._info import _merchant_info
+        from ._shipped._keywords import _shipped_words
+        from ._shipped._seed import _sync_merchants
 
         # The categories come first: an add-on's merchants need theirs.
         _sync_plan(self._family)
@@ -60,7 +60,7 @@ class Merchants(_MerchantReview):
 
     def types(self) -> builtins.list[MerchantTypeInfo]:
         """Return the types a merchant can have, those needing a license marked unavailable."""
-        from ._types import _all_types
+        from ._fields._types import _all_types
 
         return _all_types(self._family)
 
@@ -80,14 +80,14 @@ class Merchants(_MerchantReview):
         """
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._shared._names import _check_unused, _clean
-        from penzo.categories._plan import _check_room, _check_unlocked, _sync_plan
+        from penzo.categories._plans._plan import _check_room, _check_unlocked, _sync_plan
 
-        from ._keywords import _check_may_add, _clean_keywords
-        from ._regions import _region_code
-        from ._seed import _sync_merchants
+        from ._fields._regions import _region_code
+        from ._shipped._keywords import _check_may_add, _clean_keywords
+        from ._shipped._seed import _sync_merchants
 
         clean = _clean(name, self._label)
-        from ._types import _type_code
+        from ._fields._types import _type_code
 
         kind = _type_code(type, self._family)
         where = _region_code(region)
@@ -125,10 +125,10 @@ class Merchants(_MerchantReview):
         """
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._shared._names import _check_unused, _clean
-        from penzo.categories._plan import _check_unlocked, _sync_plan
+        from penzo.categories._plans._plan import _check_unlocked, _sync_plan
 
-        from ._keywords import _check_may_add, _clean_keywords, _shipped_words
-        from ._system import _check_only_category
+        from ._shipped._keywords import _check_may_add, _clean_keywords, _shipped_words
+        from ._shipped._system import _check_only_category
 
         locked = _sync_plan(self._family)
         with self._write() as session:
@@ -146,11 +146,11 @@ class Merchants(_MerchantReview):
                 row.category_id = category.id
             # A type the merchant already has can be kept after its license ends.
             if type is not ... and type != row.type:
-                from ._types import _type_code
+                from ._fields._types import _type_code
 
                 row.type = _type_code(type, self._family)
             if region is not ...:
-                from ._regions import _region_code
+                from ._fields._regions import _region_code
 
                 row.region = _region_code(region)
             if added_keywords is not ...:
@@ -162,7 +162,7 @@ class Merchants(_MerchantReview):
 
     def delete(self, merchant_id: str) -> None:
         """Remove a merchant. Those Penzo ships stay."""
-        from penzo.categories._errors import CategoryError
+        from penzo.categories import CategoryError
         from penzo.data import utc_now
 
         with self._write() as session:
@@ -180,7 +180,7 @@ class Merchants(_MerchantReview):
         return session.scalar(query) or 0
 
     def _to_info(self, row: Any) -> MerchantInfo:
-        from ._info import _merchant_info
-        from ._keywords import _shipped_words
+        from ._fields._info import _merchant_info
+        from ._shipped._keywords import _shipped_words
 
         return _merchant_info(row, _shipped_words(self._family))

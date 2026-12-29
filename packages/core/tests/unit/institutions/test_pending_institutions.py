@@ -7,12 +7,12 @@ import pytest
 
 from penzo.accounts import CreditAccount, CurrentAccount, SavingsAccount
 from penzo.countries import Country
-from penzo.family import NotAllowedError
+from penzo.families import NotAllowedError
 from penzo.institutions import InstitutionError
 
 if TYPE_CHECKING:
     import penzo
-    from penzo.family import FamilySession
+    from penzo.families import FamilySession
 
 
 def _open(session: FamilySession, name: str, institution: str, kind: type = CurrentAccount) -> None:
@@ -55,7 +55,7 @@ def test_merge_and_dismiss(session: FamilySession) -> None:
 def test_only_the_admin_reviews(c: penzo.Client, session: FamilySession) -> None:
     ravi = session.profiles.create("Ravi", "adult", date_of_birth=date(1990, 1, 1))
     temporary = session.profiles.reset_password(ravi.id)
-    with c.family.login("Smith", temporary, ravi.id) as member:
+    with c.families.login("Smith", temporary, ravi.id) as member:
         member.change_password(temporary, "another-password-12")
         _open(member, "Mine", "Jar")
         with pytest.raises(NotAllowedError):
