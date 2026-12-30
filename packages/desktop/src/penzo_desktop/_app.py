@@ -26,7 +26,7 @@ def _build_shell(*, dev: bool = False, window: bool = True, shared: bool = False
     Args:
         dev: Start Vite (``npm run dev``) and show it through Cornea for hot reload.
         window: Open a native window. ``False`` only serves, so a browser can be used.
-        shared: Let any number of browsers in, for the network modes. Cornea's one-browser
+        shared: Let any number of browsers in, for sharing with other devices. Cornea's one-browser
             session is off, so the profile sign-in (and pairing) protect the data.
 
     Raises:
@@ -92,7 +92,13 @@ def _run_ui(
     Raises:
         _UiUnavailableError: If the UI needs Windows, or Cornea is not installed.
     """
+    from penzo.addons import set_sharing_host
+
+    from ._sharing import _DesktopHost
+
     shell = _build_shell(dev=dev, window=window)
+    sharing = _DesktopHost()
+    set_sharing_host(sharing)
     if window:
         from ._downloads import _hide_download_popup
         from ._window import _use_per_monitor_dpi
@@ -107,4 +113,6 @@ def _run_ui(
 
         shell.run(on_ready=lambda ready: on_ready(ready_line(ready)))
     finally:
+        sharing._close()
+        set_sharing_host(None)
         logout_all()

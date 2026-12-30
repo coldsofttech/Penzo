@@ -73,23 +73,19 @@ In Python, many transactions can be added to an account in one step.
 
 To try the app without touching your own data, run `penzo-desktop --demo` for an empty app, or `penzo-desktop --demo data` for one filled with your own sample family and accounts from a `.demo-data.json` file ([how to write it](packages/desktop/docs/guides/demo-data.md)). The terminal shows who to sign in as; the password is the one in your file. Everything you do in a demo is deleted when you close it.
 
-`penzo-desktop --browser` (or `--no-window`) prints an address you can open in a browser instead. It can be combined with `--demo`. On other systems it explains that the window needs Windows; the library and the API work everywhere.
+On other systems `penzo-desktop` explains that the window needs Windows; the library and the API work everywhere.
 
 ### Using Penzo from your phone or another computer
 
-By default only this computer can reach Penzo. Choose a mode to open it from other devices, which only need a browser (except with Tailscale). Keep the computer and Penzo running while you use it.
+With Pro, adults can open **Remote** from the account menu and share Penzo while it is open on this computer. Other devices only need a browser (and Tailscale, if you choose it), and sign in with a profile’s password.
 
-| Command | Who can reach it | You need |
+| Choice | Who can reach Penzo | You need |
 | --- | --- | --- |
-| `penzo-desktop --mode lan` | Devices on your Wi-Fi or network | Nothing else. Your browser warns about the certificate the first time: compare its fingerprint with the one Penzo shows. |
-| `penzo-desktop --mode tailscale` | Your own Tailscale devices | [Tailscale](https://tailscale.com/download), signed in on this computer and on each device, with HTTPS certificates switched on. |
-| `penzo-desktop --mode cloudflared` | **Anyone on the internet** with the address | [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) on this computer. The address changes on every run. |
+| LAN | Devices on your Wi-Fi or network | Nothing else. The browser warns about the certificate the first time: compare its fingerprint with the one Penzo shows. |
+| Tailscale | Your own Tailscale devices | [Tailscale](https://tailscale.com/download), signed in on this computer and on each device, with HTTPS certificates switched on. |
+| Cloudflared | **Anyone on the internet** with the address | [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) on this computer. The address changes every time. |
 
-Each mode prints the address to open, and there is no app window. Press Ctrl+C to stop.
-
-Add `--qr` to show a QR code and pairing code that a device must use before it sees anything. Without it, anyone who can reach the address can create a family, see family and profile names, and try passwords, so use `--qr` with `cloudflared`.
-
-`--mode lan` uses port 8765; change it with `--port`. If Windows asks about the firewall, allow private networks only.
+The page shows the address and a QR code, and by default a pairing code that a device must enter before it sees anything. Without the code, anyone who has the address can create a family, see family and profile names and try passwords. Closing Penzo ends every connection. LAN uses port 8765; if Windows asks about the firewall, allow private networks only.
 
 ### Using Penzo as a library
 

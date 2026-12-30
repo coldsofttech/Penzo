@@ -48,15 +48,7 @@ src/penzo_desktop/
     _tables.py         table columns and page size
     _widgets.py        home page widgets
     _money_colours.py  colours of money in, money out and transfers
-  _remote/           access from other devices: --mode lan, tailscale and cloudflared
-    _serve.py          starts the chosen mode
-    _gateway.py        checks each request from another device
-    _pairing.py        pairing codes and cookies for --qr
-    pairing.html.tmpl  the pairing page
-    _throttle.py       slows down guessing
-    _certs.py          the certificate of --mode lan
-    _forwarder.py      HTTPS for --mode lan
-    _tunnels.py        tailscale and cloudflared
+  _sharing.py        the second server the Pro Remote add-on shares with other devices
   ui/                the front end (React, built with Vite)
 ```
 
@@ -70,14 +62,12 @@ Fixed values live in TOML files in `_config/`, not in the code. `_settings.py` r
 | `demo.penzo.toml` | `--demo`: months of sample data, data file name, temporary folder |
 | `preferences.penzo.toml` | window choices, table columns, page sizes and money colours |
 | `widgets.penzo.toml` | what each home page widget may save |
-| `remote.penzo.toml` | certificate, HTTPS listener, request checks, pairing, throttling and tunnels |
 
 These files ship with the app; they are not settings for users to edit. Keep in mind:
 
 - The front end has to know a new column, widget or colour too.
 - Renaming a preference file or key loses what profiles already saved.
 - `data_dir_variable` must match the variable `penzo-api` reads, or `--demo` uses your own data.
-- `remote.penzo.toml` holds security limits. See [Security](security.md).
 
 ## Packaging
 

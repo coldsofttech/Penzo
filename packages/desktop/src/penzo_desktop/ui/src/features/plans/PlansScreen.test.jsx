@@ -53,6 +53,13 @@ it('compares the plans and leads to the license', async () => {
   expect(screen.getByRole('row', { name: /built-in categorisation rules/ })).toHaveTextContent(
     'Basic: 26 rules',
   );
+  expect(screen.getByRole('row', { name: /Tailscale or Cloudflared/ })).toHaveTextContent(
+    'Not included',
+  );
+  expect(screen.getByRole('row', { name: /your own rules/ })).toHaveTextContent('Not included');
+  expect(screen.getByRole('row', { name: /transactions to CSV/ })).not.toHaveTextContent(
+    'Not included',
+  );
   expect(screen.getByRole('row', { name: /profiles per family/ })).toHaveTextContent('2 / 1');
   expect(screen.getAllByRole('table')).toHaveLength(4);
   expect(screen.getAllByRole('columnheader', { name: /Your plan/ })).toHaveLength(4);

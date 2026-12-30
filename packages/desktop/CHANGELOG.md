@@ -21,6 +21,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Changed
 
+- **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
 - Removing a category asks where its transactions go.
 - `--demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password. What the admin adds waits for approval, except what another member's sample data needs.
 - Accounts and their preview are now laid out like bank cards.
@@ -59,6 +60,6 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 - The admin sees every member's accounts, view only, with a **User name** column and filter that starts on their own.
 - A Banks & companies screen for the admin, and name suggestions that filter as you type when adding an account.
 - An Accounts screen, and a choice to transfer or delete accounts when removing a profile.
-- `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
+- Pro: **Remote** in the account menu shares Penzo over your network, Tailscale or Cloudflared while it is open, with a QR code and pairing code.
 - Create a family, sign in, reset a forgotten password with a recovery key, and log out.
 - A "Who's using Penzo?" profile picker, profile management and settings. Closing the window logs out.

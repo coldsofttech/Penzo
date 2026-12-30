@@ -6,6 +6,7 @@ import PlansScreen from './features/plans/PlansScreen.jsx';
 import MerchantsScreen from './features/categories/MerchantsScreen.jsx';
 import RulesScreen from './features/categories/RulesScreen.jsx';
 import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
+import RemoteScreen from './features/remote/RemoteScreen.jsx';
 import ReportingScreen from './features/reporting/ReportingScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
 import SettingsScreen from './features/settings/SettingsScreen.jsx';
@@ -24,6 +25,8 @@ export default function AppScreen(props) {
   const { moneyColours, onMoneyColours, onSession, onAccountsView, onPageSize, onOpen } = props;
   if (view === 'plans' && session.is_admin) {
     return <PlansScreen onViewLicense={() => onOpen('license')} />;
+  } else if (view === 'remote') {
+    return <RemoteScreen onBack={() => onOpen('home')} />;
   } else if (['settings', 'updates', 'license'].includes(view)) {
     return (
       <SettingsScreen

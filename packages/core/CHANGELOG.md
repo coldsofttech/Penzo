@@ -10,6 +10,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- `penzo.addons` lets an app offer itself for sharing: `set_sharing_host`, `sharing_host`, `SharingHost` and `SharedServer`.
 - `category_rules` takes `conditions`, `actions` and `enabled`, and gains `reorder`.
 - Transactions have `reason` and `needs_review`.
 - `penzo.diagnostics.run()` and `licenses()`, and `Client.diagnostics()`.

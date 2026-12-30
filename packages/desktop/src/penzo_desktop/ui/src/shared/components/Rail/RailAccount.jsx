@@ -27,7 +27,9 @@ export default function RailAccount(props) {
         aria-label={profile ? `Account menu for ${name}` : 'Account menu'}
         aria-expanded={Boolean(place)}
         aria-current={
-          ['settings', 'my-profile', 'plans', 'license'].includes(view) ? 'page' : undefined
+          ['settings', 'my-profile', 'remote', 'plans', 'license'].includes(view)
+            ? 'page'
+            : undefined
         }
         title={expanded ? undefined : name}
         onClick={toggle}
@@ -51,6 +53,7 @@ export default function RailAccount(props) {
             </span>
           </header>
           {page('my-profile', 'My profile', 'person')}
+          {profile && profile.type !== 'junior' && page('remote', 'Remote', 'phone')}
           {admin && planLabel && page('plans', planLabel, 'gem')}
           <ThemeToggle theme={theme} onToggle={onToggleTheme} expanded />
           {page('settings', 'Settings', 'gear')}

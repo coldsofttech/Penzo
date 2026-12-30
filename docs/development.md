@@ -22,6 +22,13 @@ uv.lock                locked dependencies (commit this file)
 
 Each package's `pyproject.toml` holds its metadata and its own tool settings, so tools also work when run from that folder. To add a package, list it under `[tool.uv.workspace]`, extend the ruff, mypy and pytest paths in the root `pyproject.toml`, then add it to CI.
 
+## Debugging the app in a browser
+
+`penzo-desktop --browser` (or `--no-window`) serves the app on this computer and prints its address
+instead of opening a window, so you can use the browser's developer tools. It combines with `--demo`.
+The address signs a browser in, so treat it as a secret. It is a debugging aid, not a way for users
+to reach Penzo: that is the Remote add-on.
+
 ## Tooling
 
 | Purpose | Tool |
