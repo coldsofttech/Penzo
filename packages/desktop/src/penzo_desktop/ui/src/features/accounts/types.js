@@ -1,13 +1,6 @@
-export { TYPE_ICONS } from '../../shared/accountIcons.js';
+import { ACCOUNT_TYPES } from '../../shared/accountIcons.js';
 
-export const ACCOUNT_TYPES = [
-  { value: 'current', label: 'Current' },
-  { value: 'savings', label: 'Savings' },
-  { value: 'credit', label: 'Credit card or finance' },
-  { value: 'cash', label: 'Cash' },
-  { value: 'wallet', label: 'Digital wallet' },
-  { value: 'other', label: 'Other' },
-];
+export { ACCOUNT_TYPES, TYPE_ICONS } from '../../shared/accountIcons.js';
 
 /** Types that are always held with an institution, in a known country. */
 export const HELD_TYPES = new Set(['current', 'savings', 'credit', 'wallet']);

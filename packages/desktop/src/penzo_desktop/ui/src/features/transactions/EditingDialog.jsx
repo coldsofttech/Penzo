@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { addTransaction, updateTransaction } from '../../api/transactions/index.js';
 import { afterSave } from './afterSave.js';
+import { countPast, updatePast } from './pastChanges.js';
+import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
 import FeeDialog from './FeeDialog.jsx';
 import TransactionDialog from './TransactionDialog.jsx';
 
@@ -10,11 +13,16 @@ import TransactionDialog from './TransactionDialog.jsx';
 export default function EditingDialog(props) {
   const { editing, accounts, lookups, change, onSaved, onClose, onOpen } = props;
   const before = editing === 'new' ? undefined : editing;
+  // Set once a new category is saved and earlier transactions could take it too.
+  const [past, setPast] = useState(null);
   const save = async ({ payment_id: paymentId, ...details }) => {
     const saved = before
       ? await updateTransaction(before.id, details)
       : await addTransaction(details);
-    onClose();
+    const moved = before && details.category_id && details.category_id !== before.category_id;
+    const count = moved ? await countPast(saved.id) : 0;
+    if (count) setPast({ id: saved.id, count });
+    else onClose();
     onSaved();
     // The transaction is saved by now, so a refusal here is only reported.
     const { merchant } = details;
@@ -23,6 +31,24 @@ export default function EditingDialog(props) {
       change(() => afterSave({ saved, before, merchants, merchant, paymentId }));
     }
   };
+
+  if (past)
+    return (
+      <ConfirmDialog
+        title={`Update ${past.count} past ${past.count === 1 ? 'transaction' : 'transactions'}`}
+        subtitle="Ones you categorised yourself are left as they are."
+        icon="arrow-repeat"
+        tone="accent"
+        confirmLabel="Update"
+        onConfirm={() => {
+          onClose();
+          change(() => updatePast(past.id));
+        }}
+        onCancel={onClose}
+      >
+        <p>Give earlier transactions from the same merchant this category too?</p>
+      </ConfirmDialog>
+    );
 
   // Keyed, so opening a linked entry starts its form afresh.
   if (before?.fee_of_id)

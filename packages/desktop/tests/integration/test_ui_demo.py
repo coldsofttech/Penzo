@@ -104,7 +104,7 @@ def test_demo_adults_have_an_account_in_different_countries() -> None:
     }
 
 
-def test_demo_family_has_its_own_banks_and_nothing_to_approve() -> None:
+def test_demo_family_has_its_own_banks_waiting_for_approval() -> None:
     with _demo._demo_data(_DATA) as folder, penzo.client(folder) as client:
         family = client.families.list()[0]
         institutions = client.families.login(family.name, _PASSWORD).institutions
@@ -112,7 +112,7 @@ def test_demo_family_has_its_own_banks_and_nothing_to_approve() -> None:
         waiting = institutions.pending()
 
     assert own == ["Penzo", "Riverside Credit Union"]
-    assert waiting == []
+    assert len(waiting) == 2
 
 
 def test_demo_has_its_own_categories_and_merchants() -> None:

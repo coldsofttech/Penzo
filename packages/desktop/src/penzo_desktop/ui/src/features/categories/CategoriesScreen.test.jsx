@@ -80,6 +80,13 @@ describe('CategoriesScreen', () => {
     expect(confirm.disabled).toBe(false);
   });
 
+  it('asks where the transactions of a removed category go', async () => {
+    show();
+    await click('Actions for Groceries');
+    await click('Remove');
+    expect(screen.getByRole('combobox', { name: /Move transactions to/ })).toBeTruthy();
+  });
+
   it('never offers to remove a built-in category', async () => {
     show();
     await click('Actions for Transfers');

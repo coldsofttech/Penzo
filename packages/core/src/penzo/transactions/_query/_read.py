@@ -114,6 +114,8 @@ def _rows(
                 category_id=line.category_id or _uncategorised(),
                 category_name=f"{above} / {name}" if above else name or "",
                 note=line.note,
+                reason=line.reason,
+                needs_review=line.needs_review,
                 imported=row.statement_id is not None,
                 editable=account.profile_id == owner and not account.read_only,
                 transfer_id=row.transfer_id,

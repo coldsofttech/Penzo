@@ -86,16 +86,19 @@ def _install_license(folder: Path, path: str) -> None:
 
 def _add_contents(client: Client, data: dict[str, Any]) -> None:
     from penzo_desktop._demo._accounts import _add_accounts
-    from penzo_desktop._demo._catalog import _add_catalog
+    from penzo_desktop._demo._catalog import _add_catalog, _member_accounts
 
     family, password = data["family"], data["password"]
     session = client.families.login(family, password)
     # The admin's own banks and companies come first, so accounts can be held with them.
+    held = {str(each.get("institution", "")).casefold() for each in _member_accounts(data)}
     for institution in data.get("institutions", []):
         name, kind = institution["name"], institution["kind"]
         country = institution.get("country")
         session.institutions.create(name, kind, country=country)
-        session.institutions.approve(name, name, kind, country=country)
+        # A member can only hold an account with one that is approved.
+        if name.casefold() in held:
+            session.institutions.approve(name, name, kind, country=country)
     _add_catalog(session, data)
     _add_accounts(session, data["admin"])
     for member in data.get("members", []):

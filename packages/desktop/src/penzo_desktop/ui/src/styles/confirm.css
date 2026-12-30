@@ -146,6 +146,7 @@
   font-size: 0.9rem;
 }
 
+.confirm .field select,
 .confirm .confirm-phrase input {
   max-width: none;
 }

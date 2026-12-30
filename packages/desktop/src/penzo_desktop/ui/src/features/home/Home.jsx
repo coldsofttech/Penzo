@@ -19,7 +19,7 @@ const nothing = () => {};
 export default function Home({ profile, familyName, admin, profileId, mainCurrency, ...links }) {
   const free = useFree();
   const converts = useAddonActions()('currency.totals');
-  const charts = useAddon('reporting-widget') !== null;
+  const charts = Boolean(useAddon('reporting-widget'));
   const { saved, change, replace } = useHomeWidgets(profileId, free);
   const { notices = NONE, onRead = nothing, onOpen = nothing } = links;
   const context = useMemo(

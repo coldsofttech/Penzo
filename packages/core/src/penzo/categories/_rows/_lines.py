@@ -31,3 +31,13 @@ def _move_lines(session: Session, category_ids: set[str], into: str) -> None:
         .where(_TxnLineRow.category_id.in_(category_ids))
         .values(category_id=into)
     )
+
+
+def _repoint(session: Session, ids: set[str], into: str) -> None:
+    """Point the categories' rules, merchants and transactions at another one."""
+    from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
+
+    for table in (_RuleRow, _MerchantRow):
+        for linked in _linked(session, table, ids):
+            linked.category_id = into
+    _move_lines(session, ids, into)

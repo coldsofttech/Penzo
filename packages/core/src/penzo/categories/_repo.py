@@ -116,30 +116,22 @@ class Categories(_Limited):
                 row.icon = _check_icon(icon, self._family, self.locked_icons())
         return self._to_info(row)
 
-    def delete(self, category_id: str) -> None:
-        """Remove a category, its subcategories and the rules that choose them.
+    def delete(self, category_id: str, *, into: str | None = None) -> None:
+        """Remove a category and its subcategories.
+
+        A subcategory's transactions, rules and merchants move to its category. A category's
+        move to ``into``. Without it, transactions become Uncategorised, its rules are
+        removed and its merchants have no category.
 
         Raises:
-            CategoryError: If it is a shipped one.
+            CategoryError: If it is a shipped one, or ``into`` cannot take them.
         """
-        from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
-        from penzo.data import utc_now
+        from ._plans._plan import _sync_plan
+        from ._rows._removal import _remove
 
-        from ._rows._lines import _linked, _move_lines
-        from ._rows._seed import _key_id
-
+        locked = _sync_plan(self._family)
         with self._write() as session:
-            row = self._unlocked(session, category_id)
-            gone = [row, *(each for each in self._rows(session) if each.parent_id == row.id)]
-            ids = {each.id for each in gone}
-            now = utc_now()
-            for each in gone:
-                each.deleted_at = now
-            for rule in _linked(session, _RuleRow, ids):
-                rule.deleted_at = now
-            for merchant in _linked(session, _MerchantRow, ids):
-                merchant.category_id = None
-            _move_lines(session, ids, _key_id("other.uncategorised"))
+            _remove(self, session, self._unlocked(session, category_id), into, locked)
 
     def _unlocked(self, session: Session, category_id: str) -> Any:
         """Return a category the profile may rename or remove."""
@@ -152,12 +144,12 @@ class Categories(_Limited):
 
     def merge(self, item_id: str, into: str) -> None:
         """Replace a pending category with one the family has. Admin only."""
-        from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
         from penzo.categories._errors import CategoryError
         from penzo.data import utc_now
 
         from ._plans._plan import _check_unlocked, _sync_plan
-        from ._rows._lines import _linked, _move_lines
+        from ._rows._learned_moves import _move_learned
+        from ._rows._lines import _repoint
 
         locked = _sync_plan(self._family)
         limit = self.subcategory_limit()
@@ -170,10 +162,8 @@ class Categories(_Limited):
             if (row.parent_id is None) != (target.parent_id is None):
                 raise CategoryError("Merge a category into a category, or a subcategory into one.")
             self._settle(session, row, f"Merged into {target.name}", "was merged")
-            for table in (_RuleRow, _MerchantRow):
-                for linked in _linked(session, table, {row.id}):
-                    linked.category_id = target.id
-            _move_lines(session, {row.id}, target.id)
+            _repoint(session, {row.id}, target.id)
+            _move_learned(self._family, session, {row.id}, target.id)
             moved = self._children(session, row.id)
             for child in moved:
                 child.parent_id, child.type = target.id, target.type

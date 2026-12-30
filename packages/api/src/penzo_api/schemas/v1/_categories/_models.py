@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from decimal import Decimal
+from typing import Any
 
 from penzo.categories import CategoryType
 from pydantic import BaseModel, ConfigDict, Field
@@ -95,7 +96,7 @@ class _MerchantUpdate(BaseModel):
 
 
 class _RuleBody(BaseModel):
-    """A rule needs a merchant or some text. Every condition set must match."""
+    """A rule needs at least one condition. Every condition set must match."""
 
     category_id: str
     merchant: str | None = Field(default=None, max_length=60)
@@ -103,6 +104,9 @@ class _RuleBody(BaseModel):
     min_amount: Decimal | None = _AMOUNT
     max_amount: Decimal | None = _AMOUNT
     account_id: str | None = None
+    conditions: dict[str, Any] | None = None
+    actions: dict[str, Any] | None = None
+    enabled: bool = True
 
 
 class _Rule(_Out):
@@ -114,6 +118,9 @@ class _Rule(_Out):
     max_amount: Decimal | None
     account_id: str | None
     shared: bool
+    conditions: dict[str, Any]
+    actions: dict[str, Any]
+    enabled: bool
 
 
 class _Pending(_Out):

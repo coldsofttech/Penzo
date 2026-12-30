@@ -61,6 +61,7 @@ def test_the_full_export_holds_what_the_family_entered(session: FamilySession) -
     assert manifest["counts"]["transactions"] == 2
     assert data["categories"] == []
     assert data["merchants"] == []
+    assert data["rules"] == []
     assert not {"category_rules", "statement_formats"} & set(data)
 
 

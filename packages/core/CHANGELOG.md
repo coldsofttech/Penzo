@@ -10,6 +10,8 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- `category_rules` takes `conditions`, `actions` and `enabled`, and gains `reorder`.
+- Transactions have `reason` and `needs_review`.
 - `penzo.diagnostics.run()` and `licenses()`, and `Client.diagnostics()`.
 - `days_left` and `notice` on the licence status, and `license.dismiss_notice()`.
 - `penzo.exports`: the transaction view as a table or CSV, and a zip of everything the family entered, as CSV or JSON files.
@@ -62,6 +64,8 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Changed
 
+- Creating, changing and applying category rules needs Pro.
+- `categories.delete` takes `into`, and moves a removed subcategory’s transactions to its category.
 - `client.family` is now `client.families`, and the `penzo.family` package is now `penzo.families`.
 - Statement profiles for Pro banks, such as Starling and Santander, now come with Pro. Add-ons can supply bank profiles.
 - `penzo.client()` now takes a data folder, and data is updated to the latest layout when opened. `penzo-core` depends on SQLAlchemy, Alembic, SQLCipher, argon2-cffi and cryptography.

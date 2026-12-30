@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from penzo._engine._clean import _find_bundled
+from penzo._engine import _find_bundled
 from penzo.categories import CategoryError
 from penzo.merchants import MerchantType
 from penzo.merchants._fields import _types

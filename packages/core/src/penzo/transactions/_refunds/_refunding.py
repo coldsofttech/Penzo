@@ -1,4 +1,4 @@
-"""Linking a refund or reimbursement to the payment it returns. Pro."""
+"""Linking a refund or reimbursement to the payment it returns. Pro: the add-on links."""
 
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ if TYPE_CHECKING:
 
 __all__: list[str] = []
 
-_MOST = 50
 _MOST_LINKED = 1000
 
 
@@ -62,32 +61,13 @@ class _TransactionRefunds(_TransactionStore):
     def _payments(
         self, currency: str, amount_minor: int, on: date, search: str | None
     ) -> tuple[Transaction, ...]:
-        from penzo._db._vault_migrations._tables._ledger_tables import _TxnRow
+        """Ask the add-on for the payments. None without Pro."""
+        from penzo.addons._asked import _hook
 
-        from .._model import TransactionFilter
-        from .._query._filters import _conditions
-        from .._query._read import _accounts, _rows
-        from ._refunds import _refunded_of
-
-        if not self.can_link_refunds() or amount_minor <= 0:
+        ask = _hook(self._family, "refund_candidates")
+        if ask is None or not self.can_link_refunds() or amount_minor <= 0:
             return ()
-        accounts = _accounts(self._family, False)
-        wanted = TransactionFilter(search=search, date_to=on)
-        conditions = [
-            *_conditions(wanted, [currency], self._family, everyone=False),
-            _TxnRow.currency == currency,
-            _TxnRow.transfer_id.is_(None),
-            _TxnRow.fee_of_id.is_(None),
-            -_TxnRow.amount_minor - _refunded_of(_TxnRow.id) >= amount_minor,
-        ]
-        with self._family._sessions()() as session:
-            return _rows(
-                session,
-                accounts,
-                conditions,
-                owner=self._family.profile_id,
-                limit=_MOST,
-            )
+        return tuple(ask(self._family, currency, amount_minor, on, search))
 
     def refunds_of(self, payment_id: str) -> tuple[Transaction, ...]:
         """Return the refunds linked to a payment, newest first. Works on any plan.
@@ -123,30 +103,15 @@ class _TransactionRefunds(_TransactionStore):
             TransactionNotFoundError: If the profile has no such transaction.
             ReadOnlyAccountError: If the refund's account is read-only.
         """
-        from penzo._db._vault_migrations._tables._link_tables import _RefundRow
+        from penzo.addons._asked import _hook
 
-        from .._errors import TransactionError, TransactionLimitError
-        from ._refunds import _check_refunds
+        from .._errors import TransactionLimitError
 
-        if not self.can_link_refunds():
+        ask = _hook(self._family, "link_refund")
+        if ask is None or not self.can_link_refunds():
             raise TransactionLimitError("Linking refunds needs Pro.")
         self._check_writable(self.get(transaction_id).account_id)
-        with self._family.accounts._write() as session:
-            row, line = self._found(session, transaction_id)
-            paid, paid_line = self._found(session, payment_id)
-            if row.amount_minor <= 0 or paid.amount_minor >= 0:
-                raise TransactionError("Link money received to a payment.")
-            if row.currency != paid.currency:
-                raise TransactionError("A refund must be in the payment's currency.")
-            if row.transfer_id or paid.transfer_id or paid.fee_of_id:
-                raise TransactionError("A transfer cannot be refunded.")
-            if session.get(_RefundRow, row.id) is not None:
-                raise TransactionError("This refund is already linked.")
-            session.add(
-                _RefundRow(refund_id=row.id, payment_id=paid.id, category_id=line.category_id)
-            )
-            line.category_id = paid_line.category_id
-            _check_refunds(session, row, line)
+        ask(self._family, transaction_id, payment_id)
         return self.get(transaction_id)
 
     def unlink_refund(self, transaction_id: str) -> Transaction:

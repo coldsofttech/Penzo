@@ -7,12 +7,19 @@ from ._categorising_contract import _CategorisingAddon
 from ._currency_contract import _CurrencyAddon
 from ._importing_contract import _ImportingAddon
 from ._linking_contract import _LinkingAddon
+from ._reporting_contract import _ReportingAddon
 
 __all__ = ["Addon"]
 
 
 class Addon(
-    _ActionsAddon, _CategorisingAddon, _CurrencyAddon, _ImportingAddon, _LinkingAddon, Protocol
+    _ActionsAddon,
+    _CategorisingAddon,
+    _CurrencyAddon,
+    _ImportingAddon,
+    _LinkingAddon,
+    _ReportingAddon,
+    Protocol,
 ):
     """A plugin that extends penzo functionality.
 
@@ -112,10 +119,6 @@ class Addon(
 
         Optional: an add-on without it leaves one file at a time.
         """
-        ...
-
-    def money_breakdowns(self) -> bool:
-        """Say whether money can be broken down by month, category and merchant. Optional."""
         ...
 
     def icons(self) -> list[dict[str, Any]]:

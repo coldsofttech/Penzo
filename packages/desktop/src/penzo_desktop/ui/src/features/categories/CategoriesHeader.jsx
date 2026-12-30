@@ -5,7 +5,8 @@ import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 
 /** The top of the list of categories, or of what is waiting to join it. */
 export default function CategoriesHeader(props) {
-  const { reviewing, categories, waiting, full, onReview, onBack, onAdd } = props;
+  const { reviewing, categories, waiting, full, rulesLocked, onReview, onBack, onAdd, onRules } =
+    props;
   if (reviewing) {
     return (
       <PageHeader
@@ -32,6 +33,10 @@ export default function CategoriesHeader(props) {
               <Icon name="chevron-right" />
             </button>
           )}
+          <button type="button" onClick={onRules}>
+            <Icon name="funnel" /> Rules
+            {rulesLocked && <ProBadge />}
+          </button>
           <button type="button" className="button-primary" onClick={onAdd}>
             <Icon name="plus-lg" /> Add a category
             {full && <ProBadge />}

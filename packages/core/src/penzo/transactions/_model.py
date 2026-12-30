@@ -81,6 +81,9 @@ class Transaction:
     refund_of_name: str | None = field(default=None, repr=False)
     refund_of_date: _Day | None = None
     refunded_minor: int = field(default=0, repr=False)
+    # Why it has its category, and whether a rule asked for it to be checked.
+    reason: str | None = field(default=None, repr=False)
+    needs_review: bool = False
 
 
 @dataclass(frozen=True)

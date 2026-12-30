@@ -42,6 +42,9 @@ class _AddOn:
     def merchants(self) -> list[dict[str, Any]]:
         return [_MERCHANT] if self.licensed else []
 
+    def learns_categories(self) -> bool:
+        return self.licensed
+
 
 def _install(session: FamilySession, licensed: bool) -> None:
     session._families._addons = [_AddOn(licensed)]  # type: ignore[list-item]
@@ -71,7 +74,10 @@ def test_a_lapsed_licence_keeps_only_what_is_in_use(session: FamilySession) -> N
     listed = set(_ids(session))
     assert {"Eating out", "Restaurants"} <= listed
     assert "Bonus" not in listed
-    session.category_rules.update(rule.id, restaurants, text="curry house")
+    assert [each.id for each in session.category_rules.list()] == [rule.id]
+    assert session.category_rules.categorise("CURRY").reason == "No rule matched"
+    with pytest.raises(CategoryLimitError):
+        session.category_rules.update(rule.id, restaurants, text="curry house")
     with pytest.raises(CategoryLimitError):
         session.category_rules.create(restaurants, text="pizza")
 

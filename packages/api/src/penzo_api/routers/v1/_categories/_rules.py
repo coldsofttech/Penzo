@@ -29,7 +29,7 @@ def list_rules(signed_in: _SignedInDep) -> list[_Rule]:
 
 @router.post("/category-rules", summary="Add a rule", status_code=status.HTTP_201_CREATED)
 def create_rule(body: _RuleBody, signed_in: _SignedInDep) -> _Rule:
-    """Add a rule. It needs a merchant or some text."""
+    """Add a rule. It needs at least one condition."""
     info = signed_in.session.category_rules.create(**body.model_dump())
     return _Rule.model_validate(info)
 

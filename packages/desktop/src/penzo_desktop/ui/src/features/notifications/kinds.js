@@ -7,6 +7,10 @@ const KINDS = new Map([
     { type: 'Approval', icon: 'tags', action: { label: 'Review', view: 'category-pending' } },
   ],
   [
+    'rule_approval',
+    { type: 'Approval', icon: 'funnel', action: { label: 'Review', view: 'rule-pending' } },
+  ],
+  [
     'merchant_approval',
     { type: 'Approval', icon: 'shop', action: { label: 'Review', view: 'merchant-pending' } },
   ],

@@ -43,3 +43,8 @@ export const BULK_CATEGORY = {
   title: 'Sorting many at once?',
   text: 'With Pro, you can change the category or merchant of every transaction you tick in one go. Free changes them one at a time.',
 };
+
+export const CATEGORY_RULES = {
+  title: 'Want it categorised your way?',
+  text: 'With Pro, you can write your own rules, and Penzo learns from your corrections.',
+};

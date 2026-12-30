@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from sqlalchemy import JSON, String, UniqueConstraint, false
+from typing import Any
+
+from sqlalchemy import JSON, String, UniqueConstraint, false, true
 from sqlalchemy.orm import Mapped, mapped_column
 
 from penzo._db._base import _VaultBase
@@ -55,6 +57,9 @@ class _LearnedRow(_Record, _VaultBase):
     direction: Mapped[str] = mapped_column(String(3))
     name: Mapped[str] = mapped_column(String(100))
     category_id: Mapped[str] = mapped_column(String(36))
+    # How many times running this category was chosen.
+    hits: Mapped[int] = mapped_column(default=1, server_default="1")
+    merchant: Mapped[str | None] = mapped_column(String(60), default=None)
 
 
 class _RuleRow(_Shareable, _VaultBase):
@@ -66,3 +71,8 @@ class _RuleRow(_Shareable, _VaultBase):
     min_amount: Mapped[str | None] = mapped_column(String(24), default=None)
     max_amount: Mapped[str | None] = mapped_column(String(24), default=None)
     account_id: Mapped[str | None] = mapped_column(String(36), default=None)
+    # Further conditions and actions, which a licensed add-on reads.
+    conditions: Mapped[dict[str, Any] | None] = mapped_column(JSON, default=None)
+    actions: Mapped[dict[str, Any] | None] = mapped_column(JSON, default=None)
+    enabled: Mapped[bool] = mapped_column(default=True, server_default=true())
+    position: Mapped[int | None] = mapped_column(default=None)

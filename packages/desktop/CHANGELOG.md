@@ -21,7 +21,8 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Changed
 
-- `--demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password.
+- Removing a category asks where its transactions go.
+- `--demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password. What the admin adds waits for approval, except what another member's sample data needs.
 - Accounts and their preview are now laid out like bank cards.
 - My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
 - The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
@@ -37,6 +38,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- A **Rules** button on Categories opening the Pro rules page, an offer to update past transactions, and why a category was chosen.
 - Licence expiry banner coloured by urgency, days left on the License tab, and Diagnostics under Settings › About.
 - The licence agreement points to the third-party licences, which now include the front end.
 - The installed app no longer carries command-line libraries it does not use.

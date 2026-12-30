@@ -9,7 +9,8 @@ if TYPE_CHECKING:
 
     from sqlalchemy.orm import Session
 
-    from penzo._engine._categorise import _Categoriser
+    from penzo._engine import _Categoriser
+    from penzo.families import FamilySession
 
     from ._model import ImportRow, StagedImport
 
@@ -36,6 +37,7 @@ def _checked(rows: tuple[ImportRow, ...]) -> list[ImportRow]:
 
 
 def _save(
+    family: FamilySession,
     session: Session,
     staged: StagedImport,
     rows: list[ImportRow],
@@ -58,6 +60,7 @@ def _save(
     )
     from penzo.data import new_id, utc_now
     from penzo.money._currency import _exponent
+    from penzo.transactions._transfers._rule_link import _pair_existing
 
     from ._errors import ImportCancelledError
 
@@ -85,7 +88,7 @@ def _save(
             raise ImportCancelledError("The import was cancelled. Nothing was saved.")
         description = " ".join((row.description or "").split())[:500]
         amount = Decimal(row.amount_minor or 0).scaleb(scale)
-        found = categorise(description, amount, staged.account_id)
+        found = categorise(description, amount, staged.account_id, when=row.date)
         txn = _TxnRow(
             id=new_id(),
             created_at=now,
@@ -101,15 +104,18 @@ def _save(
         session.add(txn)
         session.flush()
         added.append(txn.id)
-        session.add(
-            _TxnLineRow(
-                id=new_id(),
-                txn_id=txn.id,
-                amount_minor=txn.amount_minor,
-                currency=currency,
-                category_id=found.category_id or None,
-            )
+        line = _TxnLineRow(
+            id=new_id(),
+            txn_id=txn.id,
+            amount_minor=txn.amount_minor,
+            currency=currency,
+            category_id=found.category_id or None,
+            reason=found.reason[:200],
+            needs_review=found.review,
         )
+        session.add(line)
+        if found.transfer_account_id:
+            _pair_existing(family, session, txn, line, found.transfer_account_id)
         if progress is not None:
             progress(done, len(rows))
     return added

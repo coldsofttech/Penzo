@@ -148,6 +148,8 @@ Copy this to `.demo-data.json` and change it as you like.
 - A category `type` is `spend` (the default), `income`, `excluded` or `neutral`. To add
   subcategories to a built-in category, give its `name` and `subcategories` only.
 - A merchant's `category` and `subcategory` are names, built-in or from this file.
+- Banks and companies, categories and merchants in the file wait for the admin's approval, as when
+  added in the app. A bank or category another member's sample data uses is approved for you.
 - A transaction's `amount_minor` is negative for money out. Its date is counted back from today, so
   the data stays recent: `days_ago` adds it once, and `day_of_month` (1 to 28) adds it every month
   for `months` months (24 if left out).

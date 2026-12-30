@@ -56,6 +56,7 @@ class _TransactionChanges(_TransactionStore):
             TransactionNotFoundError: If the profile has no such transaction.
             ReadOnlyAccountError: If the account is read-only.
         """
+        from penzo._engine import _keys, _rename_keys
         from penzo.categories._plans._plan import _sync_plan
 
         from .._currency import _recurrency
@@ -81,6 +82,8 @@ class _TransactionChanges(_TransactionStore):
         terms = _Terms(transfer_amount_minor, transfer_fee_minor, transfer_rate, transfer_currency)
         with self._family.accounts._write() as session:
             row, line = self._found(session, transaction_id)
+            # What it was learned under, before a new merchant name replaces the old.
+            named = _rename_keys(self._family, row)
             changed = {k: v for k, v in source.items() if getattr(row, k) != v}
             renamed = merchant is not ... and _text(merchant, "Merchant", 60) != row.merchant
             moved = transfer_account_id is not ... or terms.fee is not None or terms.has_fx
@@ -109,7 +112,12 @@ class _TransactionChanges(_TransactionStore):
                 before = line.category_id or _uncategorised()
                 line.category_id = self._category(session, category_id, locked)
                 corrected = corrected or line.category_id != before
-                self._remember(session, [row], line.category_id)
+                line.chosen, line.reason = True, "You chose it"
+                self._remember(session, _keys(self._family, [row]), line.category_id)
+            elif renamed and row.merchant:
+                self._remember(session, named, line.category_id, row.merchant)
+            if category_id is not ...:
+                line.needs_review = False
             if corrected:
                 self._mark_reviewed(session)
             if transfer_account_id is not ...:

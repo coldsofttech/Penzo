@@ -4,14 +4,17 @@ import Icon from '../Icon/Icon.jsx';
 import ProBadge from '../ProBadge/ProBadge.jsx';
 import { moveIn } from './listKeys.js';
 
+const visualOf = (option) => option?.visual ?? (option?.icon && <Icon name={option.icon} />);
+
 /**
  * A dropdown that can show an icon and the Pro badge beside an option, which a native select
- * cannot do. `options` are `{ value, label, icon?, pro?, group? }`; a heading starts each group. When `searchable`, the list opens
+ * cannot do. `options` are `{ value, label, icon?, visual?, pro?, group? }`,
+ * where `visual` is drawn instead of the icon; a heading starts each group. When `searchable`, the list opens
  * with a box that narrows it, and typing on the closed dropdown starts the search.
  * When `addable`, what is typed can be chosen although no option has that name.
  */
 export default function ListSelect(props) {
-  const { label, value, options, onChoose, placeholder, searchable, addable } = props;
+  const { label, value, options, onChoose, placeholder, searchable, addable, required } = props;
   const id = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -102,7 +105,7 @@ export default function ListSelect(props) {
             onClick={() => pick(option.value)}
             onKeyDown={onKeyDown}
           >
-            {option.icon && <Icon name={option.icon} />}
+            {visualOf(option)}
             <span>{option.label}</span>
             {option.pro && <ProBadge />}
           </li>
@@ -127,6 +130,7 @@ export default function ListSelect(props) {
         id={id}
         role="combobox"
         aria-labelledby={`${id}-label`}
+        aria-required={required}
         aria-haspopup="listbox"
         aria-controls={`${id}-list`}
         aria-expanded={open}
@@ -139,7 +143,7 @@ export default function ListSelect(props) {
           else show();
         }}
       >
-        {chosen?.icon && <Icon name={chosen.icon} />}
+        {visualOf(chosen)}
         <span>{chosen?.label ?? placeholder}</span>
         <Icon name="chevron-down" />
       </button>

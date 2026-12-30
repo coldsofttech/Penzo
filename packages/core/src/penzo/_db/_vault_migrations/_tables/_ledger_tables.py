@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from sqlalchemy import BigInteger, Boolean, Date, ForeignKey, Index, String
+from sqlalchemy import BigInteger, Boolean, Date, ForeignKey, Index, String, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from penzo._db._base import _VaultBase
@@ -120,3 +120,7 @@ class _TxnLineRow(_VaultBase):
     currency: Mapped[str] = mapped_column(String(3))
     note: Mapped[str | None] = mapped_column(String(500), default=None)
     category_id: Mapped[str | None] = mapped_column(String(36), index=True, default=None)
+    # Why the category was chosen, whether a person chose it, and whether to check it.
+    reason: Mapped[str | None] = mapped_column(String(200), default=None)
+    chosen: Mapped[bool] = mapped_column(Boolean(), default=False, server_default=false())
+    needs_review: Mapped[bool] = mapped_column(Boolean(), default=False, server_default=false())
