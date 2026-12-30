@@ -83,6 +83,7 @@ class _Transaction(BaseModel):
     transfer_rate: Decimal | None
     fee_id: str | None
     fee_of_id: str | None
+    has_statement: bool
     refund_of_id: str | None
     refund_of_name: str | None
     refund_of_date: dt.date | None

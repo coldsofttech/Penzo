@@ -27,6 +27,9 @@ export default function DeleteAccount({ account, contents, onDelete, onCloseInst
           <dd>{contents.transactions}</dd>
         </div>
       </dl>
+      {contents.statements > 0 && (
+        <p>Penzo’s copies of the statement files are deleted for good.</p>
+      )}
       {canClose && (
         <p className="confirm-hint">
           <Icon name="info-circle" /> To keep the history, close the account instead.

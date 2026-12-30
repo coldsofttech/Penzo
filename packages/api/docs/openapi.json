@@ -1601,6 +1601,20 @@
             "title": "Account Id",
             "type": "string"
           },
+          "content": {
+            "anyOf": [
+              {
+                "maxLength": 13981016,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The file that was read, base64 encoded, to keep an encrypted copy of.",
+            "title": "Content"
+          },
           "currency": {
             "anyOf": [
               {
@@ -4928,6 +4942,10 @@
             ],
             "title": "Fee Of Id"
           },
+          "has_statement": {
+            "title": "Has Statement",
+            "type": "boolean"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -5134,6 +5152,7 @@
           "transfer_rate",
           "fee_id",
           "fee_of_id",
+          "has_statement",
           "refund_of_id",
           "refund_of_name",
           "refund_of_date",

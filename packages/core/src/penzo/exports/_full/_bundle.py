@@ -39,7 +39,8 @@ def _table(records: list[dict[str, Any]]) -> bytes:
 def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
     """Return the zip holding everything the family entered, for the admin.
 
-    Each kind of record is one file, in ``file_format``: ``"csv"`` or ``"json"``. It is
+    Each kind of record is one file, in ``file_format``: ``"csv"`` or ``"json"``. The
+    original statements are under ``statements/``, listed by ``statement_files``. It is
     not encrypted. Sign-in details, passwords, deleted records and what Penzo ships
     with are left out.
 
@@ -54,20 +55,23 @@ def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
     from penzo import __version__
 
     from ._records import _records
+    from ._statements import _add_statements
 
     family.require_admin()
     if file_format not in _FILE_FORMATS:
         raise ValueError("Export as csv or json.")
-    records = _records(family)
     now = dt.datetime.now(dt.UTC)
-    manifest = {
-        "format_version": _FORMAT,
-        "penzo_version": __version__,
-        "exported_at": now.isoformat(timespec="seconds"),
-        "counts": {name: len(found) for name, found in records.items()},
-    }
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        # The files go in first, so the records only name those that could be read.
+        statements, statement_files = _add_statements(archive, family)
+        records = {**_records(family, statement_files), "statement_files": statements}
+        manifest = {
+            "format_version": _FORMAT,
+            "penzo_version": __version__,
+            "exported_at": now.isoformat(timespec="seconds"),
+            "counts": {name: len(found) for name, found in records.items()},
+        }
         archive.writestr("manifest.json", _json(manifest))
         for name, found in records.items():
             content = _table(found) if file_format == "csv" else _json(found)

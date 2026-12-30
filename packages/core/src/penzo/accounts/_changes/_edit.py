@@ -149,11 +149,17 @@ class _AccountEditing(_AccountCurrencies):
             return self._contents(session, self._row(session, account_id))
 
     def delete(self, account_id: str) -> None:
-        """Delete an account with its statements and transactions. Ask for confirmation first."""
+        """Delete an account with its statements, their files and its transactions.
+
+        The statement files cannot be recovered, so ask for confirmation first.
+        """
+        from penzo.statements._keep import _discard_unused
+
         from ._removal import _delete
 
         with self._write() as session:
             _delete(session, [self._row(session, account_id).id])
+        _discard_unused(self._family)
 
     def _found(self, account_id: str) -> _AccountRow:
         with self._family._sessions()() as session:

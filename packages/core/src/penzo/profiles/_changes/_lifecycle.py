@@ -61,6 +61,7 @@ class _ProfileLifecycle(_ProfileStore):
         """
         from penzo.accounts._changes._removal import _settle
         from penzo.data import utc_now
+        from penzo.statements._keep import _discard_unused
 
         self._family.require_admin()
         with self._write() as session:
@@ -68,6 +69,8 @@ class _ProfileLifecycle(_ProfileStore):
             self._check_not_admin(row)
             _settle(session, row.id, transfer_accounts_to, delete_accounts)
             row.deleted_at = utc_now()
+        if delete_accounts:
+            _discard_unused(self._family)
 
     def due_for_adulthood(self, on: date | None = None) -> list[Profile]:
         """Return juniors who are 18 or over on a date (today by default), to offer conversion."""

@@ -107,6 +107,12 @@ class _Commit(BaseModel):
     file_sha256: str = Field(pattern="^[0-9a-f]{64}$")
     rows: list[_Row] = Field(max_length=20_000)
     invert: bool = Field(default=False, description="The mapping's invert, for the balance check.")
+    content: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=13_981_016,
+        description="The file that was read, base64 encoded, to keep an encrypted copy of.",
+    )
 
 
 class _Options(BaseModel):

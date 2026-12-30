@@ -125,6 +125,8 @@ export function useImport(accounts, initial) {
         currency: staged.currency,
         file_name: staged.file_name,
         file_sha256: staged.file_sha256,
+        // Sent again so that Penzo can keep an encrypted copy.
+        content: file.content,
         rows: toSave(kept, staged.exponent),
         invert: Boolean(staged.mapping?.invert),
       };

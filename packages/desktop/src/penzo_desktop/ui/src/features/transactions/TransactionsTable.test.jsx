@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import TransactionsTable from './TransactionsTable.jsx';
 
@@ -14,10 +14,11 @@ const row = {
   category_name: 'Groceries',
 };
 
-const show = (columns) =>
+const show = (columns, changes, onView) =>
   render(
     <TransactionsTable
-      items={[row]}
+      items={[{ ...row, ...changes }]}
+      onView={onView}
       columns={columns}
       lookups={{ accounts: [], categories: [], savedMerchants: [], merchantTypes: [] }}
       sort={{ column: 'date' }}
@@ -29,6 +30,21 @@ const show = (columns) =>
 const heading = (name) => screen.queryByRole('columnheader', { name });
 
 describe('TransactionsTable', () => {
+  it('has a paperclip only on a row with a statement, and only when it can be viewed', () => {
+    const paperclip = () => screen.queryByRole('button', { name: /View statement for Tesco/ });
+    const onView = vi.fn();
+
+    show([], {}, onView);
+    expect(paperclip()).not.toBeInTheDocument();
+    cleanup();
+    show([], { has_statement: true });
+    expect(paperclip()).not.toBeInTheDocument();
+    cleanup();
+    show([], { has_statement: true }, onView);
+    paperclip().click();
+    expect(onView).toHaveBeenCalledWith(expect.objectContaining({ id: 't1' }));
+  });
+
   it('keeps merchant and description together under Details', () => {
     show([]);
 

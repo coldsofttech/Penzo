@@ -144,3 +144,17 @@
   border-radius: var(--radius);
   resize: vertical;
 }
+
+/* The statement's paperclip sits beside the row's menu. */
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.page .transaction-actions > button {
+  margin: 0;
+  background: none;
+  border: 0;
+}

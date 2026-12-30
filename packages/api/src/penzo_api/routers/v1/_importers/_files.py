@@ -94,6 +94,7 @@ def _save_rows(
     cancelled: Callable[[], bool] | None = None,
 ) -> _Summary:
     # Saving reads only the account, currency, file, rows and invert.
+    content = None if body.content is None else _bytes(body.content)
     staged = StagedImport(
         account_id=body.account_id,
         file_name=body.file_name,
@@ -102,6 +103,7 @@ def _save_rows(
         columns=(),
         mapping=ColumnMapping(date="", description="", invert=body.invert),
         rows=_import_rows(body.rows),
+        content=content,
     )
     summary = session.importers.commit(staged, progress=progress, cancelled=cancelled)
     return _Summary.model_validate(summary)

@@ -4,6 +4,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ## [Unreleased]
 
+- Pro: **View statement** opens a transaction’s original CSV or PDF statement.
 - The **Notifications** widget lists the top 5 or top 10, chosen in its settings.
 - Pro: **Reporting** can group by account on every tab, with more chart types.
 - The Reporting **Calendar** offers Week, Month and Year.
