@@ -10,7 +10,10 @@ if TYPE_CHECKING:
 
 
 def _add_catalog(session: FamilySession, data: dict[str, Any]) -> None:
-    """Add the sample categories, subcategories and merchants. The session must be the admin's."""
+    """Add the sample categories, subcategories and merchants, shared with the whole family.
+
+    The session must be the admin's.
+    """
     for category in data.get("categories", []):
         _add_category(session, category)
     merchants = data.get("merchants", [])
@@ -18,12 +21,13 @@ def _add_catalog(session: FamilySession, data: dict[str, Any]) -> None:
         return
     categories = session.categories.list()
     for merchant in merchants:
-        session.merchants.create(
+        created = session.merchants.create(
             merchant["name"],
             _category_id(categories, merchant["category"], merchant.get("subcategory")),
             type=merchant.get("type"),
             region=merchant.get("region"),
         )
+        session.merchants.approve(created.id)
 
 
 def _add_category(session: FamilySession, category: dict[str, Any]) -> None:
@@ -32,6 +36,8 @@ def _add_category(session: FamilySession, category: dict[str, Any]) -> None:
     found = _find(session.categories.list(), category["name"], None)
     if found is None:
         found = session.categories.create(category["name"], **details)
+        # What the admin adds waits for approval too, and other profiles cannot use it until then.
+        session.categories.approve(found.id)
     elif details:
         from penzo_desktop._demo._file import _DemoDataError
 
@@ -39,7 +45,10 @@ def _add_category(session: FamilySession, category: dict[str, Any]) -> None:
             f"demo data: category {found.name!r} already exists, so give only its subcategories"
         )
     for sub in category.get("subcategories", []):
-        session.categories.create(sub["name"], parent_id=found.id, icon=sub.get("icon", "tag"))
+        created = session.categories.create(
+            sub["name"], parent_id=found.id, icon=sub.get("icon", "tag")
+        )
+        session.categories.approve(created.id)
 
 
 def _find(categories: list[CategoryInfo], name: str, parent_id: str | None) -> CategoryInfo | None:

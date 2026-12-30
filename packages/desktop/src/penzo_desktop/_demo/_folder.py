@@ -92,9 +92,10 @@ def _add_contents(client: Client, data: dict[str, Any]) -> None:
     session = client.families.login(family, password)
     # The admin's own banks and companies come first, so accounts can be held with them.
     for institution in data.get("institutions", []):
-        session.institutions.create(
-            institution["name"], institution["kind"], country=institution.get("country")
-        )
+        name, kind = institution["name"], institution["kind"]
+        country = institution.get("country")
+        session.institutions.create(name, kind, country=country)
+        session.institutions.approve(name, name, kind, country=country)
     _add_catalog(session, data)
     _add_accounts(session, data["admin"])
     for member in data.get("members", []):
