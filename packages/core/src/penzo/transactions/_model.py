@@ -47,6 +47,7 @@ class Transaction:
     ``transfer_rate`` is what one unit sent bought after it. The fee also has its own entry,
     which counts towards nothing: the sending side names it in ``fee_id``, and the entry names
     the sending side in ``fee_of_id``.
+    ``has_statement`` means its statement file can be opened.
 
     ``refund_of_`` fields name the payment a linked refund returns. ``refunded_minor`` is how
     much of a payment has come back.
@@ -77,6 +78,7 @@ class Transaction:
     transfer_rate: Decimal | None = field(default=None, repr=False)
     fee_id: str | None = None
     fee_of_id: str | None = None
+    has_statement: bool = False
     refund_of_id: str | None = None
     refund_of_name: str | None = field(default=None, repr=False)
     refund_of_date: _Day | None = None

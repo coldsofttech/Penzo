@@ -162,34 +162,9 @@ class Importers:
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
-        from penzo._engine import _Categoriser, _file_recurring, _prepare
-        from penzo.transactions._currency import _chosen_currency
+        from ._commit import _commit
 
-        from ._commit import _checked, _save
-        from ._model import ImportSummary
-        from ._rows._duplicates import _refuse_repeats
-
-        account = self._account(staged.account_id)
-        currency = _chosen_currency(self._family, account, staged.currency or None)
-        rows = _checked(staged.rows)
-        accounts = self._family.accounts
-        rules = self._family.category_rules
-        _prepare(rules)
-        with accounts._write() as session:
-            accounts._row(session, account.id)
-            _refuse_repeats(session, account.id, rows, currency)
-            categorise = _Categoriser(rules, session)
-            added = _save(
-                self._family, session, staged, rows, currency, categorise, progress, cancelled
-            )
-            _file_recurring(self._family, session, account.id, added)
-        return ImportSummary(
-            rows_read=len(staged.rows),
-            needing_attention=sum(row.problem is not None for row in staged.rows),
-            duplicates=sum(row.duplicate for row in staged.rows),
-            saved=len(rows),
-            balance_check=self.check_balances(staged.rows, invert=staged.mapping.invert),
-        )
+        return _commit(self, staged, progress, cancelled)
 
     def _account(self, account_id: str) -> Account:
         """Return an account that can be imported into. A closed one can, for its history."""

@@ -10,22 +10,24 @@ import DetailsCells from './DetailsCells.jsx';
 /** One transaction. Another profile's, or one on a read-only account, can only be looked at. */
 export default function TransactionRow(props) {
   const { row, transfer, icons, parts, shows, selected, onSelect, onEdit, onDelete } = props;
+  const { onView } = props;
   const other = transferTitle(row.amount_minor > 0, row.transfer_account_name);
   // A fee entry only records part of its transfer, so it is shown muted and not ticked.
   const fee = Boolean(row.fee_of_id);
   const title = other || row.merchant || row.description || 'Transaction';
-  const actions = row.editable
-    ? [
-        { label: 'Edit', icon: 'pencil', run: () => onEdit(row) },
-        !row.imported &&
-          !row.transfer_received && {
-            label: 'Delete',
-            icon: 'trash',
-            danger: true,
-            run: () => onDelete(row),
-          },
-      ].filter(Boolean)
-    : [];
+  const actions = [
+    row.editable && { label: 'Edit', icon: 'pencil', run: () => onEdit(row) },
+    row.has_statement &&
+      onView && { label: 'View statement', icon: 'file-earmark-text', run: () => onView(row) },
+    row.editable &&
+      !row.imported &&
+      !row.transfer_received && {
+        label: 'Delete',
+        icon: 'trash',
+        danger: true,
+        run: () => onDelete(row),
+      },
+  ].filter(Boolean);
   return (
     <tr>
       <td>
@@ -74,9 +76,22 @@ export default function TransactionRow(props) {
         </td>
       )}
       <td>
-        {actions.length > 0 && (
-          <ActionsMenu label={`Actions for ${title} on ${show(row.date)}`} actions={actions} />
-        )}
+        <div className="transaction-actions">
+          {row.has_statement && onView && (
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-label={`View statement for ${title} on ${show(row.date)}`}
+              title="View statement"
+              onClick={() => onView(row)}
+            >
+              <Icon name="paperclip" />
+            </button>
+          )}
+          {actions.length > 0 && (
+            <ActionsMenu label={`Actions for ${title} on ${show(row.date)}`} actions={actions} />
+          )}
+        </div>
       </td>
     </tr>
   );

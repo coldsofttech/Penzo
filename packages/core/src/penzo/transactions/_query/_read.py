@@ -92,9 +92,15 @@ def _rows(
         )
     order = (*_order(sort, accounts, _CategoryRow, parent), _TxnRow.id)
     query = query.order_by(*(each.desc() if descending else each.asc() for each in order))
+    from penzo.statements._view import _viewable
+
     found = []
     paired = set(session.scalars(select(_PairedRow.transfer_id)))
-    for result in session.execute(query.offset(offset).limit(limit)):
+    results = session.execute(query.offset(offset).limit(limit)).all()
+    wanted = {result[0].statement_id for result in results if result[0].statement_id}
+    # ``accounts`` holds everyone's only when the admin lists everyone's.
+    viewable = _viewable(session, wanted, set(accounts))
+    for result in results:
         row, line, name, above, partner, linked, holder, fee_id, charged = result
         account = accounts[row.account_id]
         theirs = linked is not None and linked.profile_id != account.profile_id
@@ -128,6 +134,7 @@ def _rows(
                 transfer_rate=rate,
                 fee_id=fee_id,
                 fee_of_id=row.fee_of_id,
+                has_statement=row.statement_id in viewable,
                 transfer_other_kept=partner is not None
                 and (
                     partner.statement_id is not None

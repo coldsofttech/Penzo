@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Rules waiting for approval have their own page, separate from categories.
 - The full family export includes your categorisation rules.
+- Penzo keeps an encrypted copy of each statement you import, and the full family export includes the original files.
+- Pro: open a transaction’s original CSV or PDF statement with **View statement**.
 - Pro: categorisation rules with more conditions and actions, and an offer to update past transactions after changing a category.
 - Pro: rules have their own page, opened with **Rules** on Categories, and each rule is added or edited on a full page with searchable choices, a preview of its matches and help.
 - Transactions show when a rule asks you to check one, and with Pro why they have their category.

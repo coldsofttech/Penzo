@@ -45,6 +45,13 @@ above and are left out of the diagram.
 - **Family database, `families/<id>.db`**: one per family, encrypted with SQLCipher. It holds the
   family's records. Profiles of a family share it; there is no separate file per profile.
 
+- **Statement files, `statements/<family id>/<name>`**: the original of each imported statement,
+  encrypted with AES-256-GCM under a key derived (HKDF) from the family's data key. Each name is
+  random and authenticated, and `statement.original_ref` holds it. The same content is stored once,
+  and a file is deleted when no statement uses it. The full export writes the originals back.
+  `FamilySession.statements` opens one by its transaction, only for the admin or for someone who
+  owns every account it was imported into. Pro's Statements add-on shows it (`statements.open`).
+
 Only `Families` uses the index. Logging in unwraps the family's data key, opens that family's
 database and returns a `FamilySession`. The features reach the database through the session, and
 logging out wipes the key and closes it.
@@ -113,6 +120,7 @@ used. It holds:
 
 - `penzo.db`: a plain SQLite index of family names, their wrapped keys and who can sign in.
 - `families/<id>.db`: one SQLCipher database per family.
+- `statements/<id>/`: each family's encrypted statement files.
 - `settings.json`: settings shared with add-ons.
 - `feed/`: the feed's own settings and downloaded files.
 

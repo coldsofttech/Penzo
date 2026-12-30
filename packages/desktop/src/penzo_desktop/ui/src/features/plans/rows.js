@@ -80,6 +80,8 @@ export const featureRows = ({ rules }) => [
   ['CSV and PDF statement import', YES, YES],
   ['Import several files at once', NO, YES],
   ['Running balance check on import', NO, YES],
+  ['Encrypted copy of each imported statement, included in the family export', YES, YES],
+  ['View a transaction’s original CSV or PDF statement', NO, YES],
   ['Change one transaction’s category', YES, YES],
   ['Change many at once', NO, YES],
   ['Approve, merge and dismiss many at once', NO, YES],

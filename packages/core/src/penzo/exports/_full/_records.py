@@ -89,7 +89,9 @@ def _family_settings(family: FamilySession) -> dict[str, Any]:
     }
 
 
-def _records(family: FamilySession) -> dict[str, list[dict[str, Any]]]:
+def _records(
+    family: FamilySession, statement_files: dict[str, str]
+) -> dict[str, list[dict[str, Any]]]:
     """Return every kind of record, by name, for every profile."""
     from penzo._db._table import _all_transactions, _amount
 
@@ -108,8 +110,9 @@ def _records(family: FamilySession) -> dict[str, list[dict[str, Any]]]:
         "transactions": [
             _readable(
                 {
-                    **_without(each, ("editable",)),
+                    **_without(each, ("editable", "has_statement")),
                     "amount": _amount(each.amount_minor, each.currency),
+                    "statement_file": statement_files.get(each.id, ""),
                 },
                 profile=holders.get(each.account_id),
                 is_fee=each.fee_of_id is not None,

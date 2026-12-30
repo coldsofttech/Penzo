@@ -13,6 +13,7 @@ const INCLUDED = [
   ['Accounts', 'every account, including closed ones'],
   ['Transactions', 'from all accounts and profiles'],
   ['Your own lists', 'banks and companies, merchants, categories and rules that you added'],
+  ['Original statements', 'the files you imported, and a list of what each one belongs to'],
 ];
 
 const FORMATS = [
@@ -85,8 +86,8 @@ export default function ExportSettings() {
           onCancel={() => setAsking('')}
         >
           <p>
-            The file is not encrypted. Anyone who opens it can read your accounts and transactions,
-            so keep it somewhere safe.
+            The file is not encrypted. Anyone who opens it can read your accounts, transactions and
+            bank statements, so keep it somewhere safe.
           </p>
         </ConfirmDialog>
       )}

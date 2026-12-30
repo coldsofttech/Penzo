@@ -29,6 +29,7 @@ import TransactionTotals from './TransactionTotals.jsx';
 import TransactionsTable from './TransactionsTable.jsx';
 import { targetFilters, useOpenTarget } from './useOpenTarget.js';
 import { useSelection } from '../../hooks/useSelection.js';
+import { useStatementViewer } from './useStatementViewer.jsx';
 import { useTransactions } from './useTransactions.js';
 
 /**
@@ -46,6 +47,7 @@ export default function TransactionsBoard(props) {
   const [deleting, setDeleting] = useState(null);
   const action = useAction();
   const unlocked = useAddonActions();
+  const statement = useStatementViewer(unlocked);
   const [columns, chooseColumns] = useTransactionColumns(session.profile_id);
   const selection = useSelection(
     JSON.stringify([list.filters, list.sort, list.paging.page, list.paging.size, everyone]),
@@ -150,6 +152,7 @@ export default function TransactionsBoard(props) {
             selection={selection}
             onEdit={setEditing}
             onDelete={setDeleting}
+            onView={statement.onView}
           />
         </ConvertedContext>
       ) : (
@@ -163,6 +166,7 @@ export default function TransactionsBoard(props) {
         </EmptyTransactions>
       )}
       <Pager total={data.total_count} view={view} paging={list.paging} />
+      {statement.viewer}
       {editing && (
         <EditingDialog
           editing={editing}

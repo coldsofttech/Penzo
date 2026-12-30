@@ -146,4 +146,5 @@ def _stage(
         file_type=file_type,
         layout=layout,
         format_id=format_id,
+        content=data,
     )

@@ -12,7 +12,8 @@ if TYPE_CHECKING:
     from penzo._engine import _Categoriser
     from penzo.families import FamilySession
 
-    from ._model import ImportRow, StagedImport
+    from ._model import ImportRow, ImportSummary, StagedImport
+    from ._repo import Importers
 
 __all__: list[str] = []
 
@@ -45,6 +46,7 @@ def _save(
     categorise: _Categoriser,
     progress: Callable[[int, int], None] | None,
     cancelled: Callable[[], bool] | None,
+    kept: str | None,
 ) -> list[str]:
     """Add the batch, statement and transactions. Raising rolls all of it back.
 
@@ -74,6 +76,7 @@ def _save(
         import_batch_id=batch.id,
         file_name=staged.file_name,
         file_sha256=staged.file_sha256,
+        original_ref=kept,
         period_start=min(days),
         period_end=max(days),
     )
@@ -119,3 +122,42 @@ def _save(
         if progress is not None:
             progress(done, len(rows))
     return added
+
+
+def _commit(
+    importers: Importers,
+    staged: StagedImport,
+    progress: Callable[[int, int], None] | None,
+    cancelled: Callable[[], bool] | None,
+) -> ImportSummary:
+    """Keep the statement's file and save its reviewed rows. See ``Importers.commit``."""
+    from penzo._engine import _Categoriser, _file_recurring, _prepare
+    from penzo.statements._keep import _keeping
+    from penzo.transactions._currency import _chosen_currency
+
+    from ._model import ImportSummary
+    from ._rows._duplicates import _refuse_repeats
+
+    family = importers._family
+    account = importers._account(staged.account_id)
+    currency = _chosen_currency(family, account, staged.currency or None)
+    rows = _checked(staged.rows)
+    accounts = family.accounts
+    rules = family.category_rules
+    _prepare(rules)
+    # The file is entered first and left last, so a failed save removes it.
+    with _keeping(family, staged.content, staged.file_sha256) as kept, accounts._write() as session:
+        accounts._row(session, account.id)
+        _refuse_repeats(session, account.id, rows, currency)
+        categorise = _Categoriser(rules, session)
+        added = _save(
+            family, session, staged, rows, currency, categorise, progress, cancelled, kept
+        )
+        _file_recurring(family, session, account.id, added)
+    return ImportSummary(
+        rows_read=len(staged.rows),
+        needing_attention=sum(row.problem is not None for row in staged.rows),
+        duplicates=sum(row.duplicate for row in staged.rows),
+        saved=len(rows),
+        balance_check=importers.check_balances(staged.rows, invert=staged.mapping.invert),
+    )

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -90,6 +90,7 @@ class StagedImport:
         layout: Where ``mapping`` came from: ``"saved"`` format, bank ``"profile"``,
             ``"detected"`` from the headings, or ``"chosen"`` by the caller.
         format_id: The saved format used, when ``layout`` is ``"saved"``.
+        content: The file's bytes, kept encrypted when the statement is saved.
     """
 
     account_id: str
@@ -103,6 +104,7 @@ class StagedImport:
     file_type: str = "csv"
     layout: str = "chosen"
     format_id: str | None = None
+    content: bytes | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
