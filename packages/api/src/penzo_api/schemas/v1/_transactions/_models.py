@@ -87,6 +87,8 @@ class _Transaction(BaseModel):
     refund_of_name: str | None
     refund_of_date: dt.date | None
     refunded_minor: int
+    reason: str | None
+    needs_review: bool
 
 
 class _CurrencyTotals(BaseModel):

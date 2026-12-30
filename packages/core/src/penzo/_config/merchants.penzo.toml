@@ -4,6 +4,10 @@
 # one inside it. `category` is "<category key>.<subcategory key>" and `type` is a merchant type.
 # Each is a member of the `Merchant` enum, named from `name` unless it has a `member`.
 
+# The merchant name a transaction gets when no merchant is recognised. It is stored with the
+# transaction, so changing it leaves those already saved under the old name.
+other_merchant = "Other"
+
 merchant_region = [
   { key = "uk", name = "UK" },
   { key = "india", name = "India" },

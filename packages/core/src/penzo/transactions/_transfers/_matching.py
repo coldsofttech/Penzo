@@ -1,4 +1,4 @@
-"""Suggested transfers: listing, confirming and dismissing them. Pro."""
+"""Suggested transfers. Pro: the transfers add-on finds and links them."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 from .._base import _TransactionStore
 
 if TYPE_CHECKING:
-    from sqlalchemy.orm import Session
+    from collections.abc import Callable
 
     from ._link_model import TransferSuggestion
 
@@ -49,13 +49,8 @@ class _TransactionMatching(_TransactionStore):
 
     def transfer_suggestions(self) -> tuple[TransferSuggestion, ...]:
         """Return pairs that look like transfers, newest first. None without Pro."""
-        from ._suggest import _suggestions
-
-        if not self.can_suggest_transfers():
-            return ()
-        days = self.transfer_days()
-        with self._family._sessions()() as session:
-            return _suggestions(self._family, session, days)
+        ask = self._suggester("suggested_transfers")
+        return () if ask is None else tuple(ask(self._family, self.transfer_days()))
 
     def confirm_transfer(self, out_id: str, in_id: str) -> None:
         """Link a suggested pair as one transfer. Both entries are kept as they are. Pro.
@@ -64,52 +59,31 @@ class _TransactionMatching(_TransactionStore):
             TransactionLimitError: If the plan does not include it.
             TransactionNotFoundError: If the pair is not a current suggestion.
         """
-        from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-        from penzo._db._vault_migrations._tables._link_tables import _PairedRow
-        from penzo.data import new_id
-
-        from ._transfer_categories import _card_category, _family_category, _own_accounts_category
-
-        days = self.transfer_days()
-        with self._family.accounts._write() as session:
-            wanted = self._suggested(session, out_id, in_id, days)
-            paid, line = self._found(session, wanted.out_id)
-            got = session.get_one(_TxnRow, wanted.in_id)
-            other = session.query(_TxnLineRow).filter(_TxnLineRow.txn_id == got.id).one()
-            if wanted.to_family:
-                category = _family_category()
-            else:
-                category = _card_category() if wanted.card_payment else _own_accounts_category()
-            link = new_id()
-            for row, each in ((paid, line), (got, other)):
-                row.transfer_id = link
-                row.merchant = None
-                each.category_id = category
-            got.transfer_received = wanted.to_family
-            session.add(_PairedRow(transfer_id=link))
+        ask = self._require_suggester("confirm_transfer")
+        ask(self._family, out_id, in_id, self.transfer_days())
 
     def dismiss_transfer(self, out_id: str, in_id: str) -> None:
         """Never suggest this pair again. Pro."""
-        from penzo._db._vault_migrations._tables._link_tables import _DismissedRow
+        ask = self._require_suggester("dismiss_transfer")
+        ask(self._family, out_id, in_id, self.transfer_days())
 
-        days = self.transfer_days()
-        with self._family.accounts._write() as session:
-            wanted = self._suggested(session, out_id, in_id, days)
-            session.merge(_DismissedRow(out_id=wanted.out_id, in_id=wanted.in_id))
+    def _suggester(self, method: str) -> Callable[..., Any] | None:
+        """Return the add-on's method, or None when the plan does not suggest transfers."""
+        from penzo.addons._asked import _hook
+
+        return _hook(self._family, method) if self.can_suggest_transfers() else None
+
+    def _require_suggester(self, method: str) -> Callable[..., Any]:
+        ask = self._suggester(method)
+        if ask is None:
+            raise self._needs_pro()
+        return ask
 
     def _require_suggestions(self) -> None:
+        if not self.can_suggest_transfers():
+            raise self._needs_pro()
+
+    def _needs_pro(self) -> Exception:
         from .._errors import TransactionLimitError
 
-        if not self.can_suggest_transfers():
-            raise TransactionLimitError("Suggested transfers need Pro.")
-
-    def _suggested(self, session: Session, out_id: str, in_id: str, days: int) -> Any:
-        """Return the pair if it is still suggested, so only those can be acted on."""
-        from .._errors import TransactionNotFoundError
-        from ._suggest import _suggestions
-
-        self._require_suggestions()
-        for each in _suggestions(self._family, session, days):
-            if (each.out_id, each.in_id) == (out_id, in_id):
-                return each
-        raise TransactionNotFoundError("That suggestion is no longer available.")
+        return TransactionLimitError("Suggested transfers need Pro.")

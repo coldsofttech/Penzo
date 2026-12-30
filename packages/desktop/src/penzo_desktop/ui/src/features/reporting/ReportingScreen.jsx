@@ -35,7 +35,7 @@ export default function ReportingScreen({ admin, mainCurrency, weekStartDay = 0 
   const [scope, setScope] = useState('own');
   const [by, setBy] = useState('category');
   const format = useMoney();
-  const pro = useAddon('reporting-calendar') !== null;
+  const pro = Boolean(useAddon('reporting-calendar'));
   // Only the admin may see every profile's money.
   const everyone = admin && scope === 'all';
   // The calendar has no day or custom range.

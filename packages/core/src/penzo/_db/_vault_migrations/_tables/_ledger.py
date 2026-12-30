@@ -126,6 +126,9 @@ def _create() -> None:
         sa.Column("note", sa.String(500), nullable=True),
         # No foreign key: categories are created after the ledger.
         sa.Column("category_id", sa.String(36), nullable=True),
+        sa.Column("reason", sa.String(200), nullable=True),
+        sa.Column("chosen", sa.Boolean(), nullable=False, server_default=sa.false()),
+        sa.Column("needs_review", sa.Boolean(), nullable=False, server_default=sa.false()),
         _link("txn_line", "txn_id", "txn"),
     )
     _index("txn_line", "txn_id")

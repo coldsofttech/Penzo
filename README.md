@@ -211,7 +211,7 @@ Penzo asks where to save first, then prepares the file while you carry on using 
 
 On the **Transactions** page, the **⋮** button beside **Columns** saves every transaction that matches your search and filters, in the order shown, to **CSV**. It uses the columns you have ticked, plus the currency. With Pro (the **Exports** add-on), it also saves to **Excel**, with a sheet of totals, and to **PDF**, with money in and out for each currency. After a licence expires, CSV still works.
 
-The family admin can choose **Export family data** under **Settings > Family**, then **CSV** or **JSON**, to save one zip of everything the family entered, for every profile: family settings, profiles, accounts, transactions, and the banks and companies, merchants and categories you added, with a file for each in the format you picked. Passwords, sign-in details, deleted records and what Penzo ships with are not included. The file is not encrypted, so keep it somewhere safe.
+The family admin can choose **Export family data** under **Settings > Family**, then **CSV** or **JSON**, to save one zip of everything the family entered, for every profile: family settings, profiles, accounts, transactions, and the banks and companies, merchants, categories and categorisation rules you added, with a file for each in the format you picked. Passwords, sign-in details, deleted records and what Penzo ships with are not included. The file is not encrypted, so keep it somewhere safe.
 
 ## Opening balance
 
@@ -236,8 +236,19 @@ the **Categories** and **Subcategories** tabs list one kind at a time. For code,
 Python guides for [categories](packages/core/docs/guides/python/categories.md),
 [merchants](packages/core/docs/guides/python/merchants.md) and [rules](packages/core/docs/guides/python/rules.md).
 
+With Pro, **Rules** at the top of Categories opens your rules: search and filter them, change the order
+they are tried in, and forget what Penzo learned from your corrections. Rules waiting for the admin's approval are reviewed on their own page, opened from the count at the top of Rules.
+
+When you remove a category of your own, you choose where its transactions go (Uncategorised to start), and its rules move with them. If you choose Uncategorised, its rules are removed. A removed subcategory's transactions and rules move to its category.
+
 The free plan includes Income, Housing, Utilities, Groceries and Transport, plus Transfers, Cash and Other, with 5 categories of your own and up to 5 subcategories in each. Pro adds more categories and has no limit.
 The free plan can choose from 40 category icons and 10 profile avatars; Pro unlocks the rest. In Python, you can choose them by name or as `Icon` and `Avatar` members, with `ProIcon` and `ProAvatar` for the Pro ones. Banks and companies work the same way, as `Institution` and `ProInstitution`.
+
+### Rules and learning (Pro)
+
+With Pro, **Categories** has a **Rules** section. A rule can look at the merchant, words in the description (and words meaning the same), words to leave out, the amount, money in or out, the account, its type or owner, the currency, the date and the merchant type. It chooses the category and can also rename the merchant, link a transfer with another account or mark the transaction for review. Your rules are tried from the top, and always win over what Penzo has learned. A rule is added or edited on its own page: a live preview beside the form shows the rule as a picture with the transactions it matches, and **Help** explains each field with examples. The family admin can name any profile's account. After saving you can apply the rule to past ones; those you categorised yourself are left alone.
+
+When you change a transaction's category, Penzo remembers it for that merchant (after two matching changes for suppliers that sell several things) and offers to update earlier transactions. Money back from a shop takes the category of what you bought. Without Pro your rules and learned choices are kept but not used.
 
 ## Updates
 

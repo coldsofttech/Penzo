@@ -162,3 +162,8 @@
   flex-basis: 100%;
   margin: 0;
 }
+
+/* A dropdown colours its icons; an avatar's stays white on its own colour. */
+.type-select .avatar .bi {
+  color: inherit;
+}

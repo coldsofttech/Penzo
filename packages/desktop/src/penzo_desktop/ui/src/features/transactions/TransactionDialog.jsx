@@ -83,6 +83,8 @@ export default function TransactionDialog(props) {
         values={values}
         currency={currency}
         transfer={transfer}
+        reason={transaction?.reason}
+        review={transaction?.needs_review}
         account={transaction?.account_name ?? account?.name}
         other={other && (other.owner_name ? `${other.name} (${other.owner_name})` : other.name)}
         category={values.category_id ? chosenCategory?.label : 'Auto-detect category'}

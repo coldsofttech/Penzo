@@ -12,7 +12,7 @@ const INCLUDED = [
   ['Profiles', 'everyone in the family, including archived ones'],
   ['Accounts', 'every account, including closed ones'],
   ['Transactions', 'from all accounts and profiles'],
-  ['Your own lists', 'banks and companies, merchants and categories that you added'],
+  ['Your own lists', 'banks and companies, merchants, categories and rules that you added'],
 ];
 
 const FORMATS = [

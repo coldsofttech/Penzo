@@ -11,6 +11,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ### Added
 
+- Category rules accept `conditions`, `actions` and `enabled`; transactions return `reason` and `needs_review`.
 - `GET /diagnostics`, `POST /license/notice/dismiss`, and `days_left` and `notice` on `GET /license`.
 - Export the transaction view as CSV (`/exports/transactions`) and the family's data (`/exports/family`, admin, as CSV or JSON with `file_format`).
 - `create_export_router`, for a host with a save dialog to export to a file in the background.
@@ -38,6 +39,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ### Changed
 
+- Removing a category accepts `into`, the category that takes its transactions.
 - The HTTP API is now its own package, `penzo-api`, with its own version.
 - Every route under `/api/v1` now needs the API key, and the greeting example routes are gone.
 

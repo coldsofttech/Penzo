@@ -144,11 +144,3 @@ words = ["car service", "bike service", "mot test"]
 direction = "out"
 category = "groceries.supermarket"
 words = ["groceries", "grocery", "supermarket"]
-
-# Payments of the same name and amount, min_days to max_days apart (a month, allowing for short
-# months and weekends), at least cycles times, are filed under category.
-[recurring]
-category = "subscriptions.other_subscriptions"
-min_days = 26
-max_days = 35
-cycles = 3

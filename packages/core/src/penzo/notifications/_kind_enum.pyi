@@ -7,5 +7,6 @@ __all__ = ["NotificationKind"]
 class NotificationKind(_ConfigEnum):
     APPROVAL = "approval"
     CATEGORY_APPROVAL = "category_approval"
+    RULE_APPROVAL = "rule_approval"
     MERCHANT_APPROVAL = "merchant_approval"
     EXPORT = "export"

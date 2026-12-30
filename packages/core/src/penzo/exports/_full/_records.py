@@ -44,11 +44,13 @@ def _added(session: Session, table: Any, *conditions: Any) -> list[Any]:
 
 
 def _lists(family: FamilySession, owners: dict[Any, str]) -> dict[str, list[dict[str, Any]]]:
-    """Return the banks, merchants and categories that the family's profiles added."""
+    """Return the banks, merchants, categories and rules that the family's profiles added."""
     from sqlalchemy import select
 
     from penzo._db._vault_migrations._tables._category_tables import _CategoryRow, _MerchantRow
     from penzo._db._vault_migrations._tables._institution_tables import _InstitutionRow
+
+    from ._rules import _rules
 
     with family._sessions()() as session:
         # Built-in categories are named where the family's own items use them.
@@ -65,6 +67,7 @@ def _lists(family: FamilySession, owners: dict[Any, str]) -> dict[str, list[dict
             "categories": [
                 (_values(row), {"parent_name": names.get(row.parent_id)}) for row in categories
             ],
+            "rules": _rules(session, names, owners),
         }
     return {
         kind: [
@@ -88,7 +91,7 @@ def _family_settings(family: FamilySession) -> dict[str, Any]:
 
 def _records(family: FamilySession) -> dict[str, list[dict[str, Any]]]:
     """Return every kind of record, by name, for every profile."""
-    from ._table import _all_transactions, _amount
+    from penzo._db._table import _all_transactions, _amount
 
     profiles = family.profiles.list(include_archived=True)
     owners = {each.id: each.name for each in profiles}

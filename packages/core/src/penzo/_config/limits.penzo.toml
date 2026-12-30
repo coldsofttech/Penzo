@@ -27,3 +27,5 @@ junior = { current = 0, savings = 1, credit = 0 }
 [most]
 page_size = 500
 search_words = 12
+# Latest purchases read to tell what a refund returns, or what a shop is usually.
+refund_purchases = 50

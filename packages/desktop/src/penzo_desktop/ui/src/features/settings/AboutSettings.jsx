@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { appInfo } from '../../api/core/index.js';
 import { getLicense } from '../../api/license/index.js';
 import { useAction } from '../../hooks/useAction.js';
+import { show } from '../../shared/components/DateField/dates.js';
 import AboutTile from './AboutTile.jsx';
 import { PLAN_NAMES } from './license/plans.js';
 
@@ -19,7 +20,7 @@ export default function AboutSettings() {
     plan.run(async () => setLicense(await getLicense()));
   }, [plan.run]);
 
-  const until = license?.expires && new Date(license.expires).toLocaleDateString();
+  const until = license?.expires && show(license.expires.slice(0, 10));
   const error = app.error || plan.error;
 
   return (

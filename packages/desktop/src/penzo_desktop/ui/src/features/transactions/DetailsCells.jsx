@@ -14,6 +14,7 @@ export default function DetailsCells({ row, title, other, icon, shows }) {
           <span className="account-text">
             <strong>{split ? other || row.merchant || '—' : title}</strong>
             {!split && <small>{row.description}</small>}
+            {row.needs_review && <small>Needs review</small>}
           </span>
         </div>
       </th>

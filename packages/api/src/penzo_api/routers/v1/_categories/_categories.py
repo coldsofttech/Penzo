@@ -78,9 +78,13 @@ def rename_category(category_id: str, body: _CategoryUpdate, signed_in: _SignedI
     summary="Remove a category",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def delete_category(category_id: str, signed_in: _SignedInDep) -> None:
-    """Remove it with its subcategories and rules. Only the admin may remove a shared one."""
-    signed_in.session.categories.delete(category_id)
+def delete_category(category_id: str, signed_in: _SignedInDep, into: str | None = None) -> None:
+    """Remove it with its subcategories. Only the admin may remove a shared one.
+
+    A subcategory's transactions and rules move to its category, and a category's to
+    ``into``. Without ``into``, transactions become Uncategorised and the rules are removed.
+    """
+    signed_in.session.categories.delete(category_id, into=into)
 
 
 @router.get("/merchant-types", summary="List merchant types")

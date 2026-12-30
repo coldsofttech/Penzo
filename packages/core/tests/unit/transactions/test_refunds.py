@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from penzo._db._vault_migrations._tables._link_tables import _RefundRow
 from penzo.transactions import TransactionError, TransactionLimitError
 
 if TYPE_CHECKING:
@@ -26,6 +27,15 @@ def _both(session: FamilySession, account: Account, back: int = 3000) -> tuple[s
     return paid.id, money.id
 
 
+def _link(session: FamilySession, money: str, paid: str) -> None:
+    """Write a link as the refunds add-on does, to check how the core keeps it."""
+    with session.accounts._write() as db:
+        row, line = session.transactions._found(db, money)
+        _, paid_line = session.transactions._found(db, paid)
+        db.add(_RefundRow(refund_id=row.id, payment_id=paid, category_id=line.category_id))
+        line.category_id = paid_line.category_id
+
+
 def test_linking_needs_pro(session: FamilySession, account: Account) -> None:
     paid, money = _both(session, account)
 
@@ -34,11 +44,12 @@ def test_linking_needs_pro(session: FamilySession, account: Account) -> None:
 
 
 def test_a_refund_reduces_spending_in_the_month_it_came_back(
-    linking: None, session: FamilySession, account: Account
+    session: FamilySession, account: Account
 ) -> None:
     paid, money = _both(session, account)
 
-    linked = session.transactions.link_refund(money, paid)
+    _link(session, money, paid)
+    linked = session.transactions.get(money)
 
     assert linked.refund_of_id == paid
     assert [each.id for each in session.transactions.refunds_of(paid)] == [money]
@@ -50,25 +61,17 @@ def test_a_refund_reduces_spending_in_the_month_it_came_back(
     assert spent[0].spent_minor == -3000
 
 
-def test_refunds_cannot_pass_the_payment(
-    linking: None, session: FamilySession, account: Account
-) -> None:
+def test_a_payment_cannot_drop_below_its_refunds(session: FamilySession, account: Account) -> None:
     paid, money = _both(session, account, back=6000)
-    again = session.transactions.add(account.id, _BACK, 6000).id
-    session.transactions.link_refund(money, paid)
+    _link(session, money, paid)
 
-    assert paid not in [each.id for each in session.transactions.refund_candidates(again)]
-    with pytest.raises(TransactionError):
-        session.transactions.link_refund(again, paid)
     with pytest.raises(TransactionError):
         session.transactions.update(paid, amount_minor=-5000)
 
 
-def test_the_refund_follows_the_payments_category(
-    linking: None, session: FamilySession, account: Account
-) -> None:
+def test_the_refund_follows_the_payments_category(session: FamilySession, account: Account) -> None:
     paid, money = _both(session, account)
-    session.transactions.link_refund(money, paid)
+    _link(session, money, paid)
     other = next(each.id for each in session.categories.list() if each.name == "Housing")
 
     session.transactions.update(paid, category_id=other)
@@ -79,11 +82,11 @@ def test_the_refund_follows_the_payments_category(
 
 
 def test_unlinking_or_deleting_gives_back_the_old_category(
-    linking: None, session: FamilySession, account: Account
+    session: FamilySession, account: Account
 ) -> None:
     paid, money = _both(session, account)
     before = session.transactions.get(money).category_id
-    session.transactions.link_refund(money, paid)
+    _link(session, money, paid)
 
     session.transactions.delete(paid)
 
@@ -92,12 +95,25 @@ def test_unlinking_or_deleting_gives_back_the_old_category(
     assert session.transactions.list().totals[0].money_in_minor == 3000
 
 
-def test_payments_are_found_before_the_refund_is_added(
-    linking: None, session: FamilySession, account: Account
+def test_finding_and_linking_come_from_the_add_on(
+    session: FamilySession, account: Account, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    paid, _ = _both(session, account)
-    find = session.transactions.refund_candidates_for
+    class _Addon:
+        def refund_links(self) -> bool:
+            return True
 
-    assert [each.id for each in find(account.id, 3000, _BACK)] == [paid]
-    assert find(account.id, 10001, _BACK) == ()
-    assert find(account.id, 3000, date(2025, 11, 2)) == ()
+        def refund_candidates(self, _family: object, *asked: object) -> list[object]:
+            return [asked]
+
+        def link_refund(self, _family: object, *asked: object) -> None:
+            linked.append(asked)
+
+    linked: list[object] = []
+    paid, money = _both(session, account)
+    monkeypatch.setattr(session._families, "_addons", [_Addon()])
+
+    found = session.transactions.refund_candidates_for(account.id, 3000, _BACK)
+    session.transactions.link_refund(money, paid)
+
+    assert cast("object", found) == (("GBP", 3000, _BACK, None),)
+    assert linked == [(money, paid)]

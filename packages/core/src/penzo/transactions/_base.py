@@ -24,14 +24,20 @@ class _TransactionStore:
         if self._family.accounts.get(account_id).read_only:
             raise ReadOnlyAccountError("This account is read-only on the current plan.")
 
-    def _remember(self, session: Session, rows: list[Any], category_id: str | None) -> None:
-        """Remember a changed category for later transactions, where the plan does."""
-        from penzo._engine._learn import _learn
+    def _remember(
+        self,
+        session: Session,
+        keys: set[tuple[str, str]],
+        category_id: str | None,
+        merchant: str | None = None,
+    ) -> None:
+        """Remember a changed category or merchant for later, where the plan does."""
+        from penzo._engine import _learn
 
         from ._query._filters import _uncategorised
 
         if self._family._families._learns_categories():
-            _learn(session, rows, category_id or _uncategorised())
+            _learn(self._family, session, keys, category_id or _uncategorised(), merchant)
 
     def _mark_reviewed(self, session: Session) -> None:
         """Remember that the profile corrected a merchant or category itself."""

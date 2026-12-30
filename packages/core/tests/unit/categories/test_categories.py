@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
 from penzo.categories import (
     CategoryError,
+    CategoryLimitError,
     CategoryNotFoundError,
     DuplicateCategoryError,
 )
@@ -42,11 +42,26 @@ def test_add_rename_and_remove(session: FamilySession) -> None:
     with pytest.raises(CategoryError):
         categories.create("Deeper", parent_id=child.id)
     assert categories.rename(made.id, "Sailing").name == "Sailing"
-    rule = session.category_rules.create(child.id, text="marina")
     categories.delete(made.id)
-    assert rule.id not in [each.id for each in session.category_rules.list()]
     with pytest.raises(CategoryNotFoundError):
         categories.rename(child.id, "Berth")
+
+
+def test_removal_moves_to_the_destination(session: FamilySession) -> None:
+    categories = session.categories
+    boats, sailing = categories.create("Boats"), categories.create("Sailing")
+    child = categories.create("Mooring", parent_id=boats.id)
+    shop = session.merchants.create("Marina", child.id)
+
+    def chosen() -> str | None:
+        return next(each.category_id for each in session.merchants.list() if each.id == shop.id)
+
+    categories.delete(child.id)
+    assert chosen() == boats.id
+    with pytest.raises(CategoryError):
+        categories.delete(boats.id, into=boats.id)
+    categories.delete(boats.id, into=sailing.id)
+    assert chosen() == sailing.id
 
 
 def test_icons(session: FamilySession) -> None:
@@ -83,10 +98,8 @@ def test_categorise_in_order(session: FamilySession) -> None:
     own = rules.categorise("CORNER SHOP LEEDS")
     assert (own.merchant, own.category_id) == ("Corner Shop", _find(session, "Convenience"))
 
-    rules.create(_find(session, "Beverages"), merchant="Tesco", max_amount="5")
-    small = rules.categorise("TESCO STORES", amount=Decimal(-3))
-    assert small.category_id == _find(session, "Beverages")
-    assert rules.categorise("TESCO STORES", amount=Decimal(-30)).category_id == shipped.category_id
+    with pytest.raises(CategoryLimitError):
+        rules.create(_find(session, "Beverages"), merchant="Tesco")
 
     unknown = rules.categorise("POS 99812 ZZ WIDGETS")
     assert (unknown.merchant, unknown.reason) == ("Zz Widgets", "No rule matched")

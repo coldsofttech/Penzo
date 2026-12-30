@@ -42,7 +42,7 @@ def test_hand_entries(
 def test_add_on_rules_come_first_and_bad_ones_are_left_out() -> None:
     from decimal import Decimal
 
-    from penzo._engine._builtin import _builtin, _compile
+    from penzo._engine import _builtin, _compile
 
     extra = _compile(
         [
@@ -61,7 +61,7 @@ def test_add_on_rules_come_first_and_bad_ones_are_left_out() -> None:
 def test_conditions_on_the_account_and_amount() -> None:
     from decimal import Decimal
 
-    from penzo._engine._builtin import _builtin, _compile
+    from penzo._engine import _builtin, _compile
 
     extra = _compile(
         [

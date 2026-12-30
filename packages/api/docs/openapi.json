@@ -507,6 +507,7 @@
         "enum": [
           "approval",
           "category_approval",
+          "rule_approval",
           "merchant_approval",
           "export"
         ],
@@ -4274,9 +4275,23 @@
             ],
             "title": "Account Id"
           },
+          "actions": {
+            "additionalProperties": true,
+            "title": "Actions",
+            "type": "object"
+          },
           "category_id": {
             "title": "Category Id",
             "type": "string"
+          },
+          "conditions": {
+            "additionalProperties": true,
+            "title": "Conditions",
+            "type": "object"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
           },
           "id": {
             "title": "Id",
@@ -4339,13 +4354,16 @@
           "min_amount",
           "max_amount",
           "account_id",
-          "shared"
+          "shared",
+          "conditions",
+          "actions",
+          "enabled"
         ],
         "title": "_Rule",
         "type": "object"
       },
       "_RuleBody": {
-        "description": "A rule needs a merchant or some text. Every condition set must match.",
+        "description": "A rule needs at least one condition. Every condition set must match.",
         "properties": {
           "account_id": {
             "anyOf": [
@@ -4358,9 +4376,38 @@
             ],
             "title": "Account Id"
           },
+          "actions": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actions"
+          },
           "category_id": {
             "title": "Category Id",
             "type": "string"
+          },
+          "conditions": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conditions"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
           },
           "max_amount": {
             "anyOf": [
@@ -4900,6 +4947,10 @@
             ],
             "title": "Merchant"
           },
+          "needs_review": {
+            "title": "Needs Review",
+            "type": "boolean"
+          },
           "note": {
             "anyOf": [
               {
@@ -4921,6 +4972,17 @@
               }
             ],
             "title": "Original Description"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
           },
           "refund_of_date": {
             "anyOf": [
@@ -5075,7 +5137,9 @@
           "refund_of_id",
           "refund_of_name",
           "refund_of_date",
-          "refunded_minor"
+          "refunded_minor",
+          "reason",
+          "needs_review"
         ],
         "title": "_Transaction",
         "type": "object"
@@ -6993,7 +7057,7 @@
     },
     "/api/v1/categories/{category_id}": {
       "delete": {
-        "description": "Remove it with its subcategories and rules. Only the admin may remove a shared one.",
+        "description": "Remove it with its subcategories. Only the admin may remove a shared one.\n\nA subcategory's transactions and rules move to its category, and a category's to\n``into``. Without ``into``, transactions become Uncategorised and the rules are removed.",
         "operationId": "delete_category_api_v1_categories__category_id__delete",
         "parameters": [
           {
@@ -7003,6 +7067,22 @@
             "schema": {
               "title": "Category Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "into",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Into"
             }
           }
         ],
@@ -7288,7 +7368,7 @@
         ]
       },
       "post": {
-        "description": "Add a rule. It needs a merchant or some text.",
+        "description": "Add a rule. It needs at least one condition.",
         "operationId": "create_rule_api_v1_category_rules_post",
         "requestBody": {
           "content": {

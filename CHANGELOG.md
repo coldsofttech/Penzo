@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Rules waiting for approval have their own page, separate from categories.
+- The full family export includes your categorisation rules.
+- Pro: categorisation rules with more conditions and actions, and an offer to update past transactions after changing a category.
+- Pro: rules have their own page, opened with **Rules** on Categories, and each rule is added or edited on a full page with searchable choices, a preview of its matches and help.
+- Transactions show when a rule asks you to check one, and with Pro why they have their category.
 - A banner warns 30, 7 and 0 days before a licence ends, and the License tab shows the days left. The banner changes colour as the date gets closer.
 - Diagnostics under Settings › About, to copy or save with a problem report.
 - A list of third-party licences; the installer’s licence file now covers the front end too.
@@ -48,7 +53,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - A **Total balance** home page widget, by account type, bank & company or account, with a total for each currency.
 - Add many transactions to an account in one step from Python.
 - The home banner shows a drawing and lines suited to a junior’s age, and a birthday drawing for juniors and adults.
-- `penzo-desktop --demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password.
+- `penzo-desktop --demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password. What the admin adds waits for approval, except what another member's sample data needs.
 - The home page greets you with an illustrated banner that changes with the time of day, season, special days and your birthday.
 - The home page shows **Spending by category** for a chosen period, with a breakdown by subcategory. Each profile can resize or adjust it, and arrange, remove or add home page widgets. Also in Python and the API.
 - A **Plans & features** page for the admin, comparing Free and Pro, in the account menu (**Upgrade to Pro** on the Free plan) and from the upgrade prompts. Also in Python and the API.
@@ -129,6 +134,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Your own categorisation rules now need Pro: without it they are kept but not used.
+- Removing a category now lets you choose where its transactions go; a subcategory’s move to its category.
 - The startup screen now reads "Money, together.", matching the installer.
 - Errors on Categories, Merchants and Institutions now show as a warning banner you can dismiss.
 - `client.family` is now `client.families`, and the `penzo.family` package is now `penzo.families`.

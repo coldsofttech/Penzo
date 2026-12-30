@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from decimal import Decimal
+    from typing import Any
 
 __all__: list[str] = []
 
@@ -23,3 +24,6 @@ class RuleInfo:
     max_amount: Decimal | None
     account_id: str | None
     shared: bool
+    conditions: dict[str, Any] = field(default_factory=dict)
+    actions: dict[str, Any] = field(default_factory=dict)
+    enabled: bool = True

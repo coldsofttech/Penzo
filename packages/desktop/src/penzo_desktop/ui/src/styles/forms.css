@@ -51,7 +51,7 @@ fieldset {
 }
 
 /* Marks a mandatory field. Screen readers already hear "required" from the input. */
-.field:has(input:required, select:required) > label::after {
+.field:has(input:required, select:required, [aria-required='true']) > label::after {
   content: ' *' / '';
   color: var(--danger);
 }

@@ -10,11 +10,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
     from decimal import Decimal
-    from typing import Any
 
-    from sqlalchemy.orm import Session
-
-    from penzo._engine._categorise import _Categoriser
     from penzo.accounts import Account
 
     from .._model import NewTransaction, Transaction
@@ -67,8 +63,7 @@ class _TransactionAdd(_TransactionStore):
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
-        from penzo._engine._categorise import _Categoriser, _prepare
-        from penzo._engine._recurring import _file_recurring
+        from penzo._engine import _Categoriser, _file_recurring, _prepare
         from penzo.categories._plans._plan import _sync_plan
 
         from .._errors import TransactionError
@@ -76,6 +71,7 @@ class _TransactionAdd(_TransactionStore):
         from .._transfers._fx import _Terms
         from .._transfers._transfer_categories import _own_accounts_category
         from .._transfers._transfers import _is_transfer, _link
+        from ._inserting import _insert
         from ._values import _checked
 
         given = NewTransaction(date, amount_minor, description, merchant, category_id, note)
@@ -93,7 +89,7 @@ class _TransactionAdd(_TransactionStore):
             self._family.accounts._row(session, account.id)
             categorise = _Categoriser(rules, session)
             chosen = self._category(session, category_id, locked) if category_id else None
-            row, line = self._insert(session, account, categorise, entry, chosen, currency)
+            row, line = _insert(self._family, session, account, categorise, entry, chosen, currency)
             if transfer_account_id:
                 if not _is_transfer(session, line.category_id):
                     raise TransactionError("A transfer needs a Transfers category.")
@@ -114,10 +110,10 @@ class _TransactionAdd(_TransactionStore):
             AccountNotFoundError: If the profile has no such account.
             ReadOnlyAccountError: If the account is read-only.
         """
-        from penzo._engine._categorise import _Categoriser, _prepare
-        from penzo._engine._recurring import _file_recurring
+        from penzo._engine import _Categoriser, _file_recurring, _prepare
         from penzo.categories._plans._plan import _sync_plan
 
+        from ._inserting import _insert
         from ._values import _checked
 
         checked = [_checked(entry) for entry in entries]
@@ -137,7 +133,15 @@ class _TransactionAdd(_TransactionStore):
                 if wanted and wanted not in allowed:
                     allowed[wanted] = self._category(session, wanted, locked)
                 chosen = allowed[wanted] if wanted else None
-                row, _ = self._insert(session, account, categorise, entry, chosen, entry.currency)
+                row, _ = _insert(
+                    self._family,
+                    session,
+                    account,
+                    categorise,
+                    entry,
+                    chosen,
+                    entry.currency,
+                )
                 if not wanted:
                     uncategorised.append(row.id)
             session.flush()
@@ -151,49 +155,3 @@ class _TransactionAdd(_TransactionStore):
         if account.read_only:
             raise ReadOnlyAccountError("This account is read-only on the current plan.")
         return account
-
-    def _insert(
-        self,
-        session: Session,
-        account: Account,
-        categorise: _Categoriser,
-        entry: NewTransaction,
-        category_id: str | None,
-        currency: str | None = None,
-    ) -> tuple[Any, Any]:
-        """Write one checked transaction, and return its row and its line."""
-        from decimal import Decimal
-
-        from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-        from penzo.data import new_id, utc_now
-        from penzo.money._currency import _exponent
-
-        from .._currency import _chosen_currency
-
-        code = _chosen_currency(self._family, account, currency)
-        text, shop = entry.description, entry.merchant
-        size = Decimal(entry.amount_minor).scaleb(-_exponent(code))
-        guess = categorise(text or shop or "", size, account.id, typed=True, shop=shop)
-        chosen = category_id or guess.category_id
-        row = _TxnRow(
-            id=new_id(),
-            created_at=utc_now(),
-            account_id=account.id,
-            date=entry.date,
-            description=text,
-            merchant=shop or (guess.merchant[:60] or None),
-            amount_minor=entry.amount_minor,
-            currency=code,
-        )
-        session.add(row)
-        session.flush()
-        line = _TxnLineRow(
-            id=new_id(),
-            txn_id=row.id,
-            amount_minor=entry.amount_minor,
-            currency=code,
-            category_id=chosen or None,
-            note=entry.note,
-        )
-        session.add(line)
-        return row, line

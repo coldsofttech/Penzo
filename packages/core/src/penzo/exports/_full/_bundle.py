@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ._file import ExportFile
+from .._files._file import ExportFile
 
 if TYPE_CHECKING:
     from penzo.families import FamilySession
@@ -30,7 +30,7 @@ def _flat(value: Any) -> Any:
 
 
 def _table(records: list[dict[str, Any]]) -> bytes:
-    from ._csv import to_csv
+    from .._files._csv import to_csv
 
     headers = list(records[0]) if records else []
     return to_csv(headers, ([_flat(record[name]) for name in headers] for record in records))

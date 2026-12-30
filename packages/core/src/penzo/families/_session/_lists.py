@@ -85,7 +85,7 @@ class _SessionLists(_SessionSecrets):
     @property
     def category_rules(self) -> CategoryRules:
         """The rules that choose a category."""
-        from penzo.rules._repo import CategoryRules
+        from penzo.rules import CategoryRules
 
         self._check_ready()
         return CategoryRules(self._session())
@@ -99,21 +99,22 @@ class _SessionLists(_SessionSecrets):
         sources = {
             NotificationKind.APPROVAL: self.institutions._approval_entries,
             NotificationKind.CATEGORY_APPROVAL: self._category_entries,
+            NotificationKind.RULE_APPROVAL: self._rule_entries,
             NotificationKind.MERCHANT_APPROVAL: self._merchant_entries,
         }
         return Notifications(self._session(), sources)
 
     def _category_entries(self, session: Session) -> list[_Entry] | None:
-        """What the admin should be told is waiting; None for every other profile.
-
-        Notifications of one kind are kept in step together, so both lists are here.
-        """
+        """The categories waiting for the admin; None for every other profile."""
         if not self._session().is_admin:
             return None
-        return [
-            *self.categories._entries(session),
-            *self.category_rules._entries(session),
-        ]
+        return self.categories._entries(session)
+
+    def _rule_entries(self, session: Session) -> list[_Entry] | None:
+        """The rules waiting for the admin; None for every other profile."""
+        if not self._session().is_admin:
+            return None
+        return self.category_rules._entries(session)
 
     def _merchant_entries(self, session: Session) -> list[_Entry] | None:
         """The merchants waiting for the admin; None for every other profile."""

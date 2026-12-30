@@ -77,7 +77,7 @@ def _conditions(
 
     from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-    from penzo._engine._categorise import _OTHER_MERCHANT
+    from penzo._engine import _other_merchant
 
     from ._search import _search
 
@@ -88,7 +88,7 @@ def _conditions(
     if wanted.uncategorised:
         found.append(chosen == _uncategorised())
     if wanted.no_merchant:
-        found.append(func.coalesce(_TxnRow.merchant, "").in_(("", _OTHER_MERCHANT)))
+        found.append(func.coalesce(_TxnRow.merchant, "").in_(("", _other_merchant())))
     if wanted.date_from is not None:
         found.append(_TxnRow.date >= wanted.date_from)
     if wanted.date_to is not None:

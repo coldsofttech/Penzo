@@ -15,3 +15,6 @@ class Categorisation:
     category_id: str
     reason: str
     merchant_type: str | None = None
+    transfer_account_id: str | None = None
+    review: bool = False
+    rule_id: str | None = None

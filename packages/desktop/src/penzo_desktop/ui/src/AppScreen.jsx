@@ -4,6 +4,7 @@ import NotificationsScreen from './features/notifications/NotificationsScreen.js
 import CategoriesScreen from './features/categories/CategoriesScreen.jsx';
 import PlansScreen from './features/plans/PlansScreen.jsx';
 import MerchantsScreen from './features/categories/MerchantsScreen.jsx';
+import RulesScreen from './features/categories/RulesScreen.jsx';
 import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
 import ReportingScreen from './features/reporting/ReportingScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
@@ -94,6 +95,19 @@ export default function AppScreen(props) {
         view={accountsView}
         initialTab={view === 'categories' ? 'categories' : 'pending'}
         onReviewed={notices.refresh}
+        onOpen={onOpen}
+      />
+    );
+  } else if (view === 'category-rules' || (view === 'rule-pending' && session.is_admin)) {
+    const back = () => onOpen('categories');
+    return (
+      <RulesScreen
+        key={view}
+        {...{ session, pageSize }}
+        view={accountsView}
+        initialTab={view === 'rule-pending' ? 'pending' : 'rules'}
+        onReviewed={notices.refresh}
+        onBack={back}
       />
     );
   } else if (view === 'profiles' || view === 'my-profile') {
