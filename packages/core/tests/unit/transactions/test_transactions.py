@@ -94,8 +94,6 @@ def test_imported_date_and_amount_are_locked(session: FamilySession, account: Ac
     assert (row.imported, row.merchant) == (True, "Tesco")
     with pytest.raises(LockedValueError):
         session.transactions.update(row.id, amount_minor=-1)
-    with pytest.raises(LockedValueError):
-        session.transactions.delete(row.id)
     assert session.transactions.update(row.id, merchant="Corner shop").merchant == "Corner shop"
 
 

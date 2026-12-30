@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import {
-  deleteTransaction,
-  changeTransactions,
-  getTransaction,
-} from '../../api/transactions/index.js';
+import { changeTransactions, getTransaction } from '../../api/transactions/index.js';
 import { useAction } from '../../hooks/useAction.js';
 import { useTransactionColumns } from '../../hooks/useTransactionColumns.js';
 import ColumnPicker from '../../shared/components/ColumnPicker/ColumnPicker.jsx';
@@ -16,7 +12,6 @@ import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import { useAddonActions } from '../../hooks/useAddonActions.js';
 import BulkBar from './BulkBar.jsx';
 import { COLUMNS } from './columns.js';
-import DeleteDialog from './DeleteDialog.jsx';
 import EmptyTransactions from './EmptyTransactions.jsx';
 import ExportMenu from './ExportMenu.jsx';
 import { exportRequest } from './exportRequest.js';
@@ -29,6 +24,7 @@ import TransactionTotals from './TransactionTotals.jsx';
 import TransactionsTable from './TransactionsTable.jsx';
 import { targetFilters, useOpenTarget } from './useOpenTarget.js';
 import { useSelection } from '../../hooks/useSelection.js';
+import { useRemoving } from './useRemoving.jsx';
 import { useStatementViewer } from './useStatementViewer.jsx';
 import { useTransactions } from './useTransactions.js';
 
@@ -44,7 +40,6 @@ export default function TransactionsBoard(props) {
   // null: nothing open. 'new': adding. Otherwise the transaction being edited.
   const [editing, setEditing] = useState(null);
   useOpenTarget(data, target, setEditing);
-  const [deleting, setDeleting] = useState(null);
   const action = useAction();
   const unlocked = useAddonActions();
   const statement = useStatementViewer(unlocked);
@@ -70,6 +65,12 @@ export default function TransactionsBoard(props) {
       list.reload();
       onChanged?.();
     });
+
+  const removing = useRemoving(unlocked, {
+    categories: lookups?.categories,
+    change,
+    onError: (error) => action.run(() => Promise.reject(error)),
+  });
 
   const filtered = Object.values(list.filters).some((value) => String(value).trim() !== '');
   // With nothing recorded yet, the add button sits in the empty card instead of the header.
@@ -151,7 +152,8 @@ export default function TransactionsBoard(props) {
             onSort={list.sortBy}
             selection={selection}
             onEdit={setEditing}
-            onDelete={setDeleting}
+            onDelete={removing.onDelete}
+            onUndo={removing.onUndo}
             onView={statement.onView}
           />
         </ConvertedContext>
@@ -181,17 +183,7 @@ export default function TransactionsBoard(props) {
           onOpen={(id) => action.run(async () => setEditing(await getTransaction(id)))}
         />
       )}
-      {deleting && (
-        <DeleteDialog
-          row={deleting}
-          categories={lookups.categories}
-          onCancel={() => setDeleting(null)}
-          onConfirm={() => {
-            setDeleting(null);
-            change(() => deleteTransaction(deleting.id));
-          }}
-        />
-      )}
+      {removing.dialogs}
     </>
   );
 }

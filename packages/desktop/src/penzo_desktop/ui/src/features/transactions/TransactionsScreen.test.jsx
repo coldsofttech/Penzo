@@ -47,14 +47,14 @@ const show = () => render(<TransactionsScreen session={{ profile_id: 'p1' }} />)
 const click = (name) => userEvent.click(screen.getByRole('button', { name }));
 
 describe('TransactionsScreen', () => {
-  it('lists transactions with their totals, and no delete for an imported one', async () => {
+  it('lists transactions with their totals, and offers to delete an imported one', async () => {
     mockApi(routes());
     show();
 
     expect(await screen.findByRole('rowheader', { name: /Tesco/ })).toBeInTheDocument();
     expect(await screen.findByRole('list', { name: 'Totals' })).toHaveTextContent('-£12.50');
     await click('Actions for Tesco on 02/01/2026');
-    expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
   });
 
   it('deletes only once confirm is typed', async () => {

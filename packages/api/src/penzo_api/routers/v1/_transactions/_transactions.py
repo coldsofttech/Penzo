@@ -11,6 +11,7 @@ from penzo_api._routing import _CoreRoute
 from penzo_api.routers.v1._transactions._figures import _Text
 from penzo_api.routers.v1._transactions._figures import router as figures
 from penzo_api.schemas.v1._transactions._models import (
+    _ImportedStatement,
     _Transaction,
     _TransactionCreate,
     _TransactionPage,
@@ -112,11 +113,18 @@ def update_transaction(
     return _Transaction.model_validate(updated)
 
 
+@router.get("/transactions/{transaction_id}/import", summary="Get a transaction's import")
+def get_import(transaction_id: str, signed_in: _SignedInDep) -> _ImportedStatement:
+    """What is left of the statement a transaction was imported from."""
+    found = signed_in.session.transactions.import_of(transaction_id)
+    return _ImportedStatement.model_validate(found)
+
+
 @router.delete(
     "/transactions/{transaction_id}",
     summary="Delete a transaction",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 def delete_transaction(transaction_id: str, signed_in: _SignedInDep) -> None:
-    """Delete a transaction that was added by hand."""
+    """Delete a transaction, whether it was added by hand or imported."""
     signed_in.session.transactions.delete(transaction_id)

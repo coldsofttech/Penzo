@@ -7,7 +7,8 @@ import TransactionRow from './TransactionRow.jsx';
 
 /** The page of transactions. `selection` holds the ticked ids and how to change them. */
 export default function TransactionsTable(props) {
-  const { items, columns, lookups, sort, onSort, selection, onEdit, onDelete, onView } = props;
+  const { items, columns, lookups, sort, onSort, selection, onEdit, onDelete, onView, onUndo } =
+    props;
   const shows = (column) => columns.includes(column);
   const iconsOf = rowIcons(lookups);
   const partsOf = categoryParts(lookups.categories);
@@ -63,6 +64,7 @@ export default function TransactionsTable(props) {
             onEdit={onEdit}
             onDelete={onDelete}
             onView={onView}
+            onUndo={onUndo}
           />
         ))}
       </tbody>

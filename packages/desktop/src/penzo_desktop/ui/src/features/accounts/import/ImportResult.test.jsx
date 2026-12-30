@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
+import { mockApi } from '../../../test/mockApi.js';
 import ImportResult from './ImportResult.jsx';
 
 const currency = { symbol: '£', exponent: 2, decimal_separator: '.', thousands_separator: ',' };
@@ -22,4 +23,16 @@ test.each([
 ])('says how the balance check went: %o', (balanceCheck, text) => {
   show(balanceCheck);
   expect(screen.getByText(text, { exact: false })).toBeInTheDocument();
+});
+
+test('offers to undo the import where Pro allows it', async () => {
+  mockApi({ 'GET /api/v1/addons/actions': { items: ['statements.undo'] } });
+  render(
+    <ImportResult
+      summary={{ saved: 1, transaction_id: 't1', balance_check: { status: 'passed' } }}
+      account={{ id: 'a', name: 'Current' }}
+      currency={currency}
+    />,
+  );
+  expect(await screen.findByRole('button', { name: 'Undo import' })).toBeInTheDocument();
 });

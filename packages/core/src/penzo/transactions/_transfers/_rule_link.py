@@ -42,6 +42,7 @@ def _pair_existing(
             _TxnRow.amount_minor == -row.amount_minor,
             _TxnRow.currency == row.currency,
             _TxnRow.transfer_id.is_(None),
+            _TxnRow.deleted_at.is_(None),
             _TxnRow.date.between(row.date - window, row.date + window),
         )
         .order_by(_TxnRow.date)

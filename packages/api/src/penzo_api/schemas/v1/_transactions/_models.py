@@ -177,3 +177,14 @@ class _TransferSummary(BaseModel):
     items: list[_Transfer]
     totals: list[_TransferTotal]
     routes: list[_TransferRoute]
+
+
+class _ImportedStatement(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    file_name: str
+    imported_at: dt.datetime
+    rows: int
+    edited: int
+    amount_minor: int
+    currency: str
