@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 def _hide_download_popup() -> None:
     """Make pywebview mark downloads as handled. Call it before the window is created."""
     try:
-        from webview.platforms.edgechromium import EdgeChrome
+        from webview.platforms.edgechromium import EdgeChrome  # type: ignore[import-not-found, unused-ignore]
     except Exception:  # No pywebview or .NET: there is no window to fix, and Cornea reports why.
         import logging
 
