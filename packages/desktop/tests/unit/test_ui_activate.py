@@ -64,7 +64,7 @@ class _FakeClient:
     def __init__(self, tokens: list[str] | None = None) -> None:
         from penzo.licensing import Licensing
 
-        self.license = Licensing(None) if tokens is None else self
+        self.license = Licensing.__new__(Licensing) if tokens is None else self
         self.tokens = tokens
 
     def set(self, token: str) -> None:

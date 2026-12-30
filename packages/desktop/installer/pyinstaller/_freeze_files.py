@@ -64,24 +64,43 @@ def _without_dist_info(entries: Iterable[_Entry]) -> list[_Entry]:
     return [entry for entry in entries if ".dist-info/" not in entry[0].replace("\\", "/")]
 
 
-def _third_party_licences(entries: Iterable[_Entry], work: Path) -> _Entry:
-    """Write one file with the licence texts of the ``*.dist-info`` folders, to ship in ``lib/``."""
+def _third_party_licences(entries: Iterable[_Entry], work: Path, ui: Path) -> _Entry:
+    """Write one file with the licence texts, to ship in ``lib/``.
+
+    It covers the ``*.dist-info`` folders that are bundled, every other package Penzo depends on,
+    whose code is bundled without one, and the npm packages of the front end in ``ui``.
+    """
+    import re
+
+    from _freeze_npm import _npm_licence_texts
+    from penzo.diagnostics import licenses
+    from penzo.diagnostics._licenses import _is_license_file
+
     found: dict[str, dict[str, Path]] = {}
     for entry in entries:
         dest = entry[0].replace("\\", "/")
         folder, _, name = dest.partition(".dist-info/")
         if not name or not folder or "/" in folder:
             continue
-        found.setdefault(folder, {})[dest] = Path(entry[1])
+        found.setdefault(folder, {})[name] = Path(entry[1])
     rule = "=" * 78
     parts = ["Third-party software in this folder, with its licences.\n"]
-    prefixes = ("LICEN", "COPYING", "NOTICE", "AUTHORS")
     for folder, items in sorted(found.items()):
         parts.append(f"\n{rule}\n{folder}\n{rule}\n")
-        wanted = [p for _, p in sorted(items.items()) if p.name.upper().startswith(prefixes)]
-        for path in wanted or [p for p in items.values() if p.name == "METADATA"]:
+        wanted = [
+            (name, path)
+            for name, path in sorted(items.items())
+            if _is_license_file((f"{folder}.dist-info", *name.split("/")))
+        ]
+        for name, path in wanted or [each for each in items.items() if each[0] == "METADATA"]:
             text = path.read_text(encoding="utf-8", errors="replace")
-            parts.append(f"\n--- {path.name} ---\n{text}")
+            parts.append(f"\n--- {name} ---\n{text}")
+    bundled = {re.sub(r"[._-]+", "-", folder.rsplit("-", 1)[0]).lower() for folder in found}
+    for each in licenses():
+        if each.name not in bundled:
+            text = each.text or f"Licence: {each.license}\n"
+            parts.append(f"\n{rule}\n{each.name}-{each.version}\n{rule}\n\n{text}")
+    parts += _npm_licence_texts(ui)
     work.mkdir(parents=True, exist_ok=True)
     target = work / "THIRD_PARTY_LICENSES.txt"
     target.write_text("".join(parts), encoding="utf-8")

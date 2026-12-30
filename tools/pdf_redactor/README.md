@@ -1,10 +1,7 @@
-# Developer tools
+# pdf_redact.py
 
-Standalone scripts for working on Penzo. They are not part of any published package.
-
-## pdf_redact.py
-
-In `pdf_redactor/`; run it with [uv](https://docs.astral.sh/uv/) from the repository root.
+A standalone developer script, not part of any published package. Run it with
+[uv](https://docs.astral.sh/uv/) from the repository root.
 
 Deletes private text from a PDF, for example before sharing a bank statement to report an import
 problem. Drawing a black box over text in a browser or viewer leaves the text in the file; this
@@ -30,7 +27,7 @@ password; add `--unlocked` to save it without one.
 uv run tools/pdf_redactor/pdf_redact.py locked.pdf --password "secret"
 ```
 
-### Options
+## Options
 
 | Option | Does |
 | --- | --- |
@@ -46,7 +43,7 @@ uv run tools/pdf_redactor/pdf_redact.py locked.pdf --password "secret"
 Git ignores `.private.txt`. Keep any other values file and every real statement outside the
 repository.
 
-### What to expect
+## What to expect
 
 - The result reports each value by its number in your list, not its text, so private text never
   reaches the terminal. `-v` values are numbered first.

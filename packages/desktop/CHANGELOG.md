@@ -37,6 +37,9 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- Licence expiry banner coloured by urgency, days left on the License tab, and Diagnostics under Settings › About.
+- The licence agreement points to the third-party licences, which now include the front end.
+- The installed app no longer carries command-line libraries it does not use.
 - Export from the Transactions screen, and export the family's data as CSV or JSON from **Settings > Family**. Exports are prepared in the background.
 - **Reporting** page, **Summary** widget and **Month starts on day** setting.
 - Reporting **Calendar** and **Charts** tabs, Pro period choices, the **Spending chart** widget and **Week starts on** setting.

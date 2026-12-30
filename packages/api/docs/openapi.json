@@ -1829,6 +1829,19 @@
         "title": "_Describe",
         "type": "object"
       },
+      "_Diagnostics": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "_Diagnostics",
+        "type": "object"
+      },
       "_ExportFile": {
         "properties": {
           "data": {
@@ -2493,6 +2506,17 @@
             "title": "Addons Installed",
             "type": "boolean"
           },
+          "days_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Left"
+          },
           "detail": {
             "title": "Detail",
             "type": "string"
@@ -2515,6 +2539,17 @@
             },
             "title": "Features",
             "type": "array"
+          },
+          "notice": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice"
           },
           "status": {
             "anyOf": [
@@ -2546,7 +2581,9 @@
           "status",
           "detail",
           "expires",
-          "features"
+          "features",
+          "days_left",
+          "notice"
         ],
         "title": "_License",
         "type": "object"
@@ -7663,6 +7700,39 @@
         ]
       }
     },
+    "/api/v1/diagnostics": {
+      "get": {
+        "description": "The report holds no financial or personal data.",
+        "operationId": "get_diagnostics_api_v1_diagnostics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Diagnostics"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Check this installation",
+        "tags": [
+          "diagnostics"
+        ]
+      }
+    },
     "/api/v1/exports/family": {
       "post": {
         "description": "Return an unencrypted zip with a file of the chosen format for each kind of record.",
@@ -9628,6 +9698,39 @@
           }
         ],
         "summary": "Install a license key (admin)",
+        "tags": [
+          "license"
+        ]
+      }
+    },
+    "/api/v1/license/notice/dismiss": {
+      "post": {
+        "description": "It returns at the next threshold.",
+        "operationId": "dismiss_notice_api_v1_license_notice_dismiss_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_License"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Close the license expiry notice",
         "tags": [
           "license"
         ]

@@ -18,6 +18,7 @@ import ChoosePassword from './features/auth/ChoosePassword.jsx';
 import NotificationToast from './features/notifications/NotificationToast.jsx';
 import { useNotifications } from './features/notifications/useNotifications.js';
 import { useOwnProfile } from './features/profiles/useOwnProfile.js';
+import LicenseBanner from './features/license/LicenseBanner.jsx';
 import UpdateNotice from './features/updates/UpdateNotice.jsx';
 import Logo from './shared/components/Logo/Logo.jsx';
 
@@ -121,6 +122,7 @@ export default function App() {
           <p className="notice">This family is read-only on the current plan.</p>
         )}
         {error && <p role="alert">{error}</p>}
+        <LicenseBanner view={view} admin={session.is_admin} onOpen={openPage} />
         <UpgradeContext value={{ admin: session.is_admin, open: () => openPage('plans') }}>
           <RevealContext value={revealed}>
             <Fragment key={visit}>

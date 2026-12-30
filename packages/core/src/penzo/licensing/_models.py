@@ -30,6 +30,8 @@ class LicenseInfo:
         detail: Why the licence does not work, when the check says.
         expires: When the licence ends, if it does.
         features: The installed add-ons.
+        days_left: Whole days until it ends; 0 on the last day and after.
+        notice: The expiry notice to show, as its threshold in days, or None.
     """
 
     addons_installed: bool
@@ -39,6 +41,8 @@ class LicenseInfo:
     detail: str = ""
     expires: datetime | None = None
     features: tuple[LicensedFeature, ...] = ()
+    days_left: int | None = None
+    notice: int | None = None
 
 
 @dataclass(frozen=True)

@@ -6,6 +6,7 @@ import Tabs from '../../shared/components/Tabs/Tabs.jsx';
 import AboutSettings from './AboutSettings.jsx';
 import AccountsViewSettings from './AccountsViewSettings.jsx';
 import CheckRecoveryKey from './CheckRecoveryKey.jsx';
+import DiagnosticsSettings from './DiagnosticsSettings.jsx';
 import ExportSettings from './ExportSettings.jsx';
 import FamilySettings from './FamilySettings.jsx';
 import LicenseSettings from './license/LicenseSettings.jsx';
@@ -93,6 +94,7 @@ export default function SettingsScreen(props) {
         {/* Read afresh each visit, so a newly activated license shows. */}
         {tab === 'about' && <AboutSettings />}
         {tab === 'about' && admin && <UpdateSettings />}
+        <DiagnosticsSettings />
       </div>
     </>
   );

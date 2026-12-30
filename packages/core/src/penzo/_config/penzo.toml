@@ -45,3 +45,10 @@ bank_name = 60
 format_name = 60
 rule_merchant = 60
 rule_text = 100
+
+# The list of third-party licences: the dependencies of these packages of Penzo's own are listed,
+# with the text of each file
+# in their licenses folder, or whose name starts with one of license_files.
+[diagnostics]
+own_packages = ["penzo", "penzo-api", "penzo-desktop"]
+license_files = ["LICEN", "COPYING", "NOTICE", "AUTHORS"]

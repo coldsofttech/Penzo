@@ -9,3 +9,6 @@ pro = "Pro"
 
 [device]
 slug = "penzo"  # salts the device ID; must match the licensing runtime
+
+[notice]
+days = [30, 7, 0]  # days before expiry at which the licence notice is shown

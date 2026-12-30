@@ -1,5 +1,10 @@
 # Development
 
+## Third-party licences
+
+After adding or removing a runtime dependency, or changing what the installer excludes, run `uv run python tools/third_party_licences/third_party_licences.py` and commit
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). A desktop test fails while the list is out of date.
+
 ## Layout
 
 The repository is a [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/): one lock file and virtual environment for every package.
@@ -9,7 +14,7 @@ packages/addon-api/    the contract with licensed add-ons (src, tests)
 packages/api/          the HTTP API (src, tests, scripts, docs)
 packages/core/         the penzo package (src, tests, scripts, docs)
 packages/desktop/      the Windows app (src, tests, scripts, installer, docs)
-tools/                 developer scripts, such as PDF redaction (see tools/README.md)
+tools/                 developer scripts, such as PDF redaction (see tools/pdf_redactor/README.md)
 pyproject.toml         workspace members, dev dependencies and tool configuration
 uv.lock                locked dependencies (commit this file)
 .python-version        Python version used for development
