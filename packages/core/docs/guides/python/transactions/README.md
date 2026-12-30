@@ -44,6 +44,8 @@ session.transactions.add_many(
 ```python
 session.transactions.update(transaction.id, category_id=category.id, note="Birthday")
 session.transactions.delete(transaction.id)  # hand-added or imported
+found = session.transactions.import_of(imported.id)  # file name, rows, balance change
+session.transactions.undo_import(imported.id)  # everything from that statement
 client.run_addon_action(  # Pro
     "transactions.set-category",
     session,

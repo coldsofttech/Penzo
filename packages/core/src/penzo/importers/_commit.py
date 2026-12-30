@@ -160,4 +160,5 @@ def _commit(
         duplicates=sum(row.duplicate for row in staged.rows),
         saved=len(rows),
         balance_check=importers.check_balances(staged.rows, invert=staged.mapping.invert),
+        transaction_id=added[0] if added else None,
     )

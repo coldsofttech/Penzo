@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ._editing._imported import ImportedStatement
 from ._errors import (
     LockedValueError,
     TransactionError,
@@ -27,6 +28,7 @@ __all__ = [
     "CategorySpending",
     "CurrencyTotals",
     "DailyTotals",
+    "ImportedStatement",
     "LockedValueError",
     "MerchantSpending",
     "MoneyFlow",

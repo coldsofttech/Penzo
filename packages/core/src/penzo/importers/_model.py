@@ -134,6 +134,7 @@ class ImportSummary:
         duplicates: Rows the account already had.
         saved: Transactions added.
         balance_check: The running balance over every row read.
+        transaction_id: One of those added, to undo the import with.
     """
 
     rows_read: int
@@ -141,6 +142,7 @@ class ImportSummary:
     duplicates: int
     saved: int
     balance_check: BalanceCheck
+    transaction_id: str | None = None
 
 
 @dataclass(frozen=True)

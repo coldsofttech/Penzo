@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from ._editing._add import _TransactionAdd
 from ._editing._changes import _TransactionChanges
+from ._editing._removing import _TransactionRemoval
 from ._refunds._refunding import _TransactionRefunds
 from ._reports._reports import _TransactionReports
 from ._transfers._matching import _TransactionMatching
@@ -19,6 +20,7 @@ __all__ = ["Transactions"]
 class Transactions(
     _TransactionAdd,
     _TransactionChanges,
+    _TransactionRemoval,
     _TransactionMatching,
     _TransactionRefunds,
     _TransactionReports,

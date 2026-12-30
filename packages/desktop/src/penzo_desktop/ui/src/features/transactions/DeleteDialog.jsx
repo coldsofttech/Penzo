@@ -1,4 +1,5 @@
 import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
+import { useImportOf } from '../../shared/components/UndoImport/useImportOf.js';
 import { formatAmount } from '../../shared/money.js';
 import { moneyTone } from '../../shared/moneyColours.js';
 import { isTransfer } from './transfer.js';
@@ -23,6 +24,7 @@ function Effect({ row }) {
 }
 
 export default function DeleteDialog({ row, categories, onCancel, onConfirm }) {
+  const found = useImportOf(row.imported ? row.id : null);
   return (
     <ConfirmDialog
       title="Delete this transaction"
@@ -43,6 +45,12 @@ export default function DeleteDialog({ row, categories, onCancel, onConfirm }) {
         {formatAmount(Math.abs(row.amount_minor), row.currency)}.
       </p>
       {row.imported && <p>Importing its statement again brings it back.</p>}
+      {found?.rows === 1 && (
+        <p>
+          This is the last transaction from {found.file_name}. Penzo’s copy of the file is deleted
+          too.
+        </p>
+      )}
     </ConfirmDialog>
   );
 }

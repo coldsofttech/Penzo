@@ -34,6 +34,7 @@ export const getTransaction = (id) => request(one(id));
 export const addTransaction = (details) => request(TRANSACTIONS, 'POST', details);
 export const updateTransaction = (id, changes) => request(one(id), 'PATCH', changes);
 export const deleteTransaction = (id) => request(one(id), 'DELETE');
+export const getImport = (id) => request(`${one(id)}/import`);
 /** Gives the transactions a category, a merchant or both; what is left out stays. */
 export const changeTransactions = (ids, { categoryId, merchant }) =>
   runAddonAction('transactions.set-category', {

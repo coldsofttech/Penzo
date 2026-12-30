@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
+import { mockApi } from '../../test/mockApi.js';
 import DeleteDialog from './DeleteDialog.jsx';
 
 const row = {
@@ -27,6 +28,13 @@ describe('DeleteDialog', () => {
 
     expect(screen.getByText(/balance of Everyday goes up by £10.00/)).toBeInTheDocument();
     expect(screen.getByText(/Importing its statement again/)).toBeInTheDocument();
+  });
+
+  it('warns that the last row of a statement takes the file with it', async () => {
+    mockApi({ 'GET /api/v1/transactions/t1/import': { rows: 1, file_name: 'feb.csv' } });
+    show({ id: 't1', imported: true });
+
+    expect(await screen.findByText(/last transaction from feb.csv/)).toBeInTheDocument();
   });
 
   it('says when the other side is kept', () => {

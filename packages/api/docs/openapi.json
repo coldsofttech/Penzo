@@ -2303,6 +2303,45 @@
         "title": "_Icon",
         "type": "object"
       },
+      "_ImportedStatement": {
+        "properties": {
+          "amount_minor": {
+            "title": "Amount Minor",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "edited": {
+            "title": "Edited",
+            "type": "integer"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "imported_at": {
+            "format": "date-time",
+            "title": "Imported At",
+            "type": "string"
+          },
+          "rows": {
+            "title": "Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "file_name",
+          "imported_at",
+          "rows",
+          "edited",
+          "amount_minor",
+          "currency"
+        ],
+        "title": "_ImportedStatement",
+        "type": "object"
+      },
       "_Institution": {
         "properties": {
           "countries": {
@@ -4826,6 +4865,17 @@
           "saved": {
             "title": "Saved",
             "type": "integer"
+          },
+          "transaction_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Id"
           }
         },
         "required": [
@@ -13061,6 +13111,60 @@
           }
         ],
         "summary": "Change a transaction",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/v1/transactions/{transaction_id}/import": {
+      "get": {
+        "description": "What is left of the statement a transaction was imported from.",
+        "operationId": "get_import_api_v1_transactions__transaction_id__import_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transaction_id",
+            "required": true,
+            "schema": {
+              "title": "Transaction Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_ImportedStatement"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get a transaction's import",
         "tags": [
           "transactions"
         ]

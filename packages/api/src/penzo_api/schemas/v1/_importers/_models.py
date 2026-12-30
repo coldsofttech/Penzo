@@ -144,6 +144,7 @@ class _Summary(BaseModel):
     duplicates: int
     saved: int
     balance_check: _BalanceCheck
+    transaction_id: str | None = None
 
 
 class _JobStatus(BaseModel):

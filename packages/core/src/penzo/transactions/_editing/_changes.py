@@ -148,27 +148,3 @@ class _TransactionChanges(_TransactionStore):
         if not _is_transfer(session, line.category_id):
             line.category_id = _own_accounts_category()
         _link(self._family, session, row, line, account_id, terms)
-
-    def delete(self, transaction_id: str) -> None:
-        """Delete a transaction. Importing its statement again brings an imported one back.
-
-        Deleting one side of a transfer deletes the other too, or only unlinks an imported one.
-
-        Raises:
-            LockedValueError: If another profile sent it and it was not imported.
-        """
-        from penzo.data import utc_now
-
-        from .._errors import LockedValueError
-        from .._refunds._refunds import _forget_refunds
-        from .._transfers._transfers import _unlink
-
-        self._check_writable(self.get(transaction_id).account_id)
-        with self._family.accounts._write() as session:
-            row, _ = self._found(session, transaction_id)
-            # An imported one is from this account's own statement, whoever sent the money.
-            if row.transfer_received and row.statement_id is None:
-                raise LockedValueError("Only the sender can delete this transfer.")
-            _unlink(self._family, session, row)
-            _forget_refunds(session, row.id)
-            row.deleted_at = utc_now()

@@ -4,6 +4,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ## [Unreleased]
 
+- Pro: **Undo import**, from a transaction's menu or right after importing.
 - You can delete a single imported transaction, without removing the rest of its statement.
 - Pro: **View statement** opens a transaction’s original CSV or PDF statement.
 - The **Notifications** widget lists the top 5 or top 10, chosen in its settings.
