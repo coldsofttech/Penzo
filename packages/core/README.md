@@ -73,6 +73,15 @@ with penzo.client() as client:
         print(session.family.name)
 ```
 
+## Diagnostics
+
+```python
+import penzo
+
+print(penzo.diagnostics.run().text)  # versions and health checks, no personal data
+penzo.diagnostics.licenses()  # the packages Penzo depends on, with their licences
+```
+
 ## Profiles
 
 Each person in a family has a profile: an adult, or a junior (under 18). Each needs a date of birth.

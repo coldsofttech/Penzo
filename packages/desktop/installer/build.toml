@@ -13,8 +13,13 @@ metadata = [
     "penzo", "penzo-api", "penzo-desktop", "cornea-shell", "pywebview", "fastapi", "starlette",
     "uvicorn", "pydantic", "pydantic-settings",
 ]
-hidden-imports = ["sqlite3"]
-excludes = ["tkinter", "pytest", "setuptools", "pkg_resources", "mypy", "hypothesis", "werkzeug"]
+# html.parser and struct: the Pro add-ons load them, and Penzo's own code does not import them.
+hidden-imports = ["sqlite3", "html.parser", "struct"]
+excludes = [
+    "tkinter", "pytest", "setuptools", "pkg_resources", "mypy", "hypothesis", "werkzeug",
+    # Only for the command line of the libraries the app is built on, and not used by the window.
+    "rich", "typer", "pygments", "markdown_it", "mdurl", "shellingham", "colorama",
+]
 collect = [
     "cornea", "webview", "clr_loader", "pythonnet", "proxy_tools", "bottle", "uvicorn", "fastapi",
     "starlette", "pydantic", "pydantic_settings", "pydantic_core", "anyio", "h11", "alembic",

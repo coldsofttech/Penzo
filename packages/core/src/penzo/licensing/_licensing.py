@@ -3,7 +3,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from pathlib import Path
     from typing import Any
+
+    from penzo._client._host import _Host
 
     from ._models import LicenseInfo, LicenseRequest
 
@@ -16,7 +19,7 @@ _MAX_TOKEN_LENGTH = 64 * 1024
 class Licensing:
     """The licence of this computer, shared by every family on it."""
 
-    def __init__(self, host: object) -> None:
+    def __init__(self, host: _Host) -> None:
         """Create the interface.
 
         Args:
@@ -27,8 +30,16 @@ class Licensing:
     def status(self) -> LicenseInfo:
         """Return what the installed licence is worth now."""
         from ._addons import _licensed_addons
+        from ._expiry import _with_expiry
 
-        return _info(_licensed_addons(self._host))
+        return _with_expiry(_info(_licensed_addons(self._host)), self._notice_path())
+
+    def dismiss_notice(self) -> LicenseInfo:
+        """Close the expiry notice until the next threshold is reached."""
+        from ._expiry import _dismiss
+
+        _dismiss(self.status(), self._notice_path())
+        return self.status()
 
     def plans(self) -> dict[str, Any]:
         """Return the Free limits, and how much built-in content Free and Pro have.
@@ -50,7 +61,6 @@ class Licensing:
             NoAddonsError: If no add-on that takes a licence is installed.
             LicenseError: If it unlocks none of them on this computer. Nothing is installed.
         """
-        from ._addons import _licensed_addons
         from ._errors import LicenseError
 
         text = token.strip()
@@ -65,7 +75,7 @@ class Licensing:
                 failures.append(exc)
         if len(failures) == len(licences):
             raise LicenseError(_reason(failures[0])) from failures[0]
-        return _info(_licensed_addons(self._host))
+        return self.status()
 
     def remove(self) -> LicenseInfo:
         """Remove the installed licence.
@@ -104,6 +114,10 @@ class Licensing:
             subject=f"Penzo {name} licence request",
             message=f"Please issue a Penzo {name} licence for my device.\n\nDevice ID: {device_id}",
         )
+
+    def _notice_path(self) -> Path:
+        # Beside the settings file, which holds the licence and is left to the add-ons.
+        return self._host.settings_path.with_name("license_notice.json")
 
     def _required(self) -> list[Any]:
         from ._addons import _licensed_addons

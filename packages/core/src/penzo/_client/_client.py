@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     from typing import Any
 
     from penzo.addons._ui import _AddonUi
+    from penzo.diagnostics import Diagnostics
     from penzo.families import Families, FamilySession
     from penzo.feed import Feed
     from penzo.licensing import Licensing
@@ -47,6 +48,7 @@ class Client:
         host = _host_for(folder)
         self._families = Families(self._sessions, folder, host)
         self._host = host
+        self._folder = folder
         self._license = Licensing(host)
         self._feed = Feed(folder)
         self._feed._load()
@@ -65,6 +67,12 @@ class Client:
     def feed(self) -> Feed:
         """Get the feed of bank profiles and releases."""
         return self._feed
+
+    def diagnostics(self) -> Diagnostics:
+        """Check this installation and describe it, without financial data."""
+        from penzo.diagnostics import run
+
+        return run(self._folder)
 
     def addon_ui(self) -> tuple[_AddonUi, ...]:
         """Get the screens that the licensed add-ons bring with them."""

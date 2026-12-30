@@ -1,10 +1,10 @@
 PENZO END USER LICENCE AGREEMENT
-Last updated: 27 December 2026
+Last updated: 30 December 2026
 
 This agreement is between you and ColdSoft Technologies ("we", "us"). It covers the free Penzo desktop app. By selecting "I Agree", installing or using Penzo, you accept it. A silent installation also counts as acceptance. If you do not agree, do not install or use Penzo.
 
 1. YOUR LICENCE
-Penzo is open source under the Apache License 2.0 (LICENSE.txt in the Penzo folder). You may use, copy, change and share it as that licence allows. Nothing in this agreement limits those rights. Third-party components come under their own licences.
+Penzo is open source under the Apache License 2.0 (LICENSE.txt in the Penzo folder). You may use, copy, change and share it as that licence allows. Nothing in this agreement limits those rights. Third-party components come under their own licences, which are in THIRD_PARTY_LICENSES.txt in the lib folder of the Penzo folder.
 
 2. PAID ADD-ONS
 Any trial or paid add-ons are not part of Penzo or of this agreement. They come with their own terms.

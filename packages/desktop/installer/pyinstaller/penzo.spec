@@ -120,7 +120,9 @@ analysis = Analysis(
     noarchive=False,
 )
 analysis.datas = _compile_sources(analysis.datas, FREEZE["compile"], WORK)
-licences = _third_party_licences(analysis.datas, WORK)
+licences = _third_party_licences(
+    analysis.datas, WORK, ROOT / "packages/desktop/src/penzo_desktop/ui"
+)
 analysis.datas = _without_dist_info(analysis.datas)
 analysis.binaries = _without_dist_info(analysis.binaries)
 exe = EXE(

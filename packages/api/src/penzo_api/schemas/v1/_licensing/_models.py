@@ -32,6 +32,8 @@ class _License(BaseModel):
     detail: str
     expires: datetime | None
     features: list[_Feature]
+    days_left: int | None
+    notice: int | None
 
 
 class _PlanCount(BaseModel):

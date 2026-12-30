@@ -21,6 +21,12 @@ def get_license(client: _ClientDep, signed_in: _SignedInDep) -> _License:
     return _License.model_validate(client.license.status())
 
 
+@router.post("/license/notice/dismiss", summary="Close the license expiry notice")
+def dismiss_notice(client: _ClientDep, signed_in: _SignedInDep) -> _License:
+    """It returns at the next threshold."""
+    return _License.model_validate(client.license.dismiss_notice())
+
+
 @router.get("/license/plans", summary="Compare Free and Pro (admin)")
 def get_plans(client: _ClientDep, signed_in: _SignedInDep) -> _Plans:
     signed_in.session.require_admin()

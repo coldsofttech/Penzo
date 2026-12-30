@@ -258,6 +258,16 @@ choose the license file, then select **Activate**. Without them you can still re
 To get one, select **Request a trial** or **Request Pro** and email the text shown. Nothing is sent
 for you. When a license is removed or expires, you go back to the Free plan.
 
+The **License** tab shows how many days are left. A banner also appears 30 days, 7 days and on the last day before it ends;
+close it and it returns at the next of those.
+
+The packages the desktop app ships are listed in [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).
+
+## Diagnostics
+
+If something goes wrong, open **Settings › About**, select **Run diagnostics**, then copy or save the report to send with
+your problem. It has versions, your plan and health checks, and no money or personal details.
+
 ## Development
 
 ```bash

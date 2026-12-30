@@ -10,6 +10,8 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- `penzo.diagnostics.run()` and `licenses()`, and `Client.diagnostics()`.
+- `days_left` and `notice` on the licence status, and `license.dismiss_notice()`.
 - `penzo.exports`: the transaction view as a table or CSV, and a zip of everything the family entered, as CSV or JSON files.
 - An `export` notification kind, added with `notifications.add_export`.
 - `month_start_day` and `set_month_start_day` on the session.

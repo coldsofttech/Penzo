@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A banner warns 30, 7 and 0 days before a licence ends, and the License tab shows the days left. The banner changes colour as the date gets closer.
+- Diagnostics under Settings › About, to copy or save with a problem report.
+- A list of third-party licences; the installer’s licence file now covers the front end too.
 - Export transactions to CSV, and with Pro to Excel and PDF. The admin can export all of the family's own data from Settings, as CSV or JSON. Exports are prepared in the background after you choose where to save.
 - The **Notifications** widget lists the top 5 or top 10, chosen in its settings.
 - Pro: Treemap, Column, Trend and Stacked charts, and grouping by account, in Reporting.
