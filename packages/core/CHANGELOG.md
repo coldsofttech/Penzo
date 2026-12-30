@@ -10,6 +10,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ### Added
 
+- `penzo.exports`: the transaction view as a table or CSV, and a zip of everything the family entered, as CSV or JSON files.
 - `month_start_day` and `set_month_start_day` on the session.
 - `week_start_day` and `set_week_start_day` on the session, and `category_id` on `transactions.money()`. Money by month follows the month start day.
 - `transfer_fee_minor` and `transfer_rate` on transfers between currencies. The fee also has its own linked entry (`fee_id`, `fee_of_id`), left out of balances and totals.

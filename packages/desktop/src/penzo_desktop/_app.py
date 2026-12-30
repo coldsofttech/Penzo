@@ -93,9 +93,11 @@ def _run_ui(
     """
     shell = _build_shell(dev=dev, window=window)
     if window:
+        from ._downloads import _hide_download_popup
         from ._window import _use_per_monitor_dpi
 
         _use_per_monitor_dpi()
+        _hide_download_popup()
     try:
         if on_ready is None:
             shell.run()

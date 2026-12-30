@@ -1828,6 +1828,30 @@
         "title": "_Describe",
         "type": "object"
       },
+      "_ExportFile": {
+        "properties": {
+          "data": {
+            "description": "The file's content, in base64.",
+            "title": "Data",
+            "type": "string"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_name",
+          "media_type",
+          "data"
+        ],
+        "title": "_ExportFile",
+        "type": "object"
+      },
       "_Family": {
         "properties": {
           "id": {
@@ -5171,6 +5195,45 @@
         "title": "_TransactionCreate",
         "type": "object"
       },
+      "_TransactionExport": {
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Columns",
+            "type": "array"
+          },
+          "descending": {
+            "default": true,
+            "title": "Descending",
+            "type": "boolean"
+          },
+          "everyone": {
+            "default": false,
+            "description": "The admin only: every profile's.",
+            "title": "Everyone",
+            "type": "boolean"
+          },
+          "filters": {
+            "additionalProperties": true,
+            "description": "The filters of the transaction list, by their query names.",
+            "maxProperties": 20,
+            "title": "Filters",
+            "type": "object"
+          },
+          "sort": {
+            "default": "date",
+            "maxLength": 20,
+            "title": "Sort",
+            "type": "string"
+          }
+        },
+        "title": "_TransactionExport",
+        "type": "object"
+      },
       "_TransactionPage": {
         "properties": {
           "items": {
@@ -7596,6 +7659,118 @@
         "summary": "List the known currencies",
         "tags": [
           "accounts"
+        ]
+      }
+    },
+    "/api/v1/exports/family": {
+      "post": {
+        "description": "Return an unencrypted zip with a file of the chosen format for each kind of record.",
+        "operationId": "export_family_api_v1_exports_family_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "file_format",
+            "required": false,
+            "schema": {
+              "default": "csv",
+              "enum": [
+                "csv",
+                "json"
+              ],
+              "title": "File Format",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_ExportFile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Export everything the family entered (admin)",
+        "tags": [
+          "exports"
+        ]
+      }
+    },
+    "/api/v1/exports/transactions": {
+      "post": {
+        "description": "Return every transaction that matches, with the chosen columns.",
+        "operationId": "export_transactions_api_v1_exports_transactions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_TransactionExport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_ExportFile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Export the transaction view as CSV",
+        "tags": [
+          "exports"
         ]
       }
     },

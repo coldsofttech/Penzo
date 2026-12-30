@@ -6,6 +6,7 @@ import Tabs from '../../shared/components/Tabs/Tabs.jsx';
 import AboutSettings from './AboutSettings.jsx';
 import AccountsViewSettings from './AccountsViewSettings.jsx';
 import CheckRecoveryKey from './CheckRecoveryKey.jsx';
+import ExportSettings from './ExportSettings.jsx';
 import FamilySettings from './FamilySettings.jsx';
 import LicenseSettings from './license/LicenseSettings.jsx';
 import MoneyColourSettings from './MoneyColourSettings.jsx';
@@ -69,6 +70,7 @@ export default function SettingsScreen(props) {
             <CheckRecoveryKey familyName={session.family.name} />
             <ReplaceRecoveryKey familyName={session.family.name} />
           </div>
+          <ExportSettings />
         </div>
       )}
       <div {...panel('display')}>

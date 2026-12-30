@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Export transactions to CSV, and with Pro to Excel and PDF. The admin can export all of the family's own data from Settings, as CSV or JSON.
 - The **Notifications** widget lists the top 5 or top 10, chosen in its settings.
 - Pro: Treemap, Column, Trend and Stacked charts, and grouping by account, in Reporting.
 - **Reporting** can show spending by category or by merchant.
@@ -125,6 +126,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Errors on Categories, Merchants and Institutions now show as a warning banner you can dismiss.
 - `client.family` is now `client.families`, and the `penzo.family` package is now `penzo.families`.
 - Statement profiles for Pro banks, such as Starling and Santander, now come with Pro. Add-ons can supply bank profiles.
 - Statement import shows where the columns came from as a clearer banner, with the saved format name highlighted.

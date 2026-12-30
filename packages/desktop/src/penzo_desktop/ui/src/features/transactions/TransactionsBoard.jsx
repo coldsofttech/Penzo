@@ -18,6 +18,8 @@ import BulkBar from './BulkBar.jsx';
 import { COLUMNS } from './columns.js';
 import DeleteDialog from './DeleteDialog.jsx';
 import EmptyTransactions from './EmptyTransactions.jsx';
+import ExportMenu from './ExportMenu.jsx';
+import { exportRequest } from './exportRequest.js';
 import { NO_FILTERS } from './query.js';
 import { showInRequest } from './showInRequest.js';
 import EditingDialog from './EditingDialog.jsx';
@@ -115,6 +117,11 @@ export default function TransactionsBoard(props) {
         </TransactionFilters>
         <div className="toolbar-show-in">{showIn}</div>
         <ColumnPicker columns={COLUMNS} shown={columns} onChange={chooseColumns} />
+        <ExportMenu
+          request={() => exportRequest(list, columns, everyone, accountId)}
+          unlocked={unlocked}
+          run={action.run}
+        />
       </div>
       <TransactionTotals totals={data.totals} choosable={!accountId} />
       <BulkBar

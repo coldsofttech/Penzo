@@ -25,6 +25,29 @@
   overflow-wrap: anywhere;
 }
 
+.export-details {
+  margin-top: 1rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.export-details h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.export-details ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+
+.export-details strong {
+  color: var(--text);
+}
+
 /* One setting to a row: what it is on the left, its control on the right. */
 .settings-panel .setting-rows > * {
   display: flex;
