@@ -38,6 +38,11 @@ export default function DeleteDialog({ row, categories, onCancel, onConfirm }) {
       onConfirm={onConfirm}
     >
       <Effect row={row} />
+      <p>
+        The balance of {row.account_name} goes {row.amount_minor < 0 ? 'up' : 'down'} by{' '}
+        {formatAmount(Math.abs(row.amount_minor), row.currency)}.
+      </p>
+      {row.imported && <p>Importing its statement again brings it back.</p>}
     </ConfirmDialog>
   );
 }

@@ -20,8 +20,8 @@ export default function TransactionRow(props) {
     row.has_statement &&
       onView && { label: 'View statement', icon: 'file-earmark-text', run: () => onView(row) },
     row.editable &&
-      !row.imported &&
-      !row.transfer_received && {
+      // Money another profile sent can only be removed where this account's statement lists it.
+      (row.imported || !row.transfer_received) && {
         label: 'Delete',
         icon: 'trash',
         danger: true,

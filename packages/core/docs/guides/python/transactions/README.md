@@ -43,7 +43,7 @@ session.transactions.add_many(
 
 ```python
 session.transactions.update(transaction.id, category_id=category.id, note="Birthday")
-session.transactions.delete(transaction.id)  # added by hand only
+session.transactions.delete(transaction.id)  # hand-added or imported
 client.run_addon_action(  # Pro
     "transactions.set-category",
     session,

@@ -12907,7 +12907,7 @@
     },
     "/api/v1/transactions/{transaction_id}": {
       "delete": {
-        "description": "Delete a transaction that was added by hand.",
+        "description": "Delete a transaction, whether it was added by hand or imported.",
         "operationId": "delete_transaction_api_v1_transactions__transaction_id__delete",
         "parameters": [
           {

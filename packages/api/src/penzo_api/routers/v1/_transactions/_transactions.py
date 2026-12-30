@@ -118,5 +118,5 @@ def update_transaction(
     status_code=status.HTTP_204_NO_CONTENT,
 )
 def delete_transaction(transaction_id: str, signed_in: _SignedInDep) -> None:
-    """Delete a transaction that was added by hand."""
+    """Delete a transaction, whether it was added by hand or imported."""
     signed_in.session.transactions.delete(transaction_id)

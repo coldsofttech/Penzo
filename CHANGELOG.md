@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- You can delete a single imported transaction, without removing the rest of its statement.
 - Rules waiting for approval have their own page, separate from categories.
 - The full family export includes your categorisation rules.
 - Penzo keeps an encrypted copy of each statement you import, and the full family export includes the original files.

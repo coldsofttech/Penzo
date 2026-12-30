@@ -22,6 +22,13 @@ describe('DeleteDialog', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('says how the balance changes, and that an imported one can come back', () => {
+    show({ imported: true });
+
+    expect(screen.getByText(/balance of Everyday goes up by £10.00/)).toBeInTheDocument();
+    expect(screen.getByText(/Importing its statement again/)).toBeInTheDocument();
+  });
+
   it('says when the other side is kept', () => {
     show({ transfer_other_kept: true });
 
