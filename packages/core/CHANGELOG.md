@@ -4,6 +4,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+- Imported statements are kept as encrypted copies and included in the full family export; transactions have `has_statement`.
 - `transactions.merchant_spending()`, `merchant` on `transactions.spending()` and `account_id` on `transactions.money()`.
 - Add-on hooks: `session.addon_data()`, `transactions.daily_totals()` and the `multi_currency_accounts` add-on method.
 - Pro: `accounts.set_currencies()`, `Account.other_currencies`, and a `currency` for transactions and statement imports.
