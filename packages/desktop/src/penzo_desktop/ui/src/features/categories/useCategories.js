@@ -40,5 +40,5 @@ export function useCategories(admin) {
     run(load);
   }, [run, load]);
 
-  return { data, load, run, error: action.error };
+  return { data, load, run, error: action.error, clearError: action.clear };
 }

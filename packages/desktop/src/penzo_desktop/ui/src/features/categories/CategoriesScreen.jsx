@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useListState } from '../../hooks/useListState.js';
+import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { CATEGORY_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
@@ -18,7 +19,7 @@ export default function CategoriesScreen(props) {
   const [reviewing, setReviewing] = useState(initialTab === 'pending');
   const [task, setTask] = useState(null);
   const list = useListState(NO_FILTERS, pageSize);
-  const { data, load, run, error } = useCategories(admin);
+  const { data, load, run, error, clearError } = useCategories(admin);
   // Merchants are reviewed on their own page.
   const waiting = data?.pending.filter((each) => each.kind !== 'merchant') ?? [];
   const header = (
@@ -36,7 +37,7 @@ export default function CategoriesScreen(props) {
     return (
       <>
         {header}
-        {error ? <p role="alert">{error}</p> : <Skeleton layout={view} />}
+        {error ? <ErrorBanner message={error} /> : <Skeleton layout={view} />}
       </>
     );
   }
@@ -53,7 +54,7 @@ export default function CategoriesScreen(props) {
   return (
     <>
       {header}
-      {error && <p role="alert">{error}</p>}
+      <ErrorBanner message={error} onClose={clearError} />
       {reviewing ? (
         <PendingApproval
           pending={waiting}

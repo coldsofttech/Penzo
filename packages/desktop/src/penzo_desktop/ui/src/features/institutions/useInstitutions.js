@@ -40,5 +40,14 @@ export function useInstitutions(admin) {
     [run, load],
   );
 
-  return { institutions, countries, pending, customLimit, change, load, error: action.error };
+  return {
+    institutions,
+    countries,
+    pending,
+    customLimit,
+    change,
+    load,
+    error: action.error,
+    clearError: action.clear,
+  };
 }

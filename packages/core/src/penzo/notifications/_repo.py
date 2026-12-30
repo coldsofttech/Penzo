@@ -41,6 +41,31 @@ class Notifications:
         found.sort(key=lambda each: each.created_at, reverse=True)
         return sorted(found, key=lambda each: each.resolved)
 
+    def add_export(self, file_name: str, error: str = "") -> None:
+        """Tell the profile that an export to ``file_name`` finished, or why it did not."""
+        from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
+        from penzo.data import new_id, utc_now
+
+        from ._kind_enum import NotificationKind
+
+        title = "Export failed" if error else "Export complete"
+        text = f"{file_name}: {error}" if error else f"{file_name} was saved."
+        key = new_id()
+        with self._family._sessions().begin() as session:
+            session.add(
+                _NotificationRow(
+                    id=key,
+                    created_at=utc_now(),
+                    recipient_id=self._family.profile_id,
+                    kind=NotificationKind.EXPORT.value,
+                    subject_key=key,
+                    title=title,
+                    text=text[:500],
+                    # Nothing to decide: it is over, though still unread.
+                    outcome="Failed" if error else "Completed",
+                )
+            )
+
     def mark_read(self, notification_id: str) -> None:
         """Mark one as read.
 

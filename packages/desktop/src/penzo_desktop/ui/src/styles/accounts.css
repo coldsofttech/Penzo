@@ -159,7 +159,7 @@
   position: relative;
 }
 
-.page .menu button {
+.page .menu button:not(.menu-button) {
   margin: 0;
   background: none;
   border: 0;

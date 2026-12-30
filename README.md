@@ -205,6 +205,14 @@ With Pro (the **Refunds** add-on), while adding money in, or on money you alread
 
 The family admin can turn on **Enable transfers between family accounts** under **Settings > Family** (it is off by default). Then **To** also lists other profiles' accounts, by name and owner only. A transfer such as pocket money shows as money out for the sender and money in for the receiver, and is left out under **All profiles**. The receiver can change their note and category; only the sender can change or delete it. With Pro, tick several transactions to change their category, merchant or both at once; type a new merchant name if it is not listed, and whatever you leave as **Keep** stays as it is. The family admin can switch to **All profiles** to look, but not change.
 
+## Export
+
+Penzo asks where to save first, then prepares the file while you carry on using the app, and tells you when it is complete. One export runs at a time.
+
+On the **Transactions** page, the **⋮** button beside **Columns** saves every transaction that matches your search and filters, in the order shown, to **CSV**. It uses the columns you have ticked, plus the currency. With Pro (the **Exports** add-on), it also saves to **Excel**, with a sheet of totals, and to **PDF**, with money in and out for each currency. After a licence expires, CSV still works.
+
+The family admin can choose **Export family data** under **Settings > Family**, then **CSV** or **JSON**, to save one zip of everything the family entered, for every profile: family settings, profiles, accounts, transactions, and the banks and companies, merchants and categories you added, with a file for each in the format you picked. Passwords, sign-in details, deleted records and what Penzo ships with are not included. The file is not encrypted, so keep it somewhere safe.
+
 ## Opening balance
 
 When you add or edit an account, under **Details**, you can give what it held, or what a card owed, at the end of a day. Penzo then shows the account's current balance: that figure plus the transactions dated after it, so importing older statements does not count them twice. The account's preview words it as a balance, overdrawn, owed or in credit. Leave it blank and the preview shows the net of the account's transactions instead, which is not necessarily what the bank says you have.

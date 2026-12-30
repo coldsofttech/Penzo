@@ -78,7 +78,8 @@ run it from, and prints the 25 slowest tests.
 The pre-commit hook `openapi` regenerates the contract when the source of `penzo_api` or `penzo`
 changes, and stops the commit if the file changed, so stage it and commit again. CI runs the same
 hook and fails on an outdated contract. A pull request that changes the contract is also checked
-for breaking changes; those go in a new `/api/v2` router.
+for breaking changes; those go in a new `/api/v2` router. A finding accepted after review is
+listed in [`oasdiff-ignore.txt`](../oasdiff-ignore.txt).
 
 ## Rules to keep
 

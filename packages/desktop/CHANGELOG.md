@@ -37,6 +37,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- Export from the Transactions screen, and export the family's data as CSV or JSON from **Settings > Family**. Exports are prepared in the background.
 - **Reporting** page, **Summary** widget and **Month starts on day** setting.
 - Reporting **Calendar** and **Charts** tabs, Pro period choices, the **Spending chart** widget and **Week starts on** setting.
 - A transfer's fee is listed as its own **FX fee** entry, linked both ways to the sending side.

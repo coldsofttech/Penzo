@@ -8,12 +8,13 @@ import sys
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from penzo_api import create_router, logout_all
+from penzo_api import create_export_router, create_router, logout_all
 
 from penzo_desktop import _settings
 from penzo_desktop._actions import _ACTIONS
 from penzo_desktop._dev_server import _dev_server
 from penzo_desktop._errors import _UiUnavailableError
+from penzo_desktop._save_dialog import _choose_save_path
 
 if TYPE_CHECKING:
     from cornea import Shell
@@ -59,7 +60,7 @@ def _build_shell(*, dev: bool = False, window: bool = True, shared: bool = False
     icon = _settings._ICON if _settings._ICON.is_file() else None
     shell = Shell(
         source,
-        routers=[create_router()],
+        routers=[create_router(), create_export_router(_choose_save_path)],
         security=security,
         window=(
             # Downloads let the app save files; Windows asks where.
@@ -93,9 +94,11 @@ def _run_ui(
     """
     shell = _build_shell(dev=dev, window=window)
     if window:
+        from ._downloads import _hide_download_popup
         from ._window import _use_per_monitor_dpi
 
         _use_per_monitor_dpi()
+        _hide_download_popup()
     try:
         if on_ready is None:
             shell.run()

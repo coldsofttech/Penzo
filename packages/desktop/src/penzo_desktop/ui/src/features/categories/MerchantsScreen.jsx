@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useListState } from '../../hooks/useListState.js';
+import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { MERCHANT_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
@@ -18,7 +19,7 @@ export default function MerchantsScreen(props) {
   const [task, setTask] = useState(null);
   const [reviewing, setReviewing] = useState(initialTab === 'pending');
   const list = useListState(NO_MERCHANT_FILTERS, pageSize);
-  const { data, load, run, error } = useCategories(admin);
+  const { data, load, run, error, clearError } = useCategories(admin);
   const full = data ? isMerchantsFull(data) : false;
   // Adding past the plan's limit offers Pro instead of the form.
   const refused = full && task?.type === 'merchant' && !task.item;
@@ -40,7 +41,7 @@ export default function MerchantsScreen(props) {
         onBack={() => setReviewing(false)}
         onAdd={() => setTask({ type: 'merchant' })}
       />
-      {error && <p role="alert">{error}</p>}
+      <ErrorBanner message={error} onClose={clearError} />
       {data && reviewing && (
         <PendingApproval
           pending={waiting}

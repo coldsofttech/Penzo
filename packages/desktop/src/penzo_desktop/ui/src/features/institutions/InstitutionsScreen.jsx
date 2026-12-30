@@ -6,6 +6,7 @@ import {
 } from '../../api/institutions/index.js';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import { useListState } from '../../hooks/useListState.js';
+import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import DeleteInstitution from './DeleteInstitution.jsx';
 import InstitutionForm from './InstitutionForm.jsx';
@@ -27,9 +28,8 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
   const [tab, setTab] = useState(props.initialTab ?? 'all');
   // Held here so it outlasts a visit to the form.
   const list = useListState(NO_FILTERS, pageSize);
-  const { institutions, countries, pending, customLimit, change, load, error } = useInstitutions(
-    session.is_admin,
-  );
+  const { institutions, countries, pending, customLimit, change, load, error, clearError } =
+    useInstitutions(session.is_admin);
   const admin = session.is_admin;
   // null: the list. Otherwise { mode: 'add' | 'view' | 'edit', institution }.
   const [task, setTask] = useState(null);
@@ -57,7 +57,8 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
     </>
   );
 
-  if (!institutions) return page(error ? <p role="alert">{error}</p> : <Skeleton layout={view} />);
+  if (!institutions)
+    return page(error ? <ErrorBanner message={error} /> : <Skeleton layout={view} />);
 
   const done = async (work) => {
     await work();
@@ -92,7 +93,7 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
     const { mode, institution } = task;
     return page(
       <div className="account-panel">
-        {error && <p role="alert">{error}</p>}
+        <ErrorBanner message={error} onClose={clearError} />
         <InstitutionForm
           // A new form for each mode, so the Edit button never turns into Save mid-click.
           key={mode}
@@ -130,7 +131,7 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
 
   return page(
     <>
-      {error && <p role="alert">{error}</p>}
+      <ErrorBanner message={error} onClose={clearError} />
       {tab === 'formats' && <StatementFormats onCount={setFormatCount} />}
       {tab === 'formats' ? null : tab === 'pending' ? (
         <PendingApproval

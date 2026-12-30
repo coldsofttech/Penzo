@@ -8,3 +8,4 @@ class NotificationKind(_ConfigEnum):
     APPROVAL = "approval"
     CATEGORY_APPROVAL = "category_approval"
     MERCHANT_APPROVAL = "merchant_approval"
+    EXPORT = "export"

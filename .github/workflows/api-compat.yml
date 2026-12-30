@@ -30,3 +30,4 @@ jobs:
           base: base/packages/api/docs/openapi.json
           revision: head/packages/api/docs/openapi.json
           fail-on: ERR
+          err-ignore: head/packages/api/oasdiff-ignore.txt

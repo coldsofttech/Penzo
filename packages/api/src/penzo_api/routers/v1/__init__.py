@@ -10,6 +10,7 @@ from penzo_api.routers.v1._accounts import _routes as _accounts
 from penzo_api.routers.v1._addons import _routes as _addons
 from penzo_api.routers.v1._categories import _categories as _categories
 from penzo_api.routers.v1._categories import _rules as _category_rules
+from penzo_api.routers.v1._exports import _routes as _exports
 from penzo_api.routers.v1._families import _routes as _families
 from penzo_api.routers.v1._feed import _routes as _feed
 from penzo_api.routers.v1._home import _routes as _home
@@ -48,6 +49,7 @@ def _build_router(principal: Callable[..., Principal] = authenticate) -> APIRout
     router.include_router(_license.router)
     router.include_router(_feed.router)
     router.include_router(_home.router)
+    router.include_router(_exports.router)
 
     @router.get("/whoami", summary="Show the caller", tags=["v1"])
     def whoami(caller: Annotated[Principal, Depends(principal)]) -> WhoAmIResponse:

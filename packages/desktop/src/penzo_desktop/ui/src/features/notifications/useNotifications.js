@@ -4,6 +4,7 @@ import {
   markAllNotificationsRead,
   markNotificationRead,
 } from '../../api/notifications/index.js';
+import { EXPORT_FINISHED } from '../../shared/exports.js';
 import { described } from './kinds.js';
 
 const NONE = [];
@@ -43,8 +44,10 @@ export function useNotifications(profile, visit) {
   useEffect(() => {
     if (!profile) return undefined;
     const timer = setInterval(refresh, CHECK_EVERY);
+    window.addEventListener(EXPORT_FINISHED, refresh);
     return () => {
       clearInterval(timer);
+      window.removeEventListener(EXPORT_FINISHED, refresh);
       // What one profile was told is not shown to whoever signs in next.
       seen.current = null;
       setItems(NONE);

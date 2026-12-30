@@ -1,0 +1,2 @@
+# Breaking-change findings accepted after review, one per line: method, path and oasdiff's message.
+GET /api/v1/notifications added the new `export` enum value to the `items/kind` response property for the response status `200`

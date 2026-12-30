@@ -3,10 +3,17 @@ import Icon from '../Icon/Icon.jsx';
 
 /**
  * A button that opens a short list of actions. It closes on Escape or when focus moves away.
+ * With `text` the button shows it, after `icon`; otherwise it is three dots.
  *
- * @param {{ label: string, actions: { label: string, icon: string, danger?: boolean, run: () => void }[] }} props
+ * @param {{ label: string, text?: string, icon?: string, disabled?: boolean, actions: { label: string, icon: string, danger?: boolean, run: () => void }[] }} props
  */
-export default function ActionsMenu({ label, actions }) {
+export default function ActionsMenu({
+  label,
+  text,
+  icon = 'three-dots-vertical',
+  disabled,
+  actions,
+}) {
   const [open, setOpen] = useState(false);
   const onKeyDown = (event) => {
     if (event.key === 'Escape') setOpen(false);
@@ -20,7 +27,8 @@ export default function ActionsMenu({ label, actions }) {
     >
       <button
         type="button"
-        className="menu-toggle"
+        className={text ? 'menu-button' : 'menu-toggle'}
+        disabled={disabled}
         aria-label={label}
         aria-expanded={open}
         onKeyDown={onKeyDown}
@@ -30,7 +38,8 @@ export default function ActionsMenu({ label, actions }) {
           setOpen(!open);
         }}
       >
-        <Icon name="three-dots-vertical" />
+        <Icon name={icon} />
+        {text && ` ${text}`}
       </button>
       {open && (
         <ul className="menu-list">
