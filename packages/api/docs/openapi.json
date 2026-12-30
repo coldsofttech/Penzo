@@ -507,7 +507,8 @@
         "enum": [
           "approval",
           "category_approval",
-          "merchant_approval"
+          "merchant_approval",
+          "export"
         ],
         "title": "NotificationKind",
         "type": "string"

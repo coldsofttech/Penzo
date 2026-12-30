@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import ExportProvider from './features/exports/ExportProvider.jsx';
 import App from './App.jsx';
 import ErrorBoundary from './shared/components/ErrorBoundary/ErrorBoundary.jsx';
 import './styles/tokens.css';
@@ -44,7 +45,9 @@ if (root) {
   createRoot(root).render(
     <StrictMode>
       <ErrorBoundary>
-        <App />
+        <ExportProvider>
+          <App />
+        </ExportProvider>
       </ErrorBoundary>
     </StrictMode>,
   );

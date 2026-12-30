@@ -10,7 +10,7 @@ export const tableRow = (item) => ({
     name: item.title,
     type: item.type,
     details: item.text,
-    status: item.resolved ? item.outcome : 'Pending',
+    status: item.outcome || (item.resolved ? '' : 'Pending'),
     // Sorted by the time itself, not by how it is written.
     added: item.created_at ?? '',
   },

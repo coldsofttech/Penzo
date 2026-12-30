@@ -66,3 +66,16 @@ def test_an_approved_name_says_so(session: FamilySession) -> None:
     session.institutions.approve("Pen", "Pen", "company")
     [done] = session.notifications.list()
     assert (done.title, done.outcome) == ("Pen was approved", "Approved")
+
+
+def test_a_finished_export_is_told_and_stays(session: FamilySession) -> None:
+    session.notifications.add_export("money.csv")
+    session.notifications.add_export("all.zip", "The file could not be saved there.")
+
+    found = {each.title: each for each in session.notifications.list()}
+    done, failed = found["Export complete"], found["Export failed"]
+
+    assert (done.title, done.text) == ("Export complete", "money.csv was saved.")
+    assert (failed.title, failed.resolved, failed.read) == ("Export failed", False, False)
+    assert done.kind is NotificationKind.EXPORT
+    assert (done.outcome, failed.outcome) == ("Completed", "Failed")

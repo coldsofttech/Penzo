@@ -5,7 +5,8 @@ const LIMIT = 5;
 /** The bell's drop-down: the latest few notifications and the way to all of them. */
 export default function NotificationPopup({ items, unread, style, onOpen, onRead }) {
   // What has been dealt with is history, which only the full page shows.
-  const open = items.filter((item) => !item.resolved);
+  // One with an outcome is over, so it only stays here until it has been read.
+  const open = items.filter((item) => !item.resolved && !(item.outcome && item.read));
   return (
     // Keeps focus where it is, as not every webview focuses a clicked button.
     <div

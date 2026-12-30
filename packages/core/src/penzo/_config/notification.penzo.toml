@@ -4,3 +4,4 @@
 approval = { name = "Approval" }
 category_approval = { name = "Category approval" }
 merchant_approval = { name = "Merchant approval" }
+export = { name = "Export" }

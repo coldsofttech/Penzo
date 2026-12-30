@@ -1,5 +1,6 @@
 // How each kind of notification looks and where acting on it leads.
 const KINDS = new Map([
+  ['export', { type: 'Export', icon: 'download' }],
   ['approval', { type: 'Approval', icon: 'bank', action: { label: 'Review', view: 'pending' } }],
   [
     'category_approval',

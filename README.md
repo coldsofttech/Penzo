@@ -207,6 +207,8 @@ The family admin can turn on **Enable transfers between family accounts** under 
 
 ## Export
 
+Penzo asks where to save first, then prepares the file while you carry on using the app, and tells you when it is complete. One export runs at a time.
+
 On the **Transactions** page, the **⋮** button beside **Columns** saves every transaction that matches your search and filters, in the order shown, to **CSV**. It uses the columns you have ticked, plus the currency. With Pro (the **Exports** add-on), it also saves to **Excel**, with a sheet of totals, and to **PDF**, with money in and out for each currency. After a licence expires, CSV still works.
 
 The family admin can choose **Export family data** under **Settings > Family**, then **CSV** or **JSON**, to save one zip of everything the family entered, for every profile: family settings, profiles, accounts, transactions, and the banks and companies, merchants and categories you added, with a file for each in the format you picked. Passwords, sign-in details, deleted records and what Penzo ships with are not included. The file is not encrypted, so keep it somewhere safe.

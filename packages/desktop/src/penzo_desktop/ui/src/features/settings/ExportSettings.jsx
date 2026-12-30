@@ -5,8 +5,7 @@ import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
 import CardHeading from '../../shared/components/CardHeading/CardHeading.jsx';
 import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
-import { saveFile } from '../../shared/saveFile.js';
-import SuccessBanner from '../../shared/components/SuccessBanner/SuccessBanner.jsx';
+import { useExports } from '../../shared/exports.js';
 
 const INCLUDED = [
   ['Family settings', 'name, tax region, currency and start days'],
@@ -25,17 +24,13 @@ const FORMATS = [
 export default function ExportSettings() {
   // The format picked, while the warning is showing.
   const [asking, setAsking] = useState('');
-  const [message, setMessage] = useState('');
+  const exports = useExports();
   const { run, error, busy, clear } = useAction();
 
   const make = () => {
     const format = asking;
     setAsking('');
-    setMessage('');
-    run(async () => {
-      saveFile(await exportFamily(format));
-      setMessage('Export ready.');
-    });
+    run(() => exports.start('family', { file_format: format }, () => exportFamily(format)));
   };
 
   return (
@@ -52,7 +47,7 @@ export default function ExportSettings() {
             label="Export family data"
             text="Export family data"
             icon="download"
-            disabled={busy}
+            disabled={busy || exports.busy}
             actions={FORMATS.map(([format, name, icon]) => ({
               label: name,
               icon,
@@ -64,7 +59,7 @@ export default function ExportSettings() {
       <div className="export-details">
         <p>
           Penzo puts your data into one zip file on this computer. Choose CSV files, which open in a
-          spreadsheet such as Excel, or JSON files, which other programs can read.
+          spreadsheet such as Excel, or JSON files.
         </p>
         <h3>Export includes</h3>
         <ul>
@@ -79,7 +74,6 @@ export default function ExportSettings() {
           categories that come with Penzo.
         </p>
       </div>
-      <SuccessBanner message={message} onClose={() => setMessage('')} />
       <ErrorBanner message={error} onClose={clear} />
       {asking && (
         <ConfirmDialog
