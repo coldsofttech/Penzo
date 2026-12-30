@@ -59,7 +59,8 @@ export default function PlansScreen({ onViewLicense }) {
           />
           <p className="plans-note">
             <Icon name="info-circle" />
-            The 14-day trial does not include Pro merchants or Pro categorisation rules.
+            The 14-day trial adds only Pro’s families and profiles, banks and companies, categories
+            and accounts.
           </p>
         </>
       )}

@@ -16,27 +16,13 @@ report a vulnerability, see [SECURITY.md](../../../SECURITY.md).
 
 ## Options that open it up
 
-- `--mode lan`, `tailscale` and `cloudflared` let other devices reach Penzo. Add `--qr` so a device
-  must pair first, above all with `cloudflared`, which is reachable from the internet.
-- `--no-window` prints an address that signs a browser in. Treat it as a secret.
+- `--browser` prints an address that signs a browser in. Treat it as a secret.
 - `--dev` is for development only.
-
-## Protections for other devices
-
-In every `--mode`, each request is checked before it reaches the app:
-
-- Only the expected host names are answered.
-- Request bodies are limited in size.
-- Controlling the computer's window, and actions Penzo did not add, are refused.
-- Repeated wrong passwords, recovery keys or pairing codes are refused for a few minutes. All
-  devices share one count.
-- With `--qr`, a device must enter the code of this run. The cookie it gets is sent over HTTPS only
-  and is not readable by the page, and only a limited number of devices stay paired.
-- `--mode lan` uses HTTPS with a self-signed certificate, renewed before it expires. Compare the
-  fingerprint shown before you trust it.
-
-The limits are in `src/penzo_desktop/_config/remote.penzo.toml`. Changing them can weaken these
-protections without any code change, so review edits to that file as you would code.
+- Sharing with other devices is done by the Pro Remote add-on. It starts a second server on this
+  computer, and every request to it goes through the add-on's checks first. The window's own server
+  keeps its one-browser sign-in.
+- The desktop app never shares its window controls, actions it did not add, or the `remote.*`
+  actions, so a device cannot control sharing.
 
 ## Release files
 

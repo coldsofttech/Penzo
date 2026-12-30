@@ -98,6 +98,12 @@ def logout_all() -> None:
     _get_client.cache_clear()
 
 
+def end_session(token: str) -> None:
+    """Sign out the session of ``token``, if there is one."""
+    if _get_registry.cache_info().currsize:
+        _get_registry()._close(token)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Log out everything when the server stops."""

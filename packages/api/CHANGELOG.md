@@ -11,6 +11,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ### Added
 
+- `end_session` signs out the session of a token.
 - Category rules accept `conditions`, `actions` and `enabled`; transactions return `reason` and `needs_review`.
 - `GET /diagnostics`, `POST /license/notice/dismiss`, and `days_left` and `notice` on `GET /license`.
 - Export the transaction view as CSV (`/exports/transactions`) and the family's data (`/exports/family`, admin, as CSV or JSON with `file_format`).

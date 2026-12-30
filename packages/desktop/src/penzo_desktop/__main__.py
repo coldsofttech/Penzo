@@ -83,19 +83,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         metavar="<path>",
         help=f"sample data for --demo data (default: {_DEMO_FILE} in this folder, if any)",
     )
-    parser.add_argument(
-        "--mode",
-        choices=("none", "lan", "tailscale", "cloudflared"),
-        default="none",
-        help="who can reach Penzo: this computer only (default), your network, "
-        "your tailnet or the internet",
-    )
-    parser.add_argument(
-        "--qr", action="store_true", help="make each device pair with a QR code or pairing code"
-    )
-    parser.add_argument(
-        "--port", type=int, default=None, help="network port for --mode lan (default 8765)"
-    )
     args = parser.parse_args(argv)
     if args.data_file is not None and args.demo != "data":
         parser.error("--data-file needs --demo data")
@@ -110,15 +97,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             stream.write(message + "\n")
             stream.flush()
         return 0 if activated else 1
-    remote = args.mode != "none"
-    if args.qr and not remote:
-        parser.error("--qr needs --mode lan, tailscale or cloudflared")
-    if args.port is not None and args.mode != "lan":
-        parser.error("--port needs --mode lan")
-    if args.port is not None and not 1 <= args.port <= 65535:
-        parser.error("--port must be between 1 and 65535")
-    if args.dev and remote:
-        parser.error("--dev only works with --mode none")
     try:
         wants_data = args.demo == "data"
         data_file = _find_data_file(args.data_file) if wants_data else None
@@ -127,22 +105,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             if wants_data:
                 # stderr, so the address stays the only line on stdout.
                 _note(_demo_notice(data, data_file))
-            if remote:
-                from penzo_desktop._remote._serve import _run_remote
-
-                _run_remote(
-                    args.mode,
-                    port=args.port or 8765,
-                    qr=args.qr,
-                    on_ready=_show_ready,
-                    note=_note,
-                )
-            else:
-                _run_ui(
-                    dev=args.dev,
-                    window=not args.no_window,
-                    on_ready=_show_ready if args.no_window else None,
-                )
+            _run_ui(
+                dev=args.dev,
+                window=not args.no_window,
+                on_ready=_show_ready if args.no_window else None,
+            )
     except (_UiUnavailableError, _DemoDataError) as exc:
         sys.stderr.write(f"Error: {exc}\n")
         return 1

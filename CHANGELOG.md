@@ -114,7 +114,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Family databases can now hold accounts, statements and transactions, and imported values cannot be changed.
 - An eye button in the menu shows or hides account details, which start hidden at every sign-in.
 - Penzo has its own logo, app icon, tray icon and installer artwork, in light and dark.
-- `penzo-desktop --mode lan`, `tailscale` or `cloudflared` opens Penzo to phones and other computers, and `--qr` makes each device pair first.
+- Pro: **Remote** in the account menu shares Penzo over your network, Tailscale or Cloudflared while it is open, with a QR code and pairing code.
 - `penzo-desktop --demo` tries the app with temporary data, `--demo data` adds a sample family with a UK current account and an India savings account, and `--browser` is another name for `--no-window`.
 - Profile avatars are now a set of 20 icons, and everyone can change their own from Settings.
 - `Money` and `MoneyError` can now be imported directly from `penzo`.
@@ -134,6 +134,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
 - Your own categorisation rules now need Pro: without it they are kept but not used.
 - Removing a category now lets you choose where its transactions go; a subcategory’s move to its category.
 - The startup screen now reads "Money, together.", matching the installer.
@@ -250,4 +251,4 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Security
 
-- The certificate for `--mode lan` now uses a stronger encryption key.
+- The certificate for LAN sharing now uses a stronger encryption key.

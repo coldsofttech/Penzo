@@ -48,3 +48,8 @@ export const CATEGORY_RULES = {
   title: 'Want it categorised your way?',
   text: 'With Pro, you can write your own rules, and Penzo learns from your corrections.',
 };
+
+export const REMOTE = {
+  title: 'Use Penzo from your phone?',
+  text: 'With Pro, you can open Penzo on your phone or another computer, over your own network, Tailscale or Cloudflared.',
+};

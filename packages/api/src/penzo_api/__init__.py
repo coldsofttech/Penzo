@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 __version__ = "0.1.0"
 
-from penzo_api._state import logout_all
+from penzo_api._state import end_session, logout_all
 from penzo_api.config import get_settings
 from penzo_api.security import MAX_UPLOAD_BYTES, is_upload
 
@@ -21,6 +21,7 @@ __all__ = [
     "__version__",
     "create_export_router",
     "create_router",
+    "end_session",
     "get_settings",
     "is_upload",
     "logout_all",

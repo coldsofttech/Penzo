@@ -38,7 +38,6 @@ The installer also ships their licence texts, in `lib/THIRD_PARTY_LICENSES.txt`.
 | python-dotenv | BSD-3-Clause |
 | pythonnet | MIT |
 | pywebview | BSD License |
-| segno | BSD License |
 | sqlalchemy | MIT |
 | sqlcipher3-wheels | zlib/libpng |
 | starlette | BSD-3-Clause |
