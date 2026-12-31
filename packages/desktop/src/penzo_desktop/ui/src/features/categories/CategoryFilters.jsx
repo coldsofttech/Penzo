@@ -1,6 +1,7 @@
 import FilterMenu from '../../shared/components/FilterMenu/FilterMenu.jsx';
 import { NO_FILTERS, SOURCES } from './filters.js';
 import { CATEGORY_TYPES } from './options.js';
+import { shortcutProps } from '../../shared/shortcuts/shortcuts.js';
 
 const GROUPS = [
   ['type', 'Type', [{ value: '', label: 'All types' }, ...CATEGORY_TYPES]],
@@ -14,6 +15,7 @@ export default function CategoryFilters({ filters, onChange }) {
     <div className="account-filters" role="search" aria-label="Filter categories">
       <input
         type="search"
+        {...shortcutProps('search')}
         aria-label="Search categories"
         placeholder="Search name"
         value={filters.search}

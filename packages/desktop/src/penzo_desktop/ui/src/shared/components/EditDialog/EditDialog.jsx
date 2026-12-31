@@ -2,6 +2,7 @@ import Dialog from '../Dialog/Dialog.jsx';
 import Form from '../Form/Form.jsx';
 import Icon from '../Icon/Icon.jsx';
 import { useAction } from '../../../hooks/useAction.js';
+import { shortcutProps } from '../../shortcuts/shortcuts.js';
 
 /**
  * A popup form, laid out like the confirm popups. It stays open, showing why, if saving fails.
@@ -50,7 +51,12 @@ export default function EditDialog(props) {
             <button type="button" onClick={onCancel}>
               Cancel
             </button>
-            <button type="submit" className="button-primary" disabled={disabled || action.busy}>
+            <button
+              type="submit"
+              {...shortcutProps('save')}
+              className="button-primary"
+              disabled={disabled || action.busy}
+            >
               {submitLabel}
             </button>
           </>

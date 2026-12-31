@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { useAddon } from '../../shared/components/AddonSlot/useAddon.js';
 import BackPill from '../../shared/components/BackPill/BackPill.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
+import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
+import { CATEGORY_RULES } from '../../shared/components/UpgradePrompt/messages.js';
 import PendingApproval from './PendingApproval.jsx';
 import RulesSlot from './RulesSlot.jsx';
 import { useCategories } from './useCategories.js';
@@ -19,6 +22,8 @@ export default function RulesScreen(props) {
     onReviewed?.();
   };
   const change = (work) => run(() => reload(work));
+  // Without the add-on the page can still be reached by its keyboard shortcut.
+  const locked = useAddon('category-rules') === null;
   // Shown until the add-on has drawn the page, so there is always a way back.
   const waiting = (
     <>
@@ -28,6 +33,16 @@ export default function RulesScreen(props) {
       {error ? <ErrorBanner message={error} /> : <Skeleton layout={view} />}
     </>
   );
+  if (locked) {
+    return (
+      <>
+        {waiting}
+        <UpgradePrompt title={CATEGORY_RULES.title} onClose={onBack}>
+          {CATEGORY_RULES.text}
+        </UpgradePrompt>
+      </>
+    );
+  }
   if (!data) return waiting;
   if (reviewing) {
     return (

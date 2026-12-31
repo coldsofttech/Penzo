@@ -20,6 +20,7 @@ export const updateAccount = (id, changes) => request(one(id), 'PATCH', changes)
 export const setAccountCurrencies = (id, currencies) =>
   request(`${one(id)}/currencies`, 'PUT', { currencies });
 export const getAccountContents = (id) => request(`${one(id)}/contents`);
+export const listStatements = (id) => request(`${one(id)}/statements`);
 export const deleteAccount = (id) => request(one(id), 'DELETE');
 export const closeAccount = (id) => request(`${one(id)}/close`, 'POST');
 export const reopenAccount = (id) => request(`${one(id)}/reopen`, 'POST');

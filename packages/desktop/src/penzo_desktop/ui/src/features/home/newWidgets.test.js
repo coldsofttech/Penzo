@@ -28,3 +28,14 @@ it('neither shows nor offers plan usage on a paid plan, and keeps what was chose
   expect(keptLayout(saved, next, false).usage).toEqual(saved.usage);
   expect(keptLayout({}, shownLayout({}, false), false).usage).toEqual({ hidden: false });
 });
+
+it('shows missing statements only on a paid plan, to new profiles until added', () => {
+  expect(shown({}, false, 'missing')).toBe(true);
+  expect(shown({}, true, 'missing')).toBe(false);
+  expect(shown({ balance: { size: 'wide' } }, false, 'missing')).toBe(false);
+  const offered = (free, gaps) =>
+    onPlan(addable({ missing: { hidden: true } }), free, false, false, gaps).map((o) => o.value);
+  expect(offered(false, true)).toContain('missing');
+  expect(offered(false, false)).not.toContain('missing');
+  expect(offered(true, true)).not.toContain('missing');
+});

@@ -18,6 +18,7 @@ from penzo_api.schemas.v1._accounts._models import (
     _AccountUpdate,
     _BalanceTrend,
     _OtherCurrencies,
+    _Statement,
     _TransferTarget,
 )
 
@@ -116,6 +117,13 @@ def set_account_currencies(
     """Replaces the currencies held besides the main one. Adding one needs Pro."""
     others = [each.model_dump() for each in body.currencies]
     return _Account.model_validate(signed_in.session.accounts.set_currencies(account_id, others))
+
+
+@router.get("/accounts/{account_id}/statements", summary="List an account's statements")
+def account_statements(account_id: str, signed_in: _SignedInDep) -> list[_Statement]:
+    """The statements imported into the account, the latest period first."""
+    found = signed_in.session.statements.list(account_id)
+    return [_Statement.model_validate(each) for each in found]
 
 
 @router.get("/accounts/{account_id}/contents", summary="What deleting an account removes")

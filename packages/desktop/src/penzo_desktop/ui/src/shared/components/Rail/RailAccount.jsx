@@ -17,7 +17,14 @@ export default function RailAccount(props) {
     onView(next);
   };
   const page = (id, label, icon) => (
-    <RailButton label={label} icon={icon} expanded current={view === id} onClick={() => go(id)} />
+    <RailButton
+      label={label}
+      icon={icon}
+      shortcut={id}
+      expanded
+      current={view === id}
+      onClick={() => go(id)}
+    />
   );
   return (
     <div className="rail-account" {...containerProps}>
@@ -27,7 +34,7 @@ export default function RailAccount(props) {
         aria-label={profile ? `Account menu for ${name}` : 'Account menu'}
         aria-expanded={Boolean(place)}
         aria-current={
-          ['settings', 'my-profile', 'remote', 'plans', 'license'].includes(view)
+          ['settings', 'my-profile', 'remote', 'plans', 'license', 'help'].includes(view)
             ? 'page'
             : undefined
         }
@@ -57,7 +64,7 @@ export default function RailAccount(props) {
           {admin && planLabel && page('plans', planLabel, 'gem')}
           <ThemeToggle theme={theme} onToggle={onToggleTheme} expanded />
           {page('settings', 'Settings', 'gear')}
-          <RailButton label="Log out" icon="lock" expanded onClick={onLogout} />
+          <RailButton label="Log out" icon="lock" shortcut="signout" expanded onClick={onLogout} />
         </div>
       )}
     </div>

@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Keyboard shortcuts for moving between pages and common actions, listed under **Settings → Help** (F1). With Pro, **Ctrl+Shift+L** opens Rules.
+- Pro: a **Missing Statements** widget on Home lists the accounts with months that have no statement.
+- An account’s page shows the date of its latest balance and the history of its statements.
+- Pro: open or undo a statement from that history, and see which months have no statement, in a slim bar you can close when only warned.
 - Deleting the last transaction from a statement also deletes Penzo's copy of its file.
 - Pro: **Undo import** removes everything one statement added.
 - You can delete a single imported transaction, without removing the rest of its statement.
@@ -139,6 +143,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- New tagline, “Your family’s money, made clear.”, on the loading screen and in the installer.
+- The progress line shown when importing several statements is now a slim, full-width bar.
 - **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
 - Your own categorisation rules now need Pro: without it they are kept but not used.
 - Removing a category now lets you choose where its transactions go; a subcategory’s move to its category.
@@ -218,6 +224,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- No more blank white window while Penzo starts: the loading screen stays until the sign-in page is ready.
 - Demo data loads again: the banks, categories and merchants it adds are shared with the whole family.
 - More NatWest current account PDF layouts now import.
 - PDF rows that wrap over several lines no longer lose or mix up transactions.

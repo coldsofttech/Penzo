@@ -5,8 +5,6 @@ import {
   getAccountContents,
   reopenAccount,
 } from '../../api/accounts/index.js';
-import Icon from '../../shared/components/Icon/Icon.jsx';
-import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { ACCOUNT_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import AccountDialogs from './AccountDialogs.jsx';
@@ -27,6 +25,7 @@ import { useImporting } from './import/useImporting.js';
 import ViewingActions from './ViewingActions.jsx';
 import { saveAccount } from './otherCurrencies.js';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
+import { AddButton } from '../../shared/components/AddButton/AddButton.jsx';
 
 /** The signed-in profile's accounts; the admin can also look at everyone else's. */
 export default function AccountsScreen({ session, view = 'rows', pageSize = 10, ...on }) {
@@ -146,10 +145,9 @@ export default function AccountsScreen({ session, view = 'rows', pageSize = 10, 
   };
 
   const add = (
-    <button type="button" className="button-primary" onClick={() => startNew()}>
-      <Icon name="plus-lg" /> Add an account
-      {full && <ProBadge />}
-    </button>
+    <AddButton pro={full} onClick={() => startNew()}>
+      Add an account
+    </AddButton>
   );
   const actionsFor = rowActions(setViewing, setEditing, setClosing, askDelete);
   const empty = (

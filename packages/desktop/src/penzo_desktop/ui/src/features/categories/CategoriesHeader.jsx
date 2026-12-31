@@ -2,6 +2,7 @@ import BackPill from '../../shared/components/BackPill/BackPill.jsx';
 import Icon from '../../shared/components/Icon/Icon.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
+import { AddButton } from '../../shared/components/AddButton/AddButton.jsx';
 
 /** The top of the list of categories, or of what is waiting to join it. */
 export default function CategoriesHeader(props) {
@@ -37,10 +38,9 @@ export default function CategoriesHeader(props) {
             <Icon name="funnel" /> Rules
             {rulesLocked && <ProBadge />}
           </button>
-          <button type="button" className="button-primary" onClick={onAdd}>
-            <Icon name="plus-lg" /> Add a category
-            {full && <ProBadge />}
-          </button>
+          <AddButton pro={full} onClick={onAdd}>
+            Add a category
+          </AddButton>
         </div>
       )}
     </PageHeader>

@@ -27,6 +27,7 @@ export default function Rail(props) {
     <RailButton
       label={label}
       icon={icon}
+      shortcut={id}
       expanded={expanded}
       current={view === id}
       onClick={() => onView(id)}
@@ -68,6 +69,7 @@ export default function Rail(props) {
         label={revealed ? 'Hide account details' : 'Show account details'}
         text={revealed ? 'Hide details' : 'Show details'}
         icon={revealed ? 'eye-slash' : 'eye'}
+        shortcut="reveal"
         expanded={expanded}
         onClick={onToggleReveal}
       />
@@ -75,6 +77,7 @@ export default function Rail(props) {
         label={expanded ? 'Collapse menu' : 'Expand menu'}
         text="Collapse"
         icon={expanded ? 'chevron-double-left' : 'chevron-double-right'}
+        shortcut="menu"
         expanded={expanded}
         onClick={onToggleExpanded}
       />

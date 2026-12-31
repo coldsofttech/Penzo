@@ -4,6 +4,10 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ## [Unreleased]
 
+- Keyboard shortcuts for moving between pages and for common actions, listed in a sortable table under **Settings → Help** (F1). In the filters, → and ← open and close each filter’s choices, and Enter picks one.
+- Pro: **Ctrl+Shift+L** opens Rules.
+- An account’s page shows the date of its latest balance and the history of its statements.
+- Pro: open or undo a statement from that history, and see or track the months with no statement, in a slim bar you can close when only warned.
 - Pro: **Undo import**, from a transaction's menu or right after importing.
 - You can delete a single imported transaction, without removing the rest of its statement.
 - Pro: **View statement** opens a transaction’s original CSV or PDF statement.
@@ -24,6 +28,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Changed
 
+- The progress line shown when importing several statements is now a slim, full-width bar.
 - **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
 - Removing a category asks where its transactions go.
 - `--demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password. What the admin adds waits for approval, except what another member's sample data needs.
@@ -42,6 +47,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- Pro: a **Missing Statements** widget on Home lists the accounts with months that have no statement.
 - A **Rules** button on Categories opening the Pro rules page, an offer to update past transactions, and why a category was chosen.
 - Licence expiry banner coloured by urgency, days left on the License tab, and Diagnostics under Settings › About.
 - The licence agreement points to the third-party licences, which now include the front end.

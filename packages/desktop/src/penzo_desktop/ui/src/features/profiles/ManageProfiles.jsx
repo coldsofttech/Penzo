@@ -9,8 +9,6 @@ import {
 } from '../../api/profiles/index.js';
 import { countProfileAccounts } from '../../api/accounts/index.js';
 import { useListState } from '../../hooks/useListState.js';
-import Icon from '../../shared/components/Icon/Icon.jsx';
-import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { PROFILE_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import ProfileDialogs from './ProfileDialogs.jsx';
@@ -19,6 +17,7 @@ import { NO_FILTERS } from './filters.js';
 import ProfileList from './ProfileList.jsx';
 import ProfilesHeader from './ProfilesHeader.jsx';
 import RemoveProfile from './RemoveProfile.jsx';
+import { AddButton } from '../../shared/components/AddButton/AddButton.jsx';
 
 /** The admin's list of every profile. `children` are shown under the page's header. */
 export default function ManageProfiles(props) {
@@ -151,10 +150,9 @@ export default function ManageProfiles(props) {
   }
 
   const add = (
-    <button type="button" className="button-primary" onClick={() => setTask({ mode: 'add' })}>
-      <Icon name="plus-lg" /> Add a profile
-      {full && <ProBadge />}
-    </button>
+    <AddButton pro={full} onClick={() => setTask({ mode: 'add' })}>
+      Add a profile
+    </AddButton>
   );
 
   return page(

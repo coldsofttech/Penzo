@@ -1,10 +1,9 @@
 import { useContext } from 'react';
 import Icon from '../../shared/components/Icon/Icon.jsx';
-import Converted from '../../shared/components/ShowIn/Converted.jsx';
 import { currenciesOf } from '../../shared/currencies.js';
 import { RevealContext } from '../../shared/privacy.js';
 import { detailFields, shownDetails } from './details.js';
-import { moneyTone } from '../../shared/moneyColours.js';
+import { BalanceFigure } from './BalanceFigure.jsx';
 import { accountFigure } from './opening.js';
 import OtherFigures from './OtherFigures.jsx';
 import { TYPE_ICONS, typeLabel } from './types.js';
@@ -25,10 +24,12 @@ export default function AccountSummary(props) {
         <strong>{name}</strong>
         <small>{[institution, typeLabel(type)].filter(Boolean).join(' · ')}</small>
         {figure && (
-          <span className={`account-balance ${moneyTone(figure.minor)}`}>
-            <small>{figure.label}</small> <span>{figure.amount}</span>
-            {props.id && <Converted id={`${props.id}:${currency}`} currency={currency} />}
-          </span>
+          <BalanceFigure
+            figure={figure}
+            date={figure.net ? props.net_date : props.balance_date}
+            id={props.id && `${props.id}:${currency}`}
+            currency={currency}
+          />
         )}
         <OtherFigures account={props} />
       </div>

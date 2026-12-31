@@ -44,6 +44,16 @@ separately.
 
 Categories show as cards or rows, following the view you chose for your other lists. Open a category to see its subcategories, or use **Expand all**. Search by name, filter by type or source, and use the menu beside an entry to add a subcategory, rename it or remove it. The admin reviews what members added from the approval button at the top.
 
+## Keyboard shortcuts
+
+Press **F1**, or open **Settings → Help**, to see every shortcut. For example,
+**Ctrl+Shift+T** opens Transactions, **Ctrl+N** adds a new item and **Alt+S** shows or
+hides account details. In a web browser, some keys (such as Ctrl+N and Ctrl+Shift+T)
+belong to the browser and do not reach Penzo.
+
+In a page’s filters (**Ctrl+Shift+F**), **↑** and **↓** move between choices, **→** opens a
+filter’s values, **Enter** picks one and **←** closes them. With Pro, **Ctrl+Shift+L** opens Rules.
+
 ## Using Penzo from your phone or another computer
 
 With Pro, adults can open **Remote** from the account menu and share Penzo while it is open on this computer. Other devices only need a browser (and Tailscale, if you choose it), and sign in with a profile’s password.

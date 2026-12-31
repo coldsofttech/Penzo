@@ -4,14 +4,12 @@ import {
   deleteInstitution,
   updateInstitution,
 } from '../../api/institutions/index.js';
-import Icon from '../../shared/components/Icon/Icon.jsx';
 import { useListState } from '../../hooks/useListState.js';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import DeleteInstitution from './DeleteInstitution.jsx';
 import InstitutionForm from './InstitutionForm.jsx';
 import InstitutionList from './InstitutionList.jsx';
-import ProBadge from '../../shared/components/ProBadge/ProBadge.jsx';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
 import { INSTITUTION_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import InstitutionsHeader from './InstitutionsHeader.jsx';
@@ -19,6 +17,7 @@ import PendingApproval from './PendingApproval.jsx';
 import StatementFormats from './StatementFormats.jsx';
 import { NO_FILTERS } from './filters.js';
 import { useInstitutions } from './useInstitutions.js';
+import { AddButton } from '../../shared/components/AddButton/AddButton.jsx';
 
 /**
  * Every institution: the system ones, and those the admin added for what is missing.
@@ -115,10 +114,9 @@ export default function InstitutionsScreen({ session, view = 'rows', pageSize = 
   }
 
   const add = admin && (
-    <button type="button" className="button-primary" onClick={() => setTask({ mode: 'add' })}>
-      <Icon name="plus-lg" /> Add a bank or company
-      {full && <ProBadge />}
-    </button>
+    <AddButton pro={full} onClick={() => setTask({ mode: 'add' })}>
+      Add a bank or company
+    </AddButton>
   );
   const actionsFor = (institution) => ({
     onView: () => setTask({ mode: 'view', institution }),

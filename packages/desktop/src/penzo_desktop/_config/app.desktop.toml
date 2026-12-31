@@ -15,7 +15,7 @@ height = 720
 
 # The screen shown while the app starts; its title is the app title.
 [loading]
-subtitle = "Money, together."
+subtitle = "Your family's money, made clear."
 theme = "light"
 background = "#f4f6f5"
 min_display = 1

@@ -17,6 +17,7 @@ import TransactionsScreen from './features/transactions/TransactionsScreen.jsx';
 const SETTINGS_TAB = new Map([
   ['updates', 'about'],
   ['license', 'license'],
+  ['help', 'help'],
 ]);
 
 /** The page the menu has chosen. */
@@ -27,7 +28,7 @@ export default function AppScreen(props) {
     return <PlansScreen onViewLicense={() => onOpen('license')} />;
   } else if (view === 'remote') {
     return <RemoteScreen onBack={() => onOpen('home')} />;
-  } else if (['settings', 'updates', 'license'].includes(view)) {
+  } else if (['settings', 'updates', 'license', 'help'].includes(view)) {
     return (
       <SettingsScreen
         session={session}

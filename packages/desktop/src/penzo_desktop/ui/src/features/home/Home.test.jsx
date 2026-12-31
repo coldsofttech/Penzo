@@ -118,6 +118,7 @@ it('saves what the widget menu is set to', async () => {
       spending: expect.objectContaining({ size: 'full', hidden: true }),
       notifications: { hidden: false },
       usage: { hidden: false },
+      missing: { hidden: false },
     },
     undefined,
   );

@@ -1,5 +1,6 @@
 import FilterMenu from '../../shared/components/FilterMenu/FilterMenu.jsx';
 import { NO_FILTERS } from './filters.js';
+import { shortcutProps } from '../../shared/shortcuts/shortcuts.js';
 
 const GROUPS = [
   [
@@ -29,6 +30,7 @@ export default function NotificationFilters({ filters, onChange }) {
     <div className="account-filters" role="search" aria-label="Filter notifications">
       <input
         type="search"
+        {...shortcutProps('search')}
         aria-label="Search notifications"
         placeholder="Search notifications"
         value={filters.search}

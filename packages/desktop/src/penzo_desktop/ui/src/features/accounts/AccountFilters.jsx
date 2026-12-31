@@ -1,6 +1,7 @@
 import FilterMenu from '../../shared/components/FilterMenu/FilterMenu.jsx';
 import { NO_FILTERS } from './filters.js';
 import { ACCOUNT_TYPES } from './types.js';
+import { shortcutProps } from '../../shared/shortcuts/shortcuts.js';
 
 const STATUSES = [
   { value: 'open', label: 'Open' },
@@ -22,6 +23,7 @@ export default function AccountFilters({ filters, choices, onChange, children })
     <div className="account-filters" role="search" aria-label="Filter accounts">
       <input
         type="search"
+        {...shortcutProps('search')}
         aria-label="Search accounts"
         placeholder="Search name"
         value={filters.search}

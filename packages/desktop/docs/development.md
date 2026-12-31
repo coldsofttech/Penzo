@@ -49,3 +49,9 @@ Run only what your change touches. See [Testing](testing.md).
 
 See [Desktop installer](installer.md) to build the app and [Packaging and releasing](packaging.md)
 for the release steps. See also [Security](security.md).
+
+## Keyboard shortcuts
+
+The list is `ui/src/config/shortcuts.json`; the key handler and the Help tab both read it.
+To give a control a shortcut, spread `shortcutProps(id)` on it. Pro add-ons set
+`data-shortcut="<id>"` on their own controls.

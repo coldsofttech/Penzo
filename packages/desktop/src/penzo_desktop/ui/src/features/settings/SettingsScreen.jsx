@@ -9,7 +9,9 @@ import CheckRecoveryKey from './CheckRecoveryKey.jsx';
 import DiagnosticsSettings from './DiagnosticsSettings.jsx';
 import ExportSettings from './ExportSettings.jsx';
 import FamilySettings from './FamilySettings.jsx';
+import { HelpSettings } from './HelpSettings.jsx';
 import LicenseSettings from './license/LicenseSettings.jsx';
+import { MissingMonthsSettings } from './MissingMonthsSettings.jsx';
 import MoneyColourSettings from './MoneyColourSettings.jsx';
 import TotalCardSettings from './TotalCardSettings.jsx';
 import { DEFAULT_COLOURS } from '../../shared/moneyColours.js';
@@ -21,6 +23,7 @@ const TABS = [
   ['family', 'Family'],
   ['display', 'Display'],
   ['license', 'License'],
+  ['help', 'Help'],
   ['about', 'About'],
 ];
 // The tabs holding only what the admin can do.
@@ -84,6 +87,7 @@ export default function SettingsScreen(props) {
         <MoneyColourSettings colours={moneyColours} onColours={onMoneyColours} />
         <TotalCardSettings />
         <TransferSettings />
+        <MissingMonthsSettings />
       </div>
       {admin && (
         <div {...panel('license')}>
@@ -96,6 +100,7 @@ export default function SettingsScreen(props) {
         {tab === 'about' && admin && <UpdateSettings />}
         <DiagnosticsSettings />
       </div>
+      <div {...panel('help')}>{tab === 'help' && <HelpSettings />}</div>
     </>
   );
 }

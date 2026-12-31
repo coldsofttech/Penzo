@@ -4,6 +4,7 @@ All notable changes to `penzo-api` are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+- `GET /accounts/{id}/statements`.
 - `GET /transactions/{id}/import`, and `transaction_id` in an import's result.
 - `DELETE /transactions/{id}` also deletes imported transactions.
 - Imports accept the statement file as `content`, and transactions report `has_statement`.
