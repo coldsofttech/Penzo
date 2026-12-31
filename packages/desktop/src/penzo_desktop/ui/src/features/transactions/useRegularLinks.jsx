@@ -40,9 +40,13 @@ export function useRegularLinks(changed, onError) {
 
   /** The account's payments and the one holding the row, or null where it cannot be linked. */
   const choicesFor = (row) => {
-    // Only money that left the account, on an account this profile can change.
-    if (!row?.editable || row.amount_minor >= 0 || row.fee_of_id) return null;
-    const payments = known.payments.filter((each) => each.account_id === row.account_id);
+    // Only on an account this profile can change, and money in only where it is not a transfer.
+    if (!row?.editable || row.fee_of_id) return null;
+    const way = row.amount_minor < 0 ? 'out' : 'in';
+    if (way === 'in' && row.transfer_id) return null;
+    const payments = known.payments.filter(
+      (each) => each.account_id === row.account_id && (each.direction ?? 'out') === way,
+    );
     if (!payments.length) return null;
     return { payments, holder: payments.find((each) => each.id === known.links[row.id]) };
   };

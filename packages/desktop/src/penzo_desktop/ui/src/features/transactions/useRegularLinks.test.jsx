@@ -52,3 +52,21 @@ it('reports any other failure to load', async () => {
   await waitFor(() => expect(onError).toHaveBeenCalled());
   expect(onError.mock.calls[0][0].message).toBe('No.');
 });
+
+it('offers each row only the payments going its way', async () => {
+  screen.addon = {};
+  const payments = [
+    { id: 'p1', name: 'Gym', account_id: 'a1', direction: 'out' },
+    { id: 'p2', name: 'Lodger', account_id: 'a1', direction: 'in' },
+  ];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => Response.json({ payments, links: {} })),
+  );
+  const { result } = renderHook(() => useRegularLinks(0, () => {}));
+  const offered = (row) => result.current.choicesFor(row)?.payments.map((each) => each.name);
+
+  await waitFor(() => expect(offered(ROW)).toEqual(['Gym']));
+  expect(offered({ ...ROW, amount_minor: 500 })).toEqual(['Lodger']);
+  expect(offered({ ...ROW, amount_minor: 500, transfer_id: 'x' })).toBeUndefined();
+});
