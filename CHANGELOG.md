@@ -222,6 +222,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- No more blank white window while Penzo starts: the loading screen stays until the sign-in page is ready.
 - Demo data loads again: the banks, categories and merchants it adds are shared with the whole family.
 - More NatWest current account PDF layouts now import.
 - PDF rows that wrap over several lines no longer lose or mix up transactions.

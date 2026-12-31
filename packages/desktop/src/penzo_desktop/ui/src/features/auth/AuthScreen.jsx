@@ -10,6 +10,7 @@ import Recover from './Recover.jsx';
 import RecoveryKey from '../../shared/components/RecoveryKey/RecoveryKey.jsx';
 import SignIn from './SignIn.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
+import { hideSplash } from '../../shared/splash.js';
 
 /** Everything before logging in to a family. */
 export default function AuthScreen({ onSignedIn }) {
@@ -32,6 +33,11 @@ export default function AuthScreen({ onSignedIn }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  const ready = families !== null || Boolean(error);
+  useEffect(() => {
+    if (ready) hideSplash();
+  }, [ready]);
 
   const done = (text) => {
     setCreated(null);
