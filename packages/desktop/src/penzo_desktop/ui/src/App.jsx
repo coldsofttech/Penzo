@@ -28,8 +28,7 @@ import Logo from './shared/components/Logo/Logo.jsx';
 const RAIL_VIEW = new Map([
   ['pending', 'institutions'],
   ['category-pending', 'categories'],
-  ['category-rules', 'categories'],
-  ['rule-pending', 'categories'],
+  ['rule-pending', 'category-rules'],
   ['merchant-pending', 'merchants'],
   ['updates', 'settings'],
   ['license', 'settings'],

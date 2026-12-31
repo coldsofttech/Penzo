@@ -28,6 +28,13 @@
     "view": "reporting"
   },
   {
+    "id": "regular-payments",
+    "keys": ["Ctrl", "Shift", "G"],
+    "action": "Regular payments",
+    "detail": "Opens Regular payments.",
+    "view": "regular-payments"
+  },
+  {
     "id": "categories",
     "keys": ["Ctrl", "Shift", "C"],
     "action": "Categories",

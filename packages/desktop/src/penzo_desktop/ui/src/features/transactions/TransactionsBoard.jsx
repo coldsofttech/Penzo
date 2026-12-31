@@ -23,6 +23,7 @@ import TransactionTotals from './TransactionTotals.jsx';
 import TransactionsTable from './TransactionsTable.jsx';
 import { targetFilters, useOpenTarget } from './useOpenTarget.js';
 import { useSelection } from '../../hooks/useSelection.js';
+import { useRegularLinks } from './useRegularLinks.jsx';
 import { useRemoving } from './useRemoving.jsx';
 import { useStatementViewer } from '../../hooks/useStatementViewer.jsx';
 import { useTransactions } from './useTransactions.js';
@@ -71,6 +72,7 @@ export default function TransactionsBoard(props) {
     change,
     onError: (error) => action.run(() => Promise.reject(error)),
   });
+  const regular = useRegularLinks(data?.items, (error) => action.run(() => Promise.reject(error)));
 
   const filtered = Object.values(list.filters).some((value) => String(value).trim() !== '');
   // With nothing recorded yet, the add button sits in the empty card instead of the header.
@@ -152,6 +154,7 @@ export default function TransactionsBoard(props) {
             onEdit={setEditing}
             onDelete={removing.onDelete}
             onUndo={removing.onUndo}
+            regularAction={regular.actionFor}
             onView={statement.onView}
           />
         </ConvertedContext>
@@ -170,6 +173,7 @@ export default function TransactionsBoard(props) {
       {editing && (
         <EditingDialog
           editing={editing}
+          regular={regular}
           accounts={writable}
           lookups={lookups}
           change={change}
@@ -182,6 +186,7 @@ export default function TransactionsBoard(props) {
         />
       )}
       {removing.dialogs}
+      {regular.dialog}
     </>
   );
 }

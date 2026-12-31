@@ -1,5 +1,7 @@
 import { useContext, useState } from 'react';
+import { useAddon } from '../../../shared/components/AddonSlot/useAddon.js';
 import ErrorBanner from '../../../shared/components/ErrorBanner/ErrorBanner.jsx';
+import RegularSlot from '../../../shared/components/RegularSlot/RegularSlot.jsx';
 import { shownMonths } from '../../../shared/missingMonths.js';
 import { HomeContext } from '../HomeContext.js';
 import SizeSettings from '../SizeSettings.jsx';
@@ -9,14 +11,17 @@ import WidgetBody from '../WidgetBody.jsx';
 import MissingRows from './MissingRows.jsx';
 import { useMissingAccounts } from './useMissingAccounts.js';
 
-const TITLE = 'Missing Statements';
+const TITLE = 'Missing items';
 
-/** Pro: the accounts with months no statement covers. Choosing one opens Accounts. */
+/** Pro: months no statement covers, and regular payments that did not arrive. */
 export default function MissingWidget({ settings, onChange }) {
   const { onOpen } = useContext(HomeContext);
   const { accounts, error: unread } = useAccounts(false);
   const { report, error, dismiss, close } = useMissingAccounts();
   const [editing, setEditing] = useState(false);
+  const [missed, setMissed] = useState(0);
+  const regular = useAddon('missed-payments');
+  const [openRegular] = useState(() => () => onOpen('regular-payments'));
 
   const names = new Map((accounts ?? []).map((account) => [account.id, account.name]));
   const listed = (report?.accounts ?? [])
@@ -28,14 +33,14 @@ export default function MissingWidget({ settings, onChange }) {
     .filter((each) => each.months.length && each.name);
   const off = report?.mode === 'off';
 
-  let body;
+  let body = null;
   if (settings.size === 'square' && listed.length) {
     body = (
       <button type="button" className="notice-count" onClick={() => onOpen('accounts')}>
         <strong>{listed.length}</strong> with gaps
       </button>
     );
-  } else {
+  } else if (listed.length) {
     body = (
       <MissingRows
         {...{ listed }}
@@ -58,12 +63,16 @@ export default function MissingWidget({ settings, onChange }) {
       <WidgetBody
         error={unread || (!report && error)}
         loading={!report || !accounts}
-        empty={!listed.length}
+        // Missed payments listed below are something missing too.
+        empty={!listed.length && !missed}
         icon={off ? 'calendar-x' : 'check-circle'}
-        none={off ? 'Turned off in Settings.' : 'No missing statements.'}
+        none={
+          off ? 'Turned off in Settings.' : regular ? 'Nothing missing.' : 'No missing statements.'
+        }
       >
         {body}
       </WidgetBody>
+      {regular && <RegularSlot slot="missed-payments" onOpen={openRegular} onCount={setMissed} />}
       {editing && (
         <SizeSettings title={TITLE} {...{ settings, onChange }} onClose={() => setEditing(false)} />
       )}

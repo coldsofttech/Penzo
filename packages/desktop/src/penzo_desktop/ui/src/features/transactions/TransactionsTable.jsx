@@ -9,6 +9,7 @@ import TransactionRow from './TransactionRow.jsx';
 export default function TransactionsTable(props) {
   const { items, columns, lookups, sort, onSort, selection, onEdit, onDelete, onView, onUndo } =
     props;
+  const { regularAction } = props;
   const shows = (column) => columns.includes(column);
   const iconsOf = rowIcons(lookups);
   const partsOf = categoryParts(lookups.categories);
@@ -65,6 +66,7 @@ export default function TransactionsTable(props) {
             onDelete={onDelete}
             onView={onView}
             onUndo={onUndo}
+            regular={regularAction?.(row)}
           />
         ))}
       </tbody>

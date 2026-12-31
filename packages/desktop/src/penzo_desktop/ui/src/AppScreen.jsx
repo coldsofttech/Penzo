@@ -6,6 +6,7 @@ import PlansScreen from './features/plans/PlansScreen.jsx';
 import MerchantsScreen from './features/categories/MerchantsScreen.jsx';
 import RulesScreen from './features/categories/RulesScreen.jsx';
 import InstitutionsScreen from './features/institutions/InstitutionsScreen.jsx';
+import RegularScreen from './features/regular/RegularScreen.jsx';
 import RemoteScreen from './features/remote/RemoteScreen.jsx';
 import ReportingScreen from './features/reporting/ReportingScreen.jsx';
 import ProfilesScreen from './features/profiles/ProfilesScreen.jsx';
@@ -53,6 +54,8 @@ export default function AppScreen(props) {
         openId={target?.accountId}
       />
     );
+  } else if (view === 'regular-payments') {
+    return <RegularScreen pageSize={pageSize} onBack={() => onOpen('home')} />;
   } else if (view === 'transactions') {
     return <TransactionsScreen session={session} pageSize={pageSize} target={target} />;
   } else if (view === 'reporting') {
@@ -99,7 +102,6 @@ export default function AppScreen(props) {
         view={accountsView}
         initialTab={view === 'categories' ? 'categories' : 'pending'}
         onReviewed={notices.refresh}
-        onOpen={onOpen}
       />
     );
   } else if (view === 'category-rules' || (view === 'rule-pending' && session.is_admin)) {

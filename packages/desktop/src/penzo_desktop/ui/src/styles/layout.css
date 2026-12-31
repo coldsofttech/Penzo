@@ -101,7 +101,7 @@
   text-align: left;
 }
 
-.rail--expanded .rail-item span {
+.rail--expanded .rail-item span:not(.pro-badge) {
   font-size: 0.95rem;
   white-space: nowrap;
 }
@@ -169,7 +169,7 @@
   margin-top: 0.25rem;
 }
 
-.rail-popup.rail-menu .rail-item span {
+.rail-popup.rail-menu .rail-item span:not(.pro-badge) {
   font-size: 0.95rem;
   white-space: nowrap;
 }
@@ -270,7 +270,8 @@
 .rail-badge {
   position: absolute;
   top: 0;
-  right: 0;
+  /* Over the icon: the right edge stays at the collapsed width, even when the row is wider. */
+  right: calc(100% - 2.5rem);
   min-width: 1.1rem;
   padding: 0 0.25rem;
   border-radius: 999px;

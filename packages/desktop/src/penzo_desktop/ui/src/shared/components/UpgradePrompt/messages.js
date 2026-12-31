@@ -49,6 +49,11 @@ export const CATEGORY_RULES = {
   text: 'With Pro, you can write your own rules, and Penzo learns from your corrections.',
 };
 
+export const REGULAR_PAYMENTS = {
+  title: 'Never miss a regular payment',
+  text: 'With Pro, Penzo keeps your subscriptions and bills, suggests new ones and tells you when an amount changes or a payment is missed.',
+};
+
 export const REMOTE = {
   title: 'Use Penzo from your phone?',
   text: 'With Pro, you can open Penzo on your phone or another computer, over your own network, Tailscale or Cloudflared.',

@@ -39,3 +39,9 @@ it('shows missing statements only on a paid plan, to new profiles until added', 
   expect(offered(false, false)).not.toContain('missing');
   expect(offered(true, true)).not.toContain('missing');
 });
+
+it('offers no regular payments widgets on the Free plan', () => {
+  const offered = onPlan(addable({}), true, false, false, false, false).map((o) => o.value);
+  expect(offered).not.toContain('regular_upcoming');
+  expect(offered).not.toContain('regular_changes');
+});

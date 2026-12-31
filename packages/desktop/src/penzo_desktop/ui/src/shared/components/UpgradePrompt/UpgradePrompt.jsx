@@ -17,9 +17,11 @@ export default function UpgradePrompt({ title, children, onClose }) {
             See Pro
           </button>
         )}
-        <button type="button" onClick={onClose}>
-          Not now
-        </button>
+        {onClose && (
+          <button type="button" onClick={onClose}>
+            Not now
+          </button>
+        )}
       </div>
     </div>
   );

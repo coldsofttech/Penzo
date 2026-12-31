@@ -129,7 +129,9 @@ With Pro, you can also report on a **day**, **week** or **custom** range, see yo
 
 **Show in.** On Transactions and Accounts, choose a currency under **Show in** to see converted totals, and converted amounts beneath the originals. **Original currencies** is the default, and each profile's choice is remembered. Each transaction is converted at the rate on its date, or the latest one before it; balances use today's rate. Amounts with no rate are named and left out of the total.
 
-**Missing statements.** With Pro, the **Missing Statements** widget on Home lists each of your accounts that has a month with no statement; choose an account name to open **Accounts**. In **Track** mode you can mark a month as nothing to import. New profiles start with it; on a page you have already arranged, add it with the gear and then **+**.
+**Regular payments.** With Pro, **Regular payments** (`Ctrl+Shift+G`) keeps your subscriptions, bills, rent, mortgage, loans and insurance. Add one yourself, or accept a suggestion made from payments that repeat; nothing is added by itself. Each has a category, how often it is paid (weekly to yearly, including half-yearly, and monthly in chosen months only, such as council tax over ten), and what happens when the date falls on a weekend. Penzo links your imported transactions to it, tells you when the amount changes (unless you mark it as varying) and when a payment is missed, and shows monthly and yearly totals, also under **Reporting**. Add the **Upcoming payments** and **Amount changes** widgets to Home. Bank holidays are not taken into account. If Pro ends, your regular payments can still be read. To link a payment Penzo did not match, choose **Link to regular payment** from its menu on **Transactions**; a regular payment’s own **Transactions** lists what is linked, where you can unlink any.
+
+**Missing items.** With Pro, the **Missing items** widget on Home lists missed regular payments, and each of your accounts that has a month with no statement; choose an account name to open **Accounts**. In **Track** mode you can mark a month as nothing to import. New profiles start with it; on a page you have already arranged, add it with the gear and then **+**.
 
 **Currency widgets.** On Home, open the gear, then **Add widget**, and pick **Currency overview** (balances, money in and out) or **Net worth** (what you own less what you owe, and how it moved over the period) (Pro). Each widget's settings choose its currency, period and size.
 
@@ -236,7 +238,7 @@ the **Categories** and **Subcategories** tabs list one kind at a time. For code,
 Python guides for [categories](packages/core/docs/guides/python/categories.md),
 [merchants](packages/core/docs/guides/python/merchants.md) and [rules](packages/core/docs/guides/python/rules.md).
 
-With Pro, **Rules** at the top of Categories opens your rules: search and filter them, change the order
+With Pro, **Rules** in the menu, under Categories, opens your rules: search and filter them, change the order
 they are tried in, and forget what Penzo learned from your corrections. Rules waiting for the admin's approval are reviewed on their own page, opened from the count at the top of Rules.
 
 When you remove a category of your own, you choose where its transactions go (Uncategorised to start), and its rules move with them. If you choose Uncategorised, its rules are removed. A removed subcategory's transactions and rules move to its category.
@@ -246,7 +248,7 @@ The free plan can choose from 40 category icons and 10 profile avatars; Pro unlo
 
 ### Rules and learning (Pro)
 
-With Pro, **Categories** has a **Rules** section. A rule can look at the merchant, words in the description (and words meaning the same), words to leave out, the amount, money in or out, the account, its type or owner, the currency, the date and the merchant type. It chooses the category and can also rename the merchant, link a transfer with another account or mark the transaction for review. Your rules are tried from the top, and always win over what Penzo has learned. A rule is added or edited on its own page: a live preview beside the form shows the rule as a picture with the transactions it matches, and **Help** explains each field with examples. The family admin can name any profile's account. After saving you can apply the rule to past ones; those you categorised yourself are left alone.
+With Pro, the menu has a **Rules** page. A rule can look at the merchant, words in the description (and words meaning the same), words to leave out, the amount, money in or out, the account, its type or owner, the currency, the date and the merchant type. It chooses the category and can also rename the merchant, link a transfer with another account or mark the transaction for review. Your rules are tried from the top, and always win over what Penzo has learned. A rule is added or edited on its own page: a live preview beside the form shows the rule as a picture with the transactions it matches, and **Help** explains each field with examples. The family admin can name any profile's account. After saving you can apply the rule to past ones; those you categorised yourself are left alone.
 
 When you change a transaction's category, Penzo remembers it for that merchant (after two matching changes for suppliers that sell several things) and offers to update earlier transactions. Money back from a shop takes the category of what you bought. Without Pro your rules and learned choices are kept but not used.
 

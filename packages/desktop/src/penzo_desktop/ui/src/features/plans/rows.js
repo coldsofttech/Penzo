@@ -85,6 +85,7 @@ export const featureRows = ({ rules }) => [
   ['Statement history on each account', YES, YES],
   ['View an original CSV or PDF statement', NO, YES],
   ['Undo a whole statement import', NO, YES],
+  ['Regular payments, with suggestions, amount changes and missed payments', NO, YES],
   ['Find and track months with no statement, with a Home widget', NO, YES],
   ['Change one transaction’s category', YES, YES],
   ['Change many at once', NO, YES],

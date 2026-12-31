@@ -1,7 +1,9 @@
 /** Widgets added since layouts were first saved: only new profiles get them by themselves. */
 const NEW_WIDGETS = ['notifications', 'usage', 'missing'];
-// Free plans have no missing statements, and paid plans have no usage.
-const planHides = (free) => (free ? 'missing' : 'usage');
+// Drawn by the regular payments add-on.
+const REGULAR = ['regular_upcoming', 'regular_changes'];
+// Free plans have no missing items or regular payments, and paid plans have no usage.
+const planHides = (free) => (free ? ['missing', ...REGULAR] : ['usage']);
 
 const isUntouched = (saved) => Object.keys(saved).length === 0;
 
@@ -13,7 +15,7 @@ export function shownLayout(saved, free) {
   if (!isUntouched(saved)) {
     for (const id of NEW_WIDGETS) if (!saved[id]) layout = hiding(layout, id);
   }
-  return hiding(layout, planHides(free));
+  return planHides(free).reduce(hiding, layout);
 }
 
 /** The layout to keep after `next` was chosen on the page that showed `saved`. */
@@ -22,11 +24,13 @@ export function keptLayout(saved, next, free) {
     ? Object.fromEntries(NEW_WIDGETS.map((id) => [id, { hidden: false }]))
     : {};
   const kept = { ...first, ...next };
-  // Hiding it for the plan is not the profile's choice, so it is not saved.
-  const hidden = planHides(free);
-  const own = shownLayout(saved, !free)[hidden] ?? first[hidden];
-  if (own) kept[hidden] = own;
-  else delete kept[hidden];
+  // Hiding them for the plan is not the profile's choice, so it is not saved.
+  const other = shownLayout(saved, !free);
+  for (const hidden of planHides(free)) {
+    const own = other[hidden] ?? first[hidden];
+    if (own) kept[hidden] = own;
+    else delete kept[hidden];
+  }
   return kept;
 }
 
@@ -39,13 +43,16 @@ const CHARTED = 'chart';
 // Needs the statements add-on.
 const GAPS = 'missing';
 
-/** What can be added on this plan; `converts`, `charts` and `gaps` say which add-ons are there. */
-export const onPlan = (options, free, converts = false, charts = false, gaps = false) =>
+/** What can be added on this plan; the flags say which add-ons are there. */
+export const onPlan = (options, free, converts, charts, gaps, regular) =>
   options
-    .filter((option) => option.value !== planHides(free))
+    .filter((option) => !planHides(free).includes(option.value))
+    .filter((option) => regular || !REGULAR.includes(option.value))
     .filter((option) => gaps || option.value !== GAPS)
     .filter((option) => converts || !CONVERTED.includes(option.value))
     .filter((option) => charts || option.value !== CHARTED)
     .map((option) =>
-      [...CONVERTED, CHARTED, GAPS].includes(option.value) ? { ...option, pro: true } : option,
+      [...CONVERTED, CHARTED, GAPS, ...REGULAR].includes(option.value)
+        ? { ...option, pro: true }
+        : option,
     );

@@ -20,6 +20,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Fixed
 
+- The notification count stays over the bell when the sidebar is expanded.
 - Without Pro, **Reporting** no longer shows the Day, Week and Custom buttons.
 - INR amounts are grouped in lakhs, such as ₹1,20,000.00.
 - **Link to a payment** now shows only when **Refund** is selected.
@@ -47,8 +48,10 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- Pro: **Regular payments** (`Ctrl+Shift+G`) with suggestions, amount-change and missed-payment alerts, Home widgets and a report.
+- Pro: the Missing Statements widget is now **Missing items** and also lists missed payments.
 - Pro: a **Missing Statements** widget on Home lists the accounts with months that have no statement.
-- A **Rules** button on Categories opening the Pro rules page, an offer to update past transactions, and why a category was chosen.
+- **Rules** in the menu, under Categories, opening the Pro rules page, an offer to update past transactions, and why a category was chosen.
 - Licence expiry banner coloured by urgency, days left on the License tab, and Diagnostics under Settings › About.
 - The licence agreement points to the third-party licences, which now include the front end.
 - The installed app no longer carries command-line libraries it does not use.

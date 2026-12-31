@@ -8,7 +8,9 @@ const openDialog = () => [...document.querySelectorAll('dialog[open]')].pop();
 function runControl(id) {
   const scope = openDialog() ?? document;
   const marked = [...scope.querySelectorAll(`[data-shortcut="${id}"]`)];
-  const control = marked.find((element) => !element.closest('[hidden]'));
+  // A closed card's contents are not on screen either.
+  const unseen = '[hidden], details:not([open]) > :not(summary)';
+  const control = marked.find((element) => !element.closest(unseen));
   if (!control) return false;
   if (id === 'search') control.focus();
   else control.click();

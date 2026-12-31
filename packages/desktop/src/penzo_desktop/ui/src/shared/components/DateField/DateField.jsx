@@ -6,12 +6,15 @@ import { mask, parse, show, todayIso } from './dates.js';
 
 const WRONG = 'Enter a date as dd/mm/yyyy, not in the future.';
 const OUTSIDE = 'Enter a date as dd/mm/yyyy, within the range.';
+// How far ahead a date is taken where later than today is allowed.
+const YEARS_AHEAD = 40;
 
 /**
  * A date that is typed or picked; `value`, `onChange`, `min` and `max` use `yyyy-mm-dd`.
- * No date after today is taken, nor one outside `min` and `max`.
+ * No date after today is taken unless `future` is set, nor one outside `min` and `max`.
  */
-export default function DateField({ value, onChange, min = '', max: latest, ...props }) {
+export default function DateField(given) {
+  const { value, onChange, min = '', max: latest, future = false, ...props } = given;
   // What was typed but not taken: part of a date, or one that is not allowed.
   const [text, setText] = useState('');
   // How the calendar was opened: from its button, from the text box, or not at all.
@@ -20,13 +23,15 @@ export default function DateField({ value, onChange, min = '', max: latest, ...p
   const toggle = useRef(null);
   const popup = useRef(null);
   const today = todayIso();
-  const max = latest && latest < today ? latest : today;
+  const ahead = `${Number(today.slice(0, 4)) + YEARS_AHEAD}-12-31`;
+  const limit = future ? ahead : today;
+  const max = latest && latest < limit ? latest : limit;
   const fits = (iso) => iso !== '' && iso >= min && iso <= max;
   useFitPopup(open, () => [popup.current.parentElement, popup.current.querySelector('.calendar')]);
   const shown = value ? show(value) : text;
 
   useEffect(() => {
-    const wrong = min || max < today ? OUTSIDE : WRONG;
+    const wrong = min || max !== today ? OUTSIDE : WRONG;
     input.current.setCustomValidity(shown && !value ? wrong : '');
   }, [shown, value, min, max, today]);
 

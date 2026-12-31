@@ -174,6 +174,7 @@ export default function TransactionDialog(props) {
             onChange={set('description')}
           />
         )}
+        {props.extra}
         {transaction?.fee_id && <FeeLink {...{ transaction, onOpen }} />}
         {transaction && onLinked && <RefundLink {...{ transaction, refund, onLinked }} />}
         {addsRefund && <NewRefundLink {...{ values, currency, payment }} onPick={setPayment} />}
