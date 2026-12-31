@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Pro: make a masked sample of a statement that is not read correctly, to send to support for a new bank layout.
+- **Plans & features** lists masked statement samples and deleting a transaction.
 - Pro: **Regular payments** (`Ctrl+Shift+G`) for money out and in, with suggestions, amount-change and missed-payment alerts, Home widgets and a report.
 - Pro: the Missing Statements widget is now **Missing items** and also lists missed payments.
 - Keyboard shortcuts for moving between pages and common actions, listed under **Settings → Help** (F1). With Pro, **Ctrl+Shift+L** opens Rules.

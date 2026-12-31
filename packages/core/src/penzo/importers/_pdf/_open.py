@@ -26,8 +26,11 @@ def _pages(
     *,
     progress: Callable[[int, int], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
+    sizes: list[tuple[float, float]] | None = None,
 ) -> list[list[dict[str, Any]]]:
     """Return each page's words with their positions.
+
+    When ``sizes`` is given, each page's width and height are added to it.
 
     Raises:
         PasswordRequiredError: If the file is locked and the password does not open it.
@@ -54,6 +57,8 @@ def _pages(
                 if cancelled is not None and cancelled():
                     raise ImportCancelledError("The import was cancelled. Nothing was saved.")
                 found.append(page.extract_words(x_tolerance=1.5, y_tolerance=3))
+                if sizes is not None:
+                    sizes.append((float(page.width), float(page.height)))
                 page.close()
                 words += len(found[-1])
                 if words > limits["max_words"]:
