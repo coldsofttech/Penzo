@@ -6,6 +6,7 @@ import MissingWidget from './missing/MissingWidget.jsx';
 import MoneyWidget from './money/MoneyWidget.jsx';
 import NotificationsWidget from './notices/NotificationsWidget.jsx';
 import RecentWidget from './recent/RecentWidget.jsx';
+import RegularWidget from './RegularWidget.jsx';
 import ReviewWidget from './review/ReviewWidget.jsx';
 import SpendingWidget from './SpendingWidget.jsx';
 import SummaryWidget from './summary/SummaryWidget.jsx';
@@ -27,6 +28,10 @@ export default function HomeWidget({ widget, period, admin, settings, onChange }
   if (type === 'recent') return <RecentWidget {...shared} />;
   if (type === 'transfers') return <TransfersWidget {...{ period }} {...shared} />;
   if (type === 'missing') return <MissingWidget {...{ settings, onChange }} />;
+  if (type === 'regular_upcoming' || type === 'regular_changes') {
+    const slot = type.replace('_', '-');
+    return <RegularWidget {...{ slot, title, settings, onChange }} icon={widget.icon} />;
+  }
   if (type === 'review') return <ReviewWidget {...{ settings, onChange }} />;
   if (type === 'notifications') return <NotificationsWidget {...shared} />;
   return <UsageWidget {...{ settings, onChange }} />;

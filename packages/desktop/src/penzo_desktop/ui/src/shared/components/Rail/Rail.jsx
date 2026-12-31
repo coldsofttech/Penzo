@@ -3,6 +3,7 @@ import RailButton from './RailButton.jsx';
 import RailGroup from './RailGroup.jsx';
 import RailNotifications from './RailNotifications.jsx';
 import Logo from '../Logo/Logo.jsx';
+import { useFree } from '../../../features/home/useFree.js';
 
 /** The left menu, as icons or icons with names: only what works today. */
 export default function Rail(props) {
@@ -23,12 +24,15 @@ export default function Rail(props) {
     unread,
     onReadNotification,
   } = props;
-  const page = (id, label, icon) => (
+  // Null until the plan is known, so the tag never flashes on Pro or Trial.
+  const free = useFree() === true;
+  const page = (id, label, icon, pro, shortcut = id) => (
     <RailButton
       label={label}
       icon={icon}
-      shortcut={id}
+      shortcut={shortcut}
       expanded={expanded}
+      pro={pro}
       current={view === id}
       onClick={() => onView(id)}
     />
@@ -43,12 +47,14 @@ export default function Rail(props) {
         {page('home', 'Overview', 'house-door')}
         {page('accounts', 'Accounts', 'wallet2')}
         {page('transactions', 'Transactions', 'receipt')}
+        {page('regular-payments', 'Regular payments', 'arrow-repeat', free)}
         {page('reporting', 'Reporting', 'bar-chart')}
       </RailGroup>
       <RailGroup label="Manage" expanded={expanded}>
         {page('institutions', 'Banks & companies', 'bank')}
         {page('merchants', 'Merchants', 'shop')}
         {page('categories', 'Categories', 'tags')}
+        {page('category-rules', 'Rules', 'funnel', free, 'rules')}
       </RailGroup>
       {admin && (
         <RailGroup label="Family" expanded={expanded}>

@@ -1,5 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { MONTHS, addDays, addMonths, inMonth, monthDays, spoken, toDate } from './dates.js';
+import {
+  MONTHS,
+  addDays,
+  addMonths,
+  inMonth,
+  monthDays,
+  spoken,
+  toDate,
+  todayIso,
+} from './dates.js';
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 const STEPS = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
@@ -7,7 +16,8 @@ const OLDEST_YEARS = 120;
 
 /** A month of days from `min`, if given, up to `max`, with arrow keys to move between them. */
 export default function Calendar({ selected, min = '', max, onPick, takeFocus }) {
-  const [active, setActive] = useState(selected || max);
+  // Opens on the chosen day, else today where later days can be picked too.
+  const [active, setActive] = useState(selected || [todayIso(), max].sort()[0]);
   const grid = useRef(null);
   const follow = useRef(takeFocus);
   const year = toDate(active).getUTCFullYear();

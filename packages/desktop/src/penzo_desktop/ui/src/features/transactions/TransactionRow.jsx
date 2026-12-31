@@ -10,7 +10,7 @@ import DetailsCells from './DetailsCells.jsx';
 /** One transaction. Another profile's, or one on a read-only account, can only be looked at. */
 export default function TransactionRow(props) {
   const { row, transfer, icons, parts, shows, selected, onSelect, onEdit, onDelete } = props;
-  const { onView, onUndo } = props;
+  const { onView, onUndo, regular } = props;
   const other = transferTitle(row.amount_minor > 0, row.transfer_account_name);
   // A fee entry only records part of its transfer, so it is shown muted and not ticked.
   const fee = Boolean(row.fee_of_id);
@@ -19,6 +19,7 @@ export default function TransactionRow(props) {
     row.editable && { label: 'Edit', icon: 'pencil', run: () => onEdit(row) },
     row.has_statement &&
       onView && { label: 'View statement', icon: 'file-earmark-text', run: () => onView(row) },
+    regular,
     row.editable &&
       // Money another profile sent can only be removed where this account's statement lists it.
       (row.imported || !row.transfer_received) && {

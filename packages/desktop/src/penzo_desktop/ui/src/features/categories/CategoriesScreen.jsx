@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { useListState } from '../../hooks/useListState.js';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
-import { useAddon } from '../../shared/components/AddonSlot/useAddon.js';
 import UpgradePrompt from '../../shared/components/UpgradePrompt/UpgradePrompt.jsx';
-import { CATEGORY_LIMIT, CATEGORY_RULES } from '../../shared/components/UpgradePrompt/messages.js';
+import { CATEGORY_LIMIT } from '../../shared/components/UpgradePrompt/messages.js';
 import CategoriesHeader from './CategoriesHeader.jsx';
 import CategoryList from './CategoryList.jsx';
 import PendingApproval from './PendingApproval.jsx';
@@ -15,12 +14,10 @@ import { useCategories } from './useCategories.js';
 
 /** The categories, and the admin's review of what members added. */
 export default function CategoriesScreen(props) {
-  const { session, view = 'rows', pageSize = 10, initialTab, onReviewed, onOpen } = props;
+  const { session, view = 'rows', pageSize = 10, initialTab, onReviewed } = props;
   const admin = session.is_admin;
   const [reviewing, setReviewing] = useState(initialTab === 'pending');
   const [task, setTask] = useState(null);
-  const [offering, setOffering] = useState(false);
-  const rulesAddon = useAddon('category-rules');
   const list = useListState(NO_FILTERS, pageSize);
   const { data, load, run, error, clearError } = useCategories(admin);
   // Rules and merchants are reviewed on their own pages.
@@ -31,11 +28,6 @@ export default function CategoriesScreen(props) {
       categories={data?.categories}
       waiting={waiting.length}
       full={data ? isFull(data) : false}
-      rulesLocked={rulesAddon === null}
-      onRules={() => {
-        if (rulesAddon) onOpen('category-rules');
-        else if (rulesAddon === null) setOffering(true);
-      }}
       onReview={() => setReviewing(true)}
       onBack={() => setReviewing(false)}
       onAdd={() => setTask({ type: 'category' })}
@@ -82,11 +74,6 @@ export default function CategoriesScreen(props) {
           onRename={(item) => setTask({ type: 'category', item })}
           onRemove={(item) => setTask({ type: 'remove', item: { ...item, kind: 'category' } })}
         />
-      )}
-      {offering && (
-        <UpgradePrompt title={CATEGORY_RULES.title} onClose={() => setOffering(false)}>
-          {CATEGORY_RULES.text}
-        </UpgradePrompt>
       )}
       {refused && (
         <UpgradePrompt title={CATEGORY_LIMIT.title} onClose={() => setTask(null)}>

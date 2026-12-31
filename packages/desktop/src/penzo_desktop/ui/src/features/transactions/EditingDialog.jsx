@@ -4,6 +4,7 @@ import { afterSave } from './afterSave.js';
 import { countPast, updatePast } from './pastChanges.js';
 import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
 import FeeDialog from './FeeDialog.jsx';
+import { RegularLinkField } from './RegularLinkField.jsx';
 import TransactionDialog from './TransactionDialog.jsx';
 
 /**
@@ -11,10 +12,14 @@ import TransactionDialog from './TransactionDialog.jsx';
  * work and reloads the list, `onSaved` reloads it, and `onOpen` moves to a linked entry.
  */
 export default function EditingDialog(props) {
-  const { editing, accounts, lookups, change, onSaved, onClose, onOpen } = props;
+  const { editing, accounts, lookups, change, onSaved, onClose, onOpen, regular } = props;
   const before = editing === 'new' ? undefined : editing;
   // Set once a new category is saved and earlier transactions could take it too.
   const [past, setPast] = useState(null);
+  // Undefined until another regular payment is picked.
+  const [picked, setPicked] = useState();
+  const links = regular?.choicesFor(before);
+  const linked = links?.holder?.id ?? '';
   const save = async ({ payment_id: paymentId, ...details }) => {
     const saved = before
       ? await updateTransaction(before.id, details)
@@ -24,6 +29,7 @@ export default function EditingDialog(props) {
     if (count) setPast({ id: saved.id, count });
     else onClose();
     onSaved();
+    if (picked !== undefined && picked !== linked) change(() => regular.move(before, picked));
     // The transaction is saved by now, so a refusal here is only reported.
     const { merchant } = details;
     if (merchant || paymentId) {
@@ -77,6 +83,15 @@ export default function EditingDialog(props) {
         change(() => {});
       }}
       onSave={save}
+      extra={
+        links && (
+          <RegularLinkField
+            payments={links.payments}
+            value={picked ?? linked}
+            onChoose={setPicked}
+          />
+        )
+      }
     />
   );
 }

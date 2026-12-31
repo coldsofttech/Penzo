@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import CategoriesScreen from './CategoriesScreen.jsx';
 import RulesScreen from './RulesScreen.jsx';
 import { mockApi } from '../../test/mockApi.js';
 
@@ -19,13 +18,10 @@ const api = () =>
   });
 
 describe('the categorisation rules page', () => {
-  it('offers Pro from the Rules button when the add-on is missing', async () => {
+  it('offers Pro when the add-on is missing', async () => {
     api();
-    const onOpen = vi.fn();
-    render(<CategoriesScreen session={session} onOpen={onOpen} />);
-    await userEvent.click(await screen.findByRole('button', { name: /Rules/ }));
+    render(<RulesScreen session={session} onBack={() => {}} />);
     expect(await screen.findByText(/write your own rules/)).toBeTruthy();
-    expect(onOpen).not.toHaveBeenCalled();
   });
 
   it('always has a way back to the categories', async () => {

@@ -9,6 +9,7 @@ import { customPeriod, periodLabel } from '../transactions/periods.js';
 import ExpandAll from './ExpandAll.jsx';
 import PeriodPicker from './PeriodPicker.jsx';
 import ProReport from './ProReport.jsx';
+import RegularReport from './RegularReport.jsx';
 import ReportOverview from './ReportOverview.jsx';
 import { currentChoice, reportRange } from './reportRange.js';
 import { useOpenedDays } from './useOpenedDays.js';
@@ -18,6 +19,7 @@ const TABS = [
   ['overview', 'Overview'],
   ['calendar', 'Calendar'],
   ['charts', 'Charts'],
+  ['regular', 'Regular payments'],
 ];
 const BREAKDOWNS = [
   ['category', 'Category'],
@@ -54,10 +56,25 @@ export default function ReportingScreen({ admin, mainCurrency, weekStartDay = 0 
   const week = useOpenedDays(shown.date_from, everyone);
   const expandable = tab === 'overview' && report.listed.length > 0;
 
+  const header = (summary) => (
+    <>
+      <PageHeader icon="bar-chart" title="Reporting" summary={summary} />
+      <Tabs tabs={TABS} tab={tab} onTab={setTab} />
+    </>
+  );
+  // Regular payments are what is committed, so there is no period to choose.
+  if (tab === 'regular') {
+    return (
+      <>
+        {header('What your regular payments come to')}
+        <RegularReport onClose={() => setTab('overview')} />
+      </>
+    );
+  }
+
   return (
     <>
-      <PageHeader icon="bar-chart" title="Reporting" summary={periodLabel(period)} />
-      <Tabs tabs={TABS} tab={tab} onTab={setTab} />
+      {header(periodLabel(period))}
       <PeriodPicker
         {...{ choice, pro, only }}
         view={shownView}

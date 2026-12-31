@@ -33,7 +33,7 @@ const view = () =>
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe('the missing statements widget', () => {
+describe('the missing items widget', () => {
   it('names each account with its months and opens Accounts', async () => {
     answer();
     const { container } = view();

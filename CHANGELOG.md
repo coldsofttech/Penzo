@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Pro: **Regular payments** (`Ctrl+Shift+G`) for money out and in, with suggestions, amount-change and missed-payment alerts, Home widgets and a report.
+- Pro: the Missing Statements widget is now **Missing items** and also lists missed payments.
 - Keyboard shortcuts for moving between pages and common actions, listed under **Settings → Help** (F1). With Pro, **Ctrl+Shift+L** opens Rules.
 - Pro: a **Missing Statements** widget on Home lists the accounts with months that have no statement.
 - An account’s page shows the date of its latest balance and the history of its statements.
@@ -18,7 +20,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Penzo keeps an encrypted copy of each statement you import, and the full family export includes the original files.
 - Pro: open a transaction’s original CSV or PDF statement with **View statement**.
 - Pro: categorisation rules with more conditions and actions, and an offer to update past transactions after changing a category.
-- Pro: rules have their own page, opened with **Rules** on Categories, and each rule is added or edited on a full page with searchable choices, a preview of its matches and help.
+- Pro: rules have their own page, opened with **Rules** in the menu, and each rule is added or edited on a full page with searchable choices, a preview of its matches and help.
 - Transactions show when a rule asks you to check one, and with Pro why they have their category.
 - A banner warns 30, 7 and 0 days before a licence ends, and the License tab shows the days left. The banner changes colour as the date gets closer.
 - Diagnostics under Settings › About, to copy or save with a problem report.
@@ -224,6 +226,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Pro: Apple iCloud payments are filed under the merchant Apple, not a separate iCloud.
+- The notification count stays over the bell when the sidebar is expanded.
 - No more blank white window while Penzo starts: the loading screen stays until the sign-in page is ready.
 - Demo data loads again: the banks, categories and merchants it adds are shared with the whole family.
 - More NatWest current account PDF layouts now import.

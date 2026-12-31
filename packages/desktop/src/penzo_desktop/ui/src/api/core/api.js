@@ -34,7 +34,8 @@ export async function request(path, method = 'GET', body) {
     if (response.status === 401 && response.headers?.get('WWW-Authenticate') === 'Bearer') {
       onLoggedOut();
     }
-    throw new Error(answer.detail || answer.error || `Request failed (${response.status})`);
+    const message = answer.detail || answer.error || `Request failed (${response.status})`;
+    throw Object.assign(new Error(message), { status: response.status });
   }
   return answer;
 }

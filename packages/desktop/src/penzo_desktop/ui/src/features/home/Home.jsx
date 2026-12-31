@@ -21,6 +21,7 @@ export default function Home({ profile, familyName, admin, profileId, mainCurren
   const converts = useAddonActions()('currency.totals');
   const charts = Boolean(useAddon('reporting-widget'));
   const gaps = useAddonActions()('statements.missing-months-all');
+  const regular = Boolean(useAddon('regular-upcoming'));
   const { saved, change, replace } = useHomeWidgets(profileId, free);
   const { notices = NONE, onRead = nothing, onOpen = nothing } = links;
   const context = useMemo(
@@ -47,7 +48,7 @@ export default function Home({ profile, familyName, admin, profileId, mainCurren
         {...{ period, editing }}
         onPeriod={setPeriod}
         onEditing={setEditing}
-        addable={onPlan(addable(saved), free, converts, charts, gaps)}
+        addable={onPlan(addable(saved), free, converts, charts, gaps, regular)}
         onAdd={(id) => replace(added(saved, id))}
       />
       <GettingStarted admin={admin} />
