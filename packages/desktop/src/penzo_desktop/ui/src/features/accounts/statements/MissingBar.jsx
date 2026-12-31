@@ -1,7 +1,5 @@
 import Icon from '../../../shared/components/Icon/Icon.jsx';
-
-const NAMES = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const named = (month) => NAMES.format(new Date(`${month}-01T00:00:00Z`));
+import { monthName } from '../../../shared/missingMonths.js';
 
 /**
  * A slim full width bar naming months. `action` adds a button to each month, and `onClose`
@@ -16,12 +14,12 @@ export function MissingBar({ label, months, action, onAction, onClose }) {
       <ul>
         {months.map((month) => (
           <li key={month}>
-            {named(month)}
+            {monthName(month)}
             {action && (
               <button
                 type="button"
                 className="missing-bar-action"
-                aria-label={`${action} for ${named(month)}`}
+                aria-label={`${action} for ${monthName(month)}`}
                 onClick={() => onAction(month)}
               >
                 {action}

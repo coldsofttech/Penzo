@@ -45,6 +45,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Added
 
+- Pro: a **Missing Statements** widget on Home lists the accounts with months that have no statement.
 - A **Rules** button on Categories opening the Pro rules page, an offer to update past transactions, and why a category was chosen.
 - Licence expiry banner coloured by urgency, days left on the License tab, and Diagnostics under Settings › About.
 - The licence agreement points to the third-party licences, which now include the front end.

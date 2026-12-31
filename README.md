@@ -129,6 +129,8 @@ With Pro, you can also report on a **day**, **week** or **custom** range, see yo
 
 **Show in.** On Transactions and Accounts, choose a currency under **Show in** to see converted totals, and converted amounts beneath the originals. **Original currencies** is the default, and each profile's choice is remembered. Each transaction is converted at the rate on its date, or the latest one before it; balances use today's rate. Amounts with no rate are named and left out of the total.
 
+**Missing statements.** With Pro, the **Missing Statements** widget on Home lists each of your accounts that has a month with no statement; choose an account name to open **Accounts**. In **Track** mode you can mark a month as nothing to import. New profiles start with it; on a page you have already arranged, add it with the gear and then **+**.
+
 **Currency widgets.** On Home, open the gear, then **Add widget**, and pick **Currency overview** (balances, money in and out) or **Net worth** (what you own less what you owe, and how it moved over the period) (Pro). Each widget's settings choose its currency, period and size.
 
 **Rates.** The admin sets them for the family under **Settings > Family > Exchange rates**, for each pair of currencies: **Automatic**, **Fixed** (one rate for every date) or **Manual** (your own dated rates, each applying until the next). Nothing goes online until a pair is set to Automatic. Penzo then asks [Frankfurter](https://frankfurter.dev) for the dates it needs, sending only currency codes and dates, and saves the rates for offline use.

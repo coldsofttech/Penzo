@@ -4,6 +4,7 @@ import { getClosedMonths, setClosedMonths } from '../../../api/core/index.js';
 import { useAction } from '../../../hooks/useAction.js';
 import ErrorBanner from '../../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import { MissingBar } from './MissingBar.jsx';
+import { shownMonths } from '../../../shared/missingMonths.js';
 
 /**
  * Pro's notice of the months no statement covers. When the profile tracks them, `canChange`
@@ -34,7 +35,6 @@ export function MissingMonths({ accountId, canChange }) {
     run(async () => setReport(await dismissMonth(accountId, month, dismissed)));
   const missing = report?.missing ?? [];
   const warning = report?.mode === 'warn';
-  const hidden = warning && missing.every((month) => closed.includes(month));
   const close = () => {
     setClosed(missing);
     run(() => setClosedMonths(accountId, missing));
@@ -45,7 +45,7 @@ export function MissingMonths({ accountId, canChange }) {
       {action.error && <ErrorBanner message={action.error} onClose={action.clear} />}
       <MissingBar
         label="No transactions imported for:"
-        months={hidden ? [] : missing}
+        months={shownMonths(report?.mode, missing, closed)}
         action={tracking ? 'Nothing to import' : undefined}
         onAction={(month) => mark(month, true)}
         onClose={warning ? close : undefined}

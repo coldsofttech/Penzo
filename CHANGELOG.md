@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Pro: a **Missing Statements** widget on Home lists the accounts with months that have no statement.
 - An account’s page shows the date of its latest balance and the history of its statements.
 - Pro: open or undo a statement from that history, and see which months have no statement, in a slim bar you can close when only warned.
 - Deleting the last transaction from a statement also deletes Penzo's copy of its file.
