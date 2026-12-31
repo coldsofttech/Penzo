@@ -1,6 +1,7 @@
 import FilterMenu from '../../shared/components/FilterMenu/FilterMenu.jsx';
 import { NO_FILTERS } from './filters.js';
 import { INSTITUTION_KINDS, SOURCES } from './types.js';
+import { shortcutProps } from '../../shared/shortcuts/shortcuts.js';
 
 /** A search box and a filter menu that narrow the list of institutions. */
 export default function InstitutionFilters({ filters, countries, onChange }) {
@@ -14,6 +15,7 @@ export default function InstitutionFilters({ filters, countries, onChange }) {
     <div className="account-filters" role="search" aria-label="Filter banks and companies">
       <input
         type="search"
+        {...shortcutProps('search')}
         aria-label="Search banks and companies"
         placeholder="Search name"
         value={filters.search}

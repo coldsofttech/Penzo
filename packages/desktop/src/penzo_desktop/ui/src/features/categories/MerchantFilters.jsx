@@ -2,6 +2,7 @@ import FilterMenu from '../../shared/components/FilterMenu/FilterMenu.jsx';
 import { REGIONS, SOURCES } from './filters.js';
 import { NO_MERCHANT_FILTERS } from './merchantList.js';
 import { categoryOptions, typeOptions } from './options.js';
+import { shortcutProps } from '../../shared/shortcuts/shortcuts.js';
 
 const all = (label, choices) => [{ value: '', label }, ...choices];
 
@@ -22,6 +23,7 @@ export default function MerchantFilters({ categories, types, filters, onChange }
     <div className="account-filters" role="search" aria-label="Filter merchants">
       <input
         type="search"
+        {...shortcutProps('search')}
         aria-label="Search merchants"
         placeholder="Search name"
         value={filters.search}

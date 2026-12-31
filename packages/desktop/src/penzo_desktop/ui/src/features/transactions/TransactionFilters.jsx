@@ -4,6 +4,7 @@ import Field from '../../shared/components/Field/Field.jsx';
 import FilterMenu from '../../shared/components/FilterMenu/FilterMenu.jsx';
 import { PERIOD_OPTIONS, periodFilters } from './periods.js';
 import { NO_FILTERS } from './query.js';
+import { shortcutProps } from '../../shared/shortcuts/shortcuts.js';
 
 /** A search box, and a filter menu that also holds the date and amount ranges. */
 export default function TransactionFilters({ filters, lookups, onChange, fixedAccount, children }) {
@@ -60,6 +61,7 @@ export default function TransactionFilters({ filters, lookups, onChange, fixedAc
     <div className="account-filters" role="search" aria-label="Filter transactions">
       <input
         type="search"
+        {...shortcutProps('search')}
         aria-label="Search transactions"
         placeholder="Search transactions"
         maxLength={200}

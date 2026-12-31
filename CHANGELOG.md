@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Keyboard shortcuts for moving between pages and common actions, listed under **Settings → Help** (F1). With Pro, **Ctrl+Shift+L** opens Rules.
 - Pro: a **Missing Statements** widget on Home lists the accounts with months that have no statement.
 - An account’s page shows the date of its latest balance and the history of its statements.
 - Pro: open or undo a statement from that history, and see which months have no statement, in a slim bar you can close when only warned.
@@ -142,6 +143,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- New tagline, “Your family’s money, made clear.”, on the loading screen and in the installer.
 - The progress line shown when importing several statements is now a slim, full-width bar.
 - **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
 - Your own categorisation rules now need Pro: without it they are kept but not used.

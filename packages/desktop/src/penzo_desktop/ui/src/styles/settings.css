@@ -112,3 +112,20 @@
 .settings-panel .setting-rows .dropdown-list {
   left: 0;
 }
+
+/* On top of .accounts-table, whose last column is a narrow actions menu. */
+.accounts-table.help-table tr > * {
+  vertical-align: top;
+}
+
+.accounts-table.help-table tr > :first-child,
+.accounts-table.help-table tr > :nth-child(2) {
+  width: 1%;
+  padding-right: 2rem;
+  white-space: nowrap;
+}
+
+.accounts-table.help-table tr > :last-child {
+  width: auto;
+  text-align: left;
+}

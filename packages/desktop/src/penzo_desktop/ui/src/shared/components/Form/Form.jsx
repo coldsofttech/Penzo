@@ -1,3 +1,4 @@
+import { shortcutProps } from '../../shortcuts/shortcuts.js';
 /**
  * A titled form that shows its error and stops a second submit while busy.
  * `aside` is a control at the left end of the button row.
@@ -39,7 +40,7 @@ export default function Form({
           footer
         ) : (
           <>
-            <button type="submit" disabled={action.busy}>
+            <button type="submit" {...shortcutProps('save')} disabled={action.busy}>
               {submitLabel}
             </button>
             {onCancel && (

@@ -4,7 +4,6 @@ import { useAction } from '../../hooks/useAction.js';
 import { useTransactionColumns } from '../../hooks/useTransactionColumns.js';
 import ColumnPicker from '../../shared/components/ColumnPicker/ColumnPicker.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
-import Icon from '../../shared/components/Icon/Icon.jsx';
 import Pager from '../../shared/components/Pager/Pager.jsx';
 import { ConvertedContext } from '../../shared/components/ShowIn/ConvertedContext.js';
 import { useShowIn } from '../../shared/components/ShowIn/useShowIn.jsx';
@@ -27,6 +26,7 @@ import { useSelection } from '../../hooks/useSelection.js';
 import { useRemoving } from './useRemoving.jsx';
 import { useStatementViewer } from '../../hooks/useStatementViewer.jsx';
 import { useTransactions } from './useTransactions.js';
+import { AddButton } from '../../shared/components/AddButton/AddButton.jsx';
 
 /**
  * The filters, totals, table and dialogs of a list of transactions, under `heading`.
@@ -76,9 +76,7 @@ export default function TransactionsBoard(props) {
   // With nothing recorded yet, the add button sits in the empty card instead of the header.
   const blank = data?.total_count === 0 && !filtered;
   const add = writable.length > 0 && (
-    <button type="button" className="button-primary" onClick={() => setEditing('new')}>
-      <Icon name="plus-lg" /> Add a transaction
-    </button>
+    <AddButton onClick={() => setEditing('new')}>Add a transaction</AddButton>
   );
 
   const actions = (

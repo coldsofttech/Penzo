@@ -1,6 +1,8 @@
 import { useId, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Icon from '../Icon/Icon.jsx';
 import Dropdown from '../Dropdown/Dropdown.jsx';
+import { shortcutProps } from '../../shortcuts/shortcuts.js';
 
 /** A group's picked values, whether it takes one or several. */
 const chosen = (value) => (Array.isArray(value) ? value : value ? [value] : []);
@@ -25,8 +27,33 @@ export default function FilterMenu(props) {
   const [openGroup, setOpenGroup] = useState(null);
   const inUse =
     extraInUse + groups.filter(([name]) => chosen(Reflect.get(filters, name)).length).length;
+  // → opens a group's sub-menu and moves into it; ← closes it and moves back; Enter picks a value.
+  const sideways = (event, name) => {
+    const { key, altKey, ctrlKey, currentTarget } = event;
+    // A radio or checkbox answers only to Space by itself.
+    if (key === 'Enter' && currentTarget.type !== 'button') {
+      event.preventDefault();
+      currentTarget.click();
+      return;
+    }
+    if (altKey || ctrlKey || (key !== 'ArrowLeft' && key !== 'ArrowRight')) return;
+    // Also stops a radio from changing its value.
+    event.preventDefault();
+    const row = currentTarget.closest('.filter-menu > li');
+    if (key === 'ArrowLeft') {
+      row.querySelector('button').focus();
+      setOpenGroup(null);
+    } else if (currentTarget.type === 'button') {
+      flushSync(() => setOpenGroup(name));
+      row.querySelector('input')?.focus();
+    }
+  };
   return (
-    <Dropdown label={inUse ? `Filters (${inUse})` : 'Filters'} icon="funnel">
+    <Dropdown
+      label={inUse ? `Filters (${inUse})` : 'Filters'}
+      icon="funnel"
+      {...shortcutProps('filter')}
+    >
       {(onKeyDown) => (
         <ul className="dropdown-list filter-menu" aria-label="Filters">
           {groups.map(([name, label, options]) => {
@@ -40,7 +67,10 @@ export default function FilterMenu(props) {
                   type="button"
                   className="filter-group"
                   aria-expanded={open}
-                  onKeyDown={onKeyDown}
+                  onKeyDown={(event) => {
+                    onKeyDown(event);
+                    sideways(event, name);
+                  }}
                   onClick={(event) => {
                     event.currentTarget.focus();
                     setOpenGroup(open ? null : name);
@@ -69,7 +99,10 @@ export default function FilterMenu(props) {
                             onChange={() =>
                               onChange(name, several ? toggled(value, option.value) : option.value)
                             }
-                            onKeyDown={onKeyDown}
+                            onKeyDown={(event) => {
+                              onKeyDown(event);
+                              sideways(event, name);
+                            }}
                           />
                           {option.label}
                         </label>

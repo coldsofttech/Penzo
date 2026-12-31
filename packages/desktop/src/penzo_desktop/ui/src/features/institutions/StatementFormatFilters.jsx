@@ -1,6 +1,7 @@
 import FilterMenu from '../../shared/components/FilterMenu/FilterMenu.jsx';
 import { formatBank, formatFileType, formatType } from '../../shared/statementFormats.js';
 import { filterOptions, NO_FORMAT_FILTERS } from './formatFilters.js';
+import { shortcutProps } from '../../shared/shortcuts/shortcuts.js';
 
 /** A search box and a filter menu that narrow the saved statement formats. */
 export default function StatementFormatFilters({ formats, filters, onChange }) {
@@ -18,6 +19,7 @@ export default function StatementFormatFilters({ formats, filters, onChange }) {
     <div className="account-filters" role="search" aria-label="Filter statement formats">
       <input
         type="search"
+        {...shortcutProps('search')}
         aria-label="Search statement formats"
         placeholder="Search name"
         value={filters.search}

@@ -7,6 +7,8 @@ import { useAccountsView } from './hooks/useAccountsView.js';
 import { useAction } from './hooks/useAction.js';
 import { useRail } from './hooks/useRail.js';
 import { useTheme } from './hooks/useTheme.js';
+import { useViewHistory } from './hooks/useViewHistory.js';
+import { useShortcuts } from './shared/shortcuts/useShortcuts.js';
 import { RevealContext } from './shared/privacy.js';
 import { UpgradeContext } from './shared/upgrade.js';
 import AppScreen from './AppScreen.jsx';
@@ -31,15 +33,13 @@ const RAIL_VIEW = new Map([
   ['merchant-pending', 'merchants'],
   ['updates', 'settings'],
   ['license', 'settings'],
+  ['help', 'settings'],
 ]);
 
 export default function App() {
   const [session, setSession] = useState(null);
-  const [view, setView] = useState('home');
-  // Counts menu clicks, so choosing a page again starts it afresh.
-  const [visit, setVisit] = useState(0);
-  // What on the page was asked for, such as one account.
-  const [target, setTarget] = useState(null);
+  // `target` is what on the page was asked for, such as one account.
+  const { view, target, visit, open: openPage, step, reset } = useViewHistory();
   // Never remembered: every sign-in starts with account details hidden.
   const [revealed, setRevealed] = useState(false);
   // Window choices belong to the profile once it is fully signed in.
@@ -59,17 +59,11 @@ export default function App() {
   const signedOut = useCallback(() => {
     setToken(null);
     setSession(null);
-    setView('home');
+    reset();
     setRevealed(false);
-  }, []);
+  }, [reset]);
 
   useEffect(() => setLoggedOutListener(signedOut), [signedOut]);
-
-  const openPage = (id, wanted = null) => {
-    setView(id);
-    setTarget(wanted);
-    setVisit((count) => count + 1);
-  };
 
   const logout = () =>
     run(async () => {
@@ -79,6 +73,22 @@ export default function App() {
         signedOut();
       }
     });
+
+  const toggleReveal = () => setRevealed((shown) => !shown);
+  useShortcuts({
+    // Nothing is listened for until someone is fully signed in.
+    actions: profileId && {
+      back: () => step(-1),
+      forward: () => step(1),
+      reveal: toggleReveal,
+      theme: toggleTheme,
+      menu: toggleRail,
+      signout: logout,
+    },
+    onPage: openPage,
+    admin: session?.is_admin,
+    junior: own.profile?.type === 'junior',
+  });
 
   if (!session || session.must_change_password) {
     return (
@@ -115,7 +125,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         revealed={revealed}
-        onToggleReveal={() => setRevealed((shown) => !shown)}
+        onToggleReveal={toggleReveal}
         expanded={railExpanded}
         onToggleExpanded={toggleRail}
       />

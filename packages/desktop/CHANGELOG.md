@@ -4,6 +4,8 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ## [Unreleased]
 
+- Keyboard shortcuts for moving between pages and for common actions, listed in a sortable table under **Settings → Help** (F1). In the filters, → and ← open and close each filter’s choices, and Enter picks one.
+- Pro: **Ctrl+Shift+L** opens Rules.
 - An account’s page shows the date of its latest balance and the history of its statements.
 - Pro: open or undo a statement from that history, and see or track the months with no statement, in a slim bar you can close when only warned.
 - Pro: **Undo import**, from a transaction's menu or right after importing.

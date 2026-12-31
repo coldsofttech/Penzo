@@ -9,6 +9,14 @@ export default function Dropdown({ label, icon, children, ...button }) {
   const [open, setOpen] = useState(false);
   const onKeyDown = (event) => {
     if (event.key === 'Escape') setOpen(false);
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!step || !open) return;
+    event.preventDefault();
+    const panel = event.currentTarget.closest('.dropdown');
+    const choices = [...panel.querySelectorAll('ul button, ul input:not(:disabled)')];
+    const at = choices.indexOf(event.currentTarget);
+    const next = at < 0 && step < 0 ? choices.length - 1 : at + step;
+    choices.at(next % choices.length)?.focus();
   };
   return (
     <div
