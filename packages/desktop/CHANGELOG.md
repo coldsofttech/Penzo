@@ -4,6 +4,8 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ## [Unreleased]
 
+- An account’s page shows the date of its latest balance and the history of its statements.
+- Pro: open or undo a statement from that history, and see or track the months with no statement, in a slim bar you can close when only warned.
 - Pro: **Undo import**, from a transaction's menu or right after importing.
 - You can delete a single imported transaction, without removing the rest of its statement.
 - Pro: **View statement** opens a transaction’s original CSV or PDF statement.
@@ -24,6 +26,7 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Changed
 
+- The progress line shown when importing several statements is now a slim, full-width bar.
 - **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
 - Removing a category asks where its transactions go.
 - `--demo data` takes its sample data from your own `.demo-data.json` (or `--data-file`); without one the demo starts empty. It can include your own categories, subcategories, merchants and years of transactions, and a licence to try Pro. The terminal never shows the password. What the admin adds waits for approval, except what another member's sample data needs.

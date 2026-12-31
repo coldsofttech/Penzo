@@ -60,6 +60,10 @@ which search still matches and re-imports are checked against; set `description`
 restore it. A category and merchant left out of `add` are filled in from the description,
 as they are on import. Removing a category moves its transactions to **Other**.
 
+## Statement history
+
+`session.statements.list(account.id)` returns the account's statements, the latest period first, each with its `file_name`, `period_start`, `period_end`, `transactions` left and a `transaction_id` to open or undo it by.
+
 ## Opening balance
 
 ```python

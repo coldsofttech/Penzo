@@ -39,18 +39,23 @@ export function accountFigure(balance, net, type, currency) {
     return { minor: balance, ...balanceParts(balance, type, currency) };
   }
   if (net === null || net === undefined) return null;
-  return { minor: net, label: 'Net of transactions', amount: formatAmount(net, currency) };
+  return {
+    net: true,
+    minor: net,
+    label: 'Net of transactions',
+    amount: formatAmount(net, currency),
+  };
 }
 
 /** The balance to preview: the saved one until the opening is changed, then what is typed. */
 export function preview(account, amount, date, type, currency) {
   if (account && amount === openingText(account) && date === (account.opening_date ?? '')) {
-    const { balance_minor, net_minor } = account;
+    const { balance_minor, balance_date, net_minor, net_date } = account;
     const net = net_minor ?? null;
     // Named `net`, as the summary expects it.
-    return { balance_minor, ...(net === null ? {} : { net }) };
+    return { balance_minor, balance_date, ...(net === null ? {} : { net, net_date }) };
   }
   const minor = toMinor(amount, exponentOf(currency));
   if (minor === null || !date) return {};
-  return { balance_minor: minor * signOf(type) || 0 };
+  return { balance_minor: minor * signOf(type) || 0, balance_date: date };
 }

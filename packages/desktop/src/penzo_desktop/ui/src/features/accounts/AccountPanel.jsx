@@ -1,5 +1,5 @@
+import { AccountActivity } from './AccountActivity.jsx';
 import AccountForm from './AccountForm.jsx';
-import AccountTransactions from './AccountTransactions.jsx';
 
 /**
  * One account: its form and, while it is only being looked at, its transactions.
@@ -35,7 +35,7 @@ export default function AccountPanel(props) {
         {children}
       </div>
       {viewing && (
-        <AccountTransactions
+        <AccountActivity
           key={account.id}
           account={account}
           session={session}

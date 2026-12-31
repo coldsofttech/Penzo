@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { runAddonAction } from '../../api/addons/index.js';
-import AddonSlot from '../../shared/components/AddonSlot/AddonSlot.jsx';
+import { runAddonAction } from '../api/addons/index.js';
+import AddonSlot from '../shared/components/AddonSlot/AddonSlot.jsx';
 
 /**
  * Pro's statement viewer. `onView` is undefined without the add-on, so rows offer nothing, and

@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from penzo.families import FamilySession
 
+    from ._history import StatementRecord
     from ._model import StatementFile
 
 __all__ = ["Statements"]
@@ -17,6 +18,18 @@ class Statements:
 
     def __init__(self, family: FamilySession) -> None:
         self._family = family
+
+    def list(self, account_id: str) -> tuple[StatementRecord, ...]:
+        """Return the statements imported into an account, the latest period first.
+
+        The admin can list any account's. Others can list only their own.
+
+        Raises:
+            StatementError: If the account may not be seen.
+        """
+        from ._history import _history
+
+        return _history(self._family, account_id)
 
     def open(self, transaction_id: str) -> StatementFile:
         """Return the file a transaction was imported from.

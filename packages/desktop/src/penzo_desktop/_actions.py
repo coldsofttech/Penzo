@@ -30,6 +30,7 @@ from penzo_desktop._preferences import (
     _save_theme,
     _save_transaction_columns,
 )
+from penzo_desktop._preferences._missing_months import _CLOSED_MONTH_ACTIONS
 from penzo_desktop._preferences._money_colours import _read_money_colours, _save_money_colours
 from penzo_desktop._preferences._widgets import _WIDGET_ACTIONS
 from penzo_desktop._settings import _TITLE, _VERSION
@@ -161,6 +162,7 @@ def _log_ui_error(name: str, where: str) -> None:
 
 _ACTIONS: dict[str, Callable[..., Any]] = {
     **_WIDGET_ACTIONS,
+    **_CLOSED_MONTH_ACTIONS,
     "app_info": _app_info,
     "get_theme": _get_theme,
     "set_theme": _set_theme,

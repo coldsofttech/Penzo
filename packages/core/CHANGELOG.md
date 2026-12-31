@@ -4,6 +4,7 @@ All notable changes to `penzo-core` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+- `statements.list()` returns the statements imported into an account.
 - `transactions.import_of()`, `transactions.undo_import()` and `ImportSummary.transaction_id`; deleting a statement's last transaction deletes its kept file.
 - You can delete a single imported transaction, without removing the rest of its statement.
 - Imported statements are kept as encrypted copies and included in the full family export; transactions have `has_statement`.

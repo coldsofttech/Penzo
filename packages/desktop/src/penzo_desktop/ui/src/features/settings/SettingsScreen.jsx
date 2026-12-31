@@ -10,6 +10,7 @@ import DiagnosticsSettings from './DiagnosticsSettings.jsx';
 import ExportSettings from './ExportSettings.jsx';
 import FamilySettings from './FamilySettings.jsx';
 import LicenseSettings from './license/LicenseSettings.jsx';
+import { MissingMonthsSettings } from './MissingMonthsSettings.jsx';
 import MoneyColourSettings from './MoneyColourSettings.jsx';
 import TotalCardSettings from './TotalCardSettings.jsx';
 import { DEFAULT_COLOURS } from '../../shared/moneyColours.js';
@@ -84,6 +85,7 @@ export default function SettingsScreen(props) {
         <MoneyColourSettings colours={moneyColours} onColours={onMoneyColours} />
         <TotalCardSettings />
         <TransferSettings />
+        <MissingMonthsSettings />
       </div>
       {admin && (
         <div {...panel('license')}>

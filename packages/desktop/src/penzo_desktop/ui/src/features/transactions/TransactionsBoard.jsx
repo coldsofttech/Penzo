@@ -25,7 +25,7 @@ import TransactionsTable from './TransactionsTable.jsx';
 import { targetFilters, useOpenTarget } from './useOpenTarget.js';
 import { useSelection } from '../../hooks/useSelection.js';
 import { useRemoving } from './useRemoving.jsx';
-import { useStatementViewer } from './useStatementViewer.jsx';
+import { useStatementViewer } from '../../hooks/useStatementViewer.jsx';
 import { useTransactions } from './useTransactions.js';
 
 /**

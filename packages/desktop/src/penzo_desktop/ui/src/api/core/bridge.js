@@ -51,3 +51,5 @@ export const getPageSize = (profile) => call('get_page_size', { profile });
 export const setPageSize = (size, profile) => call('set_page_size', { size, profile });
 export const setInstitutionColumns = (columns, profile) =>
   call('set_institution_columns', { columns, profile });
+export const getClosedMonths = (account) => call('get_closed_months', { account });
+export const setClosedMonths = (account, months) => call('set_closed_months', { account, months });

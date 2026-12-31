@@ -298,3 +298,36 @@ fieldset {
   text-align: left;
   font-size: 0.85rem;
 }
+
+/* A slim, full width notice of months with no statement. */
+.missing-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0;
+  padding: 0.35rem 0.75rem;
+  background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--surface));
+  border-left-width: 4px;
+  border-radius: 8px;
+}
+
+.missing-bar ul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.missing-bar .missing-bar-action {
+  width: auto;
+  margin: 0 0 0 0.4rem;
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}

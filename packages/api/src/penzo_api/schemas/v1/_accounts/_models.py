@@ -109,6 +109,19 @@ class _AccountContents(BaseModel):
     transactions: int
 
 
+class _Statement(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    file_name: str
+    imported_at: datetime
+    period_start: _Date | None
+    period_end: _Date | None
+    transactions: int
+    transaction_id: str
+    has_file: bool
+
+
 class _AccountCount(BaseModel):
     accounts: int
 
