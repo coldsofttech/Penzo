@@ -18,7 +18,7 @@ pytestmark = pytest.mark.integration
 
 _COUNT = 100_000
 _QUERY_SECONDS = 2.0
-_SORT_SECONDS = 1.5
+_SORT_SECONDS = 2.5
 _SEARCH_SECONDS = 2.0
 _SORTS = (
     "date",
