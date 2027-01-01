@@ -270,6 +270,11 @@ With Pro, the menu has a **Rules** page. A rule can look at the merchant, words 
 
 When you change a transaction's category, Penzo remembers it for that merchant (after two matching changes for suppliers that sell several things) and offers to update earlier transactions. Money back from a shop takes the category of what you bought. Without Pro your rules and learned choices are kept but not used.
 
+## Help
+
+**Settings > Help** has a searchable user guide, which works offline, and the list of keyboard
+shortcuts. Press F1 to open it at **Getting started**. With Pro, each add-on adds its own topics.
+
 ## Updates
 
 New bank profiles can reach you without a new version of Penzo. When you sign in as the admin,

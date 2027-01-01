@@ -89,6 +89,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A user guide in **Settings > Help**, with search, covering the Free features. Add-ons can bring their own topics.
 - Delete a profile in two steps: it is archived, then the admin restores it or deletes it permanently, moving any accounts to the admin or another profile, or deleting them. Adults can delete their own.
 - The admin can delete the family and everything in it.
 - Adults can export their own data before deleting their profile.
@@ -103,7 +104,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - **Plans & features** lists masked statement samples and deleting a transaction.
 - Pro: **Regular payments** (`Ctrl+Shift+G`) for money out and in, with suggestions, amount-change and missed-payment alerts, Home widgets and a report.
 - Pro: the Missing Statements widget is now **Missing items** and also lists missed payments.
-- Keyboard shortcuts for moving between pages and common actions, listed under **Settings → Help** (F1). With Pro, **Ctrl+Shift+L** opens Rules.
+- Keyboard shortcuts for moving between pages and common actions, listed under **Settings → Help**; F1 opens Help. With Pro, **Ctrl+Shift+L** opens Rules.
 - Pro: a **Missing Statements** widget on Home lists the accounts with months that have no statement.
 - An account’s page shows the date of its latest balance and the history of its statements.
 - Pro: open or undo a statement from that history, and see which months have no statement, in a slim bar you can close when only warned.

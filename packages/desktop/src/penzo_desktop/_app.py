@@ -94,7 +94,7 @@ def _run_ui(
     """
     import logging
 
-    from penzo.addons import set_sharing_host
+    from penzo.addons import set_guides_folder, set_sharing_host
 
     from ._sharing import _DesktopHost
 
@@ -103,6 +103,7 @@ def _run_ui(
     logger.info("Desktop app started")
     sharing = _DesktopHost()
     set_sharing_host(sharing)
+    set_guides_folder(_settings._GUIDES_DIR)
     if window:
         from ._downloads import _hide_download_popup
         from ._window import _use_per_monitor_dpi

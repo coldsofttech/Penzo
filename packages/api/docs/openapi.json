@@ -2257,6 +2257,71 @@
         "title": "_GettingStarted",
         "type": "object"
       },
+      "_Guide": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/_GuideTopicOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "_Guide",
+        "type": "object"
+      },
+      "_GuidePartOut": {
+        "properties": {
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "body"
+        ],
+        "title": "_GuidePartOut",
+        "type": "object"
+      },
+      "_GuideTopicOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/_GuidePartOut"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "section",
+          "parts"
+        ],
+        "title": "_GuideTopicOut",
+        "type": "object"
+      },
       "_HiddenCurrencies": {
         "additionalProperties": false,
         "properties": {
@@ -8785,6 +8850,97 @@
         "summary": "The signed-in profile's first steps",
         "tags": [
           "home"
+        ]
+      }
+    },
+    "/api/v1/guides": {
+      "get": {
+        "operationId": "list_guides_api_v1_guides_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Guide"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the topics of the user guide",
+        "tags": [
+          "guides"
+        ]
+      }
+    },
+    "/api/v1/guides/{source}/images/{name}": {
+      "get": {
+        "operationId": "get_guide_image_api_v1_guides__source__images__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 80,
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Get a picture of the user guide",
+        "tags": [
+          "guides"
         ]
       }
     },

@@ -7,6 +7,7 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import Any
 
+    from penzo.addons._guides import _GuideTopic
     from penzo.addons._ui import _AddonUi
     from penzo.diagnostics import Diagnostics
     from penzo.families import Families, FamilySession
@@ -102,6 +103,18 @@ class Client:
         from penzo.addons._ui import _addon_ui_file
 
         return _addon_ui_file(self._host, name, path)
+
+    def guide_topics(self) -> tuple[_GuideTopic, ...]:
+        """Get the user guide: the app's topics merged with those of licensed add-ons."""
+        from penzo.addons._guides import _guide_topics
+
+        return _guide_topics(self._host)
+
+    def guide_image(self, source: str, name: str) -> Path | None:
+        """Get a picture used by the user guide, or ``None``."""
+        from penzo.addons._guides import _guide_image
+
+        return _guide_image(self._host, source, name)
 
     def addon_actions(self) -> list[str]:
         """Get the names of the Pro actions that licensed add-ons carry out."""

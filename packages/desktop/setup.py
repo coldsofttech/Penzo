@@ -22,7 +22,7 @@ _STUBS = Path("build/stubs")
 # The files the compiled package still reads from disk.
 _DATA_PATTERNS: tuple[str, ...] = ("*.toml", "*.html.tmpl")
 # Folders copied whole: the built interface (run `npm run build` in ui/ first).
-_DATA_DIRS = ("ui/dist",)
+_DATA_DIRS = ("ui/dist", "_guides")
 
 COMPILE = os.environ.get("PYD_BUILD") == "1"
 

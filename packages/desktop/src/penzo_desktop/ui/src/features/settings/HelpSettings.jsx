@@ -1,62 +1,30 @@
-import CardHeading from '../../shared/components/CardHeading/CardHeading.jsx';
-import { useAddon } from '../../shared/components/AddonSlot/useAddon.js';
-import SortHeader from '../../shared/components/SortHeader/SortHeader.jsx';
-import { useSort } from '../../hooks/useSort.js';
-import { shortcuts } from '../../shared/shortcuts/shortcuts.js';
-import { sortRows } from '../../shared/sortRows.js';
+import { useState } from 'react';
+import { GuideMenu } from './guide/GuideMenu.jsx';
+import { GuideTopic } from './guide/GuideTopic.jsx';
+import { ShortcutsCard } from './guide/ShortcutsCard.jsx';
+import { useGuides } from './guide/useGuides.js';
+import './guide/guide.css';
 
-const COLUMNS = [
-  ['keys', 'Shortcut'],
-  ['name', 'Action'],
-  ['detail', 'What it does'],
-];
+const SHORTCUTS = {
+  id: 'shortcuts',
+  title: 'Keyboard shortcuts',
+  section: 'Reference',
+  parts: [],
+};
 
-/** Every keyboard shortcut; a Pro one only when its add-on is installed. */
+/** The user guide. It opens on Getting started, which F1 leads to. */
 export function HelpSettings() {
-  const addons = { remote: useAddon('remote'), 'category-rules': useAddon('category-rules') };
-  // Listed as configured until a header is picked.
-  const [sort, sortBy] = useSort(null);
-  const rows = shortcuts
-    .filter((item) => !item.pro || Reflect.get(addons, item.pro))
-    .map((item) => ({
-      item,
-      values: { keys: item.keys.join('+'), name: item.action, detail: item.detail },
-    }));
-  const shown = sort.column ? sortRows(rows, sort) : rows;
+  const { topics, failed, loading } = useGuides();
+  const [selected, setSelected] = useState('getting-started');
+  const all = [...topics, SHORTCUTS];
+  const topic = all.find((item) => item.id === selected) ?? SHORTCUTS;
   return (
-    <section className="card" aria-label="Keyboard shortcuts">
-      <CardHeading
-        icon="keyboard"
-        title="Keyboard shortcuts"
-        help="Press F1 to open this list from anywhere."
-      />
-      <table className="accounts-table help-table" aria-label="Keyboard shortcuts">
-        <thead>
-          <tr>
-            {COLUMNS.map(([column, label]) => (
-              <SortHeader key={column} column={column} label={label} sort={sort} onSort={sortBy} />
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {shown.map(({ item: { id, keys, either, action, detail } }) => (
-            <tr key={id}>
-              <th scope="row">
-                {keys.map((key, index) => (
-                  <span key={key}>
-                    {index > 0 && (either ? ' / ' : ' + ')}
-                    <kbd>{key}</kbd>
-                  </span>
-                ))}
-              </th>
-              <td>
-                <strong>{action}</strong>
-              </td>
-              <td className="muted">{detail}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
+    <div className="guide">
+      <GuideMenu topics={all} selected={topic.id} onSelect={setSelected} />
+      <div className="guide-page">
+        {failed && <p role="alert">The user guide could not be loaded.</p>}
+        {!loading && (topic.id === SHORTCUTS.id ? <ShortcutsCard /> : <GuideTopic topic={topic} />)}
+      </div>
+    </div>
   );
 }

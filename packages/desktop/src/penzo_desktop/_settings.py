@@ -13,6 +13,7 @@ _PREFERENCES = _load_config("preferences.penzo.toml")
 _WIDGETS = _load_config("widgets.penzo.toml")
 _GENERAL = _CONFIG["general"]
 _UI_DIR = _PACKAGE_DIR / _GENERAL["ui_dir"]
+_GUIDES_DIR = _PACKAGE_DIR / "_guides"
 _DIST_PATH: str = _GENERAL["dist_dir"]
 _DEV_HOST: str = _GENERAL["dev_host"]
 _DEV_COMMAND: str = _GENERAL["dev_command"]
