@@ -274,6 +274,12 @@ When you change a transaction's category, Penzo remembers it for that merchant (
 
 **Settings > Help** has a searchable user guide, which works offline, and the list of keyboard
 shortcuts. Press F1 to open it at **Getting started**. With Pro, each add-on adds its own topics.
+At the bottom, under **Legal**, are **Your data and privacy** and **Terms**.
+
+> Penzo is not financial advice. Totals, categories and exchange rates are for information only, so
+> check your statements before you rely on them. Read the
+> [privacy statement](https://coldsofttech.github.io/Penzo/privacy.html) and
+> [terms](https://coldsofttech.github.io/Penzo/terms.html).
 
 ## Updates
 

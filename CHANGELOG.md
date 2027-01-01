@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Updated the licence agreement: update checks, import accuracy, bank names and a contact email.
 - **Choose your password** now has the same two-panel look as the sign-in screen.
 - Permanently deleting a profile now erases it, including profiles deleted before this version.
 - Restoring a deleted profile now resets its password: the member gets a temporary one and chooses their own at next sign-in. In Python, `unarchive` now returns the profile and that password.
@@ -89,6 +90,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- **Settings > Help** now ends with the full privacy statement and the terms, including the not-financial-advice notice.
+- A Python guide to getting and installing add-ons.
 - A user guide in **Settings > Help**, with search, covering the Free features. Add-ons can bring their own topics.
 - Delete a profile in two steps: it is archived, then the admin restores it or deletes it permanently, moving any accounts to the admin or another profile, or deleting them. Adults can delete their own.
 - The admin can delete the family and everything in it.

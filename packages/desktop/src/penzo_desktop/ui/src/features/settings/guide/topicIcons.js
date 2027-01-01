@@ -16,6 +16,8 @@ const ICONS = new Map([
   ['rules', 'funnel'],
   ['statements', 'paperclip'],
   ['shortcuts', 'keyboard'],
+  ['privacy', 'shield-lock'],
+  ['terms', 'file-text'],
 ]);
 
 export const topicIcon = (id) => ICONS.get(id) ?? 'file-text';

@@ -62,5 +62,6 @@ Read the first three in order, as their examples follow on from each other.
 | [Notifications](python/notifications.md) | What needs the signed-in profile's attention | `penzo.notifications` |
 | [Feed](python/feed.md) | Bank layout updates and new releases. Needs no family | `penzo.feed` |
 | [Licensing](python/licensing.md) | Unlocking installed add-ons | `penzo.licensing` |
+| [Add-ons](python/addons.md) | Getting and installing the Pro add-on packages | `penzo.licensing` |
 | [Countries](python/countries.md) | Country codes and names. Needs no family | `penzo.countries` |
 | [Money](python/money.md) | Currencies, amounts and money in and out. Needs no family | `penzo.money` |
