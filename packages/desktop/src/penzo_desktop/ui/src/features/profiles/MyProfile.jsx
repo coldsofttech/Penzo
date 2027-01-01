@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { updateProfile } from '../../api/profiles/index.js';
 import ChangePassword from './ChangePassword.jsx';
+import DeleteMyProfile from './DeleteMyProfile.jsx';
 import ProfileForm from './ProfileForm.jsx';
 import SuccessBanner from '../../shared/components/SuccessBanner/SuccessBanner.jsx';
 
@@ -20,6 +21,7 @@ export default function MyProfile({ profile, profiles, avatars, load, admin }) {
       <SuccessBanner message={saved && 'Profile saved.'} onClose={() => setSaved(false)} />
       <ProfileForm profile={profile} profiles={profiles} avatars={avatars} onSave={save} own />
       <ChangePassword admin={admin} />
+      {!admin && profile.type === 'adult' && <DeleteMyProfile profile={profile} />}
     </>
   );
 }

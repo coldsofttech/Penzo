@@ -1,0 +1,25 @@
+/* Deleting a profile or the family: what happens on the left, the button on the right. */
+.page section.delete-card {
+  padding: 1.25rem 1.5rem;
+  border-color: color-mix(in srgb, var(--danger) 25%, var(--border));
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 5%);
+}
+
+.delete-card-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.delete-card-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+
+.delete-card-body > button {
+  margin-left: auto;
+}

@@ -38,6 +38,20 @@ def logout(signed_in: _SignedInDep, registry: _RegistryDep) -> None:
     registry._close(signed_in.token)
 
 
+@router.get("/family/blocking-profiles", summary="Profiles to delete before the family")
+def blocking_profiles(signed_in: _SignedInDep) -> list[str]:
+    """Names of the other profiles, active or archived. Admin only."""
+    return list(signed_in.session.profiles_blocking_deletion())
+
+
+@router.post("/family/delete", summary="Delete the family (admin)", status_code=_NO_CONTENT)
+def delete_family(body: _Password, signed_in: _SignedInDep, registry: _RegistryDep) -> None:
+    """Permanently erase the family and its data, and log out. This cannot be undone."""
+    family_id = signed_in.session.family.id
+    signed_in.session.delete_family(body.password.get_secret_value())
+    registry._close_family(family_id)
+
+
 @router.post("/password", summary="Change the password", status_code=_NO_CONTENT)
 def change_password(body: _PasswordChange, signed_in: _SignedInDep, registry: _RegistryDep) -> None:
     """Change the signed-in profile's password and log out its other sessions."""

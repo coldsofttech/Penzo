@@ -89,6 +89,7 @@ def test_names_are_unique_and_can_be_reused_after_removal(
     with pytest.raises(DuplicateProfileError):
         session.profiles.rename(other.id, "asha")
 
+    session.profiles.archive(first.id)
     session.profiles.remove(first.id)
     assert session.profiles.get(first.id) is None
     assert session.profiles.rename(other.id, "Asha").name == "Asha"

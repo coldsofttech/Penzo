@@ -40,7 +40,7 @@ def _unique(path: str, taken: set[str]) -> str:
 
 
 def _add_statements(
-    archive: ZipFile, family: FamilySession
+    archive: ZipFile, family: FamilySession, everyone: bool
 ) -> tuple[list[dict[str, Any]], dict[str, str]]:
     """Write every kept file into the zip.
 
@@ -54,7 +54,7 @@ def _add_statements(
     from penzo._db._vault_migrations._tables._ledger_tables import _StatementRow, _TxnRow
     from penzo.statements._keep import _read_kept
 
-    accounts = family.accounts.list(include_closed=True, everyone=True)
+    accounts = family.accounts.list(include_closed=True, everyone=everyone)
     names = {each.id: each.name for each in accounts}
     with family._sessions()() as session:
         statements = session.scalars(
@@ -70,7 +70,8 @@ def _add_statements(
                 .group_by(_TxnRow.statement_id)
             ).all()
         )
-        imported = session.execute(select(_TxnRow.id, _TxnRow.statement_id).where(*live)).all()
+        query = select(_TxnRow.id, _TxnRow.statement_id).where(*live, _TxnRow.account_id.in_(names))
+        imported = session.execute(query).all()
 
     paths: dict[str, str] = {}  # by the name the file is kept under
     files: dict[str, str] = {}  # by statement id

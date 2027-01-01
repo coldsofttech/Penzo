@@ -67,3 +67,7 @@ export const setFamilyTransfers = (enabled) =>
   request(`${SESSION}/family-transfers`, 'PUT', { enabled });
 
 export const makePrimary = () => request(`${SESSION}/primary`, 'POST');
+
+export const listBlockingProfiles = () => request(`${SESSION}/family/blocking-profiles`);
+
+export const deleteFamily = (password) => request(`${SESSION}/family/delete`, 'POST', { password });

@@ -11,7 +11,7 @@ password is `green-lantern-evening`.
 | Page | What it covers |
 | --- | --- |
 | [Member sign-in and changes](members.md) | Sign in as a member, Change a profile |
-| [Archive and remove profiles](removing.md) | Archive and bring back, Remove a profile, Juniors who turn 18, Errors |
+| [Archive and delete profiles](removing.md) | Archive and bring back, Delete a profile permanently, Delete the family, Juniors who turn 18, Errors |
 
 ## Profile types and tax regions
 

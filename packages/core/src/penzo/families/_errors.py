@@ -17,6 +17,10 @@ class ReadOnlyFamilyError(FamilyError):
     """Raised when a family is read-only because the plan allows fewer families."""
 
 
+class FamilyHasProfilesError(FamilyError):
+    """Raised when a family is deleted while it still has other profiles."""
+
+
 class InvalidCredentialsError(FamilyError):
     """Raised when a family name, password or recovery key is wrong."""
 
@@ -39,6 +43,7 @@ class FamilyLoggedOutError(FamilyError):
 __all__ = [
     "DuplicateFamilyError",
     "FamilyError",
+    "FamilyHasProfilesError",
     "FamilyLimitError",
     "FamilyLoggedOutError",
     "InvalidCredentialsError",

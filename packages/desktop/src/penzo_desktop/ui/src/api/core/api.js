@@ -39,3 +39,9 @@ export async function request(path, method = 'GET', body) {
   }
   return answer;
 }
+
+/** Return to the signed-out screen, when what was just done ended this session. */
+export const endSession = () => {
+  token = null;
+  onLoggedOut();
+};

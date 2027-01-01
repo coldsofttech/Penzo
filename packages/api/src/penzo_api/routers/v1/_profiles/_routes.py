@@ -13,10 +13,12 @@ from penzo_api.schemas.v1._profiles._models import (
     _Profile,
     _ProfileAdded,
     _ProfileCreate,
+    _ProfileRestored,
     _ProfileRoom,
     _ProfileUpdate,
     _TemporaryPassword,
 )
+from penzo_api.schemas.v1._session._models import _Password
 
 router = APIRouter(route_class=_CoreRoute, tags=["profiles"])
 
@@ -126,7 +128,9 @@ def update_profile(profile_id: str, body: _ProfileUpdate, signed_in: _SignedInDe
 
 
 @router.delete(
-    "/profiles/{profile_id}", summary="Remove a profile", status_code=status.HTTP_204_NO_CONTENT
+    "/profiles/{profile_id}",
+    summary="Delete an archived profile permanently",
+    status_code=status.HTTP_204_NO_CONTENT,
 )
 def remove_profile(
     profile_id: str,
@@ -135,7 +139,7 @@ def remove_profile(
     transfer_accounts_to: str | None = None,
     delete_accounts: bool = False,
 ) -> None:
-    """Remove a profile and log out its sessions.
+    """Erase an archived profile for good and log out its sessions.
 
     A profile with accounts needs one of the two choices for them.
     """
@@ -148,19 +152,37 @@ def remove_profile(
 
 
 @router.post("/profiles/{profile_id}/archive", summary="Archive a profile")
-def archive_profile(profile_id: str, signed_in: _SignedInDep, registry: _RegistryDep) -> _Profile:
-    """An archived profile does not count against the limit and cannot sign in."""
+def archive_profile(
+    profile_id: str,
+    signed_in: _SignedInDep,
+    registry: _RegistryDep,
+    body: _Password | None = None,
+) -> _Profile:
+    """An archived profile does not count against the limit and cannot sign in.
+
+    The admin may archive another profile, and an adult their own, which needs their password
+    and logs them out.
+    """
     session = signed_in.session
-    profile = session.profiles.archive(profile_id)
+    password = body.password.get_secret_value() if body else None
+    profile = session.profiles.archive(profile_id, password)
+    # Before closing: an adult's own session is one of those closed.
+    answer = _answer(session, profile)
     registry._close_profile(session.family.id, profile.id)
-    return _answer(session, profile)
+    return answer
 
 
 @router.post("/profiles/{profile_id}/unarchive", summary="Restore an archived profile")
-def unarchive_profile(profile_id: str, signed_in: _SignedInDep) -> _Profile:
-    """Bring a profile back, when there is a free slot."""
+def unarchive_profile(
+    profile_id: str, signed_in: _SignedInDep, registry: _RegistryDep
+) -> _ProfileRestored:
+    """Bring a profile back, when there is a free slot, with a new temporary password."""
     session = signed_in.session
-    return _answer(session, session.profiles.unarchive(profile_id))
+    profile, password = session.profiles.unarchive(profile_id)
+    if password:
+        registry._close_profile(session.family.id, profile.id)
+    answer = _answer(session, profile)
+    return _ProfileRestored(**answer.model_dump(), temporary_password=password)
 
 
 @router.post("/profiles/{profile_id}/convert-to-adult", summary="Make a junior an adult")

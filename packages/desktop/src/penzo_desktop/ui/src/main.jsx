@@ -32,6 +32,7 @@ import './styles/accounts-table.css';
 import './styles/skeleton.css';
 import './styles/tabs.css';
 import './styles/settings.css';
+import './styles/delete-card.css';
 import './styles/panels.css';
 import './styles/import.css';
 import './styles/segmented.css';

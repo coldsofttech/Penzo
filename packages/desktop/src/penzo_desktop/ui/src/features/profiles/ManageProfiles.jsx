@@ -45,21 +45,6 @@ export default function ManageProfiles(props) {
     </>
   );
 
-  if (leaving) {
-    const others = data.profiles.filter((p) => p.id !== leaving.profile.id && !p.archived_at);
-    return page(
-      <RemoveProfile
-        {...leaving}
-        others={others}
-        onCancel={() => setLeaving(null)}
-        onRemove={(accounts) => {
-          setLeaving(null);
-          change(() => removeProfile(leaving.profile.id, accounts));
-        }}
-      />,
-    );
-  }
-
   const full = !data.room.adult && !data.room.junior;
 
   const close = () => setTask(null);
@@ -88,6 +73,12 @@ export default function ManageProfiles(props) {
       setIssued({ name: profile.name, password: answer.temporary_password });
     });
 
+  const restore = (profile) =>
+    change(async () => {
+      const answer = await unarchiveProfile(profile.id);
+      setIssued({ name: profile.name, password: answer.temporary_password });
+    });
+
   const remove = (profile) =>
     change(async () => {
       const { accounts: count } = await countProfileAccounts(profile.id);
@@ -95,29 +86,44 @@ export default function ManageProfiles(props) {
       else await removeProfile(profile.id);
     });
 
+  const others = data.profiles.filter((p) => p.id !== leaving?.profile.id && !p.archived_at);
   const dialogs = (
-    <ProfileDialogs
-      asking={asking}
-      issued={issued}
-      room={data.room}
-      onDone={() => setIssued(null)}
-      onReset={(profile) => {
-        setAsking(null);
-        reset(profile);
-      }}
-      onCancel={() => setAsking(null)}
-      onArchive={(profile) => {
-        const act = profile.archived_at ? unarchiveProfile : archiveProfile;
-        setAsking(null);
-        close();
-        change(() => act(profile.id));
-      }}
-      onRemove={(profile) => {
-        setAsking(null);
-        close();
-        remove(profile);
-      }}
-    />
+    <>
+      {leaving && (
+        <RemoveProfile
+          {...leaving}
+          others={others}
+          adminId={adminId}
+          onCancel={() => setLeaving(null)}
+          onRemove={(accounts) => {
+            setLeaving(null);
+            change(() => removeProfile(leaving.profile.id, accounts));
+          }}
+        />
+      )}
+      <ProfileDialogs
+        asking={asking}
+        issued={issued}
+        room={data.room}
+        onDone={() => setIssued(null)}
+        onReset={(profile) => {
+          setAsking(null);
+          reset(profile);
+        }}
+        onCancel={() => setAsking(null)}
+        onArchive={(profile) => {
+          setAsking(null);
+          close();
+          if (profile.archived_at) restore(profile);
+          else change(() => archiveProfile(profile.id));
+        }}
+        onRemove={(profile) => {
+          setAsking(null);
+          close();
+          remove(profile);
+        }}
+      />
+    </>
   );
   const actionsFor = (profile) => {
     const ask = (kind) => () => setAsking({ kind, profile });

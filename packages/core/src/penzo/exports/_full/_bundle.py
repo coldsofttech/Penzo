@@ -49,6 +49,23 @@ def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
         NotAllowedError: If the signed-in profile is not the admin.
         ValueError: If the file format is not one of the two.
     """
+    family.require_admin()
+    return _bundle(family, file_format, everyone=True)
+
+
+def profile_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
+    """Return the zip holding what the signed-in profile entered, laid out like ``full_export``.
+
+    It holds that profile alone: its details, accounts, transactions, statements, regular
+    payments, and the banks, merchants, categories and rules only it uses.
+
+    Raises:
+        ValueError: If the file format is not one of the two.
+    """
+    return _bundle(family, file_format, everyone=False)
+
+
+def _bundle(family: FamilySession, file_format: str, *, everyone: bool) -> ExportFile:
     import datetime as dt
     import io
     import logging
@@ -59,15 +76,17 @@ def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
     from ._records import _records
     from ._statements import _add_statements
 
-    family.require_admin()
     if file_format not in _FILE_FORMATS:
         raise ValueError("Export as csv or json.")
     now = dt.datetime.now(dt.UTC)
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         # The files go in first, so the records only name those that could be read.
-        statements, statement_files = _add_statements(archive, family)
-        records = {**_records(family, statement_files), "statement_files": statements}
+        statements, statement_files = _add_statements(archive, family, everyone)
+        records = {
+            **_records(family, statement_files, everyone),
+            "statement_files": statements,
+        }
         manifest = {
             "format_version": _FORMAT,
             "penzo_version": __version__,
@@ -80,5 +99,7 @@ def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
                 continue
             content = _table(found) if file_format == "csv" else _json(found)
             archive.writestr(f"{name}.{file_format}", content)
-    logging.getLogger(__name__).info("Exported a family as %s", file_format)
-    return ExportFile(f"penzo-export-{now.date()}.zip", "application/zip", buffer.getvalue())
+    kind = "family" if everyone else "profile"
+    logging.getLogger(__name__).info("Exported a %s as %s", kind, file_format)
+    name = "penzo-export" if everyone else "penzo-my-data"
+    return ExportFile(f"{name}-{now.date()}.zip", "application/zip", buffer.getvalue())

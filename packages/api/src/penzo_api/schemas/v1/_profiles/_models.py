@@ -49,5 +49,11 @@ class _ProfileAdded(_Profile, _TemporaryPassword):
     pass
 
 
+class _ProfileRestored(_Profile):
+    temporary_password: str | None = Field(
+        description="Shown once. The member replaces it. Empty if the profile was not archived."
+    )
+
+
 class _Age(BaseModel):
     age: int | None

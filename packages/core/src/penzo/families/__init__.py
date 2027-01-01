@@ -3,6 +3,7 @@ from __future__ import annotations
 from ._errors import (
     DuplicateFamilyError,
     FamilyError,
+    FamilyHasProfilesError,
     FamilyLimitError,
     FamilyLoggedOutError,
     InvalidCredentialsError,
@@ -21,6 +22,7 @@ __all__ = [
     "Families",
     "Family",
     "FamilyError",
+    "FamilyHasProfilesError",
     "FamilyLimitError",
     "FamilyLoggedOutError",
     "FamilySession",

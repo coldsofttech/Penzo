@@ -5,6 +5,7 @@ import Field from '../../shared/components/Field/Field.jsx';
 import Form from '../../shared/components/Form/Form.jsx';
 import NewPasswordFields from '../../shared/components/NewPasswordFields/NewPasswordFields.jsx';
 import { checkMatch } from '../../shared/passwords.js';
+import PenzoIntro from './PenzoIntro.jsx';
 
 /** Replace a temporary password before anything else can be done. */
 export default function ChoosePassword({ onChanged, onCancel }) {
@@ -21,7 +22,17 @@ export default function ChoosePassword({ onChanged, onCancel }) {
 
   return (
     <>
-      <Form title="Choose your password" action={action} submitLabel="Save" onSubmit={change}>
+      <Form
+        title="Choose your password"
+        action={action}
+        submitLabel={
+          <>
+            <i className="bi bi-check-lg" aria-hidden="true" />
+            Save
+          </>
+        }
+        onSubmit={change}
+      >
         <p>You signed in with a temporary password. Choose one only you know.</p>
         <Field
           label="Temporary password"
@@ -38,9 +49,13 @@ export default function ChoosePassword({ onChanged, onCancel }) {
           onRepeat={setRepeat}
         />
       </Form>
-      <button type="button" onClick={onCancel}>
-        Back to sign in
-      </button>
+      <nav aria-label="Sign-in options">
+        <button type="button" onClick={onCancel}>
+          <i className="bi bi-arrow-left" aria-hidden="true" />
+          Back to sign in
+        </button>
+      </nav>
+      <PenzoIntro />
     </>
   );
 }

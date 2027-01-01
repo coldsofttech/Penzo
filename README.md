@@ -111,6 +111,16 @@ The **Profiles** screen follows your rows or cards choice; each profile's action
 
 Profile passwords control who can do what in Penzo. They do not encrypt each person's data separately.
 
+### Deleting a profile or the family
+
+Deleting a profile takes two steps. **Delete** in its menu archives it: nothing is erased, and it can no longer sign in. The admin can do this for anyone but themselves, and an adult can delete their own from **My profile** by entering their password, which signs them out. The admin then chooses **Restore**, which needs a free place on your plan, or **Delete permanently**. Restoring resets the password: you get a temporary one to pass on, and they choose their own when they next sign in.
+
+Deleting permanently erases the person's name, date of birth, sign-in and settings, and cannot be undone. If they have accounts, you choose whether to move them to another profile or delete them, with their statements and transactions. Banks, merchants, categories and rules they added that the admin approved stay with the family. Ones never approved are erased, or move with the accounts.
+
+To delete the whole family, the admin goes to **Settings › Family › Delete family** and enters the family password. Every other profile, including archived ones, must be permanently deleted first.
+
+Both offer to export your data first. Files you exported are never touched.
+
 ## Main currency
 
 The admin can choose the family's main currency in **Settings > Family**. Until then it is the currency of the main tax region. New accounts use it when their country has no usual currency, and **Spending by category** starts on it when you have spending in it, unless you choose another in the widget. Accounts and transactions always show in their own currency; nothing is converted unless you choose a currency under **Show in** (Pro).
@@ -165,7 +175,7 @@ Close an account to keep its history, or delete it to remove it with its stateme
 | Savings, cash, digital wallet and other (together) | 2 | 1 |
 | Credit card or finance | 1 | 0 |
 
-Accounts over the limit, for example after a Pro licence ends, are read-only but never hidden. When a junior turns 18, saving their profile asks to make them an adult; the free plan has room for 2 adults, so more needs Pro. The admin can archive a profile and restore it later, or delete it by typing its name. When the admin deletes a profile that has accounts, they choose to transfer them to another profile or delete them.
+Accounts over the limit, for example after a Pro licence ends, are read-only but never hidden. When a junior turns 18, saving their profile asks to make them an adult; the free plan has room for 2 adults, so more needs Pro. See [Deleting a profile or the family](#deleting-a-profile-or-the-family).
 
 ## Home
 

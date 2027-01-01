@@ -44,7 +44,7 @@ def _added(session: Session, table: Any, *conditions: Any) -> list[Any]:
 
 
 def _lists(
-    family: FamilySession, owners: dict[Any, str]
+    family: FamilySession, owners: dict[Any, str], everyone: bool
 ) -> tuple[dict[str, list[dict[str, Any]]], dict[Any, str]]:
     """Return the banks, merchants, categories and rules that the family's profiles added,
     with every category's name by its id."""
@@ -72,6 +72,9 @@ def _lists(
             ],
             "rules": _rules(session, names, owners),
         }
+    if not everyone:
+        me = family.profile_id
+        found = {kind: [r for r in rows if r[0]["owner_id"] == me] for kind, rows in found.items()}
     lists = {
         kind: [
             _readable(values, owner=owners.get(values["owner_id"], _SHARED_OWNER), **extra)
@@ -94,23 +97,25 @@ def _family_settings(family: FamilySession) -> dict[str, Any]:
 
 
 def _records(
-    family: FamilySession, statement_files: dict[str, str]
+    family: FamilySession, statement_files: dict[str, str], everyone: bool
 ) -> dict[str, list[dict[str, Any]]]:
-    """Return every kind of record, by name, for every profile."""
+    """Return every kind of record, by name, for every profile or the signed-in one."""
     from penzo._db._table import _all_transactions, _amount
 
     from .._regular import _links
     from ._regular import _regular
 
     profiles = family.profiles.list(include_archived=True)
+    if not everyone:
+        profiles = [each for each in profiles if each.id == family.profile_id]
     owners = {each.id: each.name for each in profiles}
-    accounts = family.accounts.list(include_closed=True, everyone=True)
+    accounts = family.accounts.list(include_closed=True, everyone=everyone)
     holders = {each.id: owners.get(each.profile_id) for each in accounts}
-    transactions, _ = _all_transactions(family, descending=False, everyone=True)
-    linked = _links(family, everyone=True)
-    lists, categories = _lists(family, owners)
+    transactions, _ = _all_transactions(family, descending=False, everyone=everyone)
+    linked = _links(family, everyone=everyone)
+    lists, categories = _lists(family, owners, everyone)
     return {
-        "family_settings": [_family_settings(family)],
+        "family_settings": [_family_settings(family)] if everyone else [],
         "profiles": [_readable(_without(each, ("avatar",))) for each in profiles],
         "accounts": [
             _readable(_without(each, _ACCOUNT_SKIPPED), profile=owners.get(each.profile_id))

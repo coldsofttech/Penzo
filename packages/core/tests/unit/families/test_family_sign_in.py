@@ -131,11 +131,18 @@ def test_archived_and_removed_profiles_cannot_sign_in(
     with pytest.raises(InvalidCredentialsError):
         c.families.login("Smith", temporary, member)
 
-    session.profiles.unarchive(member)
-    c.families.login("Smith", temporary, member).logout()
-    session.profiles.remove(member)
+    _, fresh = session.profiles.unarchive(member)
+    assert fresh is not None
     with pytest.raises(InvalidCredentialsError):
         c.families.login("Smith", temporary, member)
+    with c.families.login("Smith", fresh, member) as restored:
+        assert restored.must_change_password
+    assert session.profiles.unarchive(member)[1] is None
+
+    session.profiles.archive(member)
+    session.profiles.remove(member)
+    with pytest.raises(InvalidCredentialsError):
+        c.families.login("Smith", fresh, member)
 
 
 def test_a_reset_replaces_a_locked_out_password(c: penzo.Client, session: FamilySession) -> None:

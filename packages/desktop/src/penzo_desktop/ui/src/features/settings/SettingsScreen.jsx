@@ -6,6 +6,7 @@ import Tabs from '../../shared/components/Tabs/Tabs.jsx';
 import AboutSettings from './AboutSettings.jsx';
 import AccountsViewSettings from './AccountsViewSettings.jsx';
 import CheckRecoveryKey from './CheckRecoveryKey.jsx';
+import DeleteFamily from './DeleteFamily.jsx';
 import DiagnosticsSettings from './DiagnosticsSettings.jsx';
 import ExportSettings from './ExportSettings.jsx';
 import FamilySettings from './FamilySettings.jsx';
@@ -77,6 +78,7 @@ export default function SettingsScreen(props) {
           </div>
           <ExportSettings />
           {tab === 'family' && <LogSettings />}
+          <DeleteFamily familyName={session.family.name} />
         </div>
       )}
       <div {...panel('display')}>

@@ -27,6 +27,8 @@ export const resetPassword = (id) => request(`${one(id)}/reset-password`, 'POST'
 /** `accounts` says what happens to the profile's accounts, as query parameters. */
 export const removeProfile = (id, accounts) =>
   request(accounts ? `${one(id)}?${new URLSearchParams(accounts)}` : one(id), 'DELETE');
-export const archiveProfile = (id) => request(`${one(id)}/archive`, 'POST');
+/** `password` is needed when archiving your own profile. */
+export const archiveProfile = (id, password) =>
+  request(`${one(id)}/archive`, 'POST', password && { password });
 export const unarchiveProfile = (id) => request(`${one(id)}/unarchive`, 'POST');
 export const convertToAdult = (id) => request(`${one(id)}/convert-to-adult`, 'POST');
