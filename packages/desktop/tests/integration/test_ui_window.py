@@ -54,6 +54,7 @@ def test_sign_in_and_profiles_work_through_cornea() -> None:
 
         assert region.status_code == 204
         assert client.patch(one, json={"avatar": "bird"}).json()["avatar"] == "bird"
+        assert client.post(f"{one}/archive").status_code == 200
         assert client.delete(one).status_code == 204
         assert client.delete(f"{api}/session").status_code == 204
         signed_out = client.get(f"{api}/profiles")
