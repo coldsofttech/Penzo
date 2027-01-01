@@ -12,6 +12,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Setup installs the Microsoft Edge WebView2 runtime if it is missing.
+- When a signing certificate is configured, the uninstaller is signed too.
+- The desktop app now needs Windows 11; Windows 10 is no longer supported.
 - Type checkers now catch misspelled or mistyped rule fields in Python.
 - Helpers in `penzo.data`, `penzo.addons` and `penzo.logs` that only Penzo uses are now internal.
 - The HTTP API is there for the desktop app; running it on its own is for development only.

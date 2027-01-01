@@ -58,7 +58,7 @@ pip install Penzo
 
 For the desktop window, download the Windows setup (or the portable zip) from the [releases page](https://github.com/coldsofttech/Penzo/releases), where each file has a checksum in `SHA256SUMS.txt`. Setup asks you to accept the licence agreement and installs for you or for everyone.
 
-The window needs Windows 10 or 11 with the Microsoft Edge WebView2 runtime, which is already installed on current versions. You do not need Node to use the installed tool.
+The window needs Windows 11 with the Microsoft Edge WebView2 runtime, which is already installed on current versions. If it is missing, setup installs it (this needs an internet connection). You do not need Node to use the installed tool.
 
 ## Usage
 

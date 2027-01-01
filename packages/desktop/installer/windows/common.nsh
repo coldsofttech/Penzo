@@ -21,6 +21,8 @@
 ;   START_MENU_DIR  Start Menu folder, e.g. "Vendor\Product" (default APP_NAME);
 ;                   START_MENU_DIR_DEPTH is its number of parts, as for INSTALL_DIR.
 ;   HEADER_IMAGE (.bmp, 150x57), WELCOME_IMAGE (.bmp, 164x314)   optional, from brand/
+;   WEBVIEW2_SETUP  optional: the WebView2 bootstrapper, run when the runtime is missing
+;   SIGN_PYTHON, SIGN_SCRIPT   optional: the Python and script that sign the uninstaller
 ;   USER_DATA_DIR   optional: folder with settings and data; the uninstaller asks before removing it
 ;
 ; Silent use: setup.exe /S [/allusers | /currentuser] [/DESKTOP] [/D=C:\folder]
@@ -73,6 +75,10 @@
 Name "${APP_NAME}"
 OutFile "${OUT_FILE}"
 Unicode true
+!ifdef SIGN_SCRIPT
+  ; The uninstaller is written inside setup, so it is signed here. A failure stops the build.
+  !uninstfinalize '"${SIGN_PYTHON}" "${SIGN_SCRIPT}" "%1"' = 0
+!endif
 ; The marker is still in $INSTDIR in .onInit unless the user gave /D=folder.
 !define NO_INSTDIR "<default folder>"
 InstallDir "${NO_INSTDIR}"
@@ -108,6 +114,7 @@ VIAddVersionKey "LegalCopyright" "${PUBLISHER}"
 !include MultiUser.nsh
 !include FileFunc.nsh
 !include LogicLib.nsh
+!include WinVer.nsh
 !include nsDialogs.nsh
 !include "${FILES_FILE}"
 
@@ -115,6 +122,9 @@ VIAddVersionKey "LegalCopyright" "${PUBLISHER}"
 !insertmacro GetOptions
 !insertmacro un.GetParameters
 !insertmacro un.GetOptions
+!ifdef WEBVIEW2_SETUP
+  !include "${__FILEDIR__}\webview2.nsh"
+!endif
 
 !ifdef ICON_FILE
   !define MUI_ICON "${ICON_FILE}"
@@ -207,10 +217,18 @@ Section "-Install" SecApp
   ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
   IntFmt $0 "0x%08X" $0
   WriteRegDWORD SHCTX "${UNINSTALL_KEY}" "EstimatedSize" "$0"
+
+  !ifdef WEBVIEW2_SETUP
+    Call InstallWebView2
+  !endif
 SectionEnd
 
 ; ---- install: start up and pages (after the section, whose constants they use) ------------------
 Function .onInit
+  ${IfNot} ${AtLeastBuild} 22000 ; the first Windows 11 build
+    MessageBox MB_OK|MB_ICONSTOP "${APP_NAME} needs Windows 11." /SD IDOK
+    Abort
+  ${EndIf}
   ; MultiUser sets $INSTDIR for the chosen mode and would discard a folder given with /D=, so
   ; keep that folder (anything but the marker below) and put it back afterwards.
   StrCpy $R8 $INSTDIR

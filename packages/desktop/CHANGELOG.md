@@ -29,6 +29,9 @@ All notable changes to `penzo-desktop` are documented here. The format follows [
 
 ### Changed
 
+- The desktop app now needs Windows 11; Windows 10 is no longer supported.
+- Setup installs the Microsoft Edge WebView2 runtime if it is missing.
+- When a signing certificate is configured, the uninstaller is signed too.
 - The progress line shown when importing several statements is now a slim, full-width bar.
 - **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
 - Removing a category asks where its transactions go.

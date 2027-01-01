@@ -17,7 +17,7 @@ CHANGELOG.md            what changed in each release
 
 ## Requirements
 
-- Windows 10 or 11, to open the window
+- Windows 11, to open the window
 - [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer
 - Node.js (the version in `ui/.nvmrc`)
 

@@ -3,7 +3,7 @@ import { RELEASES } from './links.js';
 
 export default function Install() {
   return (
-    <Section id="install" icon="download" title="Install" summary="Windows 10 or 11">
+    <Section id="install" icon="download" title="Install" summary="Windows 11">
       <ol className="site-card site-steps">
         <li>
           Download the Windows setup, or the portable zip, from the{' '}
@@ -17,6 +17,7 @@ export default function Install() {
       </ol>
       <p className="muted">
         The window uses the Microsoft Edge WebView2 runtime, already present on current Windows.
+        Setup installs it if it is missing.
         Developers can use the library with <code>pip install Penzo</code> (Python 3.11 or newer).
       </p>
     </Section>
