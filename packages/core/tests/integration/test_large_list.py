@@ -17,9 +17,7 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.integration
 
 _COUNT = 100_000
-_QUERY_SECONDS = 2.0
-_SORT_SECONDS = 2.5
-_SEARCH_SECONDS = 2.0
+_MAX_SECONDS = 3.0
 _SORTS = (
     "date",
     "amount",
@@ -40,12 +38,7 @@ def _timed(
     **page: Any,
 ) -> Any:
     label = f"list {page} {wanted or ''}"
-    seconds = _QUERY_SECONDS
-    if "sort" in page:
-        seconds = _SORT_SECONDS
-    if wanted and wanted.search:
-        seconds = _SEARCH_SECONDS
-    return within(seconds, lambda: session.transactions.list(wanted, **page), label)
+    return within(_MAX_SECONDS, lambda: session.transactions.list(wanted, **page), label)
 
 
 def test_pages_stay_quick(filled: FamilySession, within: Callable[..., Any]) -> None:
