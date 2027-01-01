@@ -39,9 +39,11 @@ def _write(folder: Path, key: bytes | bytearray, data: bytes) -> str:
     import os
     import secrets
 
+    from penzo._db._files import _create_private_folder
+
     name, nonce = secrets.token_hex(16), secrets.token_bytes(_NONCE_BYTES)
     sealed = _MARK + nonce + _cipher(key).encrypt(nonce, data, name.encode())
-    os.makedirs(folder, mode=0o700, exist_ok=True)
+    _create_private_folder(folder)
     partial = folder / f"{name}{_PARTIAL}"
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
     try:
