@@ -4,6 +4,85 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- New Home pages start with smaller widgets, the same on Free and Pro. Plan usage is shown to the admin only, and Transfers to review needs Pro.
+- Widget settings show size icons, pick accounts from a dropdown and remove a widget with a red bin button.
+- Home widget sizes (Square, Tall, Wide, Large, Full width) now limit how big a widget gets; it shows only what fits, with **View all** for the rest.
+- Searching and sorting large transaction lists is faster.
+- New tagline, “Your family’s money, made clear.”, on the loading screen and in the installer.
+- The progress line shown when importing several statements is now a slim, full-width bar.
+- **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
+- Your own categorisation rules now need Pro: without it they are kept but not used.
+- Removing a category now lets you choose where its transactions go; a subcategory’s move to its category.
+- The startup screen now reads "Money, together.", matching the installer.
+- Errors on Categories, Merchants and Institutions now show as a warning banner you can dismiss.
+- `client.family` is now `client.families`, and the `penzo.family` package is now `penzo.families`.
+- Statement profiles for Pro banks, such as Starling and Santander, now come with Pro. Add-ons can supply bank profiles.
+- Statement import shows where the columns came from as a clearer banner, with the saved format name highlighted.
+- The pending approval pages for categories, banks and companies, the statement formats page and account details now have a button back to the full list.
+- Banks & companies, Merchants and Categories moved to a new **Manage** group in the menu.
+- Built-in categories and subcategories can no longer be renamed, given a different icon or removed.
+- Banks, companies and merchants are shown as cards in the same bank-card style as accounts, and cards in a list are all the same height.
+- Account cards show the balance, or the net of transactions, and the accounts table has a **Balance** column shown by default.
+- The Accounts filter for institutions is now called **Bank or company**, and the search box reads **Search name**.
+- An account's opening balance and its date are now inside **Details**.
+- An account's page names it in the heading and lists its transactions below.
+- The account preview shows the net of its transactions when there is no opening balance, and words the balance as overdrawn, owed or in credit.
+- The statement review shows the balance check as a card, and also says when the balances add up.
+- Choose your own colours for money in, money out and transfers under **Settings > Display**. Money out now starts grey and transfers blue.
+- Transactions can show Merchant and Description as separate columns, chosen from Columns.
+- Transaction notes no longer show under Details; turn on the Notes column to see them.
+- A transaction only offers categories that suit money in or out, with a refund option for money in.
+- A transaction's merchant is picked from a searchable list; a new one you type is saved to Merchants.
+- The Transactions page matches the other lists: date and amount ranges are inside Filters, totals are cards, rows have icons, you can choose the columns (including sub-category, notes and currency), sort by any of them and an empty list shows what to do next.
+- The add and edit transaction popup has a two-column layout, a live preview and Penzo-styled dropdowns.
+- The License tab no longer lists each feature as locked or unlocked.
+- My profile no longer shows a divider line above its Save and Change buttons.
+- Profile cards on the sign-in screen keep the same size and stay centered, however many there are.
+- Removing a category or subcategory now asks you to type its name first.
+- Settings now matches the other pages, with its sections grouped into Family, Display, License and About tabs. About shows the version, your plan and the installed add-ons straight away. Your avatar and password are now changed only on My profile. The "primary" family is now called the default family there.
+- The accounts table's "Institution" column is now called "Bank or company".
+- The Categories screen has card and rows views, subcategories that open and close, search, filters and paging. Merchants and rules are hidden from the screen for now.
+- The profile form matches the Accounts form, the avatar is picked from a dropdown, and the buttons now read Archive and Delete.
+- Clicking a date box opens its calendar.
+- Resetting a password asks first, and the temporary password opens in a popup with a copy button.
+- Editing a junior who is now 18 offers to make them an adult, or says Pro is needed, instead of an age error.
+- The profile type list marks locked types with the Pro badge, and the Pro banner no longer displaces the fields.
+- A date of birth that does not fit the profile type is explained under the field, with a button to switch type.
+- A new profile starts on an unused avatar, and avatars in use are faded with their owner's name.
+- Restoring a profile over the free limit shows the Pro card, and errors on the Profiles screen show as a banner you can close.
+- Only the admin sees Family > Profiles; everyone edits their own name and avatar on My profile, from the account menu. Adults can also change their date of birth and tax region there.
+- Avatars used by another profile can no longer be picked.
+- Success messages on My profile and Settings now show as a banner you can close.
+- The three-dots menu on account and company cards now sits in the top right corner.
+- Menus draw one line above the actions in red, instead of one above each.
+- The Profiles screen now looks and works like the other lists, with rows or cards, search, filters, column choice, sorting, paging and an actions menu, with cards laid out like account cards. Opening a profile shows it read-only until you choose Edit. Long actions in menus stay on one line. The profile password notice is now only in Settings.
+- My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
+- Confirmation popups have a new design, and deleting an account now asks you to type its name, with the option to close it instead.
+- Screens now use the full window width on large displays.
+- In the row view, accounts are now a table with column headers that you can click to sort.
+- The menu on the left can be expanded to show names beside the icons, and stays as you left it.
+- The screen shown when something goes wrong now has the Penzo logo, a clearer message and a reload button.
+- The Accounts page has a new look. Accounts show as rows, or as cards if you choose that in Settings.
+- Selecting an account opens a read-only view of it, with an Edit button, or Reopen if it is closed.
+- An account can be closed or deleted from its edit form. Closing and reopening ask you to confirm.
+- Closed accounts have a grey background, as cards and as rows.
+- The accounts table has a Columns button to choose what it shows. Account numbers and sort codes are hidden until you tick them.
+- Accounts can be searched and filtered by type, status, institution, country and currency, as rows or cards.
+- Each profile now has its own theme, menu and account list choices.
+- Pages show placeholder shapes while they load, instead of "Loading…".
+- The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
+- Forms explain missing or short values in Penzo's own style instead of the browser's popup.
+- Dates are typed as dd/mm/yyyy or picked from Penzo's own calendar.
+- Recovery keys are grouped and capitalised as you type.
+- Mandatory fields are marked with an asterisk.
+- Password fields have an eye button to show what you typed, in the app and in a browser.
+- A plan limit is shown as soon as you choose to add a family or profile, marked with a Pro tag, with a friendlier upgrade message.
+- The window and the app now show the Penzo icon.
+- Your Penzo data file is now updated to the latest layout automatically when it is opened.
+- Relicensed the project from the MIT License to the Apache License 2.0.
+
 ### Added
 
 - Demo data files can set up rules and regular payments.
@@ -151,82 +230,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Free allows one family on a computer. Pro can keep several families, and if Pro ends no family is deleted: one stays editable and the others become read-only.
 - CI, security and release workflows now check and release each package separately.
 - New `penzo-addon-api` package: the contract Penzo's licensed add-ons build on, so Pro features can check a licence.
-
-### Changed
-
-- Searching and sorting large transaction lists is faster.
-- New tagline, “Your family’s money, made clear.”, on the loading screen and in the installer.
-- The progress line shown when importing several statements is now a slim, full-width bar.
-- **Plans & features** lists more of what Free and Pro include, such as rules, exports and comparisons, and states what the trial adds.
-- Your own categorisation rules now need Pro: without it they are kept but not used.
-- Removing a category now lets you choose where its transactions go; a subcategory’s move to its category.
-- The startup screen now reads "Money, together.", matching the installer.
-- Errors on Categories, Merchants and Institutions now show as a warning banner you can dismiss.
-- `client.family` is now `client.families`, and the `penzo.family` package is now `penzo.families`.
-- Statement profiles for Pro banks, such as Starling and Santander, now come with Pro. Add-ons can supply bank profiles.
-- Statement import shows where the columns came from as a clearer banner, with the saved format name highlighted.
-- The pending approval pages for categories, banks and companies, the statement formats page and account details now have a button back to the full list.
-- Banks & companies, Merchants and Categories moved to a new **Manage** group in the menu.
-- Built-in categories and subcategories can no longer be renamed, given a different icon or removed.
-- Banks, companies and merchants are shown as cards in the same bank-card style as accounts, and cards in a list are all the same height.
-- Account cards show the balance, or the net of transactions, and the accounts table has a **Balance** column shown by default.
-- The Accounts filter for institutions is now called **Bank or company**, and the search box reads **Search name**.
-- An account's opening balance and its date are now inside **Details**.
-- An account's page names it in the heading and lists its transactions below.
-- The account preview shows the net of its transactions when there is no opening balance, and words the balance as overdrawn, owed or in credit.
-- The statement review shows the balance check as a card, and also says when the balances add up.
-- Choose your own colours for money in, money out and transfers under **Settings > Display**. Money out now starts grey and transfers blue.
-- Transactions can show Merchant and Description as separate columns, chosen from Columns.
-- Transaction notes no longer show under Details; turn on the Notes column to see them.
-- A transaction only offers categories that suit money in or out, with a refund option for money in.
-- A transaction's merchant is picked from a searchable list; a new one you type is saved to Merchants.
-- The Transactions page matches the other lists: date and amount ranges are inside Filters, totals are cards, rows have icons, you can choose the columns (including sub-category, notes and currency), sort by any of them and an empty list shows what to do next.
-- The add and edit transaction popup has a two-column layout, a live preview and Penzo-styled dropdowns.
-- The License tab no longer lists each feature as locked or unlocked.
-- My profile no longer shows a divider line above its Save and Change buttons.
-- Profile cards on the sign-in screen keep the same size and stay centered, however many there are.
-- Removing a category or subcategory now asks you to type its name first.
-- Settings now matches the other pages, with its sections grouped into Family, Display, License and About tabs. About shows the version, your plan and the installed add-ons straight away. Your avatar and password are now changed only on My profile. The "primary" family is now called the default family there.
-- The accounts table's "Institution" column is now called "Bank or company".
-- The Categories screen has card and rows views, subcategories that open and close, search, filters and paging. Merchants and rules are hidden from the screen for now.
-- The profile form matches the Accounts form, the avatar is picked from a dropdown, and the buttons now read Archive and Delete.
-- Clicking a date box opens its calendar.
-- Resetting a password asks first, and the temporary password opens in a popup with a copy button.
-- Editing a junior who is now 18 offers to make them an adult, or says Pro is needed, instead of an age error.
-- The profile type list marks locked types with the Pro badge, and the Pro banner no longer displaces the fields.
-- A date of birth that does not fit the profile type is explained under the field, with a button to switch type.
-- A new profile starts on an unused avatar, and avatars in use are faded with their owner's name.
-- Restoring a profile over the free limit shows the Pro card, and errors on the Profiles screen show as a banner you can close.
-- Only the admin sees Family > Profiles; everyone edits their own name and avatar on My profile, from the account menu. Adults can also change their date of birth and tax region there.
-- Avatars used by another profile can no longer be picked.
-- Success messages on My profile and Settings now show as a banner you can close.
-- The three-dots menu on account and company cards now sits in the top right corner.
-- Menus draw one line above the actions in red, instead of one above each.
-- The Profiles screen now looks and works like the other lists, with rows or cards, search, filters, column choice, sorting, paging and an actions menu, with cards laid out like account cards. Opening a profile shows it read-only until you choose Edit. Long actions in menus stay on one line. The profile password notice is now only in Settings.
-- My profile, the light or dark theme, Settings and Log out are now in a menu behind your avatar, which shows your name and role.
-- Confirmation popups have a new design, and deleting an account now asks you to type its name, with the option to close it instead.
-- Screens now use the full window width on large displays.
-- In the row view, accounts are now a table with column headers that you can click to sort.
-- The menu on the left can be expanded to show names beside the icons, and stays as you left it.
-- The screen shown when something goes wrong now has the Penzo logo, a clearer message and a reload button.
-- The Accounts page has a new look. Accounts show as rows, or as cards if you choose that in Settings.
-- Selecting an account opens a read-only view of it, with an Edit button, or Reopen if it is closed.
-- An account can be closed or deleted from its edit form. Closing and reopening ask you to confirm.
-- Closed accounts have a grey background, as cards and as rows.
-- The accounts table has a Columns button to choose what it shows. Account numbers and sort codes are hidden until you tick them.
-- Accounts can be searched and filtered by type, status, institution, country and currency, as rows or cards.
-- Each profile now has its own theme, menu and account list choices.
-- Pages show placeholder shapes while they load, instead of "Loading…".
-- The "Who's using Penzo?" screen is now a split view with smaller, slimmer profile tiles and a short introduction to Penzo. More than three profiles are listed as rows.
-- Forms explain missing or short values in Penzo's own style instead of the browser's popup.
-- Dates are typed as dd/mm/yyyy or picked from Penzo's own calendar.
-- Recovery keys are grouped and capitalised as you type.
-- Mandatory fields are marked with an asterisk.
-- Password fields have an eye button to show what you typed, in the app and in a browser.
-- A plan limit is shown as soon as you choose to add a family or profile, marked with a Pro tag, with a friendlier upgrade message.
-- The window and the app now show the Penzo icon.
-- Your Penzo data file is now updated to the latest layout automatically when it is opened.
-- Relicensed the project from the MIT License to the Apache License 2.0.
 
 ### Removed
 

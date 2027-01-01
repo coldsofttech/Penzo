@@ -3,8 +3,9 @@ import EditDialog from '../../../shared/components/EditDialog/EditDialog.jsx';
 import SelectField from '../../../shared/components/SelectField/SelectField.jsx';
 import { PERIOD_OPTIONS } from '../../transactions/periods.js';
 import { ScopeChoice } from '../settingsFields.jsx';
-import { SIZES } from '../sizes.js';
 
+import SizeField from '../SizeField.jsx';
+import { removeWidget } from '../removeWidget.js';
 /** What a widget in one chosen currency can be set to. Nothing changes until it is saved. */
 export default function CurrencySettings(props) {
   const { title, settings, codes, main, admin, onChange, onClose } = props;
@@ -21,7 +22,7 @@ export default function CurrencySettings(props) {
       icon="sliders"
       title="Widget settings"
       subtitle={title}
-      extra={{ label: 'Remove widget', onClick: () => done({ hidden: true }) }}
+      extra={removeWidget(done)}
       onCancel={onClose}
       onSave={() => done(draft)}
     >
@@ -40,7 +41,7 @@ export default function CurrencySettings(props) {
         options={[{ value: '', label: 'Same as the page' }, ...PERIOD_OPTIONS]}
         onChange={set('period')}
       />
-      <SelectField label="Size" value={draft.size} options={SIZES} onChange={set('size')} />
+      <SizeField value={draft.size} onChange={set('size')} />
       {admin && <ScopeChoice label="Whose money" value={draft.scope} onChange={set('scope')} />}
     </EditDialog>
   );

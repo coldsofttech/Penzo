@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
@@ -81,10 +81,13 @@ it('offers every card size and saves the one chosen', async () => {
   await screen.findByText('£25.00');
   await userEvent.click(screen.getByRole('button', { name: 'Transfers settings' }));
   const size = screen.getByRole('combobox', { name: 'Size' });
-  expect([...size.options].map((option) => option.textContent)).toEqual(
-    SIZES.map((each) => each.label),
-  );
-  await userEvent.selectOptions(size, 'large');
+  await userEvent.click(size);
+  expect(
+    within(screen.getByRole('listbox'))
+      .getAllByRole('option')
+      .map((option) => option.textContent),
+  ).toEqual(SIZES.map((each) => each.label));
+  await userEvent.click(screen.getByRole('option', { name: /Large/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Save' }));
   expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ size: 'large' }));
 });

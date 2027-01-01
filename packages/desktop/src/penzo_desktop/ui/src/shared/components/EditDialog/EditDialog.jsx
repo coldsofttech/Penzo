@@ -6,7 +6,8 @@ import { shortcutProps } from '../../shortcuts/shortcuts.js';
 
 /**
  * A popup form, laid out like the confirm popups. It stays open, showing why, if saving fails.
- * `extra` is an optional `{ label, onClick }`, set apart from Cancel and Save.
+ * `extra` is an optional `{ label, onClick }`, set apart from Cancel and Save. With `icon` it
+ * shows that instead of its label, and with `danger` it is red.
  */
 export default function EditDialog(props) {
   const { title, subtitle, icon = 'pencil', submitLabel = 'Save' } = props;
@@ -44,8 +45,14 @@ export default function EditDialog(props) {
         footer={
           <>
             {extra && (
-              <button type="button" className="confirm-extra" onClick={extra.onClick}>
-                {extra.label}
+              <button
+                type="button"
+                className={`confirm-extra${extra.danger ? ' confirm-extra--danger' : ''}`}
+                aria-label={extra.icon ? extra.label : undefined}
+                title={extra.icon ? extra.label : undefined}
+                onClick={extra.onClick}
+              >
+                {extra.icon ? <Icon name={extra.icon} /> : extra.label}
               </button>
             )}
             <button type="button" onClick={onCancel}>

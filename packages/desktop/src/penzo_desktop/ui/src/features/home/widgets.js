@@ -13,7 +13,7 @@ import {
   TRANSFERS_DEFAULTS,
 } from './sizes.js';
 
-const MONEY = { type: 'money', icon: 'arrow-down-up', height: 200 };
+const MONEY = { type: 'money', icon: 'arrow-down-up' };
 const MONEY_TITLES = new Map([
   ['in', 'Money in'],
   ['out', 'Money out'],
@@ -22,50 +22,46 @@ const MONEY_TITLES = new Map([
 
 /**
  * Every widget that can be on the page, in the order a new profile sees them. Those of one
- * `type` are copies of it. `height` is a guess until drawn.
+ * `type` are copies of it.
  */
 export const WIDGETS = [
-  { id: 'balance', type: 'balance', title: 'Total balance', icon: 'wallet2', height: 300 },
+  { id: 'balance', type: 'balance', title: 'Total balance', icon: 'wallet2' },
   { id: 'money', ...MONEY },
   {
     id: 'spending',
     type: 'spending',
     title: 'Spending by category',
     icon: 'pie-chart',
-    height: 460,
   },
   { id: 'money_2', ...MONEY },
-  { id: 'summary', type: 'summary', title: 'Summary', icon: 'clipboard-data', height: 360 },
-  { id: 'chart', type: 'chart', title: 'Spending chart', icon: 'bar-chart', height: 360 },
-  { id: 'recent', type: 'recent', title: 'Recent transactions', icon: 'receipt', height: 300 },
-  { id: 'notifications', type: 'notifications', title: 'Notifications', icon: 'bell', height: 300 },
-  { id: 'missing', type: 'missing', title: 'Missing items', icon: 'calendar-x', height: 300 },
+  { id: 'summary', type: 'summary', title: 'Summary', icon: 'clipboard-data' },
+  { id: 'chart', type: 'chart', title: 'Spending chart', icon: 'bar-chart' },
+  { id: 'recent', type: 'recent', title: 'Recent transactions', icon: 'receipt' },
+  { id: 'notifications', type: 'notifications', title: 'Notifications', icon: 'bell' },
+  { id: 'missing', type: 'missing', title: 'Missing items', icon: 'calendar-x' },
   {
     id: 'regular_upcoming',
     type: 'regular_upcoming',
     title: 'Upcoming payments',
     icon: 'calendar-event',
-    height: 300,
   },
   {
     id: 'regular_changes',
     type: 'regular_changes',
     title: 'Amount changes',
     icon: 'graph-up-arrow',
-    height: 300,
   },
-  { id: 'usage', type: 'usage', title: 'Plan usage', icon: 'speedometer2', height: 500 },
-  { id: 'accounts', type: 'accounts', title: 'Account balances', icon: 'bank', height: 300 },
-  { id: 'transfers', type: 'transfers', title: 'Transfers', icon: 'arrow-left-right', height: 300 },
-  { id: 'review', type: 'review', title: 'Transfers to review', icon: 'shuffle', height: 200 },
+  { id: 'usage', type: 'usage', title: 'Plan usage', icon: 'speedometer2' },
+  { id: 'accounts', type: 'accounts', title: 'Account balances', icon: 'bank' },
+  { id: 'transfers', type: 'transfers', title: 'Transfers', icon: 'arrow-left-right' },
+  { id: 'review', type: 'review', title: 'Transfers to review', icon: 'shuffle' },
   {
     id: 'currency',
     type: 'currency',
     title: 'Currency overview',
     icon: 'currency-exchange',
-    height: 240,
   },
-  { id: 'net_worth', type: 'net_worth', title: 'Net worth', icon: 'graph-up-arrow', height: 360 },
+  { id: 'net_worth', type: 'net_worth', title: 'Net worth', icon: 'graph-up-arrow' },
 ];
 
 const DEFAULTS = new Map([
@@ -78,8 +74,8 @@ const DEFAULTS = new Map([
   ['chart', { ...CHART_DEFAULTS, hidden: true }],
   ['notifications', NOTIFICATION_DEFAULTS],
   ['usage', SIZE_DEFAULTS],
-  ['missing', SIZE_DEFAULTS],
   // Wait to be added.
+  ['missing', { ...SIZE_DEFAULTS, hidden: true }],
   ['regular_upcoming', { ...SIZE_DEFAULTS, hidden: true }],
   ['regular_changes', { ...SIZE_DEFAULTS, hidden: true }],
   ['recent', RECENT_DEFAULTS],
@@ -129,5 +125,5 @@ export function added(saved, id) {
   return { ...saved, [id]: settings, order: [...others, id] };
 }
 
-export const columnsOf = (widget, saved) =>
-  SIZES.find((size) => size.value === settingsFor(saved, widget.id).size).columns;
+export const sizeOf = (widget, saved) =>
+  SIZES.find((size) => size.value === settingsFor(saved, widget.id).size);

@@ -162,6 +162,9 @@
 .page .confirm button.confirm-extra {
   margin-right: auto;
 }
+.page .confirm button.confirm-extra--danger {
+  color: var(--danger);
+}
 
 .copy-value {
   display: flex;

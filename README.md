@@ -133,7 +133,7 @@ With Pro, you can also report on a **day**, **week** or **custom** range, see yo
 
 **Regular payments.** With Pro, **Regular payments** (`Ctrl+Shift+G`) keeps your subscriptions, bills, rent, mortgage, loans and insurance, and money that comes in regularly, such as rent received, interest or pay. One list shows both, with **Money in** and **Money out** columns, and the cards show what is left over. Add one yourself, or accept a suggestion made from payments that repeat; nothing is added by itself. Each has a category, how often it is paid (weekly to yearly, including half-yearly, and monthly in chosen months only, such as council tax over ten), and what happens when the date falls on a weekend. Penzo links your imported transactions to it, tells you when the amount changes (unless you mark it as varying) and when a payment is missed, and shows monthly and yearly totals, also under **Reporting**. Add the **Upcoming payments** and **Amount changes** widgets to Home. Bank holidays are not taken into account. If Pro ends, your regular payments can still be read. To link a payment Penzo did not match, choose **Link to regular payment** from its menu on **Transactions**; a regular payment’s own **Transactions** lists what is linked, where you can unlink any.
 
-**Missing items.** With Pro, the **Missing items** widget on Home lists missed regular payments and money not received, and each of your accounts that has a month with no statement; choose an account name to open **Accounts**. In **Track** mode you can mark a month as nothing to import. New profiles start with it; on a page you have already arranged, add it with the gear and then **+**.
+**Missing items.** With Pro, the **Missing items** widget on Home lists missed regular payments and money not received, and each of your accounts that has a month with no statement; choose an account name to open **Accounts**. In **Track** mode you can mark a month as nothing to import. Add it with the gear and then **+**.
 
 **Currency widgets.** On Home, open the gear, then **Add widget**, and pick **Currency overview** (balances, money in and out) or **Net worth** (what you own less what you owe, and how it moved over the period) (Pro). Each widget's settings choose its currency, period and size.
 
@@ -175,7 +175,7 @@ Accounts over the limit, for example after a Pro licence ends, are read-only but
 
 **Plan usage**, on the Free plan, shows how much of each limit you have used. The admin can go from it to **Plans & features**.
 
-New profiles start with both widgets. If you have already arranged your page, add them with the gear and then **+**.
+Plan usage is for the admin only, and **Transfers to review** is offered with Pro. New profiles start with both widgets. If you have already arranged your page, add them with the gear and then **+**.
 
 **Recent transactions** lists your latest 5 or 10, from all accounts or one; choose a row to go to **Transactions**. It takes the place of Recent activity.
 
@@ -190,6 +190,8 @@ The admin can show the whole family's in all three, and amounts stay hidden unti
 **Money in / Money out** shows what came in, went out and was left over the period, as totals, or by account or bank; Pro adds a monthly trend, top categories and merchants, and compares each figure with the period before. Set a card to money in, money out or both, and add a second one if you like. To add a widget, use the gear and then **+**.
 
 **Total balance** adds up your open accounts, one total for each currency, broken down by account type; choose a type to see its accounts. Its **⋮** button can show just the total, your top 3 or 5 accounts or all of them, choose which accounts count, and set the size and currency; the admin can include the whole family. Accounts without an opening balance are left out, and credit card debt is subtracted.
+
+Choose each widget's size in its settings: Square (1 × 1), Tall (1 × 2), Wide (2 × 1), Large (2 × 2) or Full width (3 × 2). A size is the most a widget takes: with less to show it is shorter. With more, it shows only what fits and **View all** opens the page with everything.
 
 A banner greets you by name, with a picture and a short line that follow the time of day, the season (worked out from your device's time zone), weekends and month ends, a few fixed holidays such as New Year and Christmas, and your birthday.
 

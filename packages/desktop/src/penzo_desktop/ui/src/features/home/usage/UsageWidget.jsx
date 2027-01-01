@@ -33,14 +33,21 @@ export default function UsageWidget({ settings, onChange }) {
   }
 
   return (
-    <SizedWidget icon="speedometer2" title="Plan usage" subtitle="Free" {...{ settings, onChange }}>
+    <SizedWidget
+      icon="speedometer2"
+      title="Plan usage"
+      subtitle="Free"
+      {...{ settings, onChange }}
+      // The plans page is the admin's.
+      footer={
+        upgrade?.admin && (
+          <button type="button" className="widget-link" onClick={upgrade.open}>
+            Plans &amp; features <Icon name="arrow-right" />
+          </button>
+        )
+      }
+    >
       {body}
-      {/* The plans page is the admin's. */}
-      {upgrade?.admin && (
-        <button type="button" className="widget-link" onClick={upgrade.open}>
-          Plans &amp; features <Icon name="arrow-right" />
-        </button>
-      )}
     </SizedWidget>
   );
 }

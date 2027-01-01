@@ -7,7 +7,7 @@ export default function TransfersSettings({ settings, admin, pro, onChange, onCl
   return (
     <WidgetSettings name="Transfers" {...{ settings, onChange, onClose }}>
       {(draft, set) => (
-        <>
+        <div className="setting-pair">
           {admin && <ScopeChoice label="Whose money" value={draft.scope} onChange={set('scope')} />}
           <ProChoice
             label="Show"
@@ -18,7 +18,7 @@ export default function TransfersSettings({ settings, admin, pro, onChange, onCl
             refusal="The summary by route needs Pro."
             onChange={set('routes')}
           />
-        </>
+        </div>
       )}
     </WidgetSettings>
   );

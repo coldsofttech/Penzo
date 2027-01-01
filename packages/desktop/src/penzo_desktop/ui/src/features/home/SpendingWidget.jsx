@@ -1,4 +1,4 @@
-import { useContext, useRef, useState } from 'react';
+import { useContext, useState } from 'react';
 import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
@@ -38,11 +38,7 @@ export default function SpendingWidget({ period: pagePeriod, settings, admin, on
   const currency = pickCurrency(currencies, settings.currency, mainCurrency);
   const money = (minor) => format(minor, currency);
 
-  // Fewer rows must not shorten the page, which would make it jump.
-  const content = useRef(null);
-  const [held, setHeld] = useState({ period, height: 0 });
   const show = (category) => {
-    if (category) setHeld({ period, height: content.current.offsetHeight });
     setActive('');
     setParent(category);
   };
@@ -91,9 +87,7 @@ export default function SpendingWidget({ period: pagePeriod, settings, admin, on
       onBack={parent ? () => show(null) : undefined}
       onSettings={() => setEditing(true)}
     >
-      <div ref={content} style={{ minHeight: held.period === period ? held.height : 0 }}>
-        {body}
-      </div>
+      {body}
       {editing && (
         <SpendingSettings
           {...{ settings, currencies, admin, onChange }}

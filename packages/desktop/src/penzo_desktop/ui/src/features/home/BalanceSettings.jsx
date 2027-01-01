@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
-import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import SelectField from '../../shared/components/SelectField/SelectField.jsx';
-import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
+import AccountPicks from './AccountPicks.jsx';
 import { CurrencyField, ScopeChoice } from './settingsFields.jsx';
-import { SIZES } from './sizes.js';
 import { useAccounts } from './useAccounts.js';
+import SizeField from './SizeField.jsx';
+import { removeWidget } from './removeWidget.js';
 
 const SHOWS = [
   { value: 'total', label: 'Total only' },
@@ -24,10 +24,6 @@ export default function BalanceSettings({ settings, admin, onChange, onClose }) 
   const { accounts, error } = useAccounts(admin && draft.scope === 'family');
   const open = (accounts ?? []).filter((each) => !each.closed_at);
   const codes = open.map((each) => each.currency);
-  const count = (id, counted) =>
-    set('excluded')(
-      counted ? draft.excluded.filter((each) => each !== id) : [...draft.excluded, id],
-    );
   const done = (changes) => {
     onChange(changes);
     onClose();
@@ -38,31 +34,25 @@ export default function BalanceSettings({ settings, admin, onChange, onClose }) 
       icon="sliders"
       title="Widget settings"
       subtitle="Total balance"
-      extra={{ label: 'Remove widget', onClick: () => done({ hidden: true }) }}
+      extra={removeWidget(done)}
       onCancel={onClose}
       onSave={() => done(draft)}
     >
-      <SelectField label="Size" value={draft.size} options={SIZES} onChange={set('size')} />
+      <SizeField value={draft.size} onChange={set('size')} />
       <div className="setting-pair">
         <SelectField label="Show" value={draft.show} options={SHOWS} onChange={set('show')} />
         <CurrencyField value={draft.currency} codes={codes} onChange={set('currency')} />
       </div>
-      {admin && <ScopeChoice label="Whose accounts" value={draft.scope} onChange={set('scope')} />}
-      <fieldset className="account-picks">
-        <legend>Which accounts</legend>
-        {error && <ErrorBanner message={error} />}
-        {!accounts && !error && <Skeleton />}
-        {open.map((account) => (
-          <label key={account.id}>
-            <input
-              type="checkbox"
-              checked={!draft.excluded.includes(account.id)}
-              onChange={(event) => count(account.id, event.target.checked)}
-            />
-            {account.name} <span className="muted">{account.currency}</span>
-          </label>
-        ))}
-      </fieldset>
+      <div className="setting-pair">
+        {admin && (
+          <ScopeChoice label="Whose accounts" value={draft.scope} onChange={set('scope')} />
+        )}
+        <AccountPicks
+          {...{ accounts, error }}
+          excluded={draft.excluded}
+          onChange={set('excluded')}
+        />
+      </div>
     </EditDialog>
   );
 }

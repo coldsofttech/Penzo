@@ -2,12 +2,12 @@ import { useCallback, useState } from 'react';
 import { getSpending } from '../../api/transactions/index.js';
 import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
-import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import { useLoaded } from '../../hooks/useLoaded.js';
 import Choice from './Choice.jsx';
 import { CurrencyField } from './settingsFields.jsx';
-import { SIZES } from './sizes.js';
 
+import SizeField from './SizeField.jsx';
+import { removeWidget } from './removeWidget.js';
 /** What the spending chart can be set to. Nothing changes until it is saved. */
 export default function ChartSettings({ title, range, settings, onChange, onClose }) {
   const [draft, setDraft] = useState(settings);
@@ -25,38 +25,40 @@ export default function ChartSettings({ title, range, settings, onChange, onClos
       icon="sliders"
       title="Widget settings"
       subtitle={title}
-      extra={{ label: 'Remove widget', onClick: () => done({ hidden: true }) }}
+      extra={removeWidget(done)}
       onCancel={onClose}
       onSave={() => done(draft)}
     >
       {error && <ErrorBanner message={error} />}
       <div className="setting-pair">
-        <SelectField label="Size" value={draft.size} options={SIZES} onChange={set('size')} />
+        <SizeField value={draft.size} onChange={set('size')} />
         <CurrencyField
           value={draft.currency}
           codes={[...new Set(rows.map((row) => row.currency))]}
           onChange={set('currency')}
         />
       </div>
-      <Choice
-        label="Chart"
-        options={[
-          ['donut', 'Donut'],
-          ['pie', 'Pie'],
-          ['bar', 'Bar'],
-        ]}
-        value={draft.kind}
-        onChange={set('kind')}
-      />
-      <Choice
-        label="Spending by"
-        options={[
-          ['category', 'Categories'],
-          ['merchant', 'Merchants'],
-        ]}
-        value={draft.by}
-        onChange={set('by')}
-      />
+      <div className="setting-pair">
+        <Choice
+          label="Chart"
+          options={[
+            ['donut', 'Donut'],
+            ['pie', 'Pie'],
+            ['bar', 'Bar'],
+          ]}
+          value={draft.kind}
+          onChange={set('kind')}
+        />
+        <Choice
+          label="Spending by"
+          options={[
+            ['category', 'Categories'],
+            ['merchant', 'Merchants'],
+          ]}
+          value={draft.by}
+          onChange={set('by')}
+        />
+      </div>
       {draft.kind !== 'bar' && (
         <label className="check-row">
           <input

@@ -2,12 +2,19 @@ import SelectField from '../../../shared/components/SelectField/SelectField.jsx'
 import ProChoice from '../ProChoice.jsx';
 import { ScopeChoice } from '../settingsFields.jsx';
 import WidgetSettings from '../WidgetSettings.jsx';
-import AccountPicks from './AccountPicks.jsx';
+import AccountPicks from '../AccountPicks.jsx';
+import { useOwnedAccounts } from './useBalances.js';
 
 const ORDERS = [
   { value: 'balance', label: 'Largest balance first' },
   { value: 'name', label: 'Name' },
 ];
+
+// Follows the scope chosen in the dialog, which may not be saved yet.
+function OwnedPicks({ everyone, ...picks }) {
+  const { data, error } = useOwnedAccounts(everyone);
+  return <AccountPicks accounts={data} error={error} {...picks} />;
+}
 
 /** What the account balances widget can be set to. */
 export default function AccountsSettings({ settings, admin, pro, onChange, onClose }) {
@@ -21,9 +28,6 @@ export default function AccountsSettings({ settings, admin, pro, onChange, onClo
             options={ORDERS}
             onChange={set('sort')}
           />
-          {admin && (
-            <ScopeChoice label="Whose accounts" value={draft.scope} onChange={set('scope')} />
-          )}
           <ProChoice
             label="Balance trend"
             free={{ label: 'Balances only', icon: 'wallet2' }}
@@ -42,11 +46,16 @@ export default function AccountsSettings({ settings, admin, pro, onChange, onClo
             refusal="Grouping by bank or company needs Pro."
             onChange={set('grouped')}
           />
-          <AccountPicks
-            everyone={admin && draft.scope === 'family'}
-            excluded={draft.excluded}
-            onChange={set('excluded')}
-          />
+          <div className="setting-pair">
+            {admin && (
+              <ScopeChoice label="Whose accounts" value={draft.scope} onChange={set('scope')} />
+            )}
+            <OwnedPicks
+              everyone={admin && draft.scope === 'family'}
+              excluded={draft.excluded}
+              onChange={set('excluded')}
+            />
+          </div>
         </>
       )}
     </WidgetSettings>

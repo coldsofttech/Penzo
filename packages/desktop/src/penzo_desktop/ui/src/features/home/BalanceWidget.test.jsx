@@ -57,7 +57,8 @@ it('leaves out the accounts the settings untick', async () => {
   show({ show: 'top3' }, onChange);
   await screen.findByText('Everyday');
   await userEvent.click(screen.getByRole('button', { name: 'Total balance settings' }));
-  await userEvent.click(screen.getByRole('checkbox', { name: /Card/ }));
+  await userEvent.click(await screen.findByRole('combobox', { name: 'Which accounts' }));
+  await userEvent.click(screen.getByRole('option', { name: /Card/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Save' }));
   expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ excluded: ['Card'] }));
 });
@@ -68,10 +69,12 @@ it('lists the accounts of whose are picked before saving', async () => {
   );
   render(<BalanceWidget settings={BALANCE_DEFAULTS} admin onChange={vi.fn()} />);
   await userEvent.click(screen.getByRole('button', { name: 'Total balance settings' }));
-  expect(await screen.findByRole('checkbox', { name: /Mine only/ })).toBeTruthy();
+  await userEvent.click(await screen.findByRole('combobox', { name: 'Which accounts' }));
+  expect(await screen.findByRole('option', { name: /Mine only/ })).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: 'Family' }));
-  expect(await screen.findByRole('checkbox', { name: /Theirs/ })).toBeTruthy();
-  expect(screen.queryByRole('checkbox', { name: /Mine only/ })).toBeNull();
+  await userEvent.click(await screen.findByRole('combobox', { name: 'Which accounts' }));
+  expect(await screen.findByRole('option', { name: /Theirs/ })).toBeTruthy();
+  expect(screen.queryByRole('option', { name: /Mine only/ })).toBeNull();
 });
 
 it('totals by bank or company and opens one', async () => {

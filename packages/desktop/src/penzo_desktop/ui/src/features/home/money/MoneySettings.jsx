@@ -4,8 +4,10 @@ import ListSelect from '../../../shared/components/ListSelect/ListSelect.jsx';
 import SelectField from '../../../shared/components/SelectField/SelectField.jsx';
 import { PERIOD_OPTIONS } from '../../transactions/periods.js';
 import Choice from '../Choice.jsx';
+import ProNotice from '../ProNotice.jsx';
 import { CurrencyField, ScopeChoice } from '../settingsFields.jsx';
-import { SIZES } from '../sizes.js';
+import SizeField from '../SizeField.jsx';
+import { removeWidget } from '../removeWidget.js';
 
 export const PRO_SHOWS = ['trend', 'category', 'merchant'];
 
@@ -17,11 +19,6 @@ const SHOWS = [
   { value: 'category', label: 'Top categories', icon: 'tag' },
   { value: 'merchant', label: 'By merchant', icon: 'shop' },
 ];
-
-// A square money widget shows everything chosen, not only the summary.
-const MONEY_SIZES = SIZES.map((size) =>
-  size.value === 'square' ? { ...size, label: 'Square: one column' } : size,
-);
 
 /** What a money widget can be set to. Nothing changes until it is saved. */
 export default function MoneySettings(props) {
@@ -44,28 +41,31 @@ export default function MoneySettings(props) {
       icon="sliders"
       title="Widget settings"
       subtitle="Money in / Money out"
-      extra={{ label: 'Remove widget', onClick: () => done({ hidden: true }) }}
+      extra={removeWidget(done)}
       onCancel={onClose}
       onSave={() => done(draft)}
     >
-      <Choice
-        label="Money"
-        options={[
-          ['in', 'In'],
-          ['out', 'Out'],
-          ['both', 'Both'],
-        ]}
-        value={draft.view}
-        onChange={set('view')}
-      />
+      <div className="setting-pair">
+        <Choice
+          label="Money"
+          options={[
+            ['in', 'In'],
+            ['out', 'Out'],
+            ['both', 'Both'],
+          ]}
+          value={draft.view}
+          onChange={set('view')}
+        />
+        {admin && <ScopeChoice label="Whose money" value={draft.scope} onChange={set('scope')} />}
+      </div>
       <ListSelect
         label="Show"
         value={draft.show}
         options={SHOWS.map((each) => ({ ...each, pro: !pro && PRO_SHOWS.includes(each.value) }))}
         onChoose={choose}
       />
-      {refused && <p role="alert">Monthly trend, top categories and merchants need Pro.</p>}
-      <SelectField label="Size" value={draft.size} options={MONEY_SIZES} onChange={set('size')} />
+      {refused && <ProNotice message="Monthly trend, top categories and merchants need Pro." />}
+      <SizeField value={draft.size} onChange={set('size')} />
       <div className="setting-pair">
         <SelectField
           label="Widget period"
@@ -75,7 +75,6 @@ export default function MoneySettings(props) {
         />
         <CurrencyField value={draft.currency} codes={currencies} onChange={set('currency')} />
       </div>
-      {admin && <ScopeChoice label="Whose money" value={draft.scope} onChange={set('scope')} />}
     </EditDialog>
   );
 }

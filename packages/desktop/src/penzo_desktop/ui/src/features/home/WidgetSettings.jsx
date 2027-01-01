@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
-import SelectField from '../../shared/components/SelectField/SelectField.jsx';
-import { SIZES } from './sizes.js';
 
+import SizeField from './SizeField.jsx';
+import { removeWidget } from './removeWidget.js';
 /**
  * The popup of a list widget's settings: its size, then what `children` adds. `children` is
  * given the settings being edited and `set(name)`. Nothing changes until it is saved.
@@ -20,11 +20,11 @@ export default function WidgetSettings({ name, settings, onChange, onClose, chil
       icon="sliders"
       title="Widget settings"
       subtitle={name}
-      extra={{ label: 'Remove widget', onClick: () => done({ hidden: true }) }}
+      extra={removeWidget(done)}
       onCancel={onClose}
       onSave={() => done(draft)}
     >
-      <SelectField label="Size" value={draft.size} options={SIZES} onChange={set('size')} />
+      <SizeField value={draft.size} onChange={set('size')} />
       {children(draft, set)}
     </EditDialog>
   );
