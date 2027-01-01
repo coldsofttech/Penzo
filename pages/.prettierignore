@@ -1,0 +1,5 @@
+node_modules/
+dist/
+package-lock.json
+# Written by packages/desktop/scripts/generate_plans.py.
+plans.json

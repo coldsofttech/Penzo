@@ -55,3 +55,13 @@ for the release steps. See also [Security](security.md).
 The list is `ui/src/config/shortcuts.json`; the key handler and the Help tab both read it.
 To give a control a shortcut, spread `shortcutProps(id)` on it. Pro add-ons set
 `data-shortcut="<id>"` on their own controls.
+
+## Plans comparison
+
+`pages/plans.json` is the one source of the Free and Pro comparison, for the desktop app and the
+website. Edit its `note` and `sections`; the `plans` pre-commit hook fills `values` from core and
+copies the file to `ui/src/config/plans.json`. To run it by hand:
+`uv run python packages/desktop/scripts/generate_plans.py`. Don't edit `values` or the copy.
+
+A `{path}` in a cell is filled from `values` (the desktop uses the running app's values instead).
+When a value is `null`, show the cell's `unknown` text, or "More".

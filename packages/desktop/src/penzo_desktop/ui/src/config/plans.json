@@ -1,0 +1,477 @@
+{
+  "note": "The 14-day trial adds only Pro’s families and profiles, banks and companies, categories and accounts.",
+  "sections": [
+    {
+      "title": "Limits",
+      "icon": "speedometer2",
+      "rows": [
+        {
+          "name": "Families on one computer",
+          "free": "{limits.families}",
+          "pro": "No limit"
+        },
+        {
+          "name": "Adult / junior profiles per family",
+          "free": "{limits.profiles.adult} / {limits.profiles.junior}",
+          "pro": "No limit"
+        },
+        {
+          "name": "Current accounts (adult / junior)",
+          "free": "{limits.accounts.adult.current} / {limits.accounts.junior.current}",
+          "pro": "No limit"
+        },
+        {
+          "name": "Savings and other accounts (adult / junior)",
+          "free": "{limits.accounts.adult.savings} / {limits.accounts.junior.savings}",
+          "pro": "No limit"
+        },
+        {
+          "name": "Credit card and finance accounts (adult / junior)",
+          "free": "{limits.accounts.adult.credit} / {limits.accounts.junior.credit}",
+          "pro": "No limit"
+        },
+        {
+          "name": "Your own banks and companies",
+          "free": "{limits.custom_institutions}",
+          "pro": "No limit"
+        },
+        {
+          "name": "Your own merchants",
+          "free": "{limits.custom_merchants}",
+          "pro": "No limit"
+        },
+        {
+          "name": "Your own categories",
+          "free": "{limits.custom_categories}",
+          "pro": "No limit"
+        },
+        {
+          "name": "Your own subcategories, per category",
+          "free": "{limits.subcategories}",
+          "pro": "No limit"
+        }
+      ]
+    },
+    {
+      "title": "Built-in content",
+      "icon": "collection",
+      "rows": [
+        {
+          "name": "Banks and companies",
+          "free": {
+            "figure": "{content.institutions.free}",
+            "about": "Five leading banks each in the UK (Monzo, HSBC, Lloyds, Barclays, NatWest), India (HDFC, ICICI, SBI, Axis, Kotak) and the US (Chase, Bank of America, Wells Fargo, Citi, Capital One)"
+          },
+          "pro": {
+            "figure": "{content.institutions.pro}",
+            "about": "Adds more UK banks, building societies and cards (such as Santander, Nationwide, Halifax, Starling, American Express) and payment services (such as PayPal, Wise, Klarna, Paytm)"
+          }
+        },
+        {
+          "name": "Categories / subcategories",
+          "free": {
+            "figure": "{content.categories.free} / {content.subcategories.free}",
+            "about": "The everyday essentials"
+          },
+          "pro": {
+            "figure": "{content.categories.pro} / {content.subcategories.pro}",
+            "about": "Adds areas such as eating out, shopping, health, insurance, holidays, savings and tax"
+          }
+        },
+        {
+          "name": "Category icons",
+          "free": {
+            "figure": "{content.icons.free}"
+          },
+          "pro": {
+            "figure": "{content.icons.pro}"
+          }
+        },
+        {
+          "name": "Profile avatars",
+          "free": {
+            "figure": "{content.avatars.free}"
+          },
+          "pro": {
+            "figure": "{content.avatars.pro}"
+          }
+        },
+        {
+          "name": "Merchant types",
+          "free": {
+            "figure": "{content.merchant_types.free}",
+            "about": "Shop, utility, transport, person, company, other"
+          },
+          "pro": {
+            "figure": "{content.merchant_types.pro}",
+            "about": "Adds types such as food and drink, travel, healthcare, subscription and government"
+          }
+        },
+        {
+          "name": "Recognised merchants",
+          "free": {
+            "figure": "{content.merchants.free}",
+            "about": "Common names"
+          },
+          "pro": {
+            "figure": "More",
+            "about": "Adds worldwide names and local lists for the UK, India and the US"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Features",
+      "icon": "stars",
+      "rows": [
+        {
+          "name": "CSV and PDF statement import",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Import several files at once",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Running balance check on import",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Encrypted copy of each imported statement, included in the family export",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Latest balance of each account, with its date",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Statement history on each account",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "View an original CSV or PDF statement",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Masked sample of a statement that is not read correctly, to send to support",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Undo a whole statement import",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Delete a single imported transaction",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Regular payments, with suggestions, amount changes and missed payments",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Find and track months with no statement, with a Home widget",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Change one transaction’s category",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Change many at once",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Approve, merge and dismiss many at once",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Export transactions to CSV",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Export transactions to Excel and PDF",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Export your family’s own data as CSV or JSON",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Remote: use Penzo from your phone or another computer while it is open",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Remote over your network (LAN), Tailscale or Cloudflared",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Remote connection by QR code, with an optional pairing code",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Suggested transfers and card payments",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Link refunds to their payments",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Family main currency",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Exchange rate and fee on your transfers between currencies",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Accounts that hold several currencies",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Show balances and totals converted into one currency",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Automatic exchange rates (Frankfurter)",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Past transactions converted at their date’s rate",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Fixed or manual rates for each currency pair",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Exchange rates kept for offline use",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Rules engine: built-in categorisation rules",
+          "free": {
+            "figure": "Basic: {content.rules.free} rules",
+            "about": "Common income such as salary, interest and refunds, household bills, transport, groceries, cash and transfers"
+          },
+          "pro": {
+            "figure": "Advanced: {content.rules.pro} rules",
+            "about": "Everything in Free, plus eating out, shopping, health, insurance, savings, loans, tax, subscriptions, holidays and more, with UK, US and India bank wording",
+            "unknown": "Advanced"
+          }
+        },
+        {
+          "name": "Rules engine: your own rules, with previews and past updates",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Rules engine: shows why a transaction has its category",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Rules engine: learns from your category changes",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Rules engine: files repeating payments",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Your own merchant keywords",
+          "free": false,
+          "pro": true
+        }
+      ]
+    },
+    {
+      "title": "Views and reporting",
+      "icon": "bar-chart",
+      "rows": [
+        {
+          "name": "Home summary: income, spending, left and top categories",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Report by month and year",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Spending by category and subcategory table",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Choose the day months start on",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Views follow profile visibility",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Report by day, week or custom range",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Choose the day weeks start on",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Calendar with daily totals",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Donut, pie and bar charts, with a Home widget",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Column, treemap, trend and stacked charts",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Charts that open into subcategories and merchants",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Report grouped by account",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Money in / Money out by account or bank",
+          "free": true,
+          "pro": true
+        },
+        {
+          "name": "Money in / Money out trend, top categories and merchants",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Compare with the period before",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Account balance trends and grouping by bank",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Transfer totals by route",
+          "free": false,
+          "pro": true
+        },
+        {
+          "name": "Currency overview and net worth widgets",
+          "free": false,
+          "pro": true
+        }
+      ]
+    }
+  ],
+  "values": {
+    "limits": {
+      "families": 1,
+      "custom_institutions": 5,
+      "custom_merchants": 5,
+      "custom_categories": 5,
+      "subcategories": 5,
+      "profiles": {
+        "adult": 2,
+        "junior": 1
+      },
+      "accounts": {
+        "adult": {
+          "current": 1,
+          "savings": 2,
+          "credit": 1
+        },
+        "junior": {
+          "current": 0,
+          "savings": 1,
+          "credit": 0
+        }
+      }
+    },
+    "content": {
+      "institutions": {
+        "free": 15,
+        "pro": null
+      },
+      "categories": {
+        "free": 8,
+        "pro": null
+      },
+      "subcategories": {
+        "free": 32,
+        "pro": null
+      },
+      "icons": {
+        "free": 41,
+        "pro": null
+      },
+      "avatars": {
+        "free": 10,
+        "pro": null
+      },
+      "merchant_types": {
+        "free": 6,
+        "pro": null
+      },
+      "merchants": {
+        "free": 40,
+        "pro": null
+      },
+      "rules": {
+        "free": 26,
+        "pro": null
+      }
+    }
+  }
+}

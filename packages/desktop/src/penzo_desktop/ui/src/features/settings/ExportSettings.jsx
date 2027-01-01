@@ -1,18 +1,27 @@
 import { useState } from 'react';
 import { exportFamily } from '../../api/exports/index.js';
 import { useAction } from '../../hooks/useAction.js';
+import { useAddonActions } from '../../hooks/useAddonActions.js';
 import ActionsMenu from '../../shared/components/ActionsMenu/ActionsMenu.jsx';
+import { useAddon } from '../../shared/components/AddonSlot/useAddon.js';
 import CardHeading from '../../shared/components/CardHeading/CardHeading.jsx';
 import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import { useExports } from '../../shared/exports.js';
 
-const INCLUDED = [
+/** What the zip holds, naming the Pro lists only to those who have them. */
+const included = ({ rules, regular }) => [
   ['Family settings', 'name, tax region, currency and start days'],
   ['Profiles', 'everyone in the family, including archived ones'],
   ['Accounts', 'every account, including closed ones'],
   ['Transactions', 'from all accounts and profiles'],
-  ['Your own lists', 'banks and companies, merchants, categories and rules that you added'],
+  [
+    'Your own lists',
+    rules
+      ? 'banks and companies, merchants, categories and rules that you added'
+      : 'banks and companies, merchants and categories that you added',
+  ],
+  ...(regular ? [['Regular payments and income', 'the ones you saved']] : []),
   ['Original statements', 'the files you imported, and a list of what each one belongs to'],
 ];
 
@@ -27,6 +36,8 @@ export default function ExportSettings() {
   const [asking, setAsking] = useState('');
   const exports = useExports();
   const { run, error, busy, clear } = useAction();
+  const rules = Boolean(useAddon('category-rules'));
+  const regular = useAddonActions()('regular-payments.save');
 
   const make = () => {
     const format = asking;
@@ -64,7 +75,7 @@ export default function ExportSettings() {
         </p>
         <h3>Export includes</h3>
         <ul>
-          {INCLUDED.map(([name, detail]) => (
+          {included({ rules, regular }).map(([name, detail]) => (
             <li key={name}>
               <strong>{name}</strong>: {detail}
             </li>

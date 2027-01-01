@@ -55,6 +55,12 @@ repos:
         language: system
         files: ^packages/((api|core)/src/|api/(scripts/export_openapi\.py|docs/openapi\.json)$)
         pass_filenames: false
+      - id: plans
+        name: plans comparison
+        entry: uv run python packages/desktop/scripts/generate_plans.py
+        language: system
+        files: ^(pages/plans\.json|packages/desktop/(scripts/generate_plans\.py|src/penzo_desktop/ui/src/config/plans\.json)|packages/core/src/penzo/(_config/|profiles/|licensing/_plans\.py|addons/_limits\.py))
+        pass_filenames: false
       - id: mypy
         name: mypy
         entry: uv run mypy

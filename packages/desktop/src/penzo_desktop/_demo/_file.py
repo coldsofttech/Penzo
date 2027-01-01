@@ -19,8 +19,21 @@ _DATA: _Fields = (
         "merchants": list,
     },
 )
-_ADMIN: _Fields = ({"name": str, "age": int}, {"accounts": list})
-_MEMBER: _Fields = ({"name": str, "type": str, "age": int}, {"avatar": str, "accounts": list})
+_PROFILE: dict[str, type] = {"accounts": list, "rules": list, "regular_payments": list}
+_ADMIN: _Fields = ({"name": str, "age": int}, _PROFILE)
+_MEMBER: _Fields = ({"name": str, "type": str, "age": int}, {"avatar": str, **_PROFILE})
+_RULE: _Fields = ({"text": str, "category": str}, {"subcategory": str})
+_REGULAR: _Fields = (
+    {
+        "account": str,
+        "name": str,
+        "amount_minor": int,
+        "frequency": str,
+        "category": str,
+        "day_of_month": int,
+    },
+    {"subcategory": str, "direction": str, "merchant": str},
+)
 _INSTITUTION: _Fields = ({"name": str, "kind": str}, {"country": str})
 _CATEGORY: _Fields = ({"name": str}, {"type": str, "icon": str, "subcategories": list})
 _SUBCATEGORY: _Fields = ({"name": str}, {"icon": str})
@@ -121,6 +134,12 @@ def _check_data(data: Any) -> dict[str, Any]:
     for member in members:
         _check(member, _MEMBER, "a member")
     for profile in (data["admin"], *members):
+        for rule in profile.get("rules", []):
+            _check(rule, _RULE, "a rule")
+        for payment in profile.get("regular_payments", []):
+            _check(payment, _REGULAR, "a regular payment")
+            if not 1 <= payment["day_of_month"] <= 28:
+                raise _DemoDataError("'day_of_month' must be from 1 to 28")
         for account in profile.get("accounts", []):
             _check(account, _ACCOUNT, "an account")
             for transaction in account.get("transactions", []):

@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Demo data files can set up rules and regular payments.
+- Penzo has a website with its features, screenshots, a Free and Pro comparison and install steps.
+- The full family export includes your regular payments and regular income.
+- The full family export leaves out files that would be empty.
+- **Settings › Export** lists rules and regular payments as included only with Pro.
+- Pro: export the **Regular payments** list to CSV, Excel or PDF, and see which regular payment each transaction belongs to in exports.
 - Log files that keep money and personal details out, with the log mode and how long they are kept under **Settings › Family**.
 - Pro: make a masked sample of a statement that is not read correctly, to send to support for a new bank layout.
 - **Plans & features** lists masked statement samples and deleting a transaction.
@@ -230,6 +236,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Demo data files with a member who has no avatar now load.
 - Notification dates are shown the British way, whatever the computer’s language.
 - Pro: Apple iCloud payments are filed under the merchant Apple, not a separate iCloud.
 - The notification count stays over the bell when the sidebar is expanded.

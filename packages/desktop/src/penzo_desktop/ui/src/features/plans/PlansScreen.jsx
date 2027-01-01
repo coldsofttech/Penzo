@@ -5,7 +5,7 @@ import Icon from '../../shared/components/Icon/Icon.jsx';
 import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
 import PlanTable from './PlanTable.jsx';
-import { contentRows, featureRows, limitRows, reportingRows } from './rows.js';
+import { NOTE, sections } from './rows.js';
 
 /** What Free and Pro give, side by side. For the admin. */
 export default function PlansScreen({ onViewLicense }) {
@@ -33,34 +33,12 @@ export default function PlansScreen({ onViewLicense }) {
       {!data && !error && <Skeleton />}
       {data && (
         <>
-          <PlanTable
-            title="Limits"
-            icon="speedometer2"
-            rows={limitRows(data.plans.limits)}
-            pro={data.pro}
-          />
-          <PlanTable
-            title="Built-in content"
-            icon="collection"
-            rows={contentRows(data.plans.content)}
-            pro={data.pro}
-          />
-          <PlanTable
-            title="Features"
-            icon="stars"
-            rows={featureRows(data.plans.content)}
-            pro={data.pro}
-          />
-          <PlanTable
-            title="Views and reporting"
-            icon="bar-chart"
-            rows={reportingRows()}
-            pro={data.pro}
-          />
+          {sections(data.plans).map((section) => (
+            <PlanTable key={section.title} {...section} pro={data.pro} />
+          ))}
           <p className="plans-note">
             <Icon name="info-circle" />
-            The 14-day trial adds only Pro’s families and profiles, banks and companies, categories
-            and accounts.
+            {NOTE}
           </p>
         </>
       )}

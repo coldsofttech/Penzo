@@ -1,0 +1,10 @@
+{
+  "rows": [
+    ["2025-12-29", "Sample Grocers", -2510, 97490],
+    ["2025-12-31", "Sample Inheritance Payment", 250000200, 250097690],
+    ["2026-01-01", "Sample Car Dealer", -3500100, 246597590],
+    ["2026-01-02", "Sample Furniture Company Exampletown Retail Park", -45200, 246552390],
+    ["2026-01-05", "Refund Sample Grocers", 760, 246553150],
+    ["2026-01-31", "Sample Coffee", -205, 246552945]
+  ]
+}

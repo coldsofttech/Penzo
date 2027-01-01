@@ -43,8 +43,11 @@ def _added(session: Session, table: Any, *conditions: Any) -> list[Any]:
     return list(session.scalars(query.order_by(table.created_at, table.id)))
 
 
-def _lists(family: FamilySession, owners: dict[Any, str]) -> dict[str, list[dict[str, Any]]]:
-    """Return the banks, merchants, categories and rules that the family's profiles added."""
+def _lists(
+    family: FamilySession, owners: dict[Any, str]
+) -> tuple[dict[str, list[dict[str, Any]]], dict[Any, str]]:
+    """Return the banks, merchants, categories and rules that the family's profiles added,
+    with every category's name by its id."""
     from sqlalchemy import select
 
     from penzo._db._vault_migrations._tables._category_tables import _CategoryRow, _MerchantRow
@@ -69,13 +72,14 @@ def _lists(family: FamilySession, owners: dict[Any, str]) -> dict[str, list[dict
             ],
             "rules": _rules(session, names, owners),
         }
-    return {
+    lists = {
         kind: [
             _readable(values, owner=owners.get(values["owner_id"], _SHARED_OWNER), **extra)
             for values, extra in rows
         ]
         for kind, rows in found.items()
     }
+    return lists, names
 
 
 def _family_settings(family: FamilySession) -> dict[str, Any]:
@@ -95,11 +99,16 @@ def _records(
     """Return every kind of record, by name, for every profile."""
     from penzo._db._table import _all_transactions, _amount
 
+    from .._regular import _links
+    from ._regular import _regular
+
     profiles = family.profiles.list(include_archived=True)
     owners = {each.id: each.name for each in profiles}
     accounts = family.accounts.list(include_closed=True, everyone=True)
     holders = {each.id: owners.get(each.profile_id) for each in accounts}
     transactions, _ = _all_transactions(family, descending=False, everyone=True)
+    linked = _links(family, everyone=True)
+    lists, categories = _lists(family, owners)
     return {
         "family_settings": [_family_settings(family)],
         "profiles": [_readable(_without(each, ("avatar",))) for each in profiles],
@@ -113,11 +122,13 @@ def _records(
                     **_without(each, ("editable", "has_statement")),
                     "amount": _amount(each.amount_minor, each.currency),
                     "statement_file": statement_files.get(each.id, ""),
+                    **({} if linked is None else {"regular_payment": linked.get(each.id, "")}),
                 },
                 profile=holders.get(each.account_id),
                 is_fee=each.fee_of_id is not None,
             )
             for each in transactions
         ],
-        **_lists(family, owners),
+        **lists,
+        **_regular(family, accounts, holders, categories),
     }

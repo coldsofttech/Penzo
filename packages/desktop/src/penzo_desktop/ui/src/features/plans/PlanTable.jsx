@@ -3,7 +3,7 @@ import PlanCell from './PlanCell.jsx';
 
 /**
  * One card comparing Free and Pro. `rows` are `[name, free, pro]`, and `pro` says which
- * plan is in use.
+ * plan is in use; leave it out to mark neither.
  */
 export default function PlanTable({ title, icon, rows, pro }) {
   const plan = (name, current) => (
@@ -20,8 +20,8 @@ export default function PlanTable({ title, icon, rows, pro }) {
             <Icon name={icon} />
             {title}
           </th>
-          {plan('Free', !pro)}
-          {plan('Pro', pro)}
+          {plan('Free', pro === false)}
+          {plan('Pro', pro === true)}
         </tr>
       </thead>
       <tbody>

@@ -155,3 +155,26 @@ Copy this to `.demo-data.json` and change it as you like.
   for `months` months (24 if left out).
 - The limits of your plan apply. On Free that is 5 categories of your own, 5 subcategories and
   5 merchants.
+
+## Rules and regular payments (Pro)
+
+The admin and each member can also have `rules` and `regular_payments`. Both need a Pro `license`.
+
+```json
+"rules": [{ "text": "weekly shop", "category": "Groceries" }],
+"regular_payments": [
+  {
+    "account": "Everyday",
+    "name": "Rent",
+    "amount_minor": 135000,
+    "frequency": "monthly",
+    "category": "Housing",
+    "direction": "out",
+    "day_of_month": 1
+  }
+]
+```
+
+A rule gives its `category` to transactions holding `text`. A regular payment names one of that
+person's accounts; `amount_minor` is positive, and `direction` is `out` (the default) or `in`.
+Both also take a `subcategory`, and a regular payment a `merchant`.

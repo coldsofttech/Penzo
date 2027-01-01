@@ -1,0 +1,10 @@
+{
+  "rows": [
+    ["2025-10-02", "SAMPLE GROCER", -1245, null],
+    ["2025-10-05", "SAMPLE COFFEE", -350, null],
+    ["2025-10-09", "SAMPLE FUEL", -6799, null],
+    ["2025-10-14", "SAMPLE PAYMENT RECEIVED", 25000, null],
+    ["2025-10-21", "SAMPLE STREAMING", -2199, null],
+    ["2025-10-27", "SAMPLE PHARMACY", -880, null]
+  ]
+}

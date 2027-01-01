@@ -13,6 +13,13 @@ def _plan_comparison(host: object) -> dict[str, Any]:
     A Pro count is ``None`` when the add-on that brings the content is not installed, or
     only lists it once licensed.
     """
+    from penzo.addons._discover import _load_addons
+
+    return _compare(_load_addons(host))
+
+
+def _compare(addons: list[Any]) -> dict[str, Any]:
+    """Return the comparison for these add-ons; with none, what Free alone knows."""
     from penzo._config import (
         _BUILTIN_RULES_FILE,
         _CATEGORIES_FILE,
@@ -21,11 +28,8 @@ def _plan_comparison(host: object) -> dict[str, Any]:
         _MERCHANTS_FILE,
         _load_table,
     )
-    from penzo.addons._discover import _load_addons
     from penzo.addons._limits import _addon_entries, _free_limits
     from penzo.profiles import Avatar
-
-    addons = _load_addons(host)
 
     def _content(free: list[Any], method: str) -> dict[str, int | None]:
         keys = {_key(entry) for entry in free}

@@ -39,7 +39,8 @@ def _table(records: list[dict[str, Any]]) -> bytes:
 def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
     """Return the zip holding everything the family entered, for the admin.
 
-    Each kind of record is one file, in ``file_format``: ``"csv"`` or ``"json"``. The
+    Each kind of record with entries is one file, in ``file_format``: ``"csv"`` or ``"json"``.
+    A kind with none has no file, only a count of 0 in ``manifest.json``. The
     original statements are under ``statements/``, listed by ``statement_files``. It is
     not encrypted. Sign-in details, passwords, deleted records and what Penzo ships
     with are left out.
@@ -75,6 +76,8 @@ def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
         }
         archive.writestr("manifest.json", _json(manifest))
         for name, found in records.items():
+            if not found:
+                continue
             content = _table(found) if file_format == "csv" else _json(found)
             archive.writestr(f"{name}.{file_format}", content)
     logging.getLogger(__name__).info("Exported a family as %s", file_format)
