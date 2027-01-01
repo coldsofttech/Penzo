@@ -88,7 +88,7 @@ class _FamilyManagement(_PlanLimits):
         from sqlalchemy import select
 
         from penzo._db._migrations._tables._sign_in_tables import _SignInRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from .._model import SignInProfile
 
@@ -116,7 +116,7 @@ class _FamilyManagement(_PlanLimits):
         from sqlalchemy import select
 
         from penzo._db._migrations._tables._family_tables import _FamilyRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from .._errors import FamilyError
 
@@ -152,7 +152,7 @@ class _FamilyManagement(_PlanLimits):
         from sqlalchemy import select
 
         from penzo._db._migrations._tables._family_tables import _FamilyRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from .._errors import FamilyError
         from ._policy import _writable_ids

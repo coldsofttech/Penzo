@@ -29,7 +29,7 @@ def _insert(
     from decimal import Decimal
 
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-    from penzo.data import new_id, utc_now
+    from penzo.data._helpers import new_id, utc_now
     from penzo.money._currency import _exponent
 
     from .._currency import _chosen_currency

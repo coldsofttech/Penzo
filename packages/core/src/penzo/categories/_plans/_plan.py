@@ -59,7 +59,7 @@ def _sync_plan(family: FamilySession) -> frozenset[str]:
 
     from penzo._config import _CATEGORIES_FILE, _load_array
     from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     from .._rows._seed import _key_id
 

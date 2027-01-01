@@ -5,8 +5,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from penzo.addons import _discover, set_guides_folder
+from penzo.addons import _discover
 from penzo.addons._guides import _guide_image, _guide_topics
+from penzo.addons._helpers import set_guides_folder
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

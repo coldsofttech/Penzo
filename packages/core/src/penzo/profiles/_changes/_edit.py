@@ -88,7 +88,7 @@ class _ProfileEditing(_ProfileStore):
 
     def _grow_up(self, row: _ProfileRow, date_of_birth: date | EllipsisType) -> None:
         """Turn a junior into an adult, checking the new or stored date of birth."""
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         from .._errors import ProfileError
         from .._validate import _check_date_of_birth

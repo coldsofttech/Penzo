@@ -74,6 +74,16 @@ The page shows the address and a QR code, and by default a pairing code that a d
 | `--activate-license FILE` | Install a licence file and exit. Needs the Pro add-ons. |
 | `--dev` | Reload the interface as you edit it. Needs Node.js; for development only. |
 
+## Exit codes
+
+Scripts and installers can check how `penzo-desktop` ended.
+
+| Code | Meaning |
+| --- | --- |
+| `0` | It closed normally (including with **Ctrl+C** while running), a licence was installed, or `--help` or `--version` was shown. |
+| `1` | Something failed: the app could not start, the licence was not installed or the demo data could not be used. |
+| `2` | An option was wrong or incomplete. |
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).

@@ -41,7 +41,7 @@ class _AccountStore:
     def _row(self, session: Session, account_id: str) -> _AccountRow:
         """Return one of the signed-in profile's accounts that has not been deleted."""
         from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from ._errors import AccountNotFoundError
 

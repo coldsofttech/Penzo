@@ -62,7 +62,14 @@ as they are on import. Removing a category moves its transactions to **Other**.
 
 ## Statement history
 
-`session.statements.list(account.id)` returns the account's statements, the latest period first, each with its `file_name`, `period_start`, `period_end`, `transactions` left and a `transaction_id` to open or undo it by.
+`session.statements.list(account.id)` returns the account's statements as `StatementRecord`s, the latest period first, each with its `file_name`, `period_start`, `period_end`, `transactions` left and a `transaction_id` to open or undo it by.
+
+`session.statements.open(transaction_id)` returns the original file as a `StatementFile`: its
+`file_name`, its `data` and, for your own account, the remembered PDF `password`.
+
+`session.transactions.import_of(transaction_id)` returns an `ImportedStatement`: the `file_name`,
+when it was imported (`imported_at`), the `rows` left, how many of those you `edited`, and their
+`amount_minor` and `currency`.
 
 ## Opening balance
 

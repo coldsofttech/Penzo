@@ -59,7 +59,7 @@ def _sign_in(
 
     from penzo._db._migrations._tables._family_tables import _FamilyRow
     from penzo._db._migrations._tables._sign_in_tables import _SignInRow
-    from penzo.data import parse_id
+    from penzo.data._helpers import parse_id
 
     from ._seal import _open_with_password
     from ._throttle import _open_family, _open_row

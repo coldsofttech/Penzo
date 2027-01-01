@@ -32,7 +32,7 @@ class _ProfileLifecycle(_ProfileStore):
             NotAllowedError: If the signed-in profile may not archive this one.
             ProfileError: If it is the admin.
         """
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         self._family._check_ready()
         with self._write() as session:
@@ -94,7 +94,7 @@ class _ProfileLifecycle(_ProfileStore):
             ProfileHasAccountsError: If it has accounts and neither choice was made.
         """
         from penzo.accounts._changes._removal import _settle
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
         from penzo.statements._keep import _discard_unused
 
         from .._errors import ProfileError
@@ -154,7 +154,7 @@ class _ProfileLifecycle(_ProfileStore):
         """
         from datetime import date
 
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         from .._errors import ProfileError
         from .._validate import _age, _age_rules

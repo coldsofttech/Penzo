@@ -145,7 +145,7 @@ class Categories(_Limited):
     def merge(self, item_id: str, into: str) -> None:
         """Replace a pending category with one the family has. Admin only."""
         from penzo.categories._errors import CategoryError
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         from ._plans._plan import _check_unlocked, _sync_plan
         from ._rows._learned_moves import _move_learned

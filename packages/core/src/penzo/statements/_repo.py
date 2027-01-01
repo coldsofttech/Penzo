@@ -43,7 +43,7 @@ class Statements:
         from sqlalchemy import select
 
         from penzo._db._vault_migrations._tables._ledger_tables import _StatementRow, _TxnRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
         from penzo.importers import StatementError
         from penzo.importers._reading._passwords import _remembered
 

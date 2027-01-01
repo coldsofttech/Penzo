@@ -134,7 +134,7 @@ class FamilySession(_SessionLists, _SessionSettings, _SessionHome, _SessionDelet
     def _enter(self, profile_id: str | None, must_change: bool) -> None:
         """Record who signed in. The encrypted database says who the admin is."""
         from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from .._management._setup import _ADMIN_KEY
 

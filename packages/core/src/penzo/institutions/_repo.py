@@ -121,7 +121,7 @@ class Institutions(_PendingInstitutions):
 
     def delete(self, institution_id: str) -> None:
         """Delete a custom institution. Accounts keep its name as typed text. Admin only."""
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         with self._write() as session:
             self._row(session, institution_id).deleted_at = utc_now()

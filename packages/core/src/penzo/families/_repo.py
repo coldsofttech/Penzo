@@ -70,7 +70,7 @@ class Families(_FamilyManagement, _FamilyAccess):
         import os
 
         from penzo._db._migrations._tables._family_tables import _FamilyRow
-        from penzo.data import new_id, utc_now
+        from penzo.data._helpers import new_id, utc_now
         from penzo.profiles._changes._new import _new_row
         from penzo.profiles._validate import _check_avatar_plan
 
@@ -117,7 +117,7 @@ class Families(_FamilyManagement, _FamilyAccess):
         from sqlalchemy import select
 
         from penzo._db._migrations._tables._family_tables import _FamilyRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         parsed = parse_id(family_id)
         with self._sessions() as session:

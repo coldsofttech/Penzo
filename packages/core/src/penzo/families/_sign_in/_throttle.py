@@ -30,7 +30,7 @@ def _claim_attempt(
     from sqlalchemy import select, update
 
     from penzo._config import _SETTINGS_FILE, _load_table
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     from .._errors import TooManyAttemptsError
 

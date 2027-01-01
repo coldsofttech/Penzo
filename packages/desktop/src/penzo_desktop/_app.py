@@ -94,7 +94,7 @@ def _run_ui(
     """
     import logging
 
-    from penzo.addons import set_guides_folder, set_sharing_host
+    from penzo.addons._helpers import set_guides_folder, set_sharing_host
 
     from ._sharing import _DesktopHost
 

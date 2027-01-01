@@ -3,6 +3,9 @@
 The HTTP API of Penzo. It runs on your own computer and, by default, only that computer can reach
 it.
 
+This API is there for the Penzo desktop app. Running it on its own, as below, is for
+development only.
+
 ## Requirements
 
 It needs Python 3.11 or newer.

@@ -163,7 +163,7 @@ class Merchants(_MerchantReview):
     def delete(self, merchant_id: str) -> None:
         """Remove a merchant. Those Penzo ships stay."""
         from penzo.categories import CategoryError
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         with self._write() as session:
             row = self._changeable(session, merchant_id)

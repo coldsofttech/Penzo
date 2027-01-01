@@ -45,7 +45,7 @@ def _history(family: FamilySession, account_id: str) -> tuple[StatementRecord, .
     from sqlalchemy import func, select
 
     from penzo._db._vault_migrations._tables._ledger_tables import _StatementRow, _TxnRow
-    from penzo.data import parse_id
+    from penzo.data._helpers import parse_id
     from penzo.importers import StatementError
 
     from ._view import _viewable

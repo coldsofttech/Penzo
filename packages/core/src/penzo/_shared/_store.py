@@ -47,7 +47,7 @@ class _Store:
     def _row(self, session: Session, row_id: str, table: Any = None) -> Any:
         """Return one row the signed-in profile can use."""
         from penzo.categories import CategoryNotFoundError
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         row = session.get(table or self._table(), parse_id(row_id))
         if (
@@ -68,7 +68,7 @@ class _Store:
 
     def _new(self, **values: Any) -> Any:
         """Build a row. It is its profile's own until the admin approves it for the family."""
-        from penzo.data import new_id, utc_now
+        from penzo.data._helpers import new_id, utc_now
 
         owner = self._family.profile_id
         return self._table()(id=new_id(), created_at=utc_now(), owner_id=owner, **values)

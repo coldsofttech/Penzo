@@ -101,7 +101,7 @@ class Transactions(
             TransactionNotFoundError: If the profile has no such transaction.
         """
         from penzo._db._vault_migrations._tables._ledger_tables import _TxnRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from ._errors import TransactionNotFoundError
         from ._query._read import _accounts, _rows

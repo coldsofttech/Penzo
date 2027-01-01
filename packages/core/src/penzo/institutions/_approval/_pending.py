@@ -83,7 +83,7 @@ class _PendingInstitutions(_InstitutionStore):
         Raises:
             InstitutionError: If the name is not pending or ``into`` is not listed.
         """
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         from .._custom._plan import _check_unlocked, _locked_names
         from .._errors import InstitutionError

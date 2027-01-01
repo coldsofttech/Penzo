@@ -20,7 +20,6 @@ Website: [features, Free and Pro, and install steps](https://coldsofttech.github
 ## What you get
 
 - A desktop window (Windows) with an example React app that talks to Python, started with `penzo-desktop`
-- An HTTP API you can also run on its own, on any system
 - A separate typed library, so your logic is reused by the API and the window
 - Fast, reproducible setup with [uv](https://docs.astral.sh/uv/)
 - Linting, formatting and type checking before every commit and in CI
@@ -96,8 +95,6 @@ Money amounts are available straight from the package:
 ```python
 from penzo import Money, MoneyError
 ```
-
-See the [API README](packages/api/README.md) to run the API on its own.
 
 > After renaming the commands, update the examples above. Once you have written your tool's real behavior, replace this example with a short walkthrough.
 

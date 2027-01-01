@@ -4,8 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Documentation
+
+- Added the exit codes of `penzo-desktop`.
+- Added a Python guide to exporting your data.
+- Added Python guides to diagnostics and logs, and what stays compatible between versions.
+
 ### Changed
 
+- Type checkers now catch misspelled or mistyped rule fields in Python.
+- Helpers in `penzo.data`, `penzo.addons` and `penzo.logs` that only Penzo uses are now internal.
+- The HTTP API is there for the desktop app; running it on its own is for development only.
 - Updated the licence agreement: update checks, import accuracy, bank names and a contact email.
 - **Choose your password** now has the same two-panel look as the sign-in screen.
 - Permanently deleting a profile now erases it, including profiles deleted before this version.

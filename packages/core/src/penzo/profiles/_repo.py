@@ -96,7 +96,7 @@ class Profiles(_ProfileEditing, _ProfileLifecycle):
     def get(self, profile_id: str) -> Profile | None:
         """Return a profile, or None when there is none or it was removed."""
         from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         with self._family._sessions()() as session:
             row = session.get(_ProfileRow, parse_id(profile_id))

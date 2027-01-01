@@ -23,7 +23,7 @@ def _new_row(
 ) -> _ProfileRow:
     """Return a new row, or raise ``ProfileError`` when a detail is not allowed."""
     from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
-    from penzo.data import new_id, utc_now
+    from penzo.data._helpers import new_id, utc_now
     from penzo.families._validate import _name_key
 
     from .._model import ProfileType, TaxRegion

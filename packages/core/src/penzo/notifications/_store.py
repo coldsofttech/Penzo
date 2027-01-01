@@ -31,7 +31,7 @@ def _open_rows(
 
 
 def _close(row: _NotificationRow, outcome: str) -> None:
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     row.resolved_at = utc_now()
     # Dealt with, so there is nothing new in it to read.
@@ -42,7 +42,7 @@ def _close(row: _NotificationRow, outcome: str) -> None:
 def _sync(session: Session, recipient: str, kind: NotificationKind, entries: list[_Entry]) -> None:
     """Add what is new, refresh what changed and close what is no longer true."""
     from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
-    from penzo.data import new_id
+    from penzo.data._helpers import new_id
 
     open_rows = _open_rows(session, recipient, kind)
     for entry in entries:

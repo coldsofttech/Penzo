@@ -51,7 +51,7 @@ def _remove(
 ) -> None:
     """Remove the category and its subcategories, moving what pointed at them."""
     from penzo._db._vault_migrations._tables._category_tables import _MerchantRow, _RuleRow
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     from ._learned_moves import _move_learned
     from ._lines import _linked, _move_lines, _repoint

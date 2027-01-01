@@ -85,7 +85,7 @@ def _learn(
 
     from penzo._db._vault_migrations._tables._category_tables import _LearnedRow
     from penzo.addons._asked import _asked
-    from penzo.data import new_id, utc_now
+    from penzo.data._helpers import new_id, utc_now
     from penzo.transactions._query._filters import _uncategorised
 
     chosen = None if category_id == _uncategorised() else category_id

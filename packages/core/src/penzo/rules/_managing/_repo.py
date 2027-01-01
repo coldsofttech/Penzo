@@ -9,11 +9,13 @@ from penzo._shared._review import _Reviewable
 if TYPE_CHECKING:
     import builtins
     from decimal import Decimal
+    from typing import Unpack
 
     from sqlalchemy.orm import Session
 
     from penzo._engine import Categorisation
 
+    from .._shapes._fields import _RuleFields
     from .._shapes._model import RuleInfo
 
 __all__ = ["CategoryRules"]
@@ -43,7 +45,7 @@ class CategoryRules(_Reviewable):
         with self._family._sessions()() as session:
             return [self._to_info(row) for row in self._ordered(session)]
 
-    def create(self, category_id: str, **rule: Any) -> RuleInfo:
+    def create(self, category_id: str, **rule: Unpack[_RuleFields]) -> RuleInfo:
         """Add a rule. Pro.
 
         Args:
@@ -61,7 +63,7 @@ class CategoryRules(_Reviewable):
             session.add(row)
         return self._to_info(row)
 
-    def update(self, rule_id: str, category_id: str, **rule: Any) -> RuleInfo:
+    def update(self, rule_id: str, category_id: str, **rule: Unpack[_RuleFields]) -> RuleInfo:
         """Replace a rule's category, conditions and actions. Pro."""
         from penzo.categories._plans._plan import _sync_plan
 
@@ -84,7 +86,7 @@ class CategoryRules(_Reviewable):
 
     def delete(self, rule_id: str) -> None:
         """Remove a rule."""
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         with self._write() as session:
             self._changeable(session, rule_id).deleted_at = utc_now()
@@ -121,7 +123,7 @@ class CategoryRules(_Reviewable):
         from penzo._db._vault_migrations._tables._category_tables import _CategoryRow
         from penzo._engine import _conditions
         from penzo.categories._plans._plan import _check_unlocked
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from .._shapes._values import _actions_of, _conditions_of
 

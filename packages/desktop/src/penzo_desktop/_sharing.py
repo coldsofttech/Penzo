@@ -32,7 +32,7 @@ class _SharedServer:
 
 
 class _DesktopHost:
-    """Penzo's desktop app as a ``penzo.addons.SharingHost``."""
+    """Penzo's desktop app as a ``penzo.addons._helpers.SharingHost``."""
 
     def __init__(self) -> None:
         self._closers: list[Callable[[], None]] = []

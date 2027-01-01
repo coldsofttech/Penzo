@@ -46,7 +46,7 @@ def _sync_merchants(family: FamilySession) -> None:
     from penzo._config import _MERCHANTS_FILE, _load_array
     from penzo._db._vault_migrations._tables._category_tables import _CategoryRow, _MerchantRow
     from penzo.categories._rows._seed import _key_id
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     from .._fields._regions import _known_region
 

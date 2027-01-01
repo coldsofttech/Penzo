@@ -54,7 +54,7 @@ class _TransactionStore:
             _TxnLineRow,
             _TxnRow,
         )
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from ._errors import TransactionNotFoundError
 

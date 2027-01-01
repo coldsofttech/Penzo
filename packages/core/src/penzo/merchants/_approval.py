@@ -21,7 +21,7 @@ class _MerchantReview(_Reviewable):
     def merge(self, item_id: str, into: str) -> None:
         """Replace a pending merchant with one the family has. Admin only."""
         from penzo.categories import CategoryError
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         with self._write() as session:
             row = self._waiting(session, item_id)
