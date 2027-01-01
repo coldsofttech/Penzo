@@ -131,6 +131,8 @@ def _commit(
     cancelled: Callable[[], bool] | None,
 ) -> ImportSummary:
     """Keep the statement's file and save its reviewed rows. See ``Importers.commit``."""
+    import logging
+
     from penzo._engine import _Categoriser, _file_recurring, _prepare
     from penzo.statements._keep import _keeping
     from penzo.transactions._currency import _chosen_currency
@@ -154,6 +156,7 @@ def _commit(
             family, session, staged, rows, currency, categorise, progress, cancelled, kept
         )
         _file_recurring(family, session, account.id, added)
+    logging.getLogger(__name__).info("Imported a statement of %d rows", len(rows))
     return ImportSummary(
         rows_read=len(staged.rows),
         needing_attention=sum(row.problem is not None for row in staged.rows),

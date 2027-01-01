@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from penzo.families import Families, FamilySession
     from penzo.feed import Feed
     from penzo.licensing import Licensing
+    from penzo.logs import LogSettings
 
 
 class Client:
@@ -24,6 +25,7 @@ class Client:
             path: Optional data folder. If not provided, uses the default
                 per-user data folder.
         """
+        import logging
         from pathlib import Path
 
         from sqlalchemy.orm import sessionmaker
@@ -34,10 +36,12 @@ class Client:
         from penzo.families import Families
         from penzo.feed import Feed
         from penzo.licensing import Licensing
+        from penzo.logs._setup import _start
 
         from ._host import _host_for
 
         folder = Path(path).absolute() if path is not None else _default_data_dir()
+        _start(folder)
         self._engine = _make_engine(folder / "penzo.db")
         try:
             _upgrade(self._engine)
@@ -52,6 +56,7 @@ class Client:
         self._license = Licensing(host)
         self._feed = Feed(folder)
         self._feed._load()
+        logging.getLogger(__name__).info("Penzo data folder opened")
 
     @property
     def families(self) -> Families:
@@ -73,6 +78,18 @@ class Client:
         from penzo.diagnostics import run
 
         return run(self._folder)
+
+    def log_settings(self) -> LogSettings:
+        """Get the log settings of this data folder."""
+        from penzo.logs._setup import _load
+
+        return _load(self._folder)
+
+    def set_log_settings(self, settings: LogSettings) -> None:
+        """Save the log settings of this data folder, and apply them."""
+        from penzo.logs._setup import _save
+
+        _save(self._folder, settings)
 
     def addon_ui(self) -> tuple[_AddonUi, ...]:
         """Get the screens that the licensed add-ons bring with them."""
@@ -105,9 +122,12 @@ class Client:
         return _run_addon_action(self._host, name, session, arguments)
 
     def close(self) -> None:
-        """Log out every family and close the database connections."""
+        """Log out every family, and close the database connections and the log file."""
+        from penzo.logs._setup import _release
+
         self._families._logout_all()
         self._engine.dispose()
+        _release(self._folder)
 
     def __enter__(self) -> Client:
         """Enter a context manager."""

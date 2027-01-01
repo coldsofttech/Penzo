@@ -28,7 +28,7 @@ def _make_engine(path: Path) -> Engine:
 
     _create_private_file(path)
     url = URL.create("sqlite", database=str(path))
-    engine = create_engine(url, connect_args={"timeout": 30})
+    engine = create_engine(url, connect_args={"timeout": 30}, hide_parameters=True)
 
     @event.listens_for(engine, "connect")
     def _set_pragma(dbapi_connection: Any, _record: object) -> None:

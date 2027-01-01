@@ -51,7 +51,12 @@ runs:
       shell: bash
       env:
         PACKAGE: ${{ inputs.package }}
-      run: uv run --no-sync pytest -n auto -m integration "packages/$PACKAGE/tests" --no-cov
+      # Core's integration tests time large data, so they run one at a time: side by side they
+      # compete for the machine and miss their targets.
+      run: |
+        workers=auto
+        if [ "$PACKAGE" = core ]; then workers=0; fi
+        uv run --no-sync pytest -n "$workers" -m integration "packages/$PACKAGE/tests" --no-cov
     - name: Upload the test report
       if: ${{ !cancelled() && inputs.upload-report == 'true' }}
       uses: actions/upload-artifact@v7

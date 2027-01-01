@@ -60,13 +60,17 @@ jobs:
           if-no-files-found: error
 
   test:
-    name: desktop test (${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    name: desktop test (${{ matrix.python-version }}${{ matrix.os == 'windows-latest' && ', windows' || '' }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          # The app ships for Windows, so its tests run there too.
+          - { os: windows-latest, python-version: "3.11" }
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -75,8 +79,8 @@ jobs:
         with:
           package: desktop
           python-version: ${{ matrix.python-version }}
-          upload-report: ${{ matrix.python-version == '3.14' }}
-          coverage: ${{ matrix.python-version == '3.14' }}
+          upload-report: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' }}
+          coverage: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' }}
 
   # The window needs the built front end and Windows, where Cornea Shell runs.
   window:

@@ -283,6 +283,17 @@ The packages the desktop app ships are listed in [docs/THIRD_PARTY_LICENSES.md](
 If something goes wrong, open **Settings › About**, select **Run diagnostics**, then copy or save the report to send with
 your problem. It has versions, your plan and health checks, and no money or personal details.
 
+## Logs
+
+Penzo keeps log files on this computer only, to help find problems. Money, names and passwords are not written to
+them, and nothing is sent anywhere. On Windows they are in `%LOCALAPPDATA%\ColdSoft Technologies\Penzo\logs\`.
+
+An admin can change these under **Settings › Family › Logs**:
+
+- **Log mode:** Off, Errors only, Normal (the default) or Debug.
+- **Keep logs for:** 14 days by default.
+- **Space for logs:** 50 MB by default; the oldest files are deleted first.
+
 ## Development
 
 ```bash

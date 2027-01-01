@@ -61,6 +61,8 @@ class Licensing:
             NoAddonsError: If no add-on that takes a licence is installed.
             LicenseError: If it unlocks none of them on this computer. Nothing is installed.
         """
+        import logging
+
         from ._errors import LicenseError
 
         text = token.strip()
@@ -75,6 +77,7 @@ class Licensing:
                 failures.append(exc)
         if len(failures) == len(licences):
             raise LicenseError(_reason(failures[0])) from failures[0]
+        logging.getLogger(__name__).info("Licence installed")
         return self.status()
 
     def remove(self) -> LicenseInfo:
@@ -83,8 +86,11 @@ class Licensing:
         Raises:
             NoAddonsError: If no add-on that takes a licence is installed.
         """
+        import logging
+
         for each in self._required():
             each.remove()
+        logging.getLogger(__name__).info("Licence removed")
         return self.status()
 
     def request(self, license_type: str) -> LicenseRequest:

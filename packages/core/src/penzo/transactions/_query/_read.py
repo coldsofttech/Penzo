@@ -54,9 +54,17 @@ def _rows(
     from .._model import Transaction
     from .._transfers._fx import _rate
     from ._filters import _uncategorised
-    from ._sort import _order
-    from ._totals import _scoped
+    from ._pick import _pick
 
+    picked = _pick(
+        session,
+        accounts,
+        conditions,
+        sort=sort,
+        descending=descending,
+        offset=offset,
+        limit=limit,
+    )
     parent = aliased(_CategoryRow)
     other, there = aliased(_TxnRow), aliased(_AccountRow)
     # The fee entry of this side, and of the other one.
@@ -72,7 +80,8 @@ def _rows(
         fee.id,
         func.coalesce(fee.amount_minor, their_fee.amount_minor),
     ).select_from(_TxnRow)
-    query = _scoped(query, list(accounts), conditions)
+    query = query.join(_TxnLineRow, _TxnLineRow.txn_id == _TxnRow.id)
+    query = query.where(_TxnLineRow.id.in_(picked))
     chosen = func.coalesce(_TxnLineRow.category_id, _uncategorised())
     query = query.outerjoin(_CategoryRow, _CategoryRow.id == chosen)
     query = query.outerjoin(parent, parent.id == _CategoryRow.parent_id)
@@ -90,13 +99,12 @@ def _rows(
         query = query.outerjoin(
             entry, and_(entry.fee_of_id == sender.id, entry.deleted_at.is_(None))
         )
-    order = (*_order(sort, accounts, _CategoryRow, parent), _TxnRow.id)
-    query = query.order_by(*(each.desc() if descending else each.asc() for each in order))
     from penzo.statements._view import _viewable
 
     found = []
     paired = set(session.scalars(select(_PairedRow.transfer_id)))
-    results = session.execute(query.offset(offset).limit(limit)).all()
+    place = {line_id: index for index, line_id in enumerate(picked)}
+    results = sorted(session.execute(query).all(), key=lambda result: place[result[1].id])
     wanted = {result[0].statement_id for result in results if result[0].statement_id}
     # ``accounts`` holds everyone's only when the admin lists everyone's.
     viewable = _viewable(session, wanted, set(accounts))

@@ -68,10 +68,8 @@ jobs:
           # Coverage slows the tests down, so one job per package measures it.
           coverage: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' }}
 
-  # The core package has no integration tests.
   int-test:
     name: ${{ matrix.package }} int-test (${{ matrix.os }}, ${{ matrix.python-version }})
-    if: inputs.packages != '["core"]'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -90,7 +88,6 @@ jobs:
           - { os: macos-latest, python-version: "3.13" }
           - { os: macos-latest, python-version: "3.14" }
           - { os: macos-latest, python-version: "3.15" }
-          - { package: core }
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7

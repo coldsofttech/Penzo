@@ -50,6 +50,7 @@ def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
     """
     import datetime as dt
     import io
+    import logging
     import zipfile
 
     from penzo import __version__
@@ -76,4 +77,5 @@ def full_export(family: FamilySession, file_format: str = "csv") -> ExportFile:
         for name, found in records.items():
             content = _table(found) if file_format == "csv" else _json(found)
             archive.writestr(f"{name}.{file_format}", content)
+    logging.getLogger(__name__).info("Exported a family as %s", file_format)
     return ExportFile(f"penzo-export-{now.date()}.zip", "application/zip", buffer.getvalue())
