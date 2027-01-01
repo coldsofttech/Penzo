@@ -47,7 +47,7 @@ jobs:
       fail-fast: false
       matrix:
         package: [core]
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-15-intel, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest]
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -74,6 +74,49 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           pattern: dist-*
+          merge-multiple: true
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  # macOS is optional: nothing waits for these two jobs. Their wheels are added to the same PyPI
+  # release when a macOS runner is available.
+  build-macos:
+    name: ${{ matrix.package }} build (${{ matrix.os }}, optional)
+    needs: check-tag
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core]
+        os: [macos-15-intel, macos-latest]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Build the compiled wheels
+        uses: pypa/cibuildwheel@v4.3.5
+        with:
+          package-dir: packages/${{ matrix.package }}
+          output-dir: dist
+      - name: Upload the distribution files
+        uses: actions/upload-artifact@v7
+        with:
+          name: macos-${{ matrix.package }}-${{ matrix.os }}
+          path: dist/*.whl
+
+  publish-macos:
+    needs: [build-macos, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write # PyPI trusted publishing
+    steps:
+      - name: Download the distribution files
+        uses: actions/download-artifact@v8
+        with:
+          pattern: macos-*
           merge-multiple: true
           path: dist/
       - name: Publish to PyPI

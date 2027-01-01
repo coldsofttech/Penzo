@@ -1,0 +1,30 @@
+name: CI macOS
+
+# Optional, and started by hand only: macOS is not part of the required `ci` check, so a pull request
+# never waits for a macOS runner. Tests and integration tests on the oldest supported Python.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.package }} ${{ matrix.kind }} (macos-latest, 3.11)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, api, addon-api]
+        kind: [test, int-test]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Run tests
+        uses: ./.github/actions/run-pytest
+        with:
+          package: ${{ matrix.package }}
+          python-version: "3.11"
+          integration: ${{ matrix.kind == 'int-test' }}
+          coverage: "false"

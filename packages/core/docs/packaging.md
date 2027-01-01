@@ -47,5 +47,6 @@ tests already run on the source in every pull request. CI builds the compiled wh
 Publishing a GitHub release tagged `v<version>` runs
 [release.yml](../../../.github/workflows/release.yml). It checks the tag against `__version__`,
 builds the compiled wheels for Linux (x86_64 and ARM64), Windows (x86_64) and macOS (Intel and Apple
-silicon), publishes them to PyPI with trusted publishing, and attaches them to the release. No sdist
+silicon), publishes them to PyPI with trusted publishing, and attaches them to the release. macOS is
+optional: its wheels are built and added to PyPI separately, so nothing waits for them. No sdist
 is published, so no `.py` sources are.

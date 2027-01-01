@@ -67,5 +67,6 @@ tests. A later run overwrites the report.
 
 [ci.yml](../../../.github/workflows/ci.yml) calls
 [ci-packages.yml](../../../.github/workflows/ci-packages.yml), which runs the unit tests on Python
-3.11 to 3.15 on Linux, and on 3.11 on Windows and macOS, and the integration tests the same way. One
-job measures coverage. The pre-commit hooks run `mypy` and the unit tests too.
+3.11 to 3.15 on Linux, and on 3.11 on Windows, and the integration tests the same way. One
+job measures coverage. macOS is optional:
+[ci-macos.yml](../../../.github/workflows/ci-macos.yml) runs on 3.11 when started by hand. The pre-commit hooks run `mypy` and the unit tests too.
