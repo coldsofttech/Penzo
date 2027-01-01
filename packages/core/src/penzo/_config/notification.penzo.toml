@@ -1,0 +1,8 @@
+# What a notification is about.
+
+[kinds]
+approval = { name = "Approval" }
+category_approval = { name = "Category approval" }
+rule_approval = { name = "Rule approval" }
+merchant_approval = { name = "Merchant approval" }
+export = { name = "Export" }

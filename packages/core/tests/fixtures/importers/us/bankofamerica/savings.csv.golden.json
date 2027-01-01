@@ -1,0 +1,18 @@
+{
+  "rows": [
+    ["2025-09-01", "Interest Earned", 214, 500214],
+    ["2025-09-03", "Online Banking transfer to CHK 0000", -12285, 487929],
+    ["2025-09-11", "Online Banking transfer to CHK 0000", -4315, 483614],
+    ["2025-09-18", "Online Banking transfer from CHK 0000", 30000, 513614],
+    ["2025-10-01", "Interest Earned", 214, 513828],
+    ["2025-10-18", "Online Banking transfer from CHK 0000", 30000, 543828],
+    ["2025-11-01", "Interest Earned", 214, 544042],
+    ["2025-11-18", "Online Banking transfer from CHK 0000", 30000, 574042],
+    ["2025-11-30", "Online Banking transfer to CHK 0000", -7180, 566862],
+    ["2025-12-01", "Interest Earned", 214, 567076],
+    ["2025-12-10", "Online Banking transfer to CHK 0000", -5182, 561894],
+    ["2025-12-18", "Online Banking transfer from CHK 0000", 30000, 591894],
+    ["2025-12-20", "Online Banking transfer to CHK 0000", -4830, 587064],
+    ["2025-12-23", "Online Banking transfer to CHK 0000", -5665, 581399]
+  ]
+}

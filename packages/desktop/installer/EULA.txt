@@ -1,0 +1,35 @@
+PENZO END USER LICENSE AGREEMENT
+Last updated: 1 January 2027
+
+This agreement is between you and ColdSoft Technologies ("we", "us"). It covers the free Penzo desktop app. By selecting "I Agree", installing or using Penzo, you accept it. A silent installation also counts as acceptance. If you do not agree, do not install or use Penzo.
+
+1. YOUR LICENSE
+Penzo is open source under the Apache License 2.0 (LICENSE.txt in the Penzo folder). You may use, copy, change and share it as that license allows. Nothing in this agreement limits those rights. Third-party components come under their own licenses, which are in THIRD_PARTY_LICENSES.txt in the lib folder of the Penzo folder.
+
+2. PAID ADD-ONS
+Any trial or paid add-ons are not part of Penzo or of this agreement. They come with their own terms.
+
+3. NOT FINANCIAL ADVICE
+Penzo is an information and record-keeping tool. Nothing it shows is financial, investment, tax or legal advice. Statement imports and categories can be wrong or incomplete. Check important figures against an authoritative source, such as your bank statement. You are responsible for your own financial decisions.
+
+4. YOUR DATA AND PASSWORDS
+Your data is stored on your computer, and you are responsible for backing it up. It is encrypted with your family's password and recovery key. If you lose both, nobody can recover it, including us.
+
+5. UPDATE CHECKS
+Penzo downloads a signed list of releases and bank formats from GitHub Pages. It sends nothing that identifies your computer, though as with any web request GitHub sees your IP address. An admin can turn automatic checks off in Settings.
+
+6. NAMES AND MARKS
+Bank and company names belong to their owners. Naming them does not mean they endorse Penzo.
+
+7. NO WARRANTY
+To the extent the law allows, Penzo is provided "as is" and "as available", without warranties of any kind, including fitness for a particular purpose, accuracy, and uninterrupted or error-free operation.
+
+8. LIMITATION OF LIABILITY
+To the extent the law allows, we are not liable for financial losses, lost profits, lost data, or indirect or consequential loss arising from Penzo, which is provided free of charge.
+Nothing in this agreement excludes or limits liability that cannot legally be excluded or limited, such as for fraud, or for death or personal injury caused by negligence.
+
+9. GENERAL
+This agreement is governed by the law that applies to it. If you are a consumer, you keep all rights that the law where you live gives you, and nothing here reduces them. If part of this agreement cannot be enforced, the rest still applies.
+
+10. CONTACT
+ColdSoft Technologies, 2sho5cq97@mozmail.com

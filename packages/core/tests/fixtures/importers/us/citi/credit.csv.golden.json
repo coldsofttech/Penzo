@@ -1,0 +1,25 @@
+{
+  "rows": [
+    ["2025-09-01", "SAMPLE PAYMENT THANK YOU", 20000, null],
+    ["2025-09-04", "SAMPLE GROCERY", -4230, null],
+    ["2025-09-07", "SAMPLE COFFEE", -575, null],
+    ["2025-09-10", "SAMPLE FUEL", -3899, null],
+    ["2025-09-13", "SAMPLE PHARMACY", -1245, null],
+    ["2025-09-16", "SAMPLE DINER", -2610, null],
+    ["2025-09-19", "SAMPLE STREAMING", -1599, null],
+    ["2025-10-01", "SAMPLE PAYMENT THANK YOU", 20000, null],
+    ["2025-10-04", "SAMPLE GROCERY", -4237, null],
+    ["2025-10-07", "SAMPLE COFFEE", -582, null],
+    ["2025-10-10", "SAMPLE FUEL", -3906, null],
+    ["2025-10-13", "SAMPLE PHARMACY", -1252, null],
+    ["2025-10-16", "SAMPLE DINER", -2617, null],
+    ["2025-10-19", "SAMPLE STREAMING", -1606, null],
+    ["2025-11-01", "SAMPLE PAYMENT THANK YOU", 20000, null],
+    ["2025-11-04", "SAMPLE GROCERY", -4244, null],
+    ["2025-11-07", "SAMPLE COFFEE", -589, null],
+    ["2025-11-10", "SAMPLE FUEL", -3913, null],
+    ["2025-11-13", "SAMPLE PHARMACY", -1259, null],
+    ["2025-11-16", "SAMPLE DINER", -2624, null],
+    ["2025-11-19", "SAMPLE STREAMING", -1613, null]
+  ]
+}

@@ -1,0 +1,39 @@
+import BackPill from '../../shared/components/BackPill/BackPill.jsx';
+import Icon from '../../shared/components/Icon/Icon.jsx';
+import PageHeader from '../../shared/components/PageHeader/PageHeader.jsx';
+import { AddButton } from '../../shared/components/AddButton/AddButton.jsx';
+
+/** The top of the list of merchants, or of what is waiting to join it. */
+export default function MerchantsHeader(props) {
+  const { reviewing, merchants, waiting, full, onReview, onBack, onAdd } = props;
+  if (reviewing) {
+    return (
+      <PageHeader
+        icon="hourglass-split"
+        title="Merchants - Pending approval"
+        summary={waiting === 1 ? '1 entry to review' : `${waiting} entries to review`}
+      >
+        <BackPill label="All merchants" onClick={onBack} />
+      </PageHeader>
+    );
+  }
+  const count = merchants ? `${merchants.length} merchants · ` : '';
+  return (
+    <PageHeader icon="shop" title="Merchants" summary={`${count}Who your money is paid to`}>
+      {merchants && (
+        <div className="header-actions">
+          {waiting > 0 && (
+            <button type="button" className="approvals-pill" onClick={onReview}>
+              <span className="approvals-count">{waiting}</span>
+              {waiting === 1 ? 'approval pending' : 'approvals pending'}
+              <Icon name="chevron-right" />
+            </button>
+          )}
+          <AddButton pro={full} onClick={onAdd}>
+            Add a merchant
+          </AddButton>
+        </div>
+      )}
+    </PageHeader>
+  );
+}

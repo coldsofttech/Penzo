@@ -1,0 +1,160 @@
+/* The bar for ticked transactions: count, category and button on one line. */
+.transaction-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.transaction-bulk .field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.page .transaction-bulk button {
+  box-sizing: border-box;
+  width: auto;
+  height: 2.5rem;
+  margin: 0;
+  padding-block: 0;
+}
+
+.page .transaction-bulk .type-select > button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 14rem;
+}
+
+.transaction-bulk .field label {
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+/* The date and amount ranges, at the foot of the filter menu. */
+.filter-menu .filter-extra {
+  display: grid;
+  grid-template-columns: repeat(2, 10.5rem);
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.filter-extra .field {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.filter-extra .field label {
+  display: block;
+  padding: 0;
+  background: none;
+}
+
+.filter-extra .field input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.filter-extra .calendar {
+  width: 19rem;
+}
+
+.transaction-totals {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-totals li {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.page .transaction-totals .card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.transaction-totals small {
+  color: var(--muted);
+}
+
+.transaction-totals strong {
+  font-size: 1.35rem;
+}
+
+.transaction-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.transaction-tag .bi {
+  color: var(--accent);
+}
+
+.transactions-table.has-amount thead th:nth-last-child(2),
+.transactions-table.has-amount thead th:nth-last-child(2) button {
+  text-align: right;
+}
+
+.transactions-table input[type='checkbox'] {
+  width: auto;
+  margin: 0;
+}
+
+.transactions-table tbody th small {
+  display: block;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.transactions-table .transaction-text-cell {
+  max-width: 16rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.transactions-table .amount {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.transactions-table .money-in {
+  font-weight: 600;
+}
+
+.edit-dialog textarea {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  resize: vertical;
+}
+
+/* The statement's paperclip sits beside the row's menu. */
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.page .transaction-actions > button {
+  margin: 0;
+  background: none;
+  border: 0;
+}

@@ -1,0 +1,25 @@
+# What sort of firm an institution is. A general label, not a statement about its licences.
+
+[kinds]
+bank = { name = "Bank" }
+building_society = { name = "Building society" }
+company = { name = "Company" }
+
+# Well known institutions. `name` is what accounts save. An institution with no `countries` is offered
+# everywhere. Country codes are those of `Country`.
+[institutions]
+MONZO = { name = "Monzo", kind = "bank", countries = ["GB"] }
+HSBC = { name = "HSBC", kind = "bank", countries = ["GB"] }
+LLOYDS = { name = "Lloyds", kind = "bank", countries = ["GB"] }
+BARCLAYS = { name = "Barclays", kind = "bank", countries = ["GB"] }
+NATWEST = { name = "NatWest", kind = "bank", countries = ["GB"] }
+HDFC = { name = "HDFC", kind = "bank", countries = ["IN"] }
+ICICI = { name = "ICICI", kind = "bank", countries = ["IN"] }
+SBI = { name = "SBI", kind = "bank", countries = ["IN"] }
+AXIS = { name = "Axis", kind = "bank", countries = ["IN"] }
+KOTAK = { name = "Kotak", kind = "bank", countries = ["IN"] }
+CHASE = { name = "Chase", kind = "bank", countries = ["GB", "US"] }
+BANK_OF_AMERICA = { name = "Bank of America", kind = "bank", countries = ["US"] }
+WELLS_FARGO = { name = "Wells Fargo", kind = "bank", countries = ["US"] }
+CITI = { name = "Citi", kind = "bank", countries = ["US"] }
+CAPITAL_ONE = { name = "Capital One", kind = "bank", countries = ["GB", "US"] }

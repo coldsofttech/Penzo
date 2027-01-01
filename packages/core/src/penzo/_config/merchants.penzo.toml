@@ -1,0 +1,72 @@
+# The merchant types, and the merchants free to everyone: 10 each for the UK, India, the US and
+# global ones. `match` words are looked for in a statement description, whole words only, without
+# regard to case. The first merchant that matches wins, so a longer name comes before the shorter
+# one inside it. `category` is "<category key>.<subcategory key>" and `type` is a merchant type.
+# Each is a member of the `Merchant` enum, named from `name` unless it has a `member`.
+
+# The merchant name a transaction gets when no merchant is recognised. It is stored with the
+# transaction, so changing it leaves those already saved under the old name.
+other_merchant = "Other"
+
+merchant_region = [
+  { key = "uk", name = "UK" },
+  { key = "india", name = "India" },
+  { key = "us", name = "US" },
+  { key = "global", name = "Global" },
+]
+
+merchant_type = [
+  { key = "shop", name = "Shop", icon = "shop" },
+  { key = "utility", name = "Utility", icon = "lightning-charge" },
+  { key = "transport", name = "Transport", icon = "bus-front" },
+  { key = "person", name = "Person", icon = "person" },
+  { key = "company", name = "Company", icon = "building" },
+  { key = "other", name = "Other", icon = "three-dots" },
+]
+
+merchant = [
+  # UK
+  { name = "Tesco", match = ["tesco"], category = "groceries.supermarket", type = "shop", region = "uk" },
+  { name = "Sainsbury's", match = ["sainsbury", "sainsburys"], category = "groceries.supermarket", type = "shop", region = "uk" },
+  { name = "British Gas", match = ["british gas"], category = "utilities.energy", type = "utility", region = "uk" },
+  { name = "O2", match = ["o2"], category = "utilities.mobile_and_recharges", type = "utility", region = "uk" },
+  { name = "TfL", match = ["tfl"], category = "transport.public_transport", type = "transport", region = "uk" },
+  { name = "National Rail", match = ["national rail"], category = "transport.public_transport", type = "transport", region = "uk" },
+  { name = "Asda", match = ["asda"], category = "groceries.supermarket", type = "shop", region = "uk" },
+  { name = "Esso", match = ["esso"], category = "transport.fuel", type = "shop", region = "uk" },
+  { name = "Octopus Energy", match = ["octopus energy"], category = "utilities.energy", type = "utility", region = "uk" },
+  { name = "Trainline", match = ["trainline"], category = "transport.public_transport", type = "transport", region = "uk" },
+  # India
+  { name = "DMart", match = ["dmart", "avenue supermarts"], category = "groceries.supermarket", type = "shop", region = "india" },
+  { name = "BigBasket", match = ["bigbasket"], category = "groceries.online_groceries", type = "shop", region = "india" },
+  { name = "Airtel", match = ["airtel"], category = "utilities.mobile_and_recharges", type = "utility", region = "india" },
+  { name = "Jio", match = ["jio"], category = "utilities.mobile_and_recharges", type = "utility", region = "india" },
+  { name = "IRCTC", match = ["irctc"], category = "transport.public_transport", type = "transport", region = "india" },
+  { name = "Ola", match = ["ola", "olacabs"], category = "transport.taxi_and_ride_share", type = "transport", region = "india" },
+  { name = "Reliance Fresh", match = ["reliance fresh", "reliance smart"], category = "groceries.supermarket", type = "shop", region = "india" },
+  { name = "Indian Oil", match = ["indian oil", "indianoil", "iocl"], category = "transport.fuel", type = "shop", region = "india" },
+  { name = "Tata Power", match = ["tata power"], category = "utilities.energy", type = "utility", region = "india" },
+  { name = "Rapido", match = ["rapido"], category = "transport.taxi_and_ride_share", type = "transport", region = "india" },
+  # US
+  { name = "Walmart", match = ["walmart", "wal-mart", "wm supercenter"], category = "groceries.supermarket", type = "shop", region = "us" },
+  { name = "Costco", match = ["costco"], category = "groceries.supermarket", type = "shop", region = "us" },
+  { name = "Verizon", match = ["verizon"], category = "utilities.mobile_and_recharges", type = "utility", region = "us" },
+  { name = "Comcast", match = ["comcast", "xfinity"], category = "utilities.broadband", type = "utility", region = "us" },
+  { name = "Lyft", match = ["lyft"], category = "transport.taxi_and_ride_share", type = "transport", region = "us" },
+  { name = "Amtrak", match = ["amtrak"], category = "transport.public_transport", type = "transport", region = "us" },
+  { name = "Kroger", match = ["kroger"], category = "groceries.supermarket", type = "shop", region = "us" },
+  { name = "Chevron", match = ["chevron"], category = "transport.fuel", type = "shop", region = "us" },
+  { name = "AT&T", match = ["at&t"], category = "utilities.mobile_and_recharges", type = "utility", region = "us" },
+  { name = "E-ZPass", match = ["e-zpass", "ezpass"], category = "transport.parking_and_tolls", type = "transport", region = "us" },
+  # Global
+  { name = "Aldi", match = ["aldi"], category = "groceries.supermarket", type = "shop", region = "global" },
+  { name = "Lidl", match = ["lidl"], category = "groceries.supermarket", type = "shop", region = "global" },
+  { name = "Spar", match = ["spar"], category = "groceries.convenience", type = "shop", region = "global" },
+  { name = "Shell", match = ["shell"], category = "transport.fuel", type = "shop", region = "global" },
+  { name = "BP", match = ["bp"], category = "transport.fuel", type = "shop", region = "global" },
+  { name = "Uber", match = ["uber"], category = "transport.taxi_and_ride_share", type = "transport", region = "global" },
+  { name = "Bolt", match = ["bolt.eu", "bolt ride"], category = "transport.taxi_and_ride_share", type = "transport", region = "global" },
+  { name = "Vodafone", match = ["vodafone"], category = "utilities.mobile_and_recharges", type = "utility", region = "global" },
+  { name = "Starlink", match = ["starlink"], category = "utilities.broadband", type = "utility", region = "global" },
+  { name = "Veolia", match = ["veolia"], category = "utilities.water", type = "utility", region = "global" },
+]

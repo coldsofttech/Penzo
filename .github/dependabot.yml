@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    directories: ["/", "/.github/actions/*"]
     schedule:
       interval: weekly
     cooldown:
@@ -25,7 +25,7 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: npm
-    directory: /src/penzo_ui/ui
+    directory: /packages/desktop/src/penzo_desktop/ui
     schedule:
       interval: weekly
     cooldown:

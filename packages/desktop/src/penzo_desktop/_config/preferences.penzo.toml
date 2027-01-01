@@ -1,0 +1,73 @@
+# What each profile's choices are kept in, and what they may be.
+
+# The window.
+# The file in the data folder that holds them.
+file_name = "desktop.json"
+# For each of these, the first is used until one is chosen.
+themes = ["light", "dark"]
+accounts_views = ["rows", "cards"]
+accounts_scopes = ["own", "all"]
+# A profile id is a UUID. The limits stop the page from growing the file without end.
+profile_limit = 500
+profile_id_length = 36
+
+# What the lists offer: how many entries a page shows, and each table's columns besides the name.
+[tables]
+# The first is used until one is chosen.
+page_sizes = [10, 25, 50, 100]
+
+# A table shows its `default` columns until some are chosen, or all of them without a `default`.
+[tables.account]
+columns = [
+    "institution",
+    "country",
+    "type",
+    "currency",
+    "balance",
+    "number",
+    "code",
+    "card",
+    "email",
+    "added",
+]
+default = ["institution", "country", "type", "currency", "balance"]
+
+[tables.category]
+columns = ["type", "source", "count"]
+
+[tables.institution]
+columns = ["kind", "country", "source"]
+
+[tables.merchant]
+columns = ["category", "type", "region", "source", "keywords"]
+default = ["category", "type", "source"]
+
+[tables.notification]
+columns = ["type", "details", "status", "added"]
+
+[tables.profile]
+columns = ["type", "status"]
+
+[tables.transaction]
+columns = [
+    "date",
+    "merchant",
+    "description",
+    "category",
+    "subcategory",
+    "account",
+    "note",
+    "currency",
+    "amount",
+]
+default = ["date", "category", "account", "amount"]
+
+# The colours a profile may give money in, money out and transfers.
+[money_colours]
+swatches = ["green", "red", "blue", "purple", "orange", "grey"]
+
+# Used until a colour is chosen, one for each kind of money.
+[money_colours.defaults]
+in = "green"
+out = "grey"
+transfer = "blue"

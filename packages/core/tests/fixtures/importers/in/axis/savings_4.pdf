@@ -1,0 +1,94 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1532 >>
+stream
+BT /F1 10 Tf 82 610 Td (Example statement - every detail is invented) Tj ET
+BT /F1 9 Tf 40 589 Td (Tran Date) Tj ET
+BT /F1 9 Tf 92 589 Td (Chq No) Tj ET
+BT /F1 9 Tf 203 589 Td (Particulars) Tj ET
+BT /F1 9 Tf 339 589 Td (Debit) Tj ET
+BT /F1 9 Tf 400 589 Td (Credit) Tj ET
+BT /F1 9 Tf 473 589 Td (Balance) Tj ET
+BT /F1 9 Tf 538 589 Td (Init.) Tj ET
+BT /F1 9 Tf 541 580 Td (Br) Tj ET
+BT /F1 10 Tf 132 560 Td (OPENING BALANCE) Tj ET
+BT /F1 9 Tf 498.78 561 Td (1000.00) Tj ET
+BT /F1 9 Tf 132 547 Td (UPI/P2A/000000000001/SAMPLE) Tj ET
+BT /F1 9 Tf 39 538 Td (15-03-2026) Tj ET
+BT /F1 9 Tf 132 538 Td (/Paymen/EXAMPLE BANK) Tj ET
+BT /F1 9 Tf 351.78 538 Td (100.00) Tj ET
+BT /F1 9 Tf 503.78 538 Td (900.00) Tj ET
+BT /F1 9 Tf 537 538 Td (4188) Tj ET
+BT /F1 9 Tf 132 525 Td (UPI/P2M/000000000002/EXAMPLE CAFE) Tj ET
+BT /F1 9 Tf 39 516 Td (24-03-2026) Tj ET
+BT /F1 9 Tf 132 516 Td (/Paymen/SAMPLE BANK) Tj ET
+BT /F1 9 Tf 356.78 516 Td (50.00) Tj ET
+BT /F1 9 Tf 503.78 516 Td (850.00) Tj ET
+BT /F1 9 Tf 537 516 Td (4188) Tj ET
+BT /F1 9 Tf 39 494 Td (25-03-2026) Tj ET
+BT /F1 9 Tf 132 494 Td (UPI/P2A/000000000003/AB) Tj ET
+BT /F1 9 Tf 414.78 494 Td (500.00) Tj ET
+BT /F1 9 Tf 498.78 494 Td (1350.00) Tj ET
+BT /F1 9 Tf 537 494 Td (4188) Tj ET
+BT /F1 9 Tf 258 494 Td (EG/UPI/) Tj ET
+BT /F1 9 Tf 132 459 Td (SB:000000:Int.Pd:01-01-2026 to 31-) Tj ET
+BT /F1 9 Tf 39 450 Td (31-03-2026) Tj ET
+BT /F1 9 Tf 132 450 Td (03-2026) Tj ET
+BT /F1 9 Tf 419.78 450 Td (25.00) Tj ET
+BT /F1 9 Tf 498.78 450 Td (1375.00) Tj ET
+BT /F1 9 Tf 537 450 Td (4188) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 823 >>
+stream
+BT /F1 9 Tf 132 793 Td (NEFT/EXAMPLE000000001/HOLDER) Tj ET
+BT /F1 9 Tf 39 784 Td (28-07-2026) Tj ET
+BT /F1 9 Tf 132 784 Td (/SAMPLE BANK/0001) Tj ET
+BT /F1 9 Tf 351.78 784 Td (200.00) Tj ET
+BT /F1 9 Tf 498.78 784 Td (1175.00) Tj ET
+BT /F1 9 Tf 537 784 Td (4188) Tj ET
+BT /F1 9 Tf 132 771 Td (UPI/P2M/000000000004/SAMPLE STORE) Tj ET
+BT /F1 9 Tf 39 762 Td (05-08-2026) Tj ET
+BT /F1 9 Tf 132 762 Td (/Paymen/EXAMPLE BANK) Tj ET
+BT /F1 9 Tf 356.78 762 Td (75.00) Tj ET
+BT /F1 9 Tf 498.78 762 Td (1100.00) Tj ET
+BT /F1 9 Tf 537 762 Td (4188) Tj ET
+BT /F1 9 Tf 132 743 Td (TRANSACTION TOTAL) Tj ET
+BT /F1 9 Tf 351.78 743 Td (425.00) Tj ET
+BT /F1 9 Tf 414.78 743 Td (525.00) Tj ET
+BT /F1 9 Tf 132 730 Td (CLOSING BALANCE) Tj ET
+BT /F1 9 Tf 498.78 730 Td (1100.00) Tj ET
+BT /F1 10 Tf 235 657 Td (++++ End of Statement ++++) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000317 00000 n 
+0000001901 00000 n 
+0000002027 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2901
+%%EOF

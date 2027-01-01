@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 1221 >>
+stream
+BT /F1 9 Tf 40 740 Td (Sample statement) Tj ET
+BT /F1 9 Tf 40 724 Td (Sample Person, 1 Example Street, Exampletown) Tj ET
+BT /F1 9 Tf 40 708 Td (01/12/2025 to 31/01/2026) Tj ET
+BT /F1 9 Tf 40 660 Td (Date) Tj ET
+BT /F1 9 Tf 110 660 Td (Description) Tj ET
+BT /F1 9 Tf 450 660 Td (Amount) Tj ET
+BT /F1 9 Tf 40 630 Td (29 Dec 25) Tj ET
+BT /F1 9 Tf 110 630 Td (Sample Grocers) Tj ET
+BT /F1 9 Tf 450 630 Td (25.10) Tj ET
+BT /F1 9 Tf 40 602 Td (31 Dec 25) Tj ET
+BT /F1 9 Tf 110 602 Td (Sample Inheritance Payment) Tj ET
+BT /F1 9 Tf 450 602 Td (2,500,002.00 CR) Tj ET
+BT /F1 9 Tf 40 574 Td (01 Jan 26) Tj ET
+BT /F1 9 Tf 110 574 Td (Sample Car Dealer) Tj ET
+BT /F1 9 Tf 450 574 Td (35,001.00) Tj ET
+BT /F1 9 Tf 40 546 Td (02 Jan 26) Tj ET
+BT /F1 9 Tf 110 546 Td (Sample Furniture Company) Tj ET
+BT /F1 9 Tf 450 546 Td (452.00) Tj ET
+BT /F1 9 Tf 110 534 Td (Exampletown Retail Park) Tj ET
+BT /F1 9 Tf 40 506 Td (05 Jan 26) Tj ET
+BT /F1 9 Tf 110 506 Td (Refund Sample Grocers) Tj ET
+BT /F1 9 Tf 450 506 Td (7.60 CR) Tj ET
+BT /F1 9 Tf 40 478 Td (31 Jan 26) Tj ET
+BT /F1 9 Tf 110 478 Td (Sample Coffee) Tj ET
+BT /F1 9 Tf 450 478 Td (2.05) Tj ET
+BT /F1 9 Tf 40 410 Td (Sample data for tests. This is not a real bank statement.) Tj ET
+
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1584
+%%EOF

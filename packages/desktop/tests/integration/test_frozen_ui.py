@@ -1,0 +1,69 @@
+"""Smoke test of the built window program, started without a window. Needs ``scripts/build.py``."""
+
+import json
+import subprocess
+import sys
+import time
+from collections.abc import Iterator
+from pathlib import Path
+
+import httpx2
+import pytest
+
+import penzo_desktop
+
+from .frozen import locate, skip_if_blocked
+
+pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="the UI is built on Windows only")
+
+STARTUP_SECONDS = 30
+
+
+@pytest.fixture
+def address(tmp_path: Path) -> Iterator[str]:
+    """Start ``penzo-desktop --no-window`` and return its first URL; stop it afterwards."""
+    exe = locate("penzo", "penzo")
+    out = tmp_path / "out.txt"
+    with out.open("w", encoding="utf-8") as stdout:
+        try:
+            process = subprocess.Popen([str(exe), "--no-window"], stdout=stdout, stderr=stdout)
+        except OSError as error:
+            skip_if_blocked(error, exe)
+            raise
+        try:
+            deadline = time.monotonic() + STARTUP_SECONDS
+            while time.monotonic() < deadline:
+                lines = out.read_text(encoding="utf-8").splitlines()
+                if lines:
+                    yield str(json.loads(lines[0])["url"])
+                    return
+                if process.poll() is not None:
+                    pytest.fail(f"penzo-desktop exited early: {out.read_text(encoding='utf-8')}")
+                time.sleep(0.2)
+            pytest.fail("penzo-desktop did not report an address in time")
+        finally:
+            process.terminate()
+            try:
+                process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                process.kill()
+
+
+def test_serves_the_page_the_api_and_the_native_action(address: str) -> None:
+    base = address.split("/?", 1)[0]
+    with httpx2.Client(follow_redirects=True) as client:
+        page = client.get(address)
+        assert page.status_code == 200
+        assert '<div id="root">' in page.text
+
+        answer = client.get(f"{base}/api/v1/avatars")
+        assert "bird" in answer.json()
+
+        info = client.post(f"{base}/api/bridge/app_info", json={}, headers={"Origin": base})
+        assert info.json()["result"]["version"] == penzo_desktop.__version__
+
+
+def test_refuses_requests_without_the_session(address: str) -> None:
+    base = address.split("/?", 1)[0]
+
+    assert httpx2.get(f"{base}/api/v1/avatars").status_code in (401, 403)

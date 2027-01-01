@@ -1,0 +1,333 @@
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input:not([type='radio']),
+select {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+button {
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.45rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+button[type='submit'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.field {
+  margin: 1em 0;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+}
+
+/* Marks a mandatory field. Screen readers already hear "required" from the input. */
+.field:has(input:required, select:required, [aria-required='true']) > label::after {
+  content: ' *' / '';
+  color: var(--danger);
+}
+
+.field small {
+  display: block;
+  color: var(--muted);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* One red ring, not the accent ring around a red border. */
+.field input[aria-invalid='true']:focus-visible {
+  outline-color: var(--danger);
+  outline-offset: -1px;
+}
+
+/* A bubble that points up at its input and pushes the rest down, so it covers nothing. */
+.field-problem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--danger);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.field-problem::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0.9rem;
+  border: 6px solid transparent;
+  border-bottom-color: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+.notice {
+  padding-left: 0.75rem;
+  border-left: 0.25rem solid var(--warning);
+}
+
+.recovery-key {
+  font-size: 1.1rem;
+  user-select: all;
+  word-break: break-all;
+}
+
+.choice {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+/* A button drawn inside the input box: the calendar, or show password. */
+.has-control .field-control {
+  position: relative;
+  /* As wide as an input, so the button stays inside it. */
+  max-width: 24rem;
+}
+
+.has-control input {
+  padding-right: 3rem;
+}
+
+.has-control .field-toggle,
+.auth:has(.intro) form .field-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  transform: translateY(-50%);
+}
+
+/* Edge's own eye would sit on top of ours. */
+.has-control input::-ms-reveal {
+  display: none;
+}
+
+/* Why a form could not be saved. */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0.7rem 0.9rem;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--surface));
+  border-left-width: 4px;
+  border-radius: 12px;
+}
+
+.form-success {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0.7rem 0.9rem;
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--success) 35%, var(--surface));
+  border-left-width: 4px;
+  border-radius: 12px;
+}
+
+/* The profile form's layout without its side panel. */
+.account-builder.account-builder--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.account-builder .has-control .field-control {
+  max-width: none;
+}
+
+/* The current password has its row; the new one and its repeat share the next. */
+.password-fields > :nth-child(2) {
+  grid-column-start: 1;
+}
+
+/* A new recovery key: the key and a small copy button together in one card. */
+.key-card {
+  margin-bottom: 1rem;
+}
+
+.key-card .copy-value {
+  margin: 0;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius);
+}
+
+/* Lines break after a hyphen, so a group of the key is not split. */
+.key-card code {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.7;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Outweighs the sign-in pages' full-width form buttons. */
+.key-card .copy-value button[type='button'] {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--accent);
+}
+
+/* No icon spacing: there is no label beside it. */
+.key-card .copy-value button[type='button'] .bi {
+  margin: 0;
+  line-height: 1;
+}
+
+.key-card .copy-value button[type='button']:hover {
+  border-color: var(--accent);
+}
+
+.key-card [role='status'] {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.key-card [role='status']:empty {
+  margin: 0;
+}
+
+/* My profile: its cards need no line above their buttons. */
+.my-profile .account-builder ~ .form-actions {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.license-banner {
+  --tone: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 8%, var(--surface));
+}
+
+.license-banner--soon {
+  --tone: var(--warning);
+}
+
+.license-banner--urgent {
+  --tone: var(--danger);
+}
+
+.license-banner > i {
+  color: var(--tone);
+}
+
+.license-banner span {
+  flex: 1;
+}
+
+.license-banner button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: auto;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+}
+
+.license-banner .banner-link {
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.license-banner button:hover {
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+}
+
+.diagnostics-report .recovery-key {
+  white-space: pre-wrap;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+/* A slim, full width notice of months with no statement. */
+.missing-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0;
+  padding: 0.35rem 0.75rem;
+  background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--surface));
+  border-left-width: 4px;
+  border-radius: 8px;
+}
+
+.missing-bar ul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.missing-bar .missing-bar-action {
+  width: auto;
+  margin: 0 0 0 0.4rem;
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}

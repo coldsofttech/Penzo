@@ -1,0 +1,31 @@
+# What the Free plan allows. A licensed add-on can raise or remove these, never lower them.
+
+[free]
+families = 1
+# Custom institutions per family.
+custom_institutions = 5
+# Custom merchants per family.
+custom_merchants = 5
+# Custom categories per family, and subcategories in any one category.
+custom_categories = 5
+subcategories = 5
+
+# Profiles per family, by profile type.
+[free.profiles]
+adult = 2
+junior = 1
+
+# Open accounts per profile, by limit group:
+#   current: current accounts
+#   savings: savings, cash, digital wallet and other accounts, counted together
+#   credit: credit cards and finance
+[free.accounts]
+adult = { current = 1, savings = 2, credit = 1 }
+junior = { current = 0, savings = 1, credit = 0 }
+
+# The most at once, on any plan.
+[most]
+page_size = 500
+search_words = 12
+# Latest purchases read to tell what a refund returns, or what a shop is usually.
+refund_purchases = 50

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "home",
+    "keys": ["Ctrl", "Shift", "H"],
+    "action": "Overview",
+    "detail": "Opens Overview.",
+    "view": "home"
+  },
+  {
+    "id": "accounts",
+    "keys": ["Ctrl", "Shift", "A"],
+    "action": "Accounts",
+    "detail": "Opens Accounts.",
+    "view": "accounts"
+  },
+  {
+    "id": "transactions",
+    "keys": ["Ctrl", "Shift", "T"],
+    "action": "Transactions",
+    "detail": "Opens Transactions.",
+    "view": "transactions"
+  },
+  {
+    "id": "reporting",
+    "keys": ["Ctrl", "Shift", "R"],
+    "action": "Reporting",
+    "detail": "Opens Reporting.",
+    "view": "reporting"
+  },
+  {
+    "id": "regular-payments",
+    "keys": ["Ctrl", "Shift", "G"],
+    "action": "Regular payments",
+    "detail": "Opens Regular payments.",
+    "view": "regular-payments"
+  },
+  {
+    "id": "categories",
+    "keys": ["Ctrl", "Shift", "C"],
+    "action": "Categories",
+    "detail": "Opens Categories.",
+    "view": "categories"
+  },
+  {
+    "id": "rules",
+    "keys": ["Ctrl", "Shift", "L"],
+    "action": "Rules",
+    "detail": "Opens Rules.",
+    "view": "category-rules",
+    "pro": "category-rules"
+  },
+  {
+    "id": "merchants",
+    "keys": ["Ctrl", "Shift", "M"],
+    "action": "Merchants",
+    "detail": "Opens Merchants.",
+    "view": "merchants"
+  },
+  {
+    "id": "institutions",
+    "keys": ["Ctrl", "Shift", "B"],
+    "action": "Banks & companies",
+    "detail": "Opens Banks & companies.",
+    "view": "institutions"
+  },
+  {
+    "id": "notifications",
+    "keys": ["Ctrl", "Shift", "N"],
+    "action": "Notifications",
+    "detail": "Opens Notifications.",
+    "view": "notifications"
+  },
+  {
+    "id": "settings",
+    "keys": ["Ctrl", ","],
+    "action": "Settings",
+    "detail": "Opens Settings.",
+    "view": "settings"
+  },
+  {
+    "id": "remote",
+    "keys": ["Ctrl", "Shift", "E"],
+    "action": "Remote access",
+    "detail": "Opens Remote access.",
+    "view": "remote",
+    "pro": "remote",
+    "adult": true
+  },
+  {
+    "id": "profiles",
+    "keys": ["Ctrl", "Shift", "P"],
+    "action": "Profiles",
+    "detail": "Opens Profiles.",
+    "view": "profiles",
+    "admin": true
+  },
+  {
+    "id": "my-profile",
+    "keys": ["Ctrl", "Shift", "U"],
+    "action": "My profile",
+    "detail": "Opens My profile.",
+    "view": "my-profile"
+  },
+  { "id": "help", "keys": ["F1"], "action": "Help", "detail": "Opens Help.", "view": "help" },
+  {
+    "id": "search",
+    "keys": ["Ctrl", "F"],
+    "action": "Search",
+    "detail": "Moves to the search box of the page.",
+    "control": true
+  },
+  {
+    "id": "filter",
+    "keys": ["Ctrl", "Shift", "F"],
+    "action": "Filter",
+    "detail": "Opens the filters of the page.",
+    "control": true
+  },
+  {
+    "id": "columns",
+    "keys": ["Alt", "C"],
+    "action": "Columns",
+    "detail": "Chooses which columns to show.",
+    "control": true
+  },
+  {
+    "id": "add",
+    "keys": ["Ctrl", "N"],
+    "action": "Add new",
+    "detail": "Adds an account, transaction, category or whatever the page lists.",
+    "control": true
+  },
+  {
+    "id": "import",
+    "keys": ["Ctrl", "I"],
+    "action": "Import a statement",
+    "detail": "On Accounts, starts a statement import.",
+    "control": true
+  },
+  {
+    "id": "save",
+    "keys": ["Ctrl", "S"],
+    "action": "Save",
+    "detail": "Saves the open form.",
+    "control": true
+  },
+  {
+    "id": "reveal",
+    "keys": ["Alt", "S"],
+    "action": "Show or hide account details",
+    "detail": "The same as the eye in the menu."
+  },
+  {
+    "id": "theme",
+    "keys": ["Alt", "T"],
+    "action": "Switch theme",
+    "detail": "Changes between light and dark."
+  },
+  {
+    "id": "menu",
+    "keys": ["Alt", "M"],
+    "action": "Expand or collapse the menu",
+    "detail": "Shows the menu with or without names."
+  },
+  {
+    "id": "back",
+    "keys": ["Alt", "←"],
+    "action": "Go back",
+    "detail": "Returns to the page you came from."
+  },
+  {
+    "id": "forward",
+    "keys": ["Alt", "→"],
+    "action": "Go forward",
+    "detail": "Returns to the page you went back from."
+  },
+  { "id": "signout", "keys": ["Alt", "L"], "action": "Log out", "detail": "Signs you out." },
+  {
+    "id": "close",
+    "keys": ["Esc"],
+    "action": "Close",
+    "detail": "Closes a dialog or an open list.",
+    "native": true
+  },
+  {
+    "id": "move",
+    "keys": ["↑", "↓"],
+    "action": "Move through a list",
+    "detail": "Moves between the choices of an open list.",
+    "either": true,
+    "native": true
+  }
+]

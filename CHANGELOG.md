@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-### Changed
+## [0.1.0] - 2027-01-01
 
-- Relicensed the project from the MIT License to the Apache License 2.0.
+### Added
+
+- GitHub Pages site with features, screenshots, a Free and Pro comparison, install steps, privacy statement and terms.
+- Signed update feed, published with the site.
+- Checks on pull requests for lint, tests, builds, the Windows setup and API compatibility.
+- Security scanning, dependency review and dependency audits.
+- Release workflow that publishes the library to PyPI and attaches the wheels and Windows downloads, with checksums.
+- Tools to redact PDF statements and to list third-party licences.

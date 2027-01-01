@@ -1,0 +1,209 @@
+.guide {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.guide-menu {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.guide-search {
+  position: relative;
+}
+
+.guide-search > i {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.guide-menu .guide-search input[type='search'] {
+  width: 100%;
+  padding-inline: 2.25rem;
+}
+
+/* The clear button below replaces the browser's own. */
+.guide-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.guide-menu .guide-search button {
+  margin: 0;
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  translate: 0 -50%;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: inherit;
+  padding: 0.25rem 0.45rem;
+  cursor: pointer;
+}
+
+.guide-section {
+  margin-top: 1rem;
+}
+
+.guide-section__title {
+  margin: 0 0 0.35rem;
+  padding-inline: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guide-menu ul {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.guide-menu .guide-topic {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+}
+
+.guide-topic:hover,
+.guide-search button:hover {
+  background: color-mix(in srgb, currentcolor 7%, transparent);
+}
+
+.guide-topic[aria-current='page'] {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.guide-empty {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.guide-article img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 48rem) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-menu {
+    position: static;
+    max-height: none;
+  }
+}
+
+.guide-article h4,
+.guide-article p {
+  margin-block: 0.5rem;
+}
+
+.guide-block {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.guide-block h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.guide-article ol,
+.guide-article ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: guide-step;
+}
+
+.guide-article li {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.guide-article li::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.guide-article ol > li::before {
+  counter-increment: guide-step;
+  content: counter(guide-step);
+  display: grid;
+  place-content: center;
+  left: 0;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.guide-article .guide-note {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.guide-note > i {
+  color: var(--accent);
+}
+
+.guide-article img {
+  display: block;
+  margin-top: 1rem;
+  box-shadow: 0 0.25rem 1rem color-mix(in srgb, currentcolor 10%, transparent);
+}
+
+.guide-topic > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

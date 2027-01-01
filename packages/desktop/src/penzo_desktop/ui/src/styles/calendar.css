@@ -1,0 +1,70 @@
+/* The date field's calendar. */
+.calendar {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 2;
+  width: min(19rem, 100%);
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 25%);
+  font-weight: 400;
+}
+
+.calendar button,
+.auth:has(.intro) form .calendar button {
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.calendar button:hover:enabled {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.calendar button[aria-pressed='true'],
+.auth:has(.intro) form .calendar button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.calendar button:disabled {
+  opacity: 0.35;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-head button {
+  flex: none;
+  min-width: 2rem;
+}
+
+.calendar .calendar-head select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.25rem 0.4rem;
+  border-radius: 8px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.calendar-grid span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}

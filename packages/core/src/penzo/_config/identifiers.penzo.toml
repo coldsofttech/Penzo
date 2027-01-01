@@ -1,0 +1,118 @@
+# Rules for the numbers that match a statement to an account.
+# Patterns match the whole stored form: upper case, without spaces or hyphens (email as typed).
+# `max_length` is where a screen stops typing, counted on the stored form.
+
+# Every identifier. `country` limits it to that country, `checksum` names an extra check.
+[identifiers]
+account_number = { max_length = 34, pattern = '[A-Z0-9]{4,34}', message = "Account number must be 4 to 34 letters or digits." }
+sort_code = { max_length = 6, pattern = '[0-9]{6}', message = "Sort code must be 6 digits.", country = "GB" }
+ifsc = { max_length = 11, pattern = '[A-Z]{4}0[A-Z0-9]{6}', message = "IFSC must be 4 letters, a zero and 6 letters or digits.", country = "IN" }
+routing_number = { max_length = 9, pattern = '[0-9]{9}', message = "Routing number is not valid. It has 9 digits.", country = "US", checksum = "aba" }
+card_ending = { max_length = 5, pattern = '[0-9]{4,5}', message = "Card ending must be the last 4 or 5 digits only." }
+email = { pattern = '[^@\s]+@[^@\s]+\.[^@\s]+', message = "Email address is not valid." }
+
+# Which identifiers each account type may hold.
+[allowed]
+current = ["account_number", "sort_code", "ifsc", "routing_number"]
+savings = ["account_number", "sort_code", "ifsc", "routing_number"]
+credit = ["account_number", "card_ending"]
+cash = []
+wallet = ["email"]
+other = ["account_number"]
+
+# Tighter rules for one account type, in every country. Loan and finance references vary too
+# much for country formats.
+[types.credit]
+account_number = { max_length = 20, pattern = '[A-Z0-9]{4,20}', message = "A card or finance account number must be 4 to 20 letters or digits." }
+
+# Account numbers of current and savings accounts. A number passes if it fits `pattern`, or is an
+# IBAN of `iban` characters with the country's code and a correct checksum.
+# Countries not listed follow the account_number rule above.
+[countries]
+GB = { max_length = 8, pattern = '[0-9]{8}', iban = 22, message = "A UK account number is 8 digits, or a 22 character GB IBAN." }
+IN = { max_length = 18, pattern = '[0-9]{9,18}', message = "An Indian account number is 9 to 18 digits." }
+US = { max_length = 17, pattern = '[0-9]{4,17}', message = "A US account number is 4 to 17 digits." }
+AD = { iban = 24, message = "A AD account number must be a 24 character IBAN starting with AD." }
+AE = { iban = 23, message = "A AE account number must be a 23 character IBAN starting with AE." }
+AL = { iban = 28, message = "A AL account number must be a 28 character IBAN starting with AL." }
+AT = { iban = 20, message = "A AT account number must be a 20 character IBAN starting with AT." }
+AZ = { iban = 28, message = "A AZ account number must be a 28 character IBAN starting with AZ." }
+BA = { iban = 20, message = "A BA account number must be a 20 character IBAN starting with BA." }
+BE = { iban = 16, message = "A BE account number must be a 16 character IBAN starting with BE." }
+BG = { iban = 22, message = "A BG account number must be a 22 character IBAN starting with BG." }
+BH = { iban = 22, message = "A BH account number must be a 22 character IBAN starting with BH." }
+BR = { iban = 29, message = "A BR account number must be a 29 character IBAN starting with BR." }
+BY = { iban = 28, message = "A BY account number must be a 28 character IBAN starting with BY." }
+CH = { iban = 21, message = "A CH account number must be a 21 character IBAN starting with CH." }
+CR = { iban = 22, message = "A CR account number must be a 22 character IBAN starting with CR." }
+CY = { iban = 28, message = "A CY account number must be a 28 character IBAN starting with CY." }
+CZ = { iban = 24, message = "A CZ account number must be a 24 character IBAN starting with CZ." }
+DE = { iban = 22, message = "A DE account number must be a 22 character IBAN starting with DE." }
+DJ = { iban = 27, message = "A DJ account number must be a 27 character IBAN starting with DJ." }
+DK = { iban = 18, message = "A DK account number must be a 18 character IBAN starting with DK." }
+DO = { iban = 28, message = "A DO account number must be a 28 character IBAN starting with DO." }
+EE = { iban = 20, message = "A EE account number must be a 20 character IBAN starting with EE." }
+EG = { iban = 29, message = "A EG account number must be a 29 character IBAN starting with EG." }
+ES = { iban = 24, message = "A ES account number must be a 24 character IBAN starting with ES." }
+FI = { iban = 18, message = "A FI account number must be a 18 character IBAN starting with FI." }
+FK = { iban = 18, message = "A FK account number must be a 18 character IBAN starting with FK." }
+FO = { iban = 18, message = "A FO account number must be a 18 character IBAN starting with FO." }
+FR = { iban = 27, message = "A FR account number must be a 27 character IBAN starting with FR." }
+GE = { iban = 22, message = "A GE account number must be a 22 character IBAN starting with GE." }
+GI = { iban = 23, message = "A GI account number must be a 23 character IBAN starting with GI." }
+GL = { iban = 18, message = "A GL account number must be a 18 character IBAN starting with GL." }
+GR = { iban = 27, message = "A GR account number must be a 27 character IBAN starting with GR." }
+GT = { iban = 28, message = "A GT account number must be a 28 character IBAN starting with GT." }
+HR = { iban = 21, message = "A HR account number must be a 21 character IBAN starting with HR." }
+HU = { iban = 28, message = "A HU account number must be a 28 character IBAN starting with HU." }
+IE = { iban = 22, message = "A IE account number must be a 22 character IBAN starting with IE." }
+IL = { iban = 23, message = "A IL account number must be a 23 character IBAN starting with IL." }
+IQ = { iban = 23, message = "A IQ account number must be a 23 character IBAN starting with IQ." }
+IS = { iban = 26, message = "A IS account number must be a 26 character IBAN starting with IS." }
+IT = { iban = 27, message = "A IT account number must be a 27 character IBAN starting with IT." }
+JO = { iban = 30, message = "A JO account number must be a 30 character IBAN starting with JO." }
+KW = { iban = 30, message = "A KW account number must be a 30 character IBAN starting with KW." }
+KZ = { iban = 20, message = "A KZ account number must be a 20 character IBAN starting with KZ." }
+LB = { iban = 28, message = "A LB account number must be a 28 character IBAN starting with LB." }
+LC = { iban = 32, message = "A LC account number must be a 32 character IBAN starting with LC." }
+LI = { iban = 21, message = "A LI account number must be a 21 character IBAN starting with LI." }
+LT = { iban = 20, message = "A LT account number must be a 20 character IBAN starting with LT." }
+LU = { iban = 20, message = "A LU account number must be a 20 character IBAN starting with LU." }
+LV = { iban = 21, message = "A LV account number must be a 21 character IBAN starting with LV." }
+LY = { iban = 25, message = "A LY account number must be a 25 character IBAN starting with LY." }
+MC = { iban = 27, message = "A MC account number must be a 27 character IBAN starting with MC." }
+MD = { iban = 24, message = "A MD account number must be a 24 character IBAN starting with MD." }
+ME = { iban = 22, message = "A ME account number must be a 22 character IBAN starting with ME." }
+MK = { iban = 19, message = "A MK account number must be a 19 character IBAN starting with MK." }
+MN = { iban = 20, message = "A MN account number must be a 20 character IBAN starting with MN." }
+MR = { iban = 27, message = "A MR account number must be a 27 character IBAN starting with MR." }
+MT = { iban = 31, message = "A MT account number must be a 31 character IBAN starting with MT." }
+MU = { iban = 30, message = "A MU account number must be a 30 character IBAN starting with MU." }
+NI = { iban = 28, message = "A NI account number must be a 28 character IBAN starting with NI." }
+NL = { iban = 18, message = "A NL account number must be a 18 character IBAN starting with NL." }
+NO = { iban = 15, message = "A NO account number must be a 15 character IBAN starting with NO." }
+OM = { iban = 23, message = "A OM account number must be a 23 character IBAN starting with OM." }
+PK = { iban = 24, message = "A PK account number must be a 24 character IBAN starting with PK." }
+PL = { iban = 28, message = "A PL account number must be a 28 character IBAN starting with PL." }
+PS = { iban = 29, message = "A PS account number must be a 29 character IBAN starting with PS." }
+PT = { iban = 25, message = "A PT account number must be a 25 character IBAN starting with PT." }
+QA = { iban = 29, message = "A QA account number must be a 29 character IBAN starting with QA." }
+RO = { iban = 24, message = "A RO account number must be a 24 character IBAN starting with RO." }
+RS = { iban = 22, message = "A RS account number must be a 22 character IBAN starting with RS." }
+RU = { iban = 33, message = "A RU account number must be a 33 character IBAN starting with RU." }
+SA = { iban = 24, message = "A SA account number must be a 24 character IBAN starting with SA." }
+SC = { iban = 31, message = "A SC account number must be a 31 character IBAN starting with SC." }
+SD = { iban = 18, message = "A SD account number must be a 18 character IBAN starting with SD." }
+SE = { iban = 24, message = "A SE account number must be a 24 character IBAN starting with SE." }
+SI = { iban = 19, message = "A SI account number must be a 19 character IBAN starting with SI." }
+SK = { iban = 24, message = "A SK account number must be a 24 character IBAN starting with SK." }
+SM = { iban = 27, message = "A SM account number must be a 27 character IBAN starting with SM." }
+SO = { iban = 23, message = "A SO account number must be a 23 character IBAN starting with SO." }
+ST = { iban = 25, message = "A ST account number must be a 25 character IBAN starting with ST." }
+SV = { iban = 28, message = "A SV account number must be a 28 character IBAN starting with SV." }
+TL = { iban = 23, message = "A TL account number must be a 23 character IBAN starting with TL." }
+TN = { iban = 24, message = "A TN account number must be a 24 character IBAN starting with TN." }
+TR = { iban = 26, message = "A TR account number must be a 26 character IBAN starting with TR." }
+UA = { iban = 29, message = "A UA account number must be a 29 character IBAN starting with UA." }
+VA = { iban = 22, message = "A VA account number must be a 22 character IBAN starting with VA." }
+VG = { iban = 24, message = "A VG account number must be a 24 character IBAN starting with VG." }

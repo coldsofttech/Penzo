@@ -1,0 +1,11 @@
+{
+  "section": "Personal Account",
+  "rows": [
+    ["2025-03-12", "Transfer to Pot", -40, 13100],
+    ["2025-03-12", "Sample Cafe London GBR", -360, 13140],
+    ["2025-03-09", "Example Mobile London GBR", -800, 13500],
+    ["2025-03-01", "A SAMPLE (Faster Payments) Reference: Parking", 5000, 14300],
+    ["2025-03-01", "Transfer to Pot", -50, 9300],
+    ["2025-03-01", "Example Stream London GBR", -650, 9350]
+  ]
+}

@@ -1,0 +1,13 @@
+# The free profile avatars, in the order front ends offer them.
+
+[avatars]
+bug = { name = "Bug" }
+bird = { name = "Bird" }
+piggy_bank = { name = "Piggy bank" }
+car = { name = "Car" }
+tree = { name = "Tree" }
+sun = { name = "Sun" }
+moon = { name = "Moon" }
+music = { name = "Music" }
+book = { name = "Books" }
+star = { name = "Star" }

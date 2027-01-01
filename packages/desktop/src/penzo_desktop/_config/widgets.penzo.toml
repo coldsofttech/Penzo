@@ -1,0 +1,40 @@
+# What a home page widget may save; anything else is refused.
+# The preference the layout is saved under.
+name = "home_widgets"
+# `money_in` and `money_out` were cards of their own; a saved layout may still name them.
+ids = [
+    "accounts",
+    "balance",
+    "chart",
+    "currency",
+    "money",
+    "money_2",
+    "money_in",
+    "money_out",
+    "net_worth",
+    "notifications",
+    "recent",
+    "review",
+    "spending",
+    "summary",
+    "transfers",
+    "usage",
+]
+# Settings that are on or off.
+switches = ["hidden", "trend", "grouped", "routes"]
+columns = [0, 1, 2]
+counts = [3, 5, 10]
+# The most accounts a widget may leave out.
+excluded_limit = 500
+
+# The text settings, each with the pattern its whole value must match.
+[patterns]
+size = "square|tall|wide|large|full"
+show = "total|type|bank|top3|top5|all|trend|account|institution|category|merchant"
+view = "in|out|both"
+parts = "chart|details|both"
+period = "[a-z0-9_]{0,32}"
+currency = "([A-Z]{3})?"
+scope = "own|family"
+sort = "balance|name"
+account = "[A-Za-z0-9-]{0,64}"

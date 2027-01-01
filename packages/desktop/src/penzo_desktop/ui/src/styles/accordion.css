@@ -1,0 +1,53 @@
+/* A collapsed card of optional fields, spanning the row of any grid around it. */
+.accordion {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem;
+  border-radius: 11px;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary:hover {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+/* The same arrow as the dropdowns, turned over while the card is open. */
+.accordion summary::after {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.accordion[open] summary {
+  border-bottom: 1px solid var(--border);
+  border-radius: 11px 11px 0 0;
+}
+
+.accordion[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.accordion-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(14rem, 40%), 1fr));
+  align-items: start;
+  column-gap: 0.75rem;
+  padding: 0.65rem 0.95rem 0.35rem;
+}

@@ -1,0 +1,95 @@
+name: Pages
+
+# Publishes GitHub Pages as one deployment: the website from pages/ at
+# https://coldsofttech.github.io/Penzo/ and the signed bank profile and release feed at
+# .../feed/v1/. Deploying either alone would remove the other. Feed setup is in
+# packages/core/docs/feeds.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/core/src/penzo/importers/_profiles/data/**
+      - packages/core/src/penzo/_config/feed.penzo.toml
+      - packages/core/scripts/feed/**
+      - pages/**
+      # The website shows the desktop app's own components and styles.
+      - packages/desktop/src/penzo_desktop/ui/src/styles/**
+      - packages/desktop/src/penzo_desktop/ui/src/shared/components/**
+      - packages/desktop/src/penzo_desktop/ui/src/features/plans/**
+      - .github/workflows/feed.yml
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Apart from the feed, so npm packages never run where the signing key is.
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: pages/dist
+
+  build:
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the signing key, and limits the branches that can read it.
+    environment: feed-signing
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: ./.github/actions/setup-uv
+      - name: Build and sign the feed
+        env:
+          PENZO_FEED_PRIVATE_KEY: ${{ secrets.PENZO_FEED_PRIVATE_KEY }}
+          PENZO_FEED_KEY_ID: ${{ vars.PENZO_FEED_KEY_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
+          uv run --frozen --package penzo python packages/core/scripts/feed/build.py _site/feed/v1 --release "$release"
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

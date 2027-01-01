@@ -1,0 +1,22 @@
+Description,,Summary Amt.
+Beginning balance as of 09/01/2025,,"5,000.00"
+Total credits,,"1,208.56"
+Total debits,,"-394.57"
+Ending balance as of 12/23/2025,,"5,813.99"
+
+Date,Description,Amount,Running Bal.
+09/01/2025,Beginning balance as of 09/01/2025,,"5,000.00"
+09/01/2025,"Interest Earned","2.14","5,002.14"
+09/03/2025,"Online Banking transfer to CHK 0000","-122.85","4,879.29"
+09/11/2025,"Online Banking transfer to CHK 0000","-43.15","4,836.14"
+09/18/2025,"Online Banking transfer from CHK 0000","300.00","5,136.14"
+10/01/2025,"Interest Earned","2.14","5,138.28"
+10/18/2025,"Online Banking transfer from CHK 0000","300.00","5,438.28"
+11/01/2025,"Interest Earned","2.14","5,440.42"
+11/18/2025,"Online Banking transfer from CHK 0000","300.00","5,740.42"
+11/30/2025,"Online Banking transfer to CHK 0000","-71.80","5,668.62"
+12/01/2025,"Interest Earned","2.14","5,670.76"
+12/10/2025,"Online Banking transfer to CHK 0000","-51.82","5,618.94"
+12/18/2025,"Online Banking transfer from CHK 0000","300.00","5,918.94"
+12/20/2025,"Online Banking transfer to CHK 0000","-48.30","5,870.64"
+12/23/2025,"Online Banking transfer to CHK 0000","-56.65","5,813.99"

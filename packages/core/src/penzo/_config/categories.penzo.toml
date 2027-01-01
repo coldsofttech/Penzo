@@ -1,0 +1,67 @@
+# The default categories and subcategories. `key` is stable: rules refer to it, so never change one.
+# `types` is how a category counts in totals; each category's `type` is one of them.
+
+[types]
+income = { name = "Income" }
+spend = { name = "Spend" }
+neutral = { name = "Neutral" }
+excluded = { name = "Excluded" }
+
+[[category]]
+key = "income"
+name = "Income"
+icon = "cash-stack"
+type = "income"
+subcategories = [{ key = "salary", name = "Salary", icon = "briefcase" }, { key = "interest", name = "Interest", icon = "percent" }, { key = "benefits", name = "Benefits", icon = "heart-pulse" }, { key = "pension", name = "Pension", icon = "piggy-bank" }, { key = "refunds", name = "Refunds", icon = "arrow-return-left" }, { key = "other_income", name = "Other income", icon = "plus-circle" }]
+
+[[category]]
+key = "housing"
+name = "Housing"
+icon = "house"
+type = "spend"
+subcategories = [{ key = "rent", name = "Rent", icon = "key" }, { key = "mortgage", name = "Mortgage", icon = "bank" }, { key = "property_tax", name = "Property tax", icon = "receipt" }, { key = "council_tax", name = "Council tax", icon = "building" }, { key = "maintenance_and_repairs", name = "Maintenance and repairs", icon = "tools" }]
+
+[[category]]
+key = "utilities"
+name = "Utilities"
+icon = "lightning-charge"
+type = "spend"
+subcategories = [{ key = "energy", name = "Energy", icon = "plug" }, { key = "water", name = "Water", icon = "droplet" }, { key = "broadband", name = "Broadband", icon = "wifi" }, { key = "mobile_and_recharges", name = "Mobile and recharges", icon = "phone" }, { key = "gas", name = "Gas", icon = "fire" }]
+
+[[category]]
+key = "groceries"
+name = "Groceries"
+icon = "basket"
+type = "spend"
+subcategories = [{ key = "supermarket", name = "Supermarket", icon = "cart" }, { key = "convenience", name = "Convenience", icon = "shop" }, { key = "online_groceries", name = "Online groceries", icon = "bag-check" }, { key = "beverages", name = "Beverages", icon = "cup-straw" }]
+
+[[category]]
+key = "transport"
+name = "Transport"
+icon = "car-front"
+type = "spend"
+subcategories = [{ key = "fuel", name = "Fuel", icon = "fuel-pump" }, { key = "public_transport", name = "Public transport", icon = "bus-front" }, { key = "taxi_and_ride_share", name = "Taxi and ride share", icon = "taxi-front" }, { key = "parking_and_tolls", name = "Parking and tolls", icon = "p-square" }, { key = "vehicle_servicing", name = "Vehicle servicing", icon = "wrench-adjustable" }]
+
+[[category]]
+key = "transfers"
+name = "Transfers"
+icon = "arrow-left-right"
+type = "excluded"
+system = true
+subcategories = [{ key = "between_my_accounts", name = "Between my accounts", icon = "arrow-repeat", system = true }, { key = "card_payments", name = "Card payments", icon = "credit-card", system = true }, { key = "between_family_accounts", name = "Between family accounts", icon = "heart", system = true }, { key = "with_others", name = "Sent to or from others", icon = "cash-coin", system = true }, { key = "fx_fee", name = "FX fee", icon = "currency-exchange", system = true }]
+
+[[category]]
+key = "cash"
+name = "Cash"
+icon = "cash"
+type = "neutral"
+system = true
+subcategories = [{ key = "cash_withdrawals", name = "Cash withdrawals", icon = "cash-coin", system = true }]
+
+[[category]]
+key = "other"
+name = "Other"
+icon = "three-dots"
+type = "spend"
+system = true
+subcategories = [{ key = "uncategorised", name = "Uncategorised", icon = "question-circle", system = true }]

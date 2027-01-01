@@ -1,0 +1,73 @@
+/* The start-up screen in index.html. It matches the window's own loading screen, so the hand
+   over between the two is not seen. */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #f4f6f5;
+  color: #1f2328;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+#splash img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+#splash h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+#splash p {
+  margin: 0;
+  font-size: 14px;
+  color: #656d76;
+}
+#splash .splash-bar {
+  position: relative;
+  width: 120px;
+  height: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+#splash .splash-bar::before,
+#splash .splash-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+#splash .splash-bar::before {
+  left: 0;
+  width: 100%;
+  background: #656d76;
+  opacity: 0.3;
+}
+#splash .splash-bar::after {
+  left: -40%;
+  width: 40%;
+  background: #1f2328;
+  animation: splash-slide 1.2s ease-in-out infinite;
+}
+@keyframes splash-slide {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #splash .splash-bar::after {
+    left: 0;
+    width: 100%;
+    animation: none;
+  }
+}

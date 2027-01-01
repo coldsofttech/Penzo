@@ -7,9 +7,10 @@ body:
     attributes:
       label: Which part is affected?
       options:
-        - Command line (penzo-cli)
-        - API
-        - UI window (penzo-ui)
+        - Core package (penzo)
+        - API package (penzo-api)
+        - Add-on API package (penzo-addon-api)
+        - Desktop app (penzo-desktop)
         - Not sure
     validations:
       required: true

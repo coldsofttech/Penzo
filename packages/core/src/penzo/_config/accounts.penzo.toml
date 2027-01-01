@@ -1,0 +1,45 @@
+# The types of account, in the order they are offered. ``credit`` is a credit card or
+# finance account.
+# held: always held with a bank or company, in a country that must be given.
+# group: the types that share a plan limit.
+
+[types.current]
+name = "Current"
+held = true
+group = "current"
+
+[types.savings]
+name = "Savings"
+held = true
+group = "savings"
+
+[types.credit]
+name = "Credit"
+held = true
+group = "credit"
+
+[types.cash]
+name = "Cash"
+held = false
+group = "savings"
+
+[types.wallet]
+name = "Wallet"
+held = true
+group = "savings"
+
+[types.other]
+name = "Other"
+held = false
+group = "savings"
+
+# The name of each group, as shown when its limit is reached.
+
+[groups.current]
+name = "current"
+
+[groups.savings]
+name = "savings or other"
+
+[groups.credit]
+name = "credit card or finance"

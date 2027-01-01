@@ -1,0 +1,106 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1902 >>
+stream
+BT /F1 8 Tf 34 804 Td (Page No .: 1) Tj ET
+BT /F1 8 Tf 34 774 Td (Example statement - every detail is invented) Tj ET
+BT /F1 8 Tf 34 744 Td (OD Limit : 0.00) Tj ET
+BT /F1 8 Tf 34 714 Td (Account Type : SAVINGS) Tj ET
+BT /F1 8 Tf 34 634 Td (From : 01/09/2026) Tj ET
+BT /F1 8 Tf 200 634 Td (To : 30/11/2026) Tj ET
+BT /F1 8 Tf 400 634 Td (Statement of account) Tj ET
+BT /F1 8 Tf 40 600 Td (Date) Tj ET
+BT /F1 8 Tf 144 600 Td (Narration) Tj ET
+BT /F1 8 Tf 284 600 Td (Chq./Ref.No.) Tj ET
+BT /F1 8 Tf 362 600 Td (Value Dt) Tj ET
+BT /F1 8 Tf 405 600 Td (Withdrawal Amt.) Tj ET
+BT /F1 8 Tf 491 600 Td (Deposit Amt.) Tj ET
+BT /F1 8 Tf 564 600 Td (Closing Balance) Tj ET
+BT /F1 8 Tf 34 583 Td (01/09/26) Tj ET
+BT /F1 8 Tf 72 583 Td (UPI-AUTOPAY-EXAMPLE) Tj ET
+BT /F1 8 Tf 289 583 Td (0000000000000001) Tj ET
+BT /F1 8 Tf 362 583 Td (01/09/26) Tj ET
+BT /F1 8 Tf 445.8 583 Td (100.00) Tj ET
+BT /F1 8 Tf 591.95 583 Td (27,363.82) Tj ET
+BT /F1 8 Tf 72 566 Td (SAMPLEGOLD@EXAMPLE) Tj ET
+BT /F1 8 Tf 72 549 Td (OLD WILL BE PURCH) Tj ET
+BT /F1 8 Tf 34 532 Td (02/09/26) Tj ET
+BT /F1 8 Tf 72 532 Td (IB FUNDS TRANSFER CR-SAMPLE) Tj ET
+BT /F1 8 Tf 289 532 Td (EXAMPLE0000001) Tj ET
+BT /F1 8 Tf 362 532 Td (02/09/26) Tj ET
+BT /F1 8 Tf 512.95 532 Td (40,000.00) Tj ET
+BT /F1 8 Tf 591.95 532 Td (67,363.82) Tj ET
+BT /F1 8 Tf 72 515 Td (HOLDER) Tj ET
+BT /F1 8 Tf 34 498 Td (03/09/26) Tj ET
+BT /F1 8 Tf 72 498 Td (SAMPLE-TPT-EXAMPLE) Tj ET
+BT /F1 8 Tf 289 498 Td (0000000000000002) Tj ET
+BT /F1 8 Tf 362 498 Td (03/09/26) Tj ET
+BT /F1 8 Tf 434.95 498 Td (40,000.00) Tj ET
+BT /F1 8 Tf 591.95 498 Td (27,363.82) Tj ET
+BT /F1 8 Tf 34 481 Td (04/09/26) Tj ET
+BT /F1 8 Tf 72 481 Td (UPI-AUTOPAY-EXAMPLE) Tj ET
+BT /F1 8 Tf 289 481 Td (0000000000000003) Tj ET
+BT /F1 8 Tf 362 481 Td (04/09/26) Tj ET
+BT /F1 8 Tf 445.8 481 Td (100.00) Tj ET
+BT /F1 8 Tf 591.95 481 Td (27,263.82) Tj ET
+BT /F1 8 Tf 34 54 Td (EXAMPLE BANK LIMITED) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1085 >>
+stream
+BT /F1 8 Tf 34 804 Td (Page No .: 2) Tj ET
+BT /F1 8 Tf 34 774 Td (Example statement - every detail is invented) Tj ET
+BT /F1 8 Tf 34 744 Td (OD Limit : 0.00) Tj ET
+BT /F1 8 Tf 34 714 Td (Account Type : SAVINGS) Tj ET
+BT /F1 8 Tf 34 634 Td (From : 01/09/2026) Tj ET
+BT /F1 8 Tf 200 634 Td (To : 30/11/2026) Tj ET
+BT /F1 8 Tf 400 634 Td (Statement of account) Tj ET
+BT /F1 8 Tf 72 617 Td (SAMPLEGOLD@EXAMPLE) Tj ET
+BT /F1 8 Tf 72 600 Td (OLD WILL BE PURCH) Tj ET
+BT /F1 8 Tf 34 583 Td (05/09/26) Tj ET
+BT /F1 8 Tf 72 583 Td (UPI-EXAMPLE FRIEND) Tj ET
+BT /F1 8 Tf 289 583 Td (0000000000000004) Tj ET
+BT /F1 8 Tf 362 583 Td (05/09/26) Tj ET
+BT /F1 8 Tf 517.4 583 Td (1,500.00) Tj ET
+BT /F1 8 Tf 591.95 583 Td (28,763.82) Tj ET
+BT /F1 8 Tf 34 566 Td (06/09/26) Tj ET
+BT /F1 8 Tf 72 566 Td (UPI-SAMPLE GROCERS) Tj ET
+BT /F1 8 Tf 289 566 Td (0000000000000005) Tj ET
+BT /F1 8 Tf 362 566 Td (06/09/26) Tj ET
+BT /F1 8 Tf 439.4 566 Td (3,500.00) Tj ET
+BT /F1 8 Tf 591.95 566 Td (25,263.82) Tj ET
+BT /F1 8 Tf 34 504 Td (STATEMENT SUMMARY :-) Tj ET
+BT /F1 8 Tf 34 54 Td (EXAMPLE BANK LIMITED) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000317 00000 n 
+0000002271 00000 n 
+0000002397 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3534
+%%EOF

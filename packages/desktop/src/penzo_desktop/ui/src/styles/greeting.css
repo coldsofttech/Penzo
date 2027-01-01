@@ -1,0 +1,163 @@
+/* Sky tints by time of day, hills by season. Tints are mixed with the surface to suit both themes. */
+.greeting {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    100deg,
+    var(--surface) 35%,
+    color-mix(in srgb, var(--sky) 38%, var(--surface))
+  );
+}
+
+.greeting-morning {
+  --sky: #ffb37a;
+}
+.greeting-afternoon {
+  --sky: #5ab4f0;
+}
+.greeting-evening {
+  --sky: #c57be0;
+}
+.greeting-night {
+  --sky: #4a5bd4;
+}
+
+.greeting-spring {
+  --hill: #6cc28a;
+  --piece: #ee7fac;
+}
+.greeting-summer {
+  --hill: #2fa46a;
+  --piece: #f2a600;
+}
+.greeting-autumn {
+  --hill: #c9822f;
+  --piece: #d9601f;
+}
+.greeting-winter {
+  --hill: #9dbbd0;
+  --piece: #8fc4ee;
+}
+
+/* A drawing on the right for juniors and birthdays, fading into the surface behind the text. */
+.greeting-art {
+  --fade: linear-gradient(90deg, var(--surface) 30%, var(--tint) 58%, transparent 74%);
+  position: relative;
+  min-height: 12rem;
+  background-color: var(--tint);
+  background-position:
+    0 0,
+    right center;
+  background-size:
+    100% 100%,
+    auto 100%;
+  background-repeat: no-repeat;
+}
+.greeting-art-toys {
+  --tint: color-mix(in srgb, #c0d4b1 70%, var(--surface));
+}
+.greeting-art-adventure {
+  --tint: color-mix(in srgb, #68babc 70%, var(--surface));
+}
+.greeting-art-teen {
+  --tint: color-mix(in srgb, #bcdcdb 70%, var(--surface));
+}
+.greeting-art-birthday {
+  --tint: color-mix(in srgb, #f1b8c2 70%, var(--surface));
+}
+.greeting-art-toys {
+  background-image: var(--fade), url('../assets/banners/toys.webp');
+}
+.greeting-art-adventure {
+  background-image: var(--fade), url('../assets/banners/adventure.webp');
+}
+.greeting-art-teen {
+  background-image: var(--fade), url('../assets/banners/teen.webp');
+}
+.greeting-art-birthday {
+  background-image: var(--fade), url('../assets/banners/birthday.webp');
+}
+.scene-sky {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  width: 2.6rem;
+}
+
+.greeting-text {
+  min-width: 0;
+  padding: 1.2rem 1.4rem;
+  overflow-wrap: anywhere;
+}
+.greeting-text h1 {
+  margin: 0 0 0.3rem;
+}
+.greeting-text p {
+  margin: 0;
+}
+.family-badge {
+  display: inline-block;
+  padding: 0.05rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.greeting-text .greeting-line {
+  margin-top: 0.7rem;
+}
+
+.scene {
+  align-self: flex-end;
+  width: 38%;
+  max-width: 19rem;
+  flex-shrink: 0;
+}
+.sun {
+  fill: #f7b733;
+}
+.moon {
+  fill: #f4e8b0;
+  stroke: #b9a75a;
+}
+.pieces {
+  fill: var(--piece);
+}
+.confetti rect {
+  fill: var(--tone);
+}
+.hill-far {
+  fill: color-mix(in srgb, var(--hill) 55%, var(--surface));
+}
+.hill-near {
+  fill: var(--hill);
+}
+
+.home-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.9rem;
+}
+.home-toolbar .field {
+  margin: 0;
+  min-width: 12rem;
+}
+
+@media (max-width: 36rem) {
+  .scene,
+  .scene-sky {
+    display: none;
+  }
+  .greeting-art {
+    --fade: linear-gradient(var(--surface), var(--surface));
+  }
+}

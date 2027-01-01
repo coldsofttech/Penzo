@@ -1,12 +1,13 @@
 name: API compatibility
 
-# Compares the OpenAPI document in a pull request with the one on the base branch and fails when the
-# change would break existing callers (removed endpoints, new required fields, changed types...).
-# Not part of the required `ci` check: a deliberate breaking change should go in a new /api/v2 router,
-# or be merged knowingly after review.
+# Compares the OpenAPI document and the public names of the `penzo` library in a pull request with
+# those on the base branch, and fails when the change would break existing callers (removed endpoints
+# or names, new required fields or arguments, changed types...). Not part of the required `ci` check:
+# a deliberate breaking change should go in a new /api/v2 router (HTTP) or a new version that allows
+# it (library), or be merged knowingly after review.
 on:
   pull_request:
-    paths: [docs/openapi.json]
+    paths: [packages/api/docs/openapi.json, packages/core/src/**]
 
 permissions:
   contents: read
@@ -24,9 +25,26 @@ jobs:
         with:
           path: head
       - name: Check for breaking changes
-        if: hashFiles('base/docs/openapi.json') != ''
+        if: hashFiles('base/packages/api/docs/openapi.json') != ''
         uses: oasdiff/oasdiff-action/breaking@v0.2.3
         with:
-          base: base/docs/openapi.json
-          revision: head/docs/openapi.json
+          base: base/packages/api/docs/openapi.json
+          revision: head/packages/api/docs/openapi.json
           fail-on: ERR
+          err-ignore: head/packages/api/oasdiff-ignore.txt
+
+  library-breaking-changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Check for breaking changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git cat-file -e "$BASE:packages/core/src/penzo/__init__.py"; then
+            uvx --from griffe==1.15.0 griffe check penzo --search packages/core/src --against "$BASE"
+          fi

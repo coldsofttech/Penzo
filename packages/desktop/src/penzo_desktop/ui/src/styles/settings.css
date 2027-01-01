@@ -1,0 +1,131 @@
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.card-heading h2,
+.card-heading p {
+  margin: 0;
+}
+
+.card-heading p {
+  font-size: 0.85rem;
+}
+
+/* Fields stay a readable width while the cards fill the page, like the other pages. */
+.settings-panel .field,
+.settings-panel label:not(.choice, .page-size-choice) {
+  max-width: 28rem;
+}
+
+.settings-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.export-details {
+  margin-top: 1rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.export-details h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.export-details ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+
+.export-details strong {
+  color: var(--text);
+}
+
+/* One setting to a row: what it is on the left, its control on the right. */
+.settings-panel .setting-rows > * {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: none;
+  margin: 0;
+  padding: 0.75rem 0;
+}
+
+.settings-panel .setting-rows > :first-child {
+  padding-top: 0;
+}
+
+.settings-panel .setting-rows > :last-child {
+  padding-bottom: 0;
+}
+
+.settings-panel .setting-rows label {
+  margin: 0;
+  font-weight: normal;
+}
+
+.settings-panel .setting-rows select,
+.settings-panel .setting-rows button {
+  width: 14rem;
+  margin: 0;
+}
+
+.license-draft dd {
+  margin: 0 0 0.5rem;
+}
+
+.license-draft .copy-value {
+  justify-content: space-between;
+  margin: 0;
+}
+
+.license-draft code {
+  min-width: 0;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.license-draft button {
+  flex: none;
+}
+
+.license-draft [role='status']:empty {
+  margin: 0;
+}
+
+/* The same corners as the cards below. */
+.page .settings-panel section[aria-label] {
+  border-radius: 16px;
+}
+
+/* A list opened from a setting is as wide as its button. */
+.settings-panel .setting-rows .dropdown-list {
+  left: 0;
+}
+
+/* On top of .accounts-table, whose last column is a narrow actions menu. */
+.accounts-table.help-table tr > * {
+  vertical-align: top;
+}
+
+.accounts-table.help-table tr > :first-child,
+.accounts-table.help-table tr > :nth-child(2) {
+  width: 1%;
+  padding-right: 2rem;
+  white-space: nowrap;
+}
+
+.accounts-table.help-table tr > :last-child {
+  width: auto;
+  text-align: left;
+}

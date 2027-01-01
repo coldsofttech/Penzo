@@ -1,0 +1,146 @@
+# Built-in rules for what no merchant settles. The first that applies wins.
+# direction: in, out or any. first: beats a recognised merchant.
+# merchant: the name a hand entry gets when no merchant is recognised.
+
+[[rule]]
+direction = "in"
+category = "income.refunds"
+words = ["tax refund", "tax rebate"]
+first = true
+
+[[rule]]
+direction = "in"
+category = "income.interest"
+words = ["interest"]
+first = true
+
+[[rule]]
+direction = "in"
+category = "income.pension"
+words = ["pension"]
+first = true
+
+[[rule]]
+direction = "in"
+category = "income.benefits"
+words = ["child benefit", "benefit", "benefits"]
+first = true
+
+[[rule]]
+direction = "in"
+category = "income.other_income"
+words = ["dividend", "dividends", "rental income", "rent received"]
+first = true
+
+[[rule]]
+direction = "in"
+category = "income.salary"
+words = ["salary", "payroll", "wages", "wage", "paycheck", "pay check", "payslip", "stipend", "income"]
+first = true
+merchant = "Employer"
+
+[[rule]]
+direction = "in"
+category = "income.refunds"
+words = ["refund", "reversal", "chargeback", "cashback", "cash back"]
+
+[[rule]]
+direction = "any"
+category = "transfers.card_payments"
+words = ["credit card payment", "credit card bill", "card bill payment", "payment received thank you"]
+first = true
+
+[[rule]]
+direction = "any"
+category = "transfers.between_my_accounts"
+words = ["between accounts", "own account", "transfer to savings", "transfer from savings", "to savings account", "from savings account", "self transfer"]
+first = true
+
+[[rule]]
+direction = "out"
+category = "cash.cash_withdrawals"
+words = ["atm", "cash machine", "cash withdrawal", "cash wdl"]
+first = true
+
+[[rule]]
+direction = "out"
+category = "housing.council_tax"
+words = ["council tax"]
+first = true
+
+[[rule]]
+direction = "out"
+category = "housing.property_tax"
+words = ["property tax"]
+first = true
+
+[[rule]]
+direction = "out"
+category = "housing.mortgage"
+words = ["mortgage"]
+first = true
+
+[[rule]]
+direction = "out"
+category = "housing.rent"
+words = ["rent", "lettings"]
+
+[[rule]]
+direction = "out"
+category = "housing.maintenance_and_repairs"
+words = ["plumber", "electrician", "home repair", "house repair"]
+
+[[rule]]
+direction = "out"
+category = "transport.fuel"
+words = ["fuel", "petrol", "diesel", "gas station", "petrol station"]
+
+[[rule]]
+direction = "out"
+category = "utilities.energy"
+words = ["electricity", "energy bill", "electric bill", "electric"]
+
+[[rule]]
+direction = "out"
+category = "utilities.gas"
+words = ["gas bill", "gas cylinder"]
+
+[[rule]]
+direction = "out"
+category = "utilities.water"
+words = ["water bill", "water rates", "sewerage"]
+
+[[rule]]
+direction = "out"
+category = "utilities.broadband"
+words = ["broadband", "internet bill", "wifi bill"]
+
+[[rule]]
+direction = "out"
+category = "utilities.mobile_and_recharges"
+words = ["mobile bill", "phone bill", "recharge"]
+
+[[rule]]
+direction = "out"
+category = "transport.parking_and_tolls"
+words = ["parking", "toll"]
+
+[[rule]]
+direction = "out"
+category = "transport.taxi_and_ride_share"
+words = ["taxi", "cab fare"]
+
+[[rule]]
+direction = "out"
+category = "transport.public_transport"
+words = ["train ticket", "bus ticket", "bus fare", "train fare", "bus pass", "season ticket", "metro", "railway"]
+
+[[rule]]
+direction = "out"
+category = "transport.vehicle_servicing"
+words = ["car service", "bike service", "mot test"]
+
+[[rule]]
+direction = "out"
+category = "groceries.supermarket"
+words = ["groceries", "grocery", "supermarket"]

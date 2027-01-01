@@ -1,0 +1,236 @@
+.page .confirm {
+  width: min(30rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 25%);
+}
+
+/* The form is only for Enter to confirm, so it drops the page's card look. */
+.page .confirm form {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+/* A form popup shares the confirm popup's header, body and footer. */
+.page .edit-dialog :is(input, select),
+.page .edit-dialog .type-select {
+  max-width: none;
+}
+
+.page .edit-dialog .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.page .edit-dialog .form-error {
+  margin: 0 1.25rem 1rem;
+}
+
+.confirm::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.confirm-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.confirm-header > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.confirm-header h2,
+.confirm-header p {
+  margin: 0;
+}
+
+.confirm-header h2 {
+  font-size: 1.15rem;
+}
+
+.confirm-header p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.confirm-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  border-radius: 12px;
+}
+
+.confirm-icon--danger {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+.confirm-icon--accent {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.page .confirm button {
+  margin: 0;
+}
+
+.page .confirm button.confirm-dismiss {
+  padding: 0.3rem 0.5rem;
+  color: var(--muted);
+  background: none;
+  border-color: transparent;
+}
+
+.confirm-body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.confirm-body p {
+  margin: 0 0 0.6rem;
+}
+
+.confirm-body > :last-child {
+  margin-bottom: 0;
+}
+
+.confirm-body dl {
+  margin: 0 0 0.6rem;
+  border-block: 1px solid var(--border);
+}
+
+.confirm-details div {
+  padding-block: 0.35rem;
+}
+
+.confirm-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.confirm-details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.confirm-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.confirm-phrase {
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.confirm-phrase label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.confirm .field select,
+.confirm .confirm-phrase input {
+  max-width: none;
+}
+
+.confirm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.page .confirm button.confirm-extra {
+  margin-right: auto;
+}
+.page .confirm button.confirm-extra--danger {
+  color: var(--danger);
+}
+
+.copy-value {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.copy-value button {
+  margin: 0;
+}
+
+/* A dialog has little room, so what failed is said in a slim banner. */
+.confirm-body .form-error {
+  margin: 0 0 0.6rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+/* A field fills the dialog, like the phrase box does. */
+.confirm-body .field input,
+.confirm-body .has-control .field-control {
+  max-width: none;
+}
+
+/* Outcomes to pick between, one card each. */
+.choice-cards {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.choice-card:focus-within,
+.choice-card--on {
+  border-color: var(--accent);
+}
+
+.choice-card > label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.65rem;
+  align-items: start;
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+}
+
+.confirm .choice-card input[type='radio'] {
+  grid-row: span 2;
+  width: auto;
+  margin: 0.25rem 0 0;
+  accent-color: var(--accent);
+}
+
+.choice-card .field {
+  margin: 0;
+  padding: 0 0.85rem 0.85rem 2.4rem;
+}
+
+.confirm-body .choice-card .field select {
+  width: 100%;
+  max-width: none;
+}

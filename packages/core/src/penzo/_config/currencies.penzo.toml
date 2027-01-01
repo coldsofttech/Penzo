@@ -1,0 +1,184 @@
+# ISO 4217 currencies: full name, symbol (the code where there is no common one), decimal places (minor units) and the default separators
+# used to display an amount. Separators vary by country; these are one default per currency.
+# `digit_groups` is the size of the last group of digits and of those before it, when not all threes.
+
+[currencies]
+AED = { name = "UAE Dirham", symbol = "د.إ", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+AFN = { name = "Afghan Afghani", symbol = "؋", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+ALL = { name = "Albanian Lek", symbol = "L", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+AMD = { name = "Armenian Dram", symbol = "֏", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+ANG = { name = "Netherlands Antillean Guilder", symbol = "ƒ", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+AOA = { name = "Angolan Kwanza", symbol = "Kz", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+ARS = { name = "Argentine Peso", symbol = "$", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+AUD = { name = "Australian Dollar", symbol = "A$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+AWG = { name = "Aruban Florin", symbol = "ƒ", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+AZN = { name = "Azerbaijani Manat", symbol = "₼", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+BAM = { name = "Bosnia and Herzegovina Convertible Mark", symbol = "KM", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+BBD = { name = "Barbados Dollar", symbol = "Bds$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+BDT = { name = "Bangladeshi Taka", symbol = "৳", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+BGN = { name = "Bulgarian Lev", symbol = "лв", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+BHD = { name = "Bahraini Dinar", symbol = "BD", decimals = 3, decimal_separator = ".", thousands_separator = "," }
+BIF = { name = "Burundian Franc", symbol = "FBu", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+BMD = { name = "Bermudian Dollar", symbol = "$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+BND = { name = "Brunei Dollar", symbol = "B$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+BOB = { name = "Bolivian Boliviano", symbol = "Bs", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+BOV = { name = "Bolivian Mvdol", symbol = "BOV", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+BRL = { name = "Brazilian Real", symbol = "R$", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+BSD = { name = "Bahamian Dollar", symbol = "B$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+BTN = { name = "Bhutanese Ngultrum", symbol = "Nu.", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+BWP = { name = "Botswana Pula", symbol = "P", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+BYN = { name = "Belarusian Ruble", symbol = "Br", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+BZD = { name = "Belize Dollar", symbol = "BZ$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+CAD = { name = "Canadian Dollar", symbol = "C$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+CDF = { name = "Congolese Franc", symbol = "FC", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+CHE = { name = "WIR Euro", symbol = "CHE", decimals = 2, decimal_separator = ".", thousands_separator = "'" }
+CHF = { name = "Swiss Franc", symbol = "CHF", decimals = 2, decimal_separator = ".", thousands_separator = "'" }
+CHW = { name = "WIR Franc", symbol = "CHW", decimals = 2, decimal_separator = ".", thousands_separator = "'" }
+CLF = { name = "Chilean Unidad de Fomento", symbol = "CLF", decimals = 4, decimal_separator = ",", thousands_separator = "." }
+CLP = { name = "Chilean Peso", symbol = "$", decimals = 0, decimal_separator = ",", thousands_separator = "." }
+CNY = { name = "Chinese Yuan", symbol = "¥", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+COP = { name = "Colombian Peso", symbol = "$", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+COU = { name = "Colombian Unidad de Valor Real", symbol = "COU", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+CRC = { name = "Costa Rican Colon", symbol = "₡", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+CUC = { name = "Cuban Convertible Peso", symbol = "CUC$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+CUP = { name = "Cuban Peso", symbol = "$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+CVE = { name = "Cape Verdean Escudo", symbol = "Esc", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+CZK = { name = "Czech Koruna", symbol = "Kč", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+DJF = { name = "Djiboutian Franc", symbol = "Fdj", decimals = 0, decimal_separator = ",", thousands_separator = " " }
+DKK = { name = "Danish Krone", symbol = "kr", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+DOP = { name = "Dominican Peso", symbol = "RD$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+DZD = { name = "Algerian Dinar", symbol = "DA", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+EGP = { name = "Egyptian Pound", symbol = "E£", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+ERN = { name = "Eritrean Nakfa", symbol = "Nfk", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+ETB = { name = "Ethiopian Birr", symbol = "Br", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+EUR = { name = "Euro", symbol = "€", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+FJD = { name = "Fijian Dollar", symbol = "FJ$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+FKP = { name = "Falkland Islands Pound", symbol = "£", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+GBP = { name = "Great British Pound", symbol = "£", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+GEL = { name = "Georgian Lari", symbol = "₾", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+GHS = { name = "Ghanaian Cedi", symbol = "GH₵", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+GIP = { name = "Gibraltar Pound", symbol = "£", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+GMD = { name = "Gambian Dalasi", symbol = "D", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+GNF = { name = "Guinean Franc", symbol = "FG", decimals = 0, decimal_separator = ",", thousands_separator = " " }
+GTQ = { name = "Guatemalan Quetzal", symbol = "Q", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+GYD = { name = "Guyanese Dollar", symbol = "G$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+HKD = { name = "Hong Kong Dollar", symbol = "HK$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+HNL = { name = "Honduran Lempira", symbol = "L", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+HRK = { name = "Croatian Kuna", symbol = "kn", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+HTG = { name = "Haitian Gourde", symbol = "G", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+HUF = { name = "Hungarian Forint", symbol = "Ft", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+IDR = { name = "Indonesian Rupiah", symbol = "Rp", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+ILS = { name = "Israeli New Shekel", symbol = "₪", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+INR = { name = "Indian Rupee", symbol = "₹", decimals = 2, decimal_separator = ".", thousands_separator = ",", digit_groups = [3, 2] }
+IQD = { name = "Iraqi Dinar", symbol = "ع.د", decimals = 3, decimal_separator = ".", thousands_separator = "," }
+IRR = { name = "Iranian Rial", symbol = "﷼", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+ISK = { name = "Icelandic Krona", symbol = "kr", decimals = 0, decimal_separator = ",", thousands_separator = "." }
+JMD = { name = "Jamaican Dollar", symbol = "J$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+JOD = { name = "Jordanian Dinar", symbol = "JD", decimals = 3, decimal_separator = ".", thousands_separator = "," }
+JPY = { name = "Japanese Yen", symbol = "¥", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+KES = { name = "Kenyan Shilling", symbol = "KSh", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+KGS = { name = "Kyrgyzstani Som", symbol = "с", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+KHR = { name = "Cambodian Riel", symbol = "៛", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+KMF = { name = "Comorian Franc", symbol = "CF", decimals = 0, decimal_separator = ",", thousands_separator = " " }
+KPW = { name = "North Korean Won", symbol = "₩", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+KRW = { name = "South Korean Won", symbol = "₩", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+KWD = { name = "Kuwaiti Dinar", symbol = "KD", decimals = 3, decimal_separator = ".", thousands_separator = "," }
+KYD = { name = "Cayman Islands Dollar", symbol = "CI$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+KZT = { name = "Kazakhstani Tenge", symbol = "₸", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+LAK = { name = "Lao Kip", symbol = "₭", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+LBP = { name = "Lebanese Pound", symbol = "L£", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+LKR = { name = "Sri Lankan Rupee", symbol = "Rs", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+LRD = { name = "Liberian Dollar", symbol = "L$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+LSL = { name = "Lesotho Loti", symbol = "L", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+LYD = { name = "Libyan Dinar", symbol = "LD", decimals = 3, decimal_separator = ".", thousands_separator = "," }
+MAD = { name = "Moroccan Dirham", symbol = "DH", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MDL = { name = "Moldovan Leu", symbol = "L", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+MGA = { name = "Malagasy Ariary", symbol = "Ar", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MKD = { name = "Macedonian Denar", symbol = "ден", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+MMK = { name = "Myanmar Kyat", symbol = "K", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MNT = { name = "Mongolian Tugrik", symbol = "₮", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MOP = { name = "Macanese Pataca", symbol = "MOP$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MRU = { name = "Mauritanian Ouguiya", symbol = "UM", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MUR = { name = "Mauritian Rupee", symbol = "₨", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MVR = { name = "Maldivian Rufiyaa", symbol = "Rf", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MWK = { name = "Malawian Kwacha", symbol = "MK", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MXN = { name = "Mexican Peso", symbol = "MX$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MXV = { name = "Mexican Unidad de Inversion", symbol = "MXV", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MYR = { name = "Malaysian Ringgit", symbol = "RM", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+MZN = { name = "Mozambican Metical", symbol = "MT", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+NAD = { name = "Namibian Dollar", symbol = "N$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+NGN = { name = "Nigerian Naira", symbol = "₦", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+NIO = { name = "Nicaraguan Cordoba", symbol = "C$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+NOK = { name = "Norwegian Krone", symbol = "kr", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+NPR = { name = "Nepalese Rupee", symbol = "रू", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+NZD = { name = "New Zealand Dollar", symbol = "NZ$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+OMR = { name = "Omani Rial", symbol = "ر.ع.", decimals = 3, decimal_separator = ".", thousands_separator = "," }
+PAB = { name = "Panamanian Balboa", symbol = "B/.", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+PEN = { name = "Peruvian Sol", symbol = "S/", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+PGK = { name = "Papua New Guinean Kina", symbol = "K", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+PHP = { name = "Philippine Peso", symbol = "₱", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+PKR = { name = "Pakistani Rupee", symbol = "₨", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+PLN = { name = "Polish Zloty", symbol = "zł", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+PYG = { name = "Paraguayan Guarani", symbol = "₲", decimals = 0, decimal_separator = ",", thousands_separator = "." }
+QAR = { name = "Qatari Riyal", symbol = "QR", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+RON = { name = "Romanian Leu", symbol = "lei", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+RSD = { name = "Serbian Dinar", symbol = "дин.", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+RUB = { name = "Russian Ruble", symbol = "₽", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+RWF = { name = "Rwandan Franc", symbol = "FRw", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+SAR = { name = "Saudi Riyal", symbol = "SR", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SBD = { name = "Solomon Islands Dollar", symbol = "SI$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SCR = { name = "Seychellois Rupee", symbol = "SRe", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SDG = { name = "Sudanese Pound", symbol = "£SD", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SEK = { name = "Swedish Krona", symbol = "kr", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+SGD = { name = "Singapore Dollar", symbol = "S$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SHP = { name = "Saint Helena Pound", symbol = "£", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SLL = { name = "Sierra Leonean Leone", symbol = "Le", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SOS = { name = "Somali Shilling", symbol = "Sh", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SRD = { name = "Surinamese Dollar", symbol = "$", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+SSP = { name = "South Sudanese Pound", symbol = "£", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+STN = { name = "Sao Tome and Principe Dobra", symbol = "Db", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+SVC = { name = "Salvadoran Colon", symbol = "₡", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SYP = { name = "Syrian Pound", symbol = "£S", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+SZL = { name = "Swazi Lilangeni", symbol = "E", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+THB = { name = "Thai Baht", symbol = "฿", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+TJS = { name = "Tajikistani Somoni", symbol = "SM", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+TMT = { name = "Turkmenistani Manat", symbol = "m", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+TND = { name = "Tunisian Dinar", symbol = "DT", decimals = 3, decimal_separator = ".", thousands_separator = "," }
+TOP = { name = "Tongan Pa'anga", symbol = "T$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+TRY = { name = "Turkish Lira", symbol = "₺", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+TTD = { name = "Trinidad and Tobago Dollar", symbol = "TT$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+TWD = { name = "New Taiwan Dollar", symbol = "NT$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+TZS = { name = "Tanzanian Shilling", symbol = "TSh", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+UAH = { name = "Ukrainian Hryvnia", symbol = "₴", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+UGX = { name = "Ugandan Shilling", symbol = "USh", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+USD = { name = "US Dollar", symbol = "$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+USN = { name = "US Dollar (Next Day)", symbol = "USN", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+UYI = { name = "Uruguayan Peso en Unidades Indexadas", symbol = "UYI", decimals = 0, decimal_separator = ",", thousands_separator = "." }
+UYU = { name = "Uruguayan Peso", symbol = "$U", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+UYW = { name = "Uruguayan Unidad Previsional", symbol = "UYW", decimals = 4, decimal_separator = ",", thousands_separator = "." }
+UZS = { name = "Uzbekistani Som", symbol = "soʻm", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+VES = { name = "Venezuelan Bolivar Soberano", symbol = "Bs.S", decimals = 2, decimal_separator = ",", thousands_separator = "." }
+VND = { name = "Vietnamese Dong", symbol = "₫", decimals = 0, decimal_separator = ",", thousands_separator = "." }
+VUV = { name = "Vanuatu Vatu", symbol = "VT", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+WST = { name = "Samoan Tala", symbol = "WS$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+XAF = { name = "Central African CFA Franc", symbol = "FCFA", decimals = 0, decimal_separator = ",", thousands_separator = " " }
+XAG = { name = "Silver", symbol = "XAG", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XAU = { name = "Gold", symbol = "XAU", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XBA = { name = "European Composite Unit", symbol = "XBA", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XBB = { name = "European Monetary Unit", symbol = "XBB", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XBC = { name = "European Unit of Account 9", symbol = "XBC", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XBD = { name = "European Unit of Account 17", symbol = "XBD", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XCD = { name = "East Caribbean Dollar", symbol = "EC$", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+XDR = { name = "Special Drawing Rights", symbol = "XDR", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XOF = { name = "West African CFA Franc", symbol = "CFA", decimals = 0, decimal_separator = ",", thousands_separator = " " }
+XPD = { name = "Palladium", symbol = "XPD", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XPF = { name = "CFP Franc", symbol = "₣", decimals = 0, decimal_separator = ",", thousands_separator = " " }
+XPT = { name = "Platinum", symbol = "XPT", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XSU = { name = "Sucre", symbol = "XSU", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XTS = { name = "Test Currency", symbol = "XTS", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XUA = { name = "ADB Unit of Account", symbol = "XUA", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+XXX = { name = "No Currency", symbol = "XXX", decimals = 0, decimal_separator = ".", thousands_separator = "," }
+YER = { name = "Yemeni Rial", symbol = "﷼", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+ZAR = { name = "South African Rand", symbol = "R", decimals = 2, decimal_separator = ",", thousands_separator = " " }
+ZMW = { name = "Zambian Kwacha", symbol = "ZK", decimals = 2, decimal_separator = ".", thousands_separator = "," }
+ZWL = { name = "Zimbabwean Dollar", symbol = "Z$", decimals = 2, decimal_separator = ".", thousands_separator = "," }

@@ -1,0 +1,575 @@
+/* Not clipped or scrolled, so a row's menu can hang below the table. */
+.accounts-table {
+  width: 100%;
+  font-size: 0.875rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-spacing: 0;
+  border-radius: 12px;
+}
+
+.accounts-table th,
+.accounts-table td {
+  padding: 0.45rem 0.75rem;
+  font-weight: normal;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.accounts-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.accounts-table thead th {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--muted) 7%, var(--surface));
+}
+
+.accounts-table thead th:first-child {
+  border-top-left-radius: 11px;
+}
+
+.accounts-table thead th:last-child {
+  border-top-right-radius: 11px;
+}
+
+.accounts-table tbody tr:hover > * {
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+/* The actions menu takes only the room it needs, at the end of the row. */
+.accounts-table tr > :last-child {
+  width: 1%;
+  text-align: right;
+}
+
+.accounts-table .menu-list {
+  text-align: left;
+}
+
+.page .accounts-table thead button {
+  display: inline-flex;
+  gap: 0.3rem;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.accounts-table-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.accounts-table-name strong {
+  font-weight: 600;
+}
+
+.accounts-table .account-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.95rem;
+  border-radius: 8px;
+}
+
+.accounts-table-details {
+  font-variant-numeric: tabular-nums;
+}
+
+.accounts-table-details span {
+  margin-right: 0.5rem;
+}
+
+.accounts-table-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The toolbar's buttons that open a panel: filters and columns. */
+.dropdown {
+  position: relative;
+  width: fit-content;
+}
+
+.dropdown-list {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  min-width: 12rem;
+  margin: 0.25rem 0 0;
+  padding: 0.4rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #0002;
+}
+
+.dropdown-list label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0.6rem;
+  white-space: nowrap;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dropdown-list label:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.dropdown-list label:has(input:checked) {
+  font-weight: 600;
+}
+
+/* Drawn here so the box matches the theme in light and dark. */
+.dropdown-list input[type='checkbox'],
+.check-row input[type='checkbox'] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--muted) 55%, var(--surface));
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.dropdown-list input[type='checkbox']:checked,
+.check-row input[type='checkbox']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* The tick: two sides of a rotated rectangle. */
+.dropdown-list input[type='checkbox']:checked::after,
+.check-row input[type='checkbox']:checked::after {
+  content: '';
+  width: 0.3rem;
+  height: 0.6rem;
+  margin-top: -0.12rem;
+  border: solid var(--surface);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.dropdown-list input[type='checkbox']:focus-visible,
+.check-row input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-list input[type='checkbox'],
+  .check-row input[type='checkbox'] {
+    transition: none;
+  }
+}
+
+/* One row: search and filters on the left, the column button on the right. */
+.accounts-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.accounts-toolbar > .dropdown {
+  margin-left: auto;
+}
+
+/* Show in is an add-on's section: its picker joins the toolbar, and its totals go underneath. */
+.accounts-toolbar:has(.toolbar-show-in) {
+  flex-wrap: wrap;
+}
+
+.toolbar-show-in,
+.toolbar-show-in > div,
+.toolbar-show-in > div > div,
+.accounts-toolbar .toolbar-show-in section {
+  display: contents;
+}
+
+.accounts-toolbar .toolbar-show-in section > * {
+  order: 1;
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.accounts-toolbar .toolbar-show-in section > .field {
+  display: flex;
+  order: 0;
+  flex-basis: auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.accounts-toolbar .toolbar-show-in select {
+  width: auto;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0 0.6rem;
+  border-radius: 10px;
+}
+
+.account-filters {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.accounts-toolbar .account-filters input[type='search'],
+.accounts-toolbar > button,
+.accounts-toolbar .dropdown > button {
+  box-sizing: border-box;
+  width: auto;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0 0.8rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+
+.accounts-toolbar .account-filters input[type='search'] {
+  width: 16rem;
+  min-width: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* The filter menu opens from the left, and its values beside it. */
+.dropdown-list.filter-menu {
+  right: auto;
+  left: 0;
+}
+
+.filter-menu li {
+  position: relative;
+}
+
+.accounts-toolbar .filter-menu button.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+}
+
+.accounts-toolbar .filter-menu button.filter-group:is(:hover, [aria-expanded='true']) {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.filter-group small {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dropdown-list.filter-values {
+  top: -0.4rem;
+  right: auto;
+  left: calc(100% + 0.6rem);
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+/* Radios share the tick boxes' look, round with a dot. */
+.dropdown-list input[type='radio'] {
+  appearance: none;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--muted) 55%, var(--surface));
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dropdown-list input[type='radio']:checked {
+  border: 0.34rem solid var(--accent);
+}
+
+.dropdown-list input[type='radio']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pager label,
+.page-size-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.pager label {
+  margin-right: auto;
+}
+
+.page-size-choice {
+  margin-top: 0.75rem;
+}
+
+.pager select,
+.page-size-choice select {
+  width: auto;
+  margin: 0;
+}
+
+.page .pager button {
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+/* Dialogs opened from a header button keep their own spacing. */
+.page .header-actions button:not(dialog button) {
+  margin: 0;
+}
+
+.page .header-actions button.approvals-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.approvals-count {
+  min-width: 1.5rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Three buttons rather than a menu, so the last column keeps them on one line. */
+.pending-table tr > :last-child {
+  white-space: nowrap;
+}
+
+.page .pending-table td button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: auto;
+  margin: 0 0 0 0.4rem;
+  padding: 0.35rem 0.75rem;
+}
+
+/* Buttons sit side by side, and unread rows are marked at their left edge. */
+.accounts-table .notification-actions {
+  white-space: nowrap;
+}
+
+.page .accounts-table .notification-actions button {
+  margin: 0 0 0 0.35rem;
+}
+
+.accounts-table tr.notification--unread > th {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.accounts-table tr:not(.notification--unread) .accounts-table-name strong {
+  font-weight: normal;
+}
+
+/* The approval list opens under its button, inside the table's right edge. */
+.pending-table .dropdown {
+  display: inline-block;
+}
+
+.pending-table .dropdown-list {
+  right: 0;
+  left: auto;
+  text-align: left;
+}
+
+/* The kinds to approve as: even rows, wherever the menu opens. */
+.page .dropdown-list.approve-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.page .dropdown-list.approve-menu button:hover,
+.page .dropdown-list.approve-menu button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+/* Saved statement formats: rows are not clickable, and the actions sit side by side. */
+.accounts-table.formats-table tbody tr {
+  cursor: default;
+}
+
+.formats-table .row-actions {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.page .formats-table .row-actions button {
+  margin: 0 0 0 0.35rem;
+}
+
+.page .formats-table .row-actions button.is-danger {
+  color: var(--danger);
+}
+
+.column-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column-chips li {
+  padding: 0 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* Bulk review: the tick column, the bar above the table and what was refused. */
+.accounts-table .pending-tick {
+  width: 1%;
+}
+
+.pending-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.page .pending-bulk button {
+  width: auto;
+  margin: 0;
+}
+
+.pending-bulk .dropdown {
+  display: inline-block;
+}
+
+/* The bar starts at the left edge, so its menu opens rightwards. */
+.pending-bulk .dropdown-list {
+  right: auto;
+  left: 0;
+}
+
+.pending-failures {
+  margin-bottom: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--border));
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
+  color: var(--danger);
+}
+
+.pending-failures-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  white-space: nowrap;
+}
+
+summary.pending-failures-row {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.pending-failures-row::-webkit-details-marker {
+  display: none;
+}
+
+.pending-failures-first {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pending-failures[open] .pending-failures-first {
+  visibility: hidden;
+}
+
+.pending-failures[open] .bi-chevron-down {
+  transform: rotate(180deg);
+}
+
+.pending-failures ul {
+  max-height: 14rem;
+  margin: 0;
+  padding: 0 0.9rem 0.6rem 2.4rem;
+  overflow-y: auto;
+}

@@ -1,0 +1,36 @@
+.segmented {
+  display: flex;
+  width: fit-content;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.page .segmented button {
+  width: auto;
+  height: 2.15rem;
+  margin: 0;
+  padding: 0 0.8rem;
+  color: var(--text);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 0;
+  border-radius: 0;
+}
+
+.page .segmented button[aria-pressed='true'] {
+  color: var(--on-accent);
+  font-weight: 600;
+  background: var(--accent);
+}
+
+/* In a setting's row it is as wide as the controls around it. */
+.page .setting-rows .segmented button {
+  flex: 1;
+  width: auto;
+}
+
+.setting-rows .segmented {
+  width: 14rem;
+}

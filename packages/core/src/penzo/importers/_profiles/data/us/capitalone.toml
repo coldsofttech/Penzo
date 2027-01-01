@@ -1,0 +1,33 @@
+schema = 1
+banks = ["Capital One"]
+min_penzo = "0.1.0"
+
+[[profile]]
+account_types = ["credit"]
+header = [
+    "Transaction Date",
+    "Posted Date",
+    "Card No.",
+    "Description",
+    "Category",
+    "Debit",
+    "Credit",
+]
+date_format = "%Y-%m-%d"
+
+[profile.columns]
+date = "Transaction Date"
+description = "Description"
+debit = "Debit"
+credit = "Credit"
+
+[[profile]]
+file_type = "pdf"
+account_types = ["credit"]
+header = ["Trans Date", "Post Date", "Description", "Amount"]
+date_format = "%m/%d/%Y"
+
+[profile.columns]
+date = "Trans Date"
+description = "Description"
+amount = "Amount"
