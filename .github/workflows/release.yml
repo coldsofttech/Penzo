@@ -52,7 +52,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
       - name: Build the compiled wheels
-        uses: pypa/cibuildwheel@v4.3.5
+        uses: pypa/cibuildwheel@v4.4.0
         with:
           package-dir: packages/${{ matrix.package }}
           output-dir: dist
@@ -95,7 +95,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
       - name: Build the compiled wheels
-        uses: pypa/cibuildwheel@v4.3.5
+        uses: pypa/cibuildwheel@v4.4.0
         with:
           package-dir: packages/${{ matrix.package }}
           output-dir: dist
