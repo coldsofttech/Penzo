@@ -20,6 +20,13 @@ from ._model import (
     StatementFormat,
 )
 from ._repo import Importers
+from ._samples import (
+    statement_cells,
+    statement_layout,
+    statement_tables,
+    statement_words,
+    support_email,
+)
 
 __all__ = [
     "BalanceCheck",
@@ -36,4 +43,9 @@ __all__ = [
     "StatementFormat",
     "StatementFormats",
     "YearRequiredError",
+    "statement_cells",
+    "statement_layout",
+    "statement_tables",
+    "statement_words",
+    "support_email",
 ]

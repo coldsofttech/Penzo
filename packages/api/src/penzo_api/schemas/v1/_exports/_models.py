@@ -34,7 +34,15 @@ class _FamilyExport(BaseModel):
 class _ExportRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    kind: Literal["csv", "family", "exports.excel", "exports.pdf"]
+    kind: Literal[
+        "csv",
+        "family",
+        "exports.excel",
+        "exports.pdf",
+        "regular.csv",
+        "exports.regular-excel",
+        "exports.regular-pdf",
+    ]
     options: dict[str, Any] = Field(default_factory=dict, max_length=10)
 
 

@@ -1,0 +1,171 @@
+/* Layout only. Colours and shapes come from the app's tokens and styles. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* A short page still ends with its footer at the bottom of the window. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-bar,
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2rem);
+  background: var(--surface);
+}
+
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.site-bar button {
+  margin: 0;
+  border-radius: 999px;
+}
+
+.site-page a,
+.site-bar a,
+.site-footer a {
+  color: var(--accent);
+}
+
+.site-bar .site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-brand img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.site-page {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem);
+}
+
+.site-hero {
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.site-logo {
+  display: block;
+  width: min(40%, 7rem);
+  margin: 0 auto 1.5rem;
+}
+
+.site-hero h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.site-page a.site-button {
+  display: inline-flex;
+  gap: 0.45rem;
+  padding: 0.45rem 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.site-page a.site-button--accent {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-section {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.site-grid,
+.site-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-shots {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+
+.site-card {
+  margin: 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.site-card h2 {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.site-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.site-steps {
+  padding-left: 2.25rem;
+}
+
+.site-footer {
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  border-top: 1px solid var(--border);
+}
+
+/* The tables' names would sit under the site's own sticky header. */
+.site-page .plans-table thead th {
+  position: static;
+}
+
+/* Wrapped onto several lines, a sticky header would cover too much of a phone. */
+@media (max-width: 40rem) {
+  .site-bar {
+    position: static;
+  }
+
+  .site-section {
+    scroll-margin-top: 0;
+  }
+}

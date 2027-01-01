@@ -62,6 +62,7 @@ class Transactions(
         from ._errors import TransactionError
         from ._model import TransactionFilter, TransactionPage
         from ._query._filters import _conditions
+        from ._query._pick import _matched
         from ._query._read import _accounts, _rows
         from ._query._sort import _SORTS
         from ._query._totals import _totals
@@ -71,10 +72,11 @@ class Transactions(
             raise TransactionError("That page or sort order is not available.")
         accounts = _accounts(self._family, everyone)
         currencies = _held_currencies(accounts.values())
-        conditions = _conditions(
-            wanted or TransactionFilter(), currencies, self._family, everyone=everyone
-        )
+        wanted = wanted or TransactionFilter()
+        conditions = _conditions(wanted, currencies, self._family, everyone=everyone)
         with self._family._sessions()() as session:
+            if wanted.search and wanted.search.strip():
+                conditions = _matched(session, list(accounts), conditions)
             totals = _totals(self._family, session, list(accounts), conditions, everyone=everyone)
             count = sum(each.count for each in totals)
             offset = (page - 1) * page_size

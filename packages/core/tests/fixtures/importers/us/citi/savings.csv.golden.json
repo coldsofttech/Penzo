@@ -1,0 +1,13 @@
+{
+  "rows": [
+    ["2025-09-01", "SAMPLE TRANSFER IN", 30000, null],
+    ["2025-09-04", "SAMPLE GROCERY", -4230, null],
+    ["2025-09-07", "SAMPLE COFFEE", -575, null],
+    ["2025-10-01", "SAMPLE TRANSFER IN", 30000, null],
+    ["2025-10-04", "SAMPLE GROCERY", -4237, null],
+    ["2025-10-07", "SAMPLE COFFEE", -582, null],
+    ["2025-11-01", "SAMPLE TRANSFER IN", 30000, null],
+    ["2025-11-04", "SAMPLE GROCERY", -4244, null],
+    ["2025-11-07", "SAMPLE COFFEE", -589, null]
+  ]
+}

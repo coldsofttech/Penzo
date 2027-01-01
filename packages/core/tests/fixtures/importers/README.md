@@ -25,6 +25,7 @@ real HSBC statements, with invented contents, and `in/hdfc/credit_4.pdf` and
 | Chase current and savings (US) | Third-party copies |
 | Bank of America, Chase and Wells Fargo credit cards (US) | Guesswork |
 | Barclays, Chase (all types) and the other UK credit cards | Guesswork |
+| Halifax, Bank of Scotland and MBNA | Guesswork, using the Lloyds headings |
 
 In the folder above, `statement_large.pdf` holds the 4,000 rows of `statement_large.csv` in Monzo's
 layout, and `statement_locked.pdf` holds the first 12, locked with the password `penzo-demo-password`.

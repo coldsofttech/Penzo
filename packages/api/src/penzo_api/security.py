@@ -43,7 +43,13 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
 # A 10 MB file as base64, with room for the rest of the request.
 MAX_UPLOAD_BYTES = 14_100_000
-_UPLOADS = ("/importers/suggest", "/importers/read", "/importers/jobs/read")
+_UPLOADS = (
+    "/importers/suggest",
+    "/importers/read",
+    "/importers/jobs/read",
+    "/addons/actions/statements.sample-preview",
+    "/addons/actions/statements.sample-save",
+)
 
 
 def is_upload(path: str) -> bool:

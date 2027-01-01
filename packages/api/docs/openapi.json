@@ -502,6 +502,17 @@
         "title": "InstitutionKind",
         "type": "string"
       },
+      "LogMode": {
+        "description": "How much Penzo writes to its log files.",
+        "enum": [
+          "off",
+          "errors",
+          "normal",
+          "debug"
+        ],
+        "title": "LogMode",
+        "type": "string"
+      },
       "NotificationKind": {
         "description": "What a notification is about.",
         "enum": [
@@ -2707,6 +2718,34 @@
           "type"
         ],
         "title": "_LicenseTypeChoice",
+        "type": "object"
+      },
+      "_LogSettings": {
+        "additionalProperties": false,
+        "description": "How much is logged, and how long the files are kept.",
+        "properties": {
+          "keep_days": {
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Keep Days",
+            "type": "integer"
+          },
+          "max_mb": {
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Max Mb",
+            "type": "integer"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/LogMode"
+          }
+        },
+        "required": [
+          "mode",
+          "keep_days",
+          "max_mb"
+        ],
+        "title": "_LogSettings",
         "type": "object"
       },
       "_LoggedIn": {
@@ -10127,6 +10166,90 @@
         "summary": "How much of the plan's limits is used",
         "tags": [
           "license"
+        ]
+      }
+    },
+    "/api/v1/log-settings": {
+      "get": {
+        "description": "Only a family admin may see them.",
+        "operationId": "get_log_settings_api_v1_log_settings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_LogSettings"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get the log settings",
+        "tags": [
+          "logs"
+        ]
+      },
+      "put": {
+        "description": "They apply at once, to every family on this installation. Only a family admin may.",
+        "operationId": "set_log_settings_api_v1_log_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_LogSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_LogSettings"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Change the log settings",
+        "tags": [
+          "logs"
         ]
       }
     },

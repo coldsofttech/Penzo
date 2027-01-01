@@ -66,6 +66,7 @@ class Families(_FamilyManagement, _FamilyAccess):
             FamilyError: If the name or password is not allowed.
             ProfileError: If the admin's name, date of birth or avatar is not allowed.
         """
+        import logging
         import os
 
         from penzo._db._migrations._tables._family_tables import _FamilyRow
@@ -98,6 +99,7 @@ class Families(_FamilyManagement, _FamilyAccess):
         finally:
             data_key[:] = bytes(len(data_key))
 
+        logging.getLogger(__name__).info("Created family %s", row.id)
         return NewFamily(family, recovery_key)
 
     def get(self, family_id: str) -> Family | None:

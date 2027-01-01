@@ -11,6 +11,7 @@ import ExportSettings from './ExportSettings.jsx';
 import FamilySettings from './FamilySettings.jsx';
 import { HelpSettings } from './HelpSettings.jsx';
 import LicenseSettings from './license/LicenseSettings.jsx';
+import LogSettings from './LogSettings.jsx';
 import { MissingMonthsSettings } from './MissingMonthsSettings.jsx';
 import MoneyColourSettings from './MoneyColourSettings.jsx';
 import TotalCardSettings from './TotalCardSettings.jsx';
@@ -75,6 +76,7 @@ export default function SettingsScreen(props) {
             <ReplaceRecoveryKey familyName={session.family.name} />
           </div>
           <ExportSettings />
+          {tab === 'family' && <LogSettings />}
         </div>
       )}
       <div {...panel('display')}>

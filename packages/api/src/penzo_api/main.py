@@ -23,7 +23,7 @@ def create_app(*, embedded: bool = False) -> FastAPI:
     settings = get_settings()
     if not embedded:
         settings.check_auth()
-    configure_logging(settings.log_level)
+    configure_logging(settings.log_level, settings.data_dir)
 
     app = FastAPI(
         title="penzo-api",

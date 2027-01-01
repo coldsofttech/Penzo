@@ -1,0 +1,10 @@
+{
+  "rows": [
+    ["2026-10-14", "EXAMPLE GROCERS", -428, null],
+    ["2026-10-14", "SAMPLE RAIL APP", -1380, null],
+    ["2026-10-15", "Sample*Example Home Sampleton", -2498, null],
+    ["2026-10-15", "PAYMENT - THANK YOU", 10000, null],
+    ["2026-10-17", "EXAMPLE TRAVEL EXAMPLE.COM/CP", -350, null],
+    ["2026-11-12", "Example Membership example.com", 50, null]
+  ]
+}

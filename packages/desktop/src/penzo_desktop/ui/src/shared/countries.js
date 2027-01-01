@@ -1,4 +1,4 @@
-const names = new Intl.DisplayNames(['en'], { type: 'region' });
+const names = new Intl.DisplayNames(['en-GB'], { type: 'region' });
 
 export const countryLabel = (code) => (code ? names.of(code) : null);
 

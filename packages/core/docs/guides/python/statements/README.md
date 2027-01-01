@@ -12,6 +12,7 @@
 | [Columns and banks](columns.md) | How columns are worked out, and known banks |
 | [Rows and saving](saving.md) | Checking rows, saving and errors |
 | [Saved formats](formats.md) | Setting a bank's columns up once |
+| [Statement samples](samples.md) | What an add-on uses to make a sample for support |
 
 ## Read, check and save
 

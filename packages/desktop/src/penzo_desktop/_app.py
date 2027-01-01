@@ -92,11 +92,15 @@ def _run_ui(
     Raises:
         _UiUnavailableError: If the UI needs Windows, or Cornea is not installed.
     """
+    import logging
+
     from penzo.addons import set_sharing_host
 
     from ._sharing import _DesktopHost
 
     shell = _build_shell(dev=dev, window=window)
+    logger = logging.getLogger(__name__)
+    logger.info("Desktop app started")
     sharing = _DesktopHost()
     set_sharing_host(sharing)
     if window:
@@ -113,6 +117,7 @@ def _run_ui(
 
         shell.run(on_ready=lambda ready: on_ready(ready_line(ready)))
     finally:
+        logger.info("Desktop app closed")
         sharing._close()
         set_sharing_host(None)
         logout_all()

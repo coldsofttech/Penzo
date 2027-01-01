@@ -1,0 +1,10 @@
+{
+  "rows": [
+    ["2025-03-01", "Example Grocers", -1250, null],
+    ["2025-03-03", "Sample Energy", -4500, null],
+    ["2025-03-05", "Payment received", 25000, null],
+    ["2025-03-09", "Example Transport", -3000, null],
+    ["2025-03-14", "Sample Books", -1999, null],
+    ["2025-03-20", "Example Coffee", -724, null]
+  ]
+}

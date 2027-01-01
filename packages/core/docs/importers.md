@@ -174,9 +174,21 @@ consumer business is now part of Axis Bank.
 ## Fixture tests
 
 [`test_statement_fixtures.py`](../tests/unit/importers/test_statement_fixtures.py) reads every
-sample file and checks its row count, money in, money out and closing balance against
-[`expected.json`](../tests/fixtures/importers/expected.json). Those figures come from the CSV
-itself, not from the importer, so add an entry whenever you add a file.
+sample file and compares it, row by row, with the golden file beside it
+(`<file name>.golden.json`). Each row holds the date, description, amount and balance, with money
+in minor units. A file with several accounts also names its `section`.
 
-An entry with `xfail` marks a file the importer cannot read correctly yet, and says why. Remove
-it once the importer handles the file: the test fails if a marked file starts passing.
+A row needs no correction only if all four match, and a missing or extra row counts against the
+score. Every test run prints the share of such rows for each bank and account type, and fails if
+one falls below its figure in [`accuracy.json`](../tests/fixtures/importers/accuracy.json).
+
+To add a sample:
+
+1. Add the file, and a line in `accuracy.json` if its bank and account type are new.
+2. Draft the golden file: set `PENZO_DRAFT_GOLDEN=1` and run
+   `uv run pytest packages/core/tests/unit/importers/test_statement_fixtures.py -k draft --no-cov`.
+3. Check every drafted row against the sample. A draft is only what Penzo reads today, so correct
+   any mistake in it. Existing golden files are never replaced.
+
+If the importer cannot read a row correctly yet, keep the golden file right and lower that figure
+in `accuracy.json`. Raise it again once the importer handles the row.

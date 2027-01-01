@@ -1,4 +1,4 @@
-const WHEN = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const WHEN = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
 /** A date and time in the reader's own format and time zone, or nothing if there is none. */
 export const dateTime = (value) => (value ? WHEN.format(new Date(value)) : '');

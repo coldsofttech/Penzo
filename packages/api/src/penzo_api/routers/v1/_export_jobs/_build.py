@@ -36,6 +36,20 @@ def _prepare(
 
         return f"penzo-export-{today}.zip", family
 
+    if kind == "regular.csv" or kind.startswith("exports.regular-"):
+
+        def regular() -> bytes:
+            import base64
+
+            if kind == "regular.csv":
+                from penzo.exports import regular_payments_csv
+
+                return regular_payments_csv(session, options)
+            return base64.b64decode(client.run_addon_action(kind, session, options)["data"])
+
+        extension = {"regular.csv": "csv", "exports.regular-excel": "xlsx"}.get(kind, "pdf")
+        return f"penzo-regular-payments-{today}.{extension}", regular
+
     wanted = _TransactionExport.model_validate(options).model_dump()
     name = f"penzo-transactions-{today}"
     if kind == "csv":

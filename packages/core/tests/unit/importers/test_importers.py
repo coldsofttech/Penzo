@@ -29,11 +29,6 @@ _CSV = (
 )
 
 
-@pytest.fixture
-def account(session: FamilySession) -> Account:
-    return session.accounts.create("Main", "current", "GBP", institution="Monzo", country="GB")
-
-
 def _import(session: FamilySession, account: Account, data: bytes = _CSV) -> StagedImport:
     return session.importers.read(account.id, data, file_name="feb.csv")
 

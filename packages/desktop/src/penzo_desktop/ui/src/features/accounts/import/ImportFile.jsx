@@ -8,6 +8,7 @@ import JobProgress from './JobProgress.jsx';
 import MappingStep from './MappingStep.jsx';
 import QueueBar from './QueueBar.jsx';
 import ReviewStep from './ReviewStep.jsx';
+import StatementSample from './StatementSample.jsx';
 import StepBar from './StepBar.jsx';
 import { useImport } from './useImport.js';
 import { useSteps } from './useSteps.js';
@@ -72,6 +73,15 @@ export default function ImportFile({ accounts, institutions, initial, queue, ...
         <fieldset className="import-step" disabled={Boolean(flow.job)}>
           {views[current]()}
         </fieldset>
+        {flow.file && !flow.summary && (
+          <StatementSample
+            // A new one for each file, so nothing chosen for the last one carries over.
+            key={`${flow.file.name}:${flow.file.content.length}`}
+            file={flow.file}
+            password={flow.pdf.value}
+            account={account}
+          />
+        )}
       </div>
       {steps.pending && (
         <ConfirmDialog

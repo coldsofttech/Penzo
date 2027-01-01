@@ -87,6 +87,7 @@ def _install_license(folder: Path, path: str) -> None:
 def _add_contents(client: Client, data: dict[str, Any]) -> None:
     from penzo_desktop._demo._accounts import _add_accounts
     from penzo_desktop._demo._catalog import _add_catalog, _member_accounts
+    from penzo_desktop._demo._plans import _add_plans
 
     family, password = data["family"], data["password"]
     session = client.families.login(family, password)
@@ -101,18 +102,20 @@ def _add_contents(client: Client, data: dict[str, Any]) -> None:
             session.institutions.approve(name, name, kind, country=country)
     _add_catalog(session, data)
     _add_accounts(session, data["admin"])
+    _add_plans(client, session, data["admin"])
     for member in data.get("members", []):
         profile = session.profiles.create(
             member["name"],
             member["type"],
             date_of_birth=_born(member["age"]),
-            avatar=member.get("avatar"),
+            avatar=member.get("avatar", "star"),
         )
         # A new profile starts with a temporary password, which it must replace.
         temporary = session.profiles.reset_password(profile.id)
         signed_in = client.families.login(family, temporary, profile.id)
         signed_in.change_password(temporary, password)
         _add_accounts(signed_in, member)
+        _add_plans(client, signed_in, member)
 
 
 def _born(age: int) -> date:

@@ -15,6 +15,8 @@
 
 A ready-to-use starting point for public Python tools that come with a library, an HTTP API and a desktop window. The window runs a React app on Windows, hosted by [Cornea Shell](https://github.com/coldsofttech/CorneaShell). It also includes automated testing, linting, one-step releases to PyPI, and the community and security files a public repository needs.
 
+Website: [features, Free and Pro, and install steps](https://coldsofttech.github.io/Penzo/).
+
 ## What you get
 
 - A desktop window (Windows) with an example React app that talks to Python, started with `penzo-desktop`
@@ -151,6 +153,8 @@ Both Accounts and Banks & companies show 10 entries to a page, in rows or cards.
 
 To add transactions, press **Import statement** on **Accounts**, or on an account's own page, and follow four steps. **File**: choose a CSV or digital PDF file of up to 10 MB and the account; Penzo preselects it when its account number is in the file. With Pro you can choose several files at once: each goes through the steps in turn, you can skip any, saved files stay saved, and a list at the end shows what was imported. With Pro you can choose several files at once: each goes through the steps in turn, you can skip any, saved files stay saved, and a list at the end shows what was imported. **Columns**: files from the main UK, India and US banks are recognised from the account's bank and the file's headings, including a separate Dr/Cr column. Check which column holds what, against the first rows of your file, and save the choice as a statement format, for that bank and account type or for any; a warning shows when the choice would not apply to the account you are importing into. Next time, a file with the same headings is read with your saved format and opens at **Review**; a format for the account's bank is used before one for any bank, and the back button takes you to **Columns** to change them. A saved format is used before the recognised bank layouts. Everyone in the family can use saved formats; juniors cannot create them, and only the creator or the admin can change or delete one. The admin can also rename and delete them under **Banks & companies**. **Review**: edit, add, remove, leave out or search rows, with money in and out, and the opening and closing balance when the file has a balance column. With Pro, a warning shows when the balances do not add up, and marks the first such row. **Import**: check the totals and press **Import**. With Pro, the result also shows whether the file's balances add up, and the first line that does not; a file without a balance column is not checked. While a file is being read or saved, a progress bar shows with **Cancel**; a cancelled import saves nothing, and leaving the page cancels it. Nothing is saved before you press **Import**, and rows the account already has are left out: matched by the bank's transaction ID when you choose that column, otherwise by date, amount and description. Penzo keeps an encrypted copy of each file you import on this computer. With Pro (the **Statements** add-on), press the paperclip on an imported transaction, or choose **View statement** in its menu, to open it; you can do this when every account that file was imported into is yours, and the admin can open any. A password-protected PDF asks for its password, which you can choose to remember for that account; **Forget it** removes it. If a PDF's dates have no year and nothing in it says which, Penzo asks which year the statement ends in. A PDF that covers several accounts, such as a Monzo statement with its Pots, asks which **Section of the file** to import; to load them all, import the file once for each account. Scanned PDFs, which are pictures of pages, cannot be read. PDF layouts differ a lot, so check the rows before importing.
 
+**When a statement is not read correctly (Pro).** Choose a file on the import screen, then **Create a masked sample for support**. Names, numbers and references are replaced with other letters and digits of the same length, while dates, single letters, column headings and section titles are left. Highlighted words are masked: choose any word to mask or unmask it. **Save sample** writes the file to your computer and shows the address to email it to. Penzo sends nothing itself. Read the sample through before you send it.
+
 An account’s page shows its latest balance with the date it stands at, and under **Statements** each file imported into it, with its period and number of transactions. With Pro (the **Statements** add-on) you can open or undo a statement from there, and see the months with no imported transactions; under **Settings > Display**, each profile chooses **Off**, **Warn** (the default) or **Track**, which also lets you mark a month as having nothing to import.
 
 Close an account to keep its history, or delete it to remove it with its statements and transactions; Penzo’s copies of those statement files are deleted for good. The free plan includes these open accounts per profile:
@@ -211,9 +215,11 @@ The family admin can turn on **Enable transfers between family accounts** under 
 
 Penzo asks where to save first, then prepares the file while you carry on using the app, and tells you when it is complete. One export runs at a time.
 
-On the **Transactions** page, the **⋮** button beside **Columns** saves every transaction that matches your search and filters, in the order shown, to **CSV**. It uses the columns you have ticked, plus the currency. With Pro (the **Exports** add-on), it also saves to **Excel**, with a sheet of totals, and to **PDF**, with money in and out for each currency. After a licence expires, CSV still works.
+On the **Transactions** page, the **⋮** button beside **Columns** saves every transaction that matches your search and filters, in the order shown, to **CSV**. It uses the columns you have ticked, plus the currency. With Pro (the **Exports** add-on), it also saves to **Excel**, with a sheet of totals, and to **PDF**, with money in and out for each currency. After a licence expires, CSV still works. With **Regular payments**, each of these also has a **Regular payment** column, naming the one a transaction is linked to.
 
-The family admin can choose **Export family data** under **Settings > Family**, then **CSV** or **JSON**, to save one zip of everything the family entered, for every profile: family settings, profiles, accounts, transactions, and the banks and companies, merchants, categories and categorisation rules you added, with a file for each in the format you picked. The statement files you imported are in its **statements** folder, as your bank sent them (a password-protected PDF keeps its password), and **statement_files** lists what each belongs to. Passwords, sign-in details, deleted records and what Penzo ships with are not included. The zip is not encrypted, so keep it somewhere safe.
+On the **Regular payments** page, the **⋮** button beside **Columns** saves the payments and income that match your search and filters, in the order shown, to **CSV**, or with Pro to **Excel** (a sheet for each) and **PDF** (a section for each). After a licence expires, CSV still works.
+
+The family admin can choose **Export family data** under **Settings > Family**, then **CSV** or **JSON**, to save one zip of everything the family entered, for every profile: family settings, profiles, accounts, transactions, and your regular payments and regular income (also after a licence expires), and the banks and companies, merchants, categories and categorisation rules you added, with a file for each in the format you picked; a kind with no entries has no file. The statement files you imported are in its **statements** folder, as your bank sent them (a password-protected PDF keeps its password), and **statement_files** lists what each belongs to. Passwords, sign-in details, deleted records and what Penzo ships with are not included. The zip is not encrypted, so keep it somewhere safe.
 
 ## Opening balance
 
@@ -280,6 +286,17 @@ The packages the desktop app ships are listed in [docs/THIRD_PARTY_LICENSES.md](
 
 If something goes wrong, open **Settings › About**, select **Run diagnostics**, then copy or save the report to send with
 your problem. It has versions, your plan and health checks, and no money or personal details.
+
+## Logs
+
+Penzo keeps log files on this computer only, to help find problems. Money, names and passwords are not written to
+them, and nothing is sent anywhere. On Windows they are in `%LOCALAPPDATA%\ColdSoft Technologies\Penzo\logs\`.
+
+An admin can change these under **Settings › Family › Logs**:
+
+- **Log mode:** Off, Errors only, Normal (the default) or Debug.
+- **Keep logs for:** 14 days by default.
+- **Space for logs:** 50 MB by default; the oldest files are deleted first.
 
 ## Development
 

@@ -47,6 +47,7 @@ class _FamilyAccess:
             InvalidCredentialsError: If the name or password is wrong.
             TooManyAttemptsError: If too many wrong attempts were made.
         """
+        import logging
         from typing import cast
 
         from penzo._db._vault import _open_vault
@@ -63,6 +64,7 @@ class _FamilyAccess:
         if opened is None:
             if where is None or not self._exists(where):
                 _spend_derivation_time(password)
+            logging.getLogger(__name__).warning("Sign-in refused")
             raise InvalidCredentialsError(_WRONG_PASSWORD)
 
         row, data_key, must_change = opened
@@ -70,6 +72,7 @@ class _FamilyAccess:
         session = FamilySession(cast("Families", self), self._to_family(row), engine, data_key)
         session._enter(profile_id, must_change)
         self._open.add(session)
+        logging.getLogger(__name__).info("Signed in to family %s", row.id)
         return session
 
     def recover(self, name: str, recovery_key: str, new_password: str) -> Family:

@@ -15,6 +15,12 @@ if TYPE_CHECKING:
     from penzo.families import FamilySession
 
 
+@pytest.fixture(autouse=True)
+def _free(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Export as Free does, whatever add-ons are installed here."""
+    monkeypatch.setattr("penzo.addons._discover._load_addons", lambda _host: [])
+
+
 def _spend(session: FamilySession) -> None:
     account = session.accounts.create("Purse", "cash", "GBP")
     session.transactions.add(account.id, date(2026, 1, 1), -849, description="=HYPERLINK(1)")
@@ -59,9 +65,9 @@ def test_the_full_export_holds_what_the_family_entered(session: FamilySession) -
     data, manifest = _exported(session)
 
     assert manifest["counts"]["transactions"] == 2
-    assert data["categories"] == []
-    assert data["merchants"] == []
-    assert data["rules"] == []
+    for empty in ("categories", "merchants", "rules"):
+        assert manifest["counts"][empty] == 0
+        assert empty not in data
     assert not {"category_rules", "statement_formats"} & set(data)
 
 
@@ -96,14 +102,14 @@ def test_the_full_export_names_things_and_holds_no_internal_ids(session: FamilyS
 
 
 @pytest.mark.parametrize("file_format", ["csv", "json"])
-def test_the_full_export_holds_one_file_of_the_chosen_format_for_each_kind(
+def test_the_full_export_holds_one_file_of_the_chosen_format_for_each_kind_with_entries(
     session: FamilySession, file_format: str
 ) -> None:
     with zipfile.ZipFile(io.BytesIO(full_export(session, file_format).content)) as archive:
         names = set(archive.namelist()) - {"manifest.json"}
         kinds = json.loads(archive.read("manifest.json"))["counts"]
 
-    assert names == {f"{kind}.{file_format}" for kind in kinds}
+    assert names == {f"{kind}.{file_format}" for kind, count in kinds.items() if count}
 
 
 def test_the_full_export_refuses_another_format(session: FamilySession) -> None:

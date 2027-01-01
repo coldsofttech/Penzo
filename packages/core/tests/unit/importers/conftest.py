@@ -12,6 +12,9 @@ from cryptography.hazmat.primitives.ciphers import Cipher
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from penzo.accounts import Account
+    from penzo.families import FamilySession
+
 _ID = bytes(16)
 
 # The file key, /O and /U of the standard 40-bit PDF encryption (ISO 32000, algorithms 2 to 4) for
@@ -121,3 +124,8 @@ def make_pdf() -> Callable[..., bytes]:
 @pytest.fixture
 def make_statement() -> Callable[..., bytes]:
     return statement
+
+
+@pytest.fixture
+def account(session: FamilySession) -> Account:
+    return session.accounts.create("Main", "current", "GBP", institution="Monzo", country="GB")

@@ -21,6 +21,7 @@ _HEADERS = {
     "subcategory": "Sub-category",
     "account": "Account",
     "note": "Notes",
+    "regular_payment": "Regular payment",
     "currency": "Currency",
     "amount": "Amount",
 }
@@ -73,7 +74,7 @@ def _wanted(filters: Mapping[str, Any]) -> TransactionFilter:
     return TransactionFilter(**given)
 
 
-def _columns(chosen: object) -> tuple[str, ...]:
+def _columns(chosen: object, *, regular: bool) -> tuple[str, ...]:
     """Return the chosen columns in the table's order; the currency is always among them."""
     picked = set(chosen) & set(_HEADERS) if isinstance(chosen, list | tuple) else set()
     picked = picked or set(_DEFAULT)
@@ -84,6 +85,10 @@ def _columns(chosen: object) -> tuple[str, ...]:
     if "category" in picked:
         picked.add("subcategory")
     picked.add("currency")
+    # Only the regular payments add-on knows it, so it is not one to pick.
+    picked.discard("regular_payment")
+    if regular:
+        picked.add("regular_payment")
     return tuple(key for key in _HEADERS if key in picked)
 
 
@@ -156,11 +161,20 @@ def transaction_table(session: FamilySession, request: Mapping[str, Any]) -> Exp
         descending=request.get("descending") is not False,
         everyone=request.get("everyone") is True,
     )
-    keys = _columns(request.get("columns"))
+    from penzo.exports._regular import _links
+
+    linked = _links(session, everyone=request.get("everyone") is True)
+    keys = _columns(request.get("columns"), regular=linked is not None)
     return ExportTable(
         keys=keys,
         headers=tuple(_HEADERS[key] for key in keys),
-        rows=tuple(tuple(_cell(each, key) for key in keys) for each in found),
+        rows=tuple(
+            tuple(
+                (linked or {}).get(each.id, "") if key == "regular_payment" else _cell(each, key)
+                for key in keys
+            )
+            for each in found
+        ),
         totals=tuple(
             (
                 total.currency,
