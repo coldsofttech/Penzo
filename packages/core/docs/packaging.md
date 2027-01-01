@@ -24,22 +24,28 @@ Both write to `dist/`. The compiled build needs a C compiler.
 
 With `PYD_BUILD=1`, `setup.py` compiles `penzo` with Nuitka into one extension module (`.pyd` on
 Windows, `.so` elsewhere). Beside it is a `penzo/` folder with `.pyi` stubs made by mypy's
-`stubgen`, a `py.typed` marker, the TOML data files and the database migrations. The folder has no
-`__init__.py`, so Python loads the binary. The only `.py` sources left are the migrations, which
-Alembic reads from disk.
+`stubgen`, a `py.typed` marker and the database migrations. The folder has no `__init__.py`, so
+Python loads the binary. The only `.py` sources left are the migrations, which Alembic reads from
+disk.
 
-A new data file that the package reads at run time must be added in two places: `package-data` in
-`pyproject.toml` for the plain build, and `_DATA_PATTERNS` or `_DATA_DIRS` in `setup.py` for the
-compiled one.
+The TOML data files are compiled into the binary. During the build,
+[embed_data.py](../../../tools/embed_data/embed_data.py) writes them into a private module and
+removes it afterwards, and `_config/_sources.py` reads from it when it is there.
+
+A new TOML file is embedded by itself, but must be read through `_config/_sources.py` and listed in
+`package-data` in `pyproject.toml` for the plain build. Any other new data file must also be added
+to `_DATA_DIRS` in `setup.py`.
 
 ## Release wheels
 
-`[tool.cibuildwheel]` in `pyproject.toml` builds compiled wheels for CPython 3.11 to 3.14, limited
-to 64-bit x86 on Windows. Python 3.15 has no compiled wheel yet.
+`[tool.cibuildwheel]` in `pyproject.toml` builds compiled wheels for CPython 3.11 to 3.14. Python
+3.15 has no compiled wheel yet. Each wheel gets a smoke test, `scripts/wheel_smoke.py`: the unit
+tests already run on the source in every pull request. CI builds the compiled wheels on Linux.
 
 ## Releasing
 
-`penzo` is not released automatically yet. No workflow builds or publishes `packages/core`, and
-[release.yml](../../../.github/workflows/release.yml) publishes the repository root only. The root
-project is named `Penzo`, which PyPI treats as the same name as `penzo`, so settle which of the two
-owns it before the first release.
+Publishing a GitHub release tagged `v<version>` runs
+[release.yml](../../../.github/workflows/release.yml). It checks the tag against `__version__`,
+builds the compiled wheels for Linux (x86_64 and ARM64), Windows (x86_64) and macOS (Intel and Apple
+silicon), publishes them to PyPI with trusted publishing, and attaches them to the release. No sdist
+is published, so no `.py` sources are.

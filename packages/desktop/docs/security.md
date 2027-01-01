@@ -24,9 +24,18 @@ report a vulnerability, see [SECURITY.md](../../../SECURITY.md).
 - The desktop app never shares its window controls, actions it did not add, or the `remote.*`
   actions, so a device cannot control sharing.
 
+## Files and add-ons
+
+- An export goes only to the path you pick in the window's save dialog. With `--browser` there is no
+  window, so there is no dialog.
+- The installed app also loads add-ons from the `addons` folder beside `penzo.exe`. They run with all
+  of the app's permissions, and are added after the app's own modules, so they cannot replace them.
+- When the front end crashes, only the kind of error and the component are logged, never the message.
+
 ## Release files
 
 - Releases attach SHA-256 checksums; compare them with your download.
 - The app and setup are signed only when a signing certificate is configured. The certificate is
   written to the runner for the build and removed afterwards.
+- The build checks Microsoft's signature on the WebView2 bootstrapper before packing it into setup.
 - The setup installs for the current user by default; "all users" needs administrator rights.

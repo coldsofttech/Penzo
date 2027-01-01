@@ -11,12 +11,16 @@ __all__: list[str] = []
 
 @cache
 def _load_table(filename: str, table: str) -> dict[str, Any]:
-    """Return one table of a data file beside this module, read once."""
+    """Return one table of a data file of this folder, read once."""
     import tomllib
     from pathlib import Path
 
-    with (Path(__file__).parent / filename).open("rb") as f:
-        rows: dict[str, Any] = tomllib.load(f)[table]
+    from ._sources import _read_file
+
+    content = _read_file(Path(__file__).parent / filename)
+    if content is None:
+        raise FileNotFoundError(filename)
+    rows: dict[str, Any] = tomllib.loads(content.decode("utf-8"))[table]
     return rows
 
 

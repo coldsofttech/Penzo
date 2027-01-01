@@ -99,4 +99,4 @@ uv build --package penzo-api     # from the repository root: plain-Python wheel 
 PYD_BUILD=1 uv build --package penzo-api --wheel   # compiled wheel (needs a C compiler)
 ```
 
-The release steps are in the [releasing guide](../../../docs/releasing.md).
+The release steps are in the [releasing guide](../../../docs/development.md#releasing).

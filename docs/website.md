@@ -1,6 +1,6 @@
-# Website
+# GitHub Pages
 
-`pages/` is the GitHub Pages site: a small Vite and React app that reuses the desktop app's
+`pages/` holds the GitHub Pages site, a small Vite and React app that reuses the desktop app's
 tokens, styles, icons and plan tables through the `@app` alias, so the two look the same.
 
 ```console
@@ -10,7 +10,7 @@ npm run dev
 npm test
 ```
 
-The `Pages` workflow (`.github/workflows/feed.yml`) publishes the site and the update feed
+The `Pages` workflow (`.github/workflows/feed.yml`) publishes GitHub Pages and the update feed
 together. In the repository settings, Pages must use **GitHub Actions** as its source.
 
 - The comparison comes from `pages/plans.json`; see the desktop development guide.

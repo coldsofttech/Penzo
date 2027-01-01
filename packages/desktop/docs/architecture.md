@@ -9,6 +9,10 @@ host uses [Cornea Shell](https://pypi.org/project/cornea-shell/) to serve the bu
 the [penzo-api](../../api/docs/architecture.md) routes from one local server. It holds no business
 logic.
 
+The host mounts the API's routes and its export routes, with the window's save dialog choosing where
+an export goes. It also tells the add-ons where the user guide is and how to share the app, and logs
+every family out when it closes.
+
 ```mermaid
 flowchart LR
     subgraph window[Desktop window]
@@ -17,6 +21,7 @@ flowchart LR
     UI -->|/api/v1| S[Cornea Shell]
     S -->|serves| B[built front end]
     S -->|mounts| A[penzo_api]
+    UI -->|native actions| N[theme, columns, widgets]
     A -->|calls| E[penzo]
     E --> D[(family data)]
 ```
@@ -32,22 +37,27 @@ src/penzo_desktop/
   _app.py            builds the shell and connects it to the API
   _window.py         window behaviour
   _actions.py        native actions the front end can call
+  _save_dialog.py    asks where to save an export
+  _downloads.py      hides the webview's own downloads popup
   _activate.py       installs a licence file
   _addons_folder.py  the addons folder beside the installed app
   _dev_server.py     where --dev runs Vite
   _errors.py         the error raised when the UI cannot start
   _settings.py       the values read from _config/
   _config/           the settings files and their loader
+  _guides/           the topics and pictures of Settings > Help
   _demo/             the temporary data of --demo
     _folder.py         the throwaway data folder, family and profiles
     _file.py           reads and checks the sample data file
     _catalog.py        adds its categories and merchants
     _accounts.py       adds its accounts and transactions
+    _plans.py          adds its rules and regular payments (Pro)
   _preferences/      choices kept between runs
     _window.py         theme, menu and accounts view
     _tables.py         table columns and page size
     _widgets.py        home page widgets
     _money_colours.py  colours of money in, money out and transfers
+    _missing_months.py months marked as having no statement
   _sharing.py        the second server the Pro Remote add-on shares with other devices
   ui/                the front end (React, built with Vite)
 ```
@@ -71,7 +81,8 @@ These files ship with the app; they are not settings for users to edit. Keep in 
 
 ## Packaging
 
-With `PYD_BUILD=1`, `setup.py` compiles the package with Nuitka and copies the settings, the
-pairing page and the built front end (`ui/dist`) beside the binary. A new kind of data file must
-be added to `package-data` in `pyproject.toml` and `_DATA_PATTERNS` in `setup.py`. The Windows app and its setup are built from that
+With `PYD_BUILD=1`, `setup.py` compiles the package with Nuitka, with the settings of `_config/`
+inside the binary, and copies the user guide and the built front end (`ui/dist`) beside it. A new
+kind of data file must be added to `package-data` in `pyproject.toml` and to `_DATA_PATTERNS` or
+`_DATA_DIRS` in `setup.py`. The Windows app and its setup are built from that
 wheel; see [Desktop installer](installer.md).

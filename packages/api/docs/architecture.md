@@ -48,10 +48,10 @@ packages/api/src/penzo_api/
       _<area>/      request and response models of one area
 ```
 
-The areas are `accounts`, `addons`, `categories` (with category rules and reviews), `families`,
-`feed`, `home`, `importers` (with import jobs), `institutions`, `licensing`, `notifications`,
-`profiles`, `session` and `transactions` (with transfer and refund links). Not every area has models
-of its own. Modules shared by all areas stay at the top of the package and are not versioned.
+The areas are `accounts`, `addons`, `categories` (with category rules and reviews), `diagnostics`,
+`export_jobs`, `exports`, `families`, `feed`, `guides`, `home`, `importers` (with import jobs),
+`institutions`, `licensing`, `logs`, `notifications`, `profiles`, `session` and `transactions` (with
+transfer and refund links). Not every area has models of its own. Modules shared by all areas stay at the top of the package and are not versioned.
 
 ## Embedding
 
@@ -61,17 +61,21 @@ without breaking it.
 | Name | What it is for |
 | --- | --- |
 | `create_router()` | The `/v1` routes, with no API key check: the host authenticates |
+| `create_export_router(choose)` | Routes that export in the background to a path the person picks, for a host with a save dialog |
 | `get_settings()` | The settings, read once per process |
 | `is_upload()`, `MAX_UPLOAD_BYTES` | Which paths take a whole file, and their size limit |
-| `logout_all()` | Log out every signed in family |
+| `end_session(token)` | Sign out one session |
+| `logout_all()` | Log out every signed in family and close the data folder |
+| `__version__` | The package version |
 
 `create_router()` adds no middleware, error handlers or lifespan; those belong to `create_app()`.
-The desktop app uses `create_router()`.
+`create_export_router()` must never be served to a network. The desktop app uses `create_router()`.
 
 ## A request
 
 1. Middleware applies CORS (only when origins are set), sets a request ID, adds security headers
-   and rejects a body larger than the limit.
+   (not when embedded) and rejects a body larger than the limit. Paths that take a whole file have
+   a higher limit.
 2. Every `/api/v1` route checks the `X-API-Key` header, unless authentication is off or the app is
    embedded or mounted with `create_router()`. `/health` and `/ready` are open.
 3. Routes that work with a family also need `Authorization: Bearer <token>`. The registry keeps one
@@ -96,7 +100,12 @@ changes go in a new `/api/v2` router.
 
 ## Logging
 
-Logs are JSON on stderr with the request ID, and never include keys or request bodies.
+Logs are JSON with the request ID, written to stderr and to `logs/` in the data folder, and redacted
+by `penzo.logs`. Each request gets one line with the route's pattern, never the address asked for,
+so uvicorn's access log is off. Logs never include keys or request bodies.
+
+`PENZO_API_LOG_LEVEL` sets the level on stderr. Family admins change what goes to the files with
+`GET` and `PUT /api/v1/log-settings`.
 
 ## Tests
 

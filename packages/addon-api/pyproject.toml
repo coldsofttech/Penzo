@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "penzo-addon-api"
 dynamic = ["version"]
-description = "The add-on API of Penzo: base errors and licensing adapters for licensed add-ons."
+description = "The contract between Penzo and its licensed add-ons: base errors and licensing adapters."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"

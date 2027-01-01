@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "penzo-api"
 dynamic = ["version"]
-description = "The HTTP API of Penzo, built with FastAPI."
+description = "The HTTP API of Penzo, built with FastAPI for the Penzo desktop app."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"

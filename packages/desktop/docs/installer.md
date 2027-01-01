@@ -34,8 +34,11 @@ The results are `dist/penzo-desktop-<version>-windows-x64.zip` and `...-setup.ex
 1. Build the front end, then compiled (Nuitka) wheels of `penzo`, `penzo-api` and `penzo-desktop`.
 2. Install them into `.freeze/venv` with the dependencies and PyInstaller pinned in `uv.lock`
    (PyInstaller is in the desktop package's `installer` group).
-3. Freeze with `installer/pyinstaller/penzo.spec`: `penzo.exe` and `lib/`.
-4. Zip the folder and, with `--setup`, wrap it with `installer/windows/setup.nsi`. This
+3. Freeze with `installer/pyinstaller/penzo.spec`: `penzo.exe` and `lib/`. The `.py` files of the
+   packages in `compile` in `installer/build.toml`, including core's database migrations, ship as
+   `.pyc`.
+4. Sign `penzo.exe`, if a certificate is given, and copy `EULA.txt` into the folder.
+5. Zip the folder and, with `--setup`, wrap it with `installer/windows/setup.nsi`. This
    downloads Microsoft's WebView2 bootstrapper, checks its signature and packs it into the setup,
    so `--setup` needs an internet connection.
 

@@ -21,6 +21,16 @@ Profiles are an access convention, not a security boundary: one key opens all of
 Dates of birth are stored in the encrypted database, left out of `repr`, and database errors do not
 repeat stored values.
 
+## Statements, exports and logs
+
+- The original of each imported statement is encrypted with AES-256-GCM under a key derived from the
+  family's data key. Only the admin, or someone who owns every account it was imported into, can
+  open it through Penzo.
+- Exports are not encrypted, and a full export includes the original statement files. Keep them
+  somewhere safe.
+- Log files redact what they recognise, such as secrets, email addresses, amounts and account
+  numbers. This is only a safety net: a merchant or a person's name cannot be recognised.
+
 ## Local data
 
 - Your data stays on the computer. The only network calls are the HTTPS downloads of the
@@ -48,20 +58,23 @@ fails is logged and skipped, and the Free limit still applies.
 - **Attempt limits are not tamper-proof.** Whoever can edit the index can reset the count.
 - **Other methods need no password.** `list`, `get` and `set_primary` work on the index alone. The
   application decides who may call them.
-- **No enforced read-only.** `is_read_only` reports the plan limit; the application must respect it.
+- **Read-only is not tamper-proof.** Penzo refuses changes to what is over the plan limit, but
+  whoever has the file and a password can still write to it.
 
 ## Supply chain
 
 The runtime dependencies are `sqlalchemy`, `alembic`, `sqlcipher3-wheels`, `argon2-cffi`,
-`cryptography` and `pdfplumber`, locked in `uv.lock`, which is committed.
+`cryptography` and `pdfplumber`, locked in the root `uv.lock`, which is committed.
 [security.yml](../../../.github/workflows/security.yml) scans the repository with Semgrep, and
 [dependency review](../../../.github/workflows/dependency-review.yml) checks pull requests.
-Dependabot and [audit.yml](../../../.github/workflows/audit.yml) only cover the root lock file, not
-this package's.
+Dependabot and [audit.yml](../../../.github/workflows/audit.yml) check the root lock file, and CI
+fails on a GPL licensed dependency.
 
 ## Rules to keep
 
 - Keep every protection on unless the maintainer says otherwise, and document a new one here.
 - Never log or show a password, a recovery key (except once, at creation) or a data key.
+- Never put an amount, name, merchant, description or file name in a log message. IDs and counts are
+  fine.
 - Never build SQL from text.
 - Explain any `# noqa` or `# nosemgrep` with a reason in the comment.

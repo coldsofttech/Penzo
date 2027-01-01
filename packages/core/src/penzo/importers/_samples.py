@@ -92,12 +92,14 @@ def statement_words() -> frozenset[str]:
     from pathlib import Path
 
     from .._config import _IMPORTERS_FILE
+    from .._config._sources import _read_file, _toml_files
 
     profiles = Path(__file__).parent / "_profiles" / "data"
     settings = Path(__file__).parents[1] / "_config" / _IMPORTERS_FILE
     words: set[str] = set()
-    for path in (*profiles.rglob("*.toml"), settings):
-        for quoted in re.findall(r'"([^"\n]*)"', path.read_text(encoding="utf-8")):
+    for path in (*_toml_files(profiles), settings):
+        text = (_read_file(path) or b"").decode("utf-8")
+        for quoted in re.findall(r'"([^"\n]*)"', text):
             words.update(word.lower() for word in re.findall(r"[A-Za-z]{2,}", quoted))
     return frozenset(words)
 

@@ -8,14 +8,16 @@ How to work on the `penzo` package (`packages/core`). For how it is built, see
 ```text
 src/penzo/      the library (typed)
 tests/unit/     unit tests, one folder per area
+tests/integration/  slower tests, including performance targets
+scripts/        enum stubs, wheel smoke test and the feed tools
 docs/           package documentation
 pyproject.toml  package metadata and tool configuration
 setup.py        compiles the package with Nuitka when PYD_BUILD=1
-uv.lock         locked dependencies (commit this file)
 CHANGELOG.md    what changed in each release
 ```
 
-The package has its own `uv.lock` and environment, separate from the repository root's.
+The package is a member of the workspace in the repository root, so the root `uv.lock` locks its
+dependencies.
 
 ## Tooling
 
@@ -31,8 +33,8 @@ The package has its own `uv.lock` and environment, separate from the repository 
 ## Set up and run
 
 ```bash
+uv sync --locked    # from the repository root: create .venv and install everything
 cd packages/core
-uv sync --locked    # create .venv and install everything
 uv run python -c "from penzo import __version__; print(__version__)"
 ```
 
@@ -44,6 +46,7 @@ Run from `packages/core`:
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy
+uv run pytest tests/unit/<area> --no-cov   # only what your change touches
 ```
 
 ## Changing the database

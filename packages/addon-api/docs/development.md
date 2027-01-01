@@ -6,9 +6,9 @@ How to work on `penzo-addon-api`. For what it does, see [architecture](architect
 
 ```text
 src/penzo_addon_api/    the package
-tests/unit/                fast tests
-tests/integration/         builds the wheel
-setup.py                   the Nuitka build
+tests/unit/             fast tests
+tests/integration/      builds the wheel and checks it is pure Python with no dependencies
+setup.py                the Nuitka build
 ```
 
 ## Checks
@@ -43,6 +43,6 @@ uv build --package penzo-addon-api --wheel              # pure Python wheel
 PYD_BUILD=1 uv build --package penzo-addon-api --wheel  # compiled with Nuitka, needs a C compiler
 ```
 
-CI builds the compiled wheel to check it works. A release attaches the pure Python wheel and its
-checksum to the GitHub release, after the `add-on` environment is approved. It is not published to
-PyPI.
+CI builds the compiled wheel and imports it to check it works. Publishing a Penzo release attaches
+the pure Python wheel to it, listed in `SHA256SUMS.txt`. The release tag is not checked against this
+package's version, and the wheel is not published to PyPI.

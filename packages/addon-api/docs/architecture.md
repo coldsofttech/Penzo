@@ -24,6 +24,7 @@ Everything is private; the public names are re-exported by `penzo_addon_api`.
 | `_source` | `LicensingSource`, what the host and client objects provide |
 | `_licensing` | `Licensing`, the four questions licensing asks |
 | `_adapters` | `host_licensing` and `client_licensing` |
+| `_settings/__init__` | Re-exports `JsonSettings` |
 | `_settings/_store` | `JsonSettings`, and the empty store used without a host |
 | `_settings/_files` | Reading, atomic writing and backing up the file |
 | `_settings/_lock` | The lock shared by threads and processes |
@@ -58,7 +59,7 @@ Both the host object given to an add-on and the client object a licence is set o
 
 The adapters return a `Licensing` object with `settings()`, `revoked_license_ids()`, `enabled()` and
 `trusted_now()`. Errors raised by the source pass through. A `None` host means Free, with empty
-settings that ignore writes.
+settings that ignore writes. `addon_id` is part of the adapter contract but is not used.
 
 ## Settings file
 
@@ -66,6 +67,9 @@ settings that ignore writes.
 `reset(key)`. All add-ons share it, so a bundle's licence is set once.
 
 - A missing file means no licence. It is not an error.
+- `get` returns the default when the file is missing, damaged or cannot be read. `set` and `reset`
+  raise `OSError` rather than replace a file they cannot read.
+- A writer that cannot take the lock within 10 seconds raises `AddonError`.
 - Writes are atomic and take `<name>.lock`, so concurrent writers do not lose changes.
 - The file is readable by its owner only: mode `600`, or on Windows an access list with one entry.
 - A damaged file is kept as `<name>.bak`, restricted the same way, before the next write.

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "penzo-desktop"
 dynamic = ["version"]
-description = "The Windows desktop app of Penzo."
+description = "The Windows app of Penzo: manage a family's money on your own computer."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"

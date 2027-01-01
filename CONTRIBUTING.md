@@ -17,7 +17,7 @@ One uv workspace holds the packages under `packages/`, each with its own `src/`,
 | `addon-api` | The `penzo-addon-api` package that licensed add-ons are built against |
 | `desktop` | The `penzo-desktop` Windows app: window and React front end |
 
-The desktop installer is built from `packages/desktop/`, repository docs are in `docs/`, and the changelog is the root `CHANGELOG.md`.
+The desktop installer is built from `packages/desktop/`. Outside the packages, `pages/` is the GitHub Pages site, `tools/` holds developer scripts and `docs/` the repository docs. The root `CHANGELOG.md` covers `.github/`, `pages/` and `tools/`.
 
 ## Submitting changes
 
@@ -25,7 +25,7 @@ The desktop installer is built from `packages/desktop/`, repository docs are in 
 2. Make your change, keeping it focused on one thing.
 3. Set up with [uv](https://docs.astral.sh/uv/): `uv sync`, then `uv run pre-commit install --hook-type pre-commit --hook-type post-commit`.
 4. Run the checks for what you changed (below) before you push.
-5. Add an entry under `[Unreleased]` in `CHANGELOG.md` (one or two lines, written from a reader's point of view). Changes to a package go in that package's `packages/<name>/CHANGELOG.md` too.
+5. Add an entry under `[Unreleased]` in the changelog (one or two lines, written from a reader's point of view): a package change goes in `packages/<name>/CHANGELOG.md`, and a change to `.github/`, `pages/` or `tools/` in the root `CHANGELOG.md`.
 6. Open a pull request and fill in the template.
 
 ## Checks by area
@@ -38,6 +38,7 @@ Run these from the repository root, only for what you changed.
 | The API (`packages/api`) | The Python checks above, then `uv run python packages/api/scripts/export_openapi.py` and commit `packages/api/docs/openapi.json` |
 | The front end (`packages/desktop/src/penzo_desktop/ui`) | `npm ci`, `npm run lint`, `npm run format:check`, `npm test` and `npm run build` in that folder |
 | The desktop installer (`packages/desktop/installer`, `scripts`) | `python packages/desktop/scripts/build.py --setup` |
+| GitHub Pages (`pages/`) | `npm ci`, `npm run lint`, `npm run format:check`, `npm test` and `npm run build` in that folder |
 | A workflow | `actionlint` passes (it runs in pre-commit) |
 | Docs or the repository files | `uv run pre-commit run --files <files>` |
 

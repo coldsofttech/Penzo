@@ -146,8 +146,9 @@ def _data_dir() -> Path:
 
 def _bundled(profile_id: str) -> bytes | None:
     """Return the bundled file with the ID, or None."""
-    path = _data_dir() / f"{profile_id}.toml"
-    return path.read_bytes() if path.is_file() else None
+    from penzo._config._sources import _read_file
+
+    return _read_file(_data_dir() / f"{profile_id}.toml")
 
 
 # Profile files from the signed feed, by ID. They take the place of the bundled ones.
@@ -169,8 +170,10 @@ def _current(profile_id: str) -> bytes | None:
 @cache
 def _profiles() -> tuple[_Profile, ...]:
     """Return every profile in use, read once."""
+    from penzo._config._sources import _toml_files
+
     folder = _data_dir()
-    ids = {path.relative_to(folder).with_suffix("").as_posix() for path in folder.glob("*/*.toml")}
+    ids = {path.relative_to(folder).with_suffix("").as_posix() for path in _toml_files(folder)}
     return tuple(
         profile
         for profile_id in sorted(ids | _downloaded.keys())
