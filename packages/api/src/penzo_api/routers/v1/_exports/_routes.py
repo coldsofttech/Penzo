@@ -32,3 +32,13 @@ def export_family(
     from penzo.exports import full_export
 
     return _ExportFile.model_validate(full_export(signed_in.session, file_format).as_dict())
+
+
+@router.post("/exports/profile", summary="Export what the signed-in profile entered")
+def export_profile(
+    signed_in: _SignedInDep, file_format: Literal["csv", "json"] = "csv"
+) -> _ExportFile:
+    """Return the same zip as the family export, holding the signed-in profile alone."""
+    from penzo.exports import profile_export
+
+    return _ExportFile.model_validate(profile_export(signed_in.session, file_format).as_dict())

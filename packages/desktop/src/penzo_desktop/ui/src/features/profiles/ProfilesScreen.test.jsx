@@ -44,34 +44,37 @@ describe('ProfilesScreen', () => {
     ]);
   });
 
-  it('edits, archives and removes a profile, asking first', async () => {
+  it('edits and archives a profile, asking first', async () => {
     const calls = mockApi({
       ...signedInRoutes(),
       'PATCH /api/v1/profiles/p1': PROFILE,
       'POST /api/v1/profiles/p1/archive': PROFILE,
-      'DELETE /api/v1/profiles/p1': null,
-      'GET /api/v1/profiles/p1/accounts/count': { accounts: 0 },
     });
     show();
     await act('Edit');
     await click('Save');
-    await act('Archive');
-    expect(calls.map(([key]) => key)).not.toContain('POST /api/v1/profiles/p1/archive');
-    await click('Archive profile');
     await act('Delete');
-    expect(calls.map(([key]) => key)).not.toContain('DELETE /api/v1/profiles/p1');
-    expect(screen.getByRole('button', { name: 'Delete profile' })).toBeDisabled();
-    await userEvent.type(screen.getByLabelText(/to confirm/), 'Asha');
+    expect(calls.map(([key]) => key)).not.toContain('POST /api/v1/profiles/p1/archive');
     await click('Delete profile');
 
-    const keys = calls.map(([key]) => key);
-    expect(keys).toEqual(
-      expect.arrayContaining([
-        'PATCH /api/v1/profiles/p1',
-        'POST /api/v1/profiles/p1/archive',
-        'DELETE /api/v1/profiles/p1',
-      ]),
+    expect(calls.map(([key]) => key)).toEqual(
+      expect.arrayContaining(['PATCH /api/v1/profiles/p1', 'POST /api/v1/profiles/p1/archive']),
     );
+  });
+
+  it('deletes an archived profile permanently once its name is typed', async () => {
+    const calls = mockApi({
+      ...signedInRoutes([{ ...PROFILE, archived_at: '2026-01-01T00:00:00Z' }]),
+      'DELETE /api/v1/profiles/p1': null,
+      'GET /api/v1/profiles/p1/accounts/count': { accounts: 0 },
+    });
+    show();
+    await act('Delete permanently');
+    expect(screen.getByRole('button', { name: 'Delete permanently' })).toBeDisabled();
+    await userEvent.type(screen.getByLabelText(/to confirm/), 'Asha');
+    await click('Delete permanently');
+
+    expect(calls.map(([key]) => key)).toContain('DELETE /api/v1/profiles/p1');
   });
 
   it.each(['rows', 'cards'])('lists profiles as %s, accessibly', async (view) => {

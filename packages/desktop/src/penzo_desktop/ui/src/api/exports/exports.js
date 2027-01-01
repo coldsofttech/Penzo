@@ -8,3 +8,5 @@ export const exportFamily = (format) =>
 
 export const startExport = (kind, options) => request(`${EXPORTS}/jobs`, 'POST', { kind, options });
 export const getExport = (id) => request(`${EXPORTS}/jobs/${encodeURIComponent(id)}`);
+export const exportProfile = (format) =>
+  request(`${EXPORTS}/profile?file_format=${encodeURIComponent(format)}`, 'POST');

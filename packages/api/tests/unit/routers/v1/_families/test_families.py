@@ -93,9 +93,12 @@ def test_profile_lifecycle(client: TestClient, auth: dict[str, str]) -> None:
     assert client.get(f"{one}/age?on=2030-05-17", headers=auth).json() == {"age": 40}
     assert client.post(f"{one}/archive", headers=auth).json()["archived_at"]
     assert [p["name"] for p in client.get(url, headers=auth).json()] == ["Admin"]
-    assert client.post(f"{one}/unarchive", headers=auth).json()["archived_at"] is None
+    restored = client.post(f"{one}/unarchive", headers=auth).json()
+    assert restored["archived_at"] is None
+    assert restored["temporary_password"]
     assert client.get(f"{url}/due-for-adulthood", headers=auth).json() == []
     assert client.post(f"{one}/convert-to-adult", headers=auth).status_code == 422
+    assert client.post(f"{one}/archive", headers=auth).status_code == 200
     assert client.delete(one, headers=auth).status_code == 204
     assert client.get(one, headers=auth).status_code == 404
 

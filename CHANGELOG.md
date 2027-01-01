@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Delete a profile in two steps: it is archived, then the admin restores it or deletes it permanently, moving any accounts to the admin or another profile, or deleting them. Adults can delete their own.
+- The admin can delete the family and everything in it.
+- Adults can export their own data before deleting their profile.
 - Demo data files can set up rules and regular payments.
 - Penzo has a website with its features, screenshots, a Free and Pro comparison and install steps.
 - The full family export includes your regular payments and regular income.
@@ -154,6 +157,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- **Choose your password** now has the same two-panel look as the sign-in screen.
+- Permanently deleting a profile now erases it, including profiles deleted before this version.
+- Restoring a deleted profile now resets its password: the member gets a temporary one and chooses their own at next sign-in. In Python, `unarchive` now returns the profile and that password.
+- Deleting your own profile is confirmed with your password instead of typing your name.
 - Searching and sorting large transaction lists is faster.
 - New tagline, “Your family’s money, made clear.”, on the loading screen and in the installer.
 - The progress line shown when importing several statements is now a slim, full-width bar.

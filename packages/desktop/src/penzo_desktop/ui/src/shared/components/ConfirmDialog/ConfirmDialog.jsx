@@ -4,15 +4,16 @@ import Icon from '../Icon/Icon.jsx';
 
 /**
  * The popup that asks before something is done. `tone` is 'danger' or 'accent'. With a `phrase`,
- * the confirm button stays off until it is typed. `extra` is an optional `{ label, onClick }`.
+ * the confirm button stays off until it is typed, and it is off while `blocked`. `extra` is an
+ * optional `{ label, onClick }`.
  */
 export default function ConfirmDialog(props) {
   const { title, subtitle, icon, tone = 'danger', phrase, extra, children } = props;
-  const { confirmLabel, onConfirm, onCancel } = props;
+  const { confirmLabel, onConfirm, onCancel, blocked } = props;
   const [typed, setTyped] = useState('');
   const input = useRef(null);
   const id = useId();
-  const ready = !phrase || typed.trim() === phrase.trim();
+  const ready = !blocked && (!phrase || typed.trim() === phrase.trim());
 
   // Runs after the dialog has opened, so it keeps the focus.
   useEffect(() => input.current?.focus(), []);

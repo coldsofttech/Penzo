@@ -65,4 +65,4 @@ with penzo.client() as client:
 
 `update` saves all of its changes or none of them. `set_tax_region` changes only the tax region.
 
-Next: [Archive and remove profiles](removing.md)
+Next: [Archive and delete profiles](removing.md)

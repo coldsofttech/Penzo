@@ -37,6 +37,7 @@ class _ExportRequest(BaseModel):
     kind: Literal[
         "csv",
         "family",
+        "profile",
         "exports.excel",
         "exports.pdf",
         "regular.csv",

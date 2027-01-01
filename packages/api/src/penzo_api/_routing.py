@@ -24,6 +24,7 @@ from penzo.data import DataError
 from penzo.families import (
     DuplicateFamilyError,
     FamilyError,
+    FamilyHasProfilesError,
     FamilyLimitError,
     FamilyLoggedOutError,
     InvalidCredentialsError,
@@ -87,6 +88,7 @@ _STATUS: tuple[tuple[type[Exception], int], ...] = (
     (DuplicateFamilyError, 409),
     (DuplicateProfileError, 409),
     (ProfileHasAccountsError, 409),
+    (FamilyHasProfilesError, 409),
     (LicenseError, 422),
     (FeedUnavailableError, 503),
     (FeedError, 422),

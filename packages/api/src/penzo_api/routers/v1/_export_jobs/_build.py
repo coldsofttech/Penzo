@@ -36,6 +36,16 @@ def _prepare(
 
         return f"penzo-export-{today}.zip", family
 
+    if kind == "profile":
+        mine = _FamilyExport.model_validate(options).file_format
+
+        def profile() -> bytes:
+            from penzo.exports import profile_export
+
+            return profile_export(session, mine).content
+
+        return f"penzo-my-data-{today}.zip", profile
+
     if kind == "regular.csv" or kind.startswith("exports.regular-"):
 
         def regular() -> bytes:
