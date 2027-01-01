@@ -6,7 +6,8 @@ import uuid
 from collections.abc import Awaitable, Callable
 from pathlib import Path
 
-from penzo.logs import JsonFormatter, request_id_var, start
+from penzo.logs import start
+from penzo.logs._helpers import JsonFormatter, request_id_var
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response

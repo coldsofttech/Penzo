@@ -34,6 +34,7 @@ def _make_engine(path: Path) -> Engine:
     def _set_pragma(dbapi_connection: Any, _record: object) -> None:
         cursor = dbapi_connection.cursor()
         cursor.execute("PRAGMA foreign_keys = ON")
+        cursor.execute("PRAGMA secure_delete = ON")
         cursor.close()
 
     return engine

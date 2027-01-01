@@ -34,6 +34,8 @@ A date such as `12 Jan` takes its year from the latest full date in the file. If
 `read` raises `YearRequiredError`; call it again with `year`, the year the statement ends in:
 
 ```python
+from penzo.importers import YearRequiredError
+
 try:
     staged = session.importers.read(account.id, "statement.pdf")
 except YearRequiredError:

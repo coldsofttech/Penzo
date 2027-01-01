@@ -4,13 +4,17 @@ A rule puts a transaction in a category, by its merchant or by words in its desc
 `session.category_rules` (`CategoryRules`) holds them and works out the category of a description.
 
 ```python
+from decimal import Decimal
+
 import penzo
 
 with penzo.client() as client, client.families.login("Smith", "green-lantern-evening") as session:
     groceries = next(c for c in session.categories.list() if c.name == "Groceries")
     rule = session.category_rules.create(groceries.id, text="farm gate", max_amount="50")
 
-    chosen = session.category_rules.categorise("CARD PAYMENT TO FARM GATE 1234", amount=-12)
+    chosen = session.category_rules.categorise(
+        "CARD PAYMENT TO FARM GATE 1234", amount=Decimal("-12")
+    )
     print(chosen.category_id == groceries.id, chosen.reason)
 
     session.category_rules.delete(rule.id)

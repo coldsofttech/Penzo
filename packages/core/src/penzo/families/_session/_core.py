@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ._deletion import _SessionDeletion
 from ._home import _SessionHome
 from ._lists import _SessionLists
 from ._settings import _SessionSettings
@@ -20,7 +21,7 @@ if TYPE_CHECKING:
 __all__ = ["FamilySession"]
 
 
-class FamilySession(_SessionLists, _SessionSettings, _SessionHome):
+class FamilySession(_SessionLists, _SessionSettings, _SessionHome, _SessionDeletion):
     """A family logged in to by one of its profiles.
 
     The data key is held until logout. Get one from ``Families.login``; use it with ``with``.
@@ -133,7 +134,7 @@ class FamilySession(_SessionLists, _SessionSettings, _SessionHome):
     def _enter(self, profile_id: str | None, must_change: bool) -> None:
         """Record who signed in. The encrypted database says who the admin is."""
         from penzo._db._vault_migrations._tables._vault_tables import _MetaRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from .._management._setup import _ADMIN_KEY
 
@@ -143,7 +144,20 @@ class FamilySession(_SessionLists, _SessionSettings, _SessionHome):
         self._profile_id = admin_id if profile_id is None else parse_id(profile_id)
         self._is_admin = profile_id is None or self._profile_id == admin_id
         self._must_change = must_change and not self._is_admin
+        if self._is_admin:
+            self._erase_removed()
         self._publish()
+
+    def _erase_removed(self) -> None:
+        """Finish erasing old removals. A failure must not stop the admin signing in."""
+        from penzo.profiles._changes._erase import _erase_removed
+
+        try:
+            _erase_removed(self)
+        except Exception:
+            import logging
+
+            logging.getLogger(__name__).exception("Could not erase removed profiles")
 
     def _publish(self) -> None:
         """Bring the sign-in list up to date with the profiles."""

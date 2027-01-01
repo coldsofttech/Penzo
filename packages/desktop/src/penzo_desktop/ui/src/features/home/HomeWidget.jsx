@@ -12,9 +12,34 @@ import SpendingWidget from './SpendingWidget.jsx';
 import SummaryWidget from './summary/SummaryWidget.jsx';
 import TransfersWidget from './transfers/TransfersWidget.jsx';
 import UsageWidget from './usage/UsageWidget.jsx';
+import { ViewContext } from './ViewContext.js';
+
+// The page that has everything a widget lists, for those with one.
+const VIEWS = new Map([
+  ['balance', 'accounts'],
+  ['accounts', 'accounts'],
+  ['missing', 'accounts'],
+  ['money', 'transactions'],
+  ['spending', 'transactions'],
+  ['summary', 'transactions'],
+  ['chart', 'reporting'],
+  ['recent', 'transactions'],
+  ['transfers', 'transactions'],
+  ['notifications', 'notifications'],
+  ['regular_upcoming', 'regular-payments'],
+  ['regular_changes', 'regular-payments'],
+]);
 
 /** What a widget shows. */
-export default function HomeWidget({ widget, period, admin, settings, onChange }) {
+export default function HomeWidget(props) {
+  return (
+    <ViewContext value={VIEWS.get(props.widget.type)}>
+      <Content {...props} />
+    </ViewContext>
+  );
+}
+
+function Content({ widget, period, admin, settings, onChange }) {
   const { type, title } = widget;
   const shared = { admin, settings, onChange };
   if (type === 'currency' || type === 'net_worth')

@@ -67,12 +67,14 @@ class _DailyFileHandler(logging.Handler):
                     path.unlink()
 
     def emit(self, record: logging.LogRecord) -> None:
+        from penzo._db._files import _create_private_folder
+
         try:
             line = self.format(record) + "\n"
             day = date.today().isoformat()
             limit = self._settings.max_mb * 1024 * 1024 // _FILES_IN_LIMIT
             if self._stream is None or day != self._day or self._stream.tell() >= limit:
-                self._folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+                _create_private_folder(self._folder)
                 self._close_stream()
                 self._stream = self._open(day)
                 self._prune()

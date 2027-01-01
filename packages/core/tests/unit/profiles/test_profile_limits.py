@@ -53,8 +53,9 @@ def test_archived_profiles_do_not_count(session: FamilySession) -> None:
     assert len(session.profiles.list(include_archived=True)) == 3
     with pytest.raises(ProfileLimitError):
         session.profiles.unarchive(first.id)
+    session.profiles.archive(third.id)
     session.profiles.remove(third.id)
-    assert session.profiles.unarchive(first.id).archived_at is None
+    assert session.profiles.unarchive(first.id)[0].archived_at is None
 
 
 def test_conversion_without_a_slot_is_read_only_until_one_frees(

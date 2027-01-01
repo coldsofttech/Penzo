@@ -299,22 +299,3 @@ button.balance-row:hover {
     gap: 1.5rem;
   }
 }
-
-.account-picks {
-  display: grid;
-  gap: 0.35rem;
-  max-height: 12rem;
-  margin: 1rem 0 0;
-  overflow-y: auto;
-}
-
-.account-picks label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 400;
-}
-.account-picks input {
-  width: auto;
-  margin: 0;
-}

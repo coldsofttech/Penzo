@@ -29,7 +29,7 @@ def _pair_existing(
         _TxnRow,
     )
     from penzo._db._vault_migrations._tables._link_tables import _PairedRow
-    from penzo.data import new_id
+    from penzo.data._helpers import new_id
 
     account = session.get(_AccountRow, account_id)
     if account is None or account.profile_id != family.profile_id or account_id == row.account_id:

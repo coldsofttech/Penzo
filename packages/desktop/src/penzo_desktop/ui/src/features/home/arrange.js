@@ -1,7 +1,9 @@
-import { columnsOf, ordered, settingsFor } from './widgets.js';
+import { ordered, settingsFor, sizeOf } from './widgets.js';
 
 export const COLUMNS = 3;
 export const GAP = 14;
+// How tall a row is taken to be until the widget is drawn.
+const GUESS = 300;
 
 const clamp = (column, columns) => Math.max(0, Math.min(column, COLUMNS - columns));
 const overlap = (a, b) => a.column < b.column + b.columns && b.column < a.column + a.columns;
@@ -15,7 +17,7 @@ export function arrange(saved, heights = {}) {
   return ordered(saved)
     .filter(({ id }) => !settingsFor(saved, id).hidden)
     .map((widget) => {
-      const columns = columnsOf(widget, saved);
+      const { columns, rows } = sizeOf(widget, saved);
       const topAt = (column) => Math.max(...bottoms.slice(column, column + columns));
       const chosen = settingsFor(saved, widget.id).column;
       let column = 0;
@@ -25,9 +27,9 @@ export function arrange(saved, heights = {}) {
         }
       } else column = clamp(chosen, columns);
       const top = topAt(column);
-      const height = heights[widget.id] || widget.height;
+      const height = heights[widget.id] || rows * GUESS;
       bottoms.fill(top + height + GAP, column, column + columns);
-      return { ...widget, columns, column, top, height };
+      return { ...widget, columns, rows, column, top, height };
     });
 }
 

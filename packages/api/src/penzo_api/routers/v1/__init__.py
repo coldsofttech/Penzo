@@ -14,6 +14,7 @@ from penzo_api.routers.v1._diagnostics import _routes as _diagnostics
 from penzo_api.routers.v1._exports import _routes as _exports
 from penzo_api.routers.v1._families import _routes as _families
 from penzo_api.routers.v1._feed import _routes as _feed
+from penzo_api.routers.v1._guides import _routes as _guides
 from penzo_api.routers.v1._home import _routes as _home
 from penzo_api.routers.v1._importers import _files as _importers
 from penzo_api.routers.v1._importers import _import_jobs as _import_jobs
@@ -36,6 +37,7 @@ def _build_router(principal: Callable[..., Principal] = authenticate) -> APIRout
         responses={status.HTTP_401_UNAUTHORIZED: {"description": "Authentication failed."}},
     )
     router.include_router(_addons.router)
+    router.include_router(_guides.router)
     router.include_router(_families.router)
     router.include_router(_session.router)
     router.include_router(_profiles.router)

@@ -46,7 +46,7 @@ _HOME_REQUESTS = (
 def _fill(session: FamilySession) -> None:
     """Write the rows straight to the vault: importing them is not what is timed."""
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-    from penzo.data import new_id, utc_now
+    from penzo.data._helpers import new_id, utc_now
     from sqlalchemy import insert
 
     account = session.accounts.create("Main", "current", "GBP", institution="Example", country="GB")

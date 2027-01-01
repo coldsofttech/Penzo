@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ListSelect from '../../shared/components/ListSelect/ListSelect.jsx';
+import ProNotice from './ProNotice.jsx';
 
 /**
  * A setting with a Free choice and a Pro one, listed as the Money widget lists its own.
@@ -23,7 +24,7 @@ export default function ProChoice({ label, free, paid, pro, checked, refusal, on
         ]}
         onChoose={choose}
       />
-      {refused && <p role="alert">{refusal}</p>}
+      {refused && <ProNotice message={refusal} />}
     </>
   );
 }

@@ -81,7 +81,7 @@ class StatementFormats:
         from dataclasses import asdict, replace
 
         from penzo._db._vault_migrations._tables._format_tables import _FormatRow
-        from penzo.data import new_id, utc_now
+        from penzo.data._helpers import new_id, utc_now
 
         from ..._config import _IMPORTERS_FILE, _SETTINGS_FILE, _load_table
         from .._errors import StatementError
@@ -152,7 +152,7 @@ class StatementFormats:
         Raises:
             StatementError: If there is no such format, or the profile may not delete it.
         """
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         with self._family._sessions().begin() as db:
             self._owned(db, format_id).deleted_at = utc_now()

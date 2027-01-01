@@ -87,7 +87,7 @@ def _check_other(family: FamilySession, session: Session, account_id: str) -> No
 def _destination(family: FamilySession, session: Session, account_id: str) -> tuple[Any, bool]:
     """Return the account to send to, and whether it is another profile's."""
     from penzo.accounts import AccountNotFoundError
-    from penzo.data import parse_id
+    from penzo.data._helpers import parse_id
 
     wanted = parse_id(account_id)
     if _owned(family, session, wanted):
@@ -118,7 +118,7 @@ def _link(
 ) -> None:
     """Add the other side of ``row`` to another account, and link the two."""
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-    from penzo.data import new_id, utc_now
+    from penzo.data._helpers import new_id, utc_now
 
     from .._errors import TransactionError
 
@@ -161,7 +161,7 @@ def _link(
 
 def _unlink(family: FamilySession, session: Session, row: Any) -> None:
     """Break a transfer. The entry it made goes too, unless it has since been imported."""
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     found = _partner(session, row)
     paired = row.transfer_id is not None and _is_paired(session, row.transfer_id)

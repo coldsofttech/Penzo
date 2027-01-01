@@ -14,6 +14,7 @@ packages/addon-api/    the contract with licensed add-ons (src, tests)
 packages/api/          the HTTP API (src, tests, scripts, docs)
 packages/core/         the penzo package (src, tests, scripts, docs)
 packages/desktop/      the Windows app (src, tests, scripts, installer, docs)
+pages/                 GitHub Pages (see website.md)
 tools/                 developer scripts, such as PDF redaction (see tools/pdf_redactor/README.md)
 pyproject.toml         workspace members, dev dependencies and tool configuration
 uv.lock                locked dependencies (commit this file)
@@ -37,6 +38,8 @@ to reach Penzo: that is the Remote add-on.
 | Lint and format | Ruff |
 | Type checking | mypy (strict) |
 | Tests and coverage | pytest with pytest-cov (80% minimum) |
+| Front end (desktop UI and GitHub Pages) | Node.js 22 or later with npm, Vite and Vitest |
+| Front end lint and format (desktop UI) | ESLint and Prettier |
 
 ```bash
 uv sync                                  # create .venv and install dev dependencies
@@ -45,6 +48,10 @@ uv run ruff check packages/<package>     # lint
 uv run ruff format packages/<package>    # format
 uv build --package penzo                 # build sdist and wheel
 ```
+
+The pre-commit hooks also regenerate the enum stubs, the OpenAPI contract and the plans comparison
+when their sources change. The front end hooks need `npm ci` first, in
+`packages/desktop/src/penzo_desktop/ui`.
 
 Run `mypy` and `pytest` from the package's folder, so its own settings apply. Integration tests live under `tests/integration/`; they are left out of the default run and run in CI. Performance tests are integration tests that fail when a timing target is missed, for example `uv run pytest -m integration --no-cov` in `packages/core`.
 
@@ -55,5 +62,8 @@ Run `mypy` and `pytest` from the package's folder, so its own settings apply. In
 ## Releasing
 
 Publishing a GitHub release tagged `v<version>` runs [release.yml](../.github/workflows/release.yml). Bump `__version__` in each package and move the changelog entries first. The packages share one tag, so their versions must match, except `penzo-addon-api`, which is versioned on its own.
+
+Only `penzo` goes to PyPI, as compiled wheels. The `penzo-addon-api` wheel and the Windows setup and
+zip are attached to the GitHub release. The installers are signed when the signing secrets are set.
 
 For each package, see [core](../packages/core/docs/development.md), [api](../packages/api/docs/development.md) and [desktop](../packages/desktop/docs/development.md).

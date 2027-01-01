@@ -1,10 +1,8 @@
-import { Fragment, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useFitPopup } from '../../../hooks/useFitPopup.js';
 import Icon from '../Icon/Icon.jsx';
-import ProBadge from '../ProBadge/ProBadge.jsx';
 import { moveIn } from './listKeys.js';
-
-const visualOf = (option) => option?.visual ?? (option?.icon && <Icon name={option.icon} />);
+import ListOptions, { visualOf } from './ListOptions.jsx';
 
 /**
  * A dropdown that can show an icon and the Pro badge beside an option, which a native select
@@ -12,9 +10,12 @@ const visualOf = (option) => option?.visual ?? (option?.icon && <Icon name={opti
  * where `visual` is drawn instead of the icon; a heading starts each group. When `searchable`, the list opens
  * with a box that narrows it, and typing on the closed dropdown starts the search.
  * When `addable`, what is typed can be chosen although no option has that name.
+ * When `multiple`, `value` is a list, `onChoose` gets the option to tick or untick, the list stays
+ * open and the closed dropdown shows `summary`, an option-like `{ label, icon }`.
  */
 export default function ListSelect(props) {
   const { label, value, options, onChoose, placeholder, searchable, addable, required } = props;
+  const { multiple, summary } = props;
   const id = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -25,7 +26,8 @@ export default function ListSelect(props) {
     root.current.querySelector('.listbox'),
   ]);
   const optionId = (choice) => `${id}-${choice}`;
-  const chosen = options.find((option) => option.value === value);
+  const isChosen = (each) => (multiple ? value.includes(each) : value === each);
+  const chosen = multiple ? summary : options.find((option) => option.value === value);
   const sought = query.trim().toLowerCase();
   const found = sought
     ? options.filter((option) => option.label.toLowerCase().includes(sought))
@@ -49,7 +51,7 @@ export default function ListSelect(props) {
     if (searchable) document.getElementById(id).focus();
   };
   const pick = (next) => {
-    close();
+    if (!multiple) close();
     onChoose(next);
   };
 
@@ -81,37 +83,16 @@ export default function ListSelect(props) {
   };
 
   const list = (
-    <ul
+    <ListOptions
+      {...{ active, multiple, optionId, isChosen, onKeyDown }}
       id={`${id}-list`}
       className={searchable ? 'listbox-options' : 'listbox'}
-      role="listbox"
-      aria-labelledby={`${id}-label`}
+      labelledBy={`${id}-label`}
       hidden={!searchable && !open}
-    >
-      {shown.map((option, index) => (
-        <Fragment key={option.value}>
-          {option.group && option.group !== shown[index - 1]?.group && (
-            <li role="presentation" className="listbox-group">
-              {option.group}
-            </li>
-          )}
-          <li
-            id={optionId(option.value)}
-            role="option"
-            aria-selected={value === option.value}
-            className={index === active ? 'is-active' : undefined}
-            onMouseEnter={() => setActive(index)}
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={() => pick(option.value)}
-            onKeyDown={onKeyDown}
-          >
-            {visualOf(option)}
-            <span>{option.label}</span>
-            {option.pro && <ProBadge />}
-          </li>
-        </Fragment>
-      ))}
-    </ul>
+      options={shown}
+      onActive={setActive}
+      onPick={pick}
+    />
   );
 
   return (

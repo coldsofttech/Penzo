@@ -37,7 +37,7 @@ def _current_fee(session: Session, row: Any, other: Any) -> int:
 
 
 def _remove_fee(session: Session, row: Any) -> None:
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     entry = _entry(session, row.id)
     if entry is not None:
@@ -47,7 +47,7 @@ def _remove_fee(session: Session, row: Any) -> None:
 def _save(session: Session, sender: Any, fee: int) -> bool:
     """Make the sender's fee entry match, and say whether it changed."""
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-    from penzo.data import new_id, utc_now
+    from penzo.data._helpers import new_id, utc_now
 
     from ._transfer_categories import _fee_category
 

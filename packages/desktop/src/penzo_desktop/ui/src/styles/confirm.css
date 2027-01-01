@@ -162,6 +162,9 @@
 .page .confirm button.confirm-extra {
   margin-right: auto;
 }
+.page .confirm button.confirm-extra--danger {
+  color: var(--danger);
+}
 
 .copy-value {
   display: flex;
@@ -171,4 +174,63 @@
 
 .copy-value button {
   margin: 0;
+}
+
+/* A dialog has little room, so what failed is said in a slim banner. */
+.confirm-body .form-error {
+  margin: 0 0 0.6rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+/* A field fills the dialog, like the phrase box does. */
+.confirm-body .field input,
+.confirm-body .has-control .field-control {
+  max-width: none;
+}
+
+/* Outcomes to pick between, one card each. */
+.choice-cards {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.choice-card:focus-within,
+.choice-card--on {
+  border-color: var(--accent);
+}
+
+.choice-card > label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.65rem;
+  align-items: start;
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+}
+
+.confirm .choice-card input[type='radio'] {
+  grid-row: span 2;
+  width: auto;
+  margin: 0.25rem 0 0;
+  accent-color: var(--accent);
+}
+
+.choice-card .field {
+  margin: 0;
+  padding: 0 0.85rem 0.85rem 2.4rem;
+}
+
+.confirm-body .choice-card .field select {
+  width: 100%;
+  max-width: none;
 }

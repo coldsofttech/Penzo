@@ -23,6 +23,11 @@ class Money:
 
     @classmethod
     def from_string(cls, amount: str, currency: str) -> Self:
+        """Return an amount written as a plain decimal, such as ``-12.50``, in a currency.
+
+        Raises:
+            MoneyError: If the amount or the currency code cannot be used.
+        """
         if not isinstance(amount, str):
             raise MoneyError("amount must be a string")
         if not isinstance(currency, str):
@@ -51,6 +56,7 @@ class Money:
         return cls(-minor_units if negative else minor_units, currency)
 
     def to_string(self) -> str:
+        """Return the amount as a plain decimal with the currency's decimal places, no symbol."""
         exp = _exponent(self.currency)
         sign = "-" if self.minor_units < 0 else ""
         try:
@@ -132,4 +138,5 @@ class Money:
 
     @property
     def exponent(self) -> int:
+        """How many decimal places the currency has."""
         return _exponent(self.currency)

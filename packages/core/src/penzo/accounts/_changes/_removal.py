@@ -37,7 +37,7 @@ def _delete(session: Session, account_ids: list[str]) -> None:
         _TxnRow,
     )
     from penzo._db._vault_migrations._tables._passwords import _PasswordRow
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     from .._validation._identifiers import _identifiers
 
@@ -86,7 +86,7 @@ def _settle(session: Session, profile_id: str, transfer_to: str | None, delete: 
 
     from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
     from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
-    from penzo.data import parse_id, utc_now
+    from penzo.data._helpers import parse_id, utc_now
     from penzo.profiles import ProfileError, ProfileHasAccountsError
 
     if transfer_to is not None and delete:

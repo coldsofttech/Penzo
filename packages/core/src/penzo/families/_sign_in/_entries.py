@@ -19,9 +19,17 @@ __all__: list[str] = []
 def _publish(
     session: Session, family_id: str, profiles: Iterable[_ProfileRow], admin_id: str | None
 ) -> None:
-    """Copy what sign-in shows from the profiles. A removed profile loses its sign-in."""
+    """Copy what sign-in shows from the profiles. An erased or removed one loses its sign-in."""
+    from sqlalchemy import delete
+
     from penzo._db._migrations._tables._sign_in_tables import _SignInRow
 
+    profiles = list(profiles)
+    session.execute(
+        delete(_SignInRow).where(
+            _SignInRow.family_id == family_id, _SignInRow.id.not_in([each.id for each in profiles])
+        )
+    )
     for profile in profiles:
         row = session.get(_SignInRow, profile.id)
         if profile.deleted_at is not None:
@@ -51,7 +59,7 @@ def _sign_in(
 
     from penzo._db._migrations._tables._family_tables import _FamilyRow
     from penzo._db._migrations._tables._sign_in_tables import _SignInRow
-    from penzo.data import parse_id
+    from penzo.data._helpers import parse_id
 
     from ._seal import _open_with_password
     from ._throttle import _open_family, _open_row

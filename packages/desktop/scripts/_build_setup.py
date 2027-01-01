@@ -53,6 +53,9 @@ def _find_makensis() -> str:
 
 def _build_setup(folder: Path, out: Path) -> Path:
     """Build the setup from the frozen app ``folder`` into ``out`` and return it."""
+    from _build_sign import _signing_flags
+    from _build_webview2 import _fetch_webview2
+
     config = paths._settings()
     setup, freeze = config["setup"], config["freeze"]
     version = paths._version()
@@ -65,6 +68,7 @@ def _build_setup(folder: Path, out: Path) -> Path:
         "APP_VERSION_NUMERIC": _numeric_version(version),
         "STAGE_DIR": folder,
         "FILES_FILE": _write_files(folder, paths._WORK / "files.nsh"),
+        "WEBVIEW2_SETUP": _fetch_webview2(paths._WORK),
         "UI_EXE": f"{freeze['name']}.exe",
         "OUT_FILE": target,
         "ICON_FILE": paths._ROOT / setup["icon"],
@@ -80,6 +84,7 @@ def _build_setup(folder: Path, out: Path) -> Path:
         "URL": setup["homepage"],
         "SUPPORT_URL": setup["issues"],
         "UPDATE_URL": setup["changelog"],
+        **_signing_flags(),
     }
     paths._run(
         _find_makensis(), "/V2", *(f"/D{key}={value}" for key, value in flags.items()),

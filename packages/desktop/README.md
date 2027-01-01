@@ -1,20 +1,32 @@
-# penzo-desktop
+# Penzo Desktop
 
-The Windows desktop app of Penzo. It opens Penzo in its own window.
+The Windows app of Penzo: manage a family's money on your own computer.
+
+## What you can do
+
+- Keep accounts and transactions, and record transfers between them.
+- Import bank statements.
+- See your money on Home widgets and in **Reporting**.
+- Organise spending with categories.
+- Export transactions and family data as CSV or JSON.
+
+With Pro you also get rules, regular payments, missing statement checks, several currencies in one
+account and access from other devices.
 
 ## Requirements
 
-It needs Windows and Python 3.11 or newer. The library and the API work on other systems.
+Windows 11. Windows 10 is not supported.
 
 ## Install it
 
-Download the setup (or the portable zip) from the [releases page](https://github.com/coldsofttech/Penzo/releases). Setup asks you to accept the licence agreement and installs for you or for everyone. Uninstalling keeps your data unless you choose to remove it.
+Download the setup or the portable zip from the [releases page](https://github.com/coldsofttech/Penzo/releases). Setup asks you to accept the licence agreement and installs for you or for everyone. Uninstalling keeps your data unless you choose to remove it.
 
 ## Start it
 
-```powershell
-penzo-desktop
-```
+Open **Penzo** from the Start menu, or run `penzo.exe` from the unzipped folder. From a source
+checkout, use `uv run penzo-desktop` (see [development](docs/development.md)).
+
+Press **F1** at any time for the user guide and shortcuts.
 
 ## Using it
 
@@ -68,11 +80,26 @@ The page shows the address and a QR code, and by default a pairing code that a d
 
 ## Options
 
+For `penzo.exe`, or `penzo-desktop` from source. The installed app has no console, so redirect its
+output to see it, for example `penzo.exe --version | more`.
+
 | Option | What it does |
 | --- | --- |
 | `--version` | Show the version. |
 | `--activate-license FILE` | Install a licence file and exit. Needs the Pro add-ons. |
+| `--demo` | Try Penzo in a temporary folder that is deleted on exit. `--demo data` adds sample data from `.demo-data.json` or `--data-file`. |
+| `--browser` | Serve the app and print its address instead of opening a window. Treat the address as a secret. |
 | `--dev` | Reload the interface as you edit it. Needs Node.js; for development only. |
+
+## Exit codes
+
+Scripts and installers can check how the app ended.
+
+| Code | Meaning |
+| --- | --- |
+| `0` | It closed normally (including with **Ctrl+C** while running), a licence was installed, or `--help` or `--version` was shown. |
+| `1` | Something failed: the app could not start, the licence was not installed or the demo data could not be used. |
+| `2` | An option was wrong or incomplete. |
 
 ## License
 

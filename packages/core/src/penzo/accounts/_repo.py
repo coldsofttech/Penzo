@@ -57,7 +57,7 @@ class Accounts(_AccountEditing):
             ReadOnlyAccountError: If the plan makes the family or profile read-only.
         """
         from penzo._db._vault_migrations._tables._ledger_tables import _AccountRow
-        from penzo.data import new_id, utc_now
+        from penzo.data._helpers import new_id, utc_now
         from penzo.institutions._custom._plan import _check_unlocked, _locked_names
         from penzo.profiles import ProfileNotFoundError
 
@@ -188,7 +188,7 @@ class Accounts(_AccountEditing):
 
         Use it before removing a profile, to ask what to do with them.
         """
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from ._changes._removal import _count
 

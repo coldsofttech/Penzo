@@ -60,7 +60,7 @@ def _save(
         _TxnLineRow,
         _TxnRow,
     )
-    from penzo.data import new_id, utc_now
+    from penzo.data._helpers import new_id, utc_now
     from penzo.money._currency import _exponent
     from penzo.transactions._transfers._rule_link import _pair_existing
 

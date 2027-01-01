@@ -19,8 +19,12 @@ def _upgrade(engine: Engine, scripts: str = "_migrations") -> None:
     from alembic import command
     from alembic.config import Config
 
+    folder = Path(__file__).parent / scripts
     cfg = Config()
-    cfg.set_main_option("script_location", str(Path(__file__).parent / scripts))
+    cfg.set_main_option("script_location", str(folder))
+    # The installed app ships .pyc files only, which Alembic skips unless told to read them.
+    if not (folder / "env.py").exists():
+        cfg.set_main_option("sourceless", "true")
 
     with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as connection:
         cfg.attributes["connection"] = connection

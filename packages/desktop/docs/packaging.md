@@ -12,15 +12,16 @@ The app is released as Windows downloads on GitHub; nothing of it is published t
 For requirements, options and setup behaviour, see [Desktop installer](installer.md). The version
 is read from `__version__` in `src/penzo_desktop/__init__.py`.
 
-## Checks on every change
+## Checks on pull requests
 
-[build.yml](../../../.github/workflows/build.yml) builds the app and the setup the same way a
-release does, then installs, runs and uninstalls the setup.
+On a pull request that touches the app, [build.yml](../../../.github/workflows/build.yml) builds the
+app and the setup with the same script as a release, unsigned, then installs, runs and uninstalls
+the setup.
 
 ## Releasing
 
 Publishing a GitHub release tagged `v<version>` runs
-[release.yml](../../../.github/workflows/release.yml), which builds the app and the setup, signs
+[release.yml](../../../.github/workflows/release.yml), which checks the tag against `__version__`, builds the app and the setup, signs
 them if a certificate is configured and attaches them to the release with their checksums.
 
 To sign releases, add the secrets `WINDOWS_SIGNING_PFX_BASE64` (the certificate, base64) and

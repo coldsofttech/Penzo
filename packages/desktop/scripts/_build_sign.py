@@ -25,6 +25,17 @@ def _find_signtool() -> str:
     return str(candidates[0])
 
 
+def _signing_flags() -> dict[str, str]:
+    """The NSIS defines that make setup sign its uninstaller, empty without a certificate."""
+    import os
+    import sys
+
+    if not os.environ.get("SIGN_PFX"):
+        return {}
+    # NSIS runs this file on the uninstaller; the certificate and password stay in the environment.
+    return {"SIGN_PYTHON": sys.executable, "SIGN_SCRIPT": __file__}
+
+
 def _sign(*files: Path) -> None:
     """Sign the files when ``SIGN_PFX`` and ``SIGN_PASSWORD`` are set, else leave them unsigned."""
     import os
@@ -48,3 +59,10 @@ def _sign(*files: Path) -> None:
             raise SystemExit(f"Signing {file.name} failed ({error.returncode}).") from None
         if os.environ.get("SIGN_TRUSTED"):  # a self-signed certificate fails this check
             paths._run(signtool, "verify", "/pa", "/v", file)
+
+
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+
+    _sign(*(Path(name) for name in sys.argv[1:]))

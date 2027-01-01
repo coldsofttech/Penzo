@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "penzo-desktop"
 dynamic = ["version"]
-description = "The Windows desktop app of Penzo."
+description = "The Windows app of Penzo: manage a family's money on your own computer."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "coldsofttech" }]
 classifiers = [
   "Environment :: Win32 (MS Windows)",
-  "Operating System :: Microsoft :: Windows",
+  "Operating System :: Microsoft :: Windows :: Windows 11",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -49,7 +49,7 @@ namespaces = false
 [tool.setuptools.package-data]
 "*" = ["py.typed"]
 # The built interface; run `npm run build` in ui/ before building a wheel.
-"penzo_desktop" = ["_config/*.toml", "ui/dist/**/*"]
+"penzo_desktop" = ["_config/*.toml", "_guides/**/*", "ui/dist/**/*"]
 
 # Compiled (.pyd) wheels for a release. PYD_BUILD=1 makes setup.py compile penzo_desktop with
 # Nuitka. The window needs Windows.
@@ -90,7 +90,7 @@ select = ["B", "C4", "E", "F", "I", "PT", "RUF", "S", "SIM", "T20", "UP", "W"]
 [tool.mypy]
 strict = true
 explicit_package_bases = true
-mypy_path = "src"
+mypy_path = ["src", "scripts"]
 files = ["src", "tests"]
 
 [tool.pytest.ini_options]

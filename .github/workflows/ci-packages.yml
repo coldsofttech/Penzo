@@ -35,7 +35,7 @@ jobs:
         if: matrix.package == 'core'
         run: uv run --with pip-licenses pip-licenses --from=mixed --partial-match --fail-on="GPL" --format=plain
 
-  # Every Python version on Linux; the oldest one on Windows and macOS.
+  # Every Python version on Linux; the oldest one on Windows. macOS is optional: see ci-macos.yml.
   test:
     name: ${{ matrix.package }} test (${{ matrix.os }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(inputs.packages) }}
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         # Not `include`: it would add one job per extra system, with no package.
         exclude:
@@ -52,10 +52,6 @@ jobs:
           - { os: windows-latest, python-version: "3.13" }
           - { os: windows-latest, python-version: "3.14" }
           - { os: windows-latest, python-version: "3.15" }
-          - { os: macos-latest, python-version: "3.12" }
-          - { os: macos-latest, python-version: "3.13" }
-          - { os: macos-latest, python-version: "3.14" }
-          - { os: macos-latest, python-version: "3.15" }
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -76,7 +72,7 @@ jobs:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(inputs.packages) }}
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         # Not `include`: it would add one job per extra system, with no package.
         exclude:
@@ -84,10 +80,6 @@ jobs:
           - { os: windows-latest, python-version: "3.13" }
           - { os: windows-latest, python-version: "3.14" }
           - { os: windows-latest, python-version: "3.15" }
-          - { os: macos-latest, python-version: "3.12" }
-          - { os: macos-latest, python-version: "3.13" }
-          - { os: macos-latest, python-version: "3.14" }
-          - { os: macos-latest, python-version: "3.15" }
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7

@@ -107,7 +107,8 @@ it('saves what the widget menu is set to', async () => {
   await userEvent.click(
     await screen.findByRole('button', { name: 'Spending by category settings' }),
   );
-  await userEvent.selectOptions(screen.getByLabelText('Size'), 'full');
+  await userEvent.click(screen.getByRole('combobox', { name: 'Size' }));
+  await userEvent.click(screen.getByRole('option', { name: /Full width/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Save' }));
   expect(container.querySelector('.widget.size-full')).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: 'Spending by category settings' }));
@@ -116,9 +117,11 @@ it('saves what the widget menu is set to', async () => {
   expect(setHomeWidgets).toHaveBeenLastCalledWith(
     {
       spending: expect.objectContaining({ size: 'full', hidden: true }),
-      notifications: { hidden: false },
+      // The sizes a new page starts with are saved with its first change.
+      balance: { size: 'square' },
+      money: { size: 'square' },
+      notifications: { size: 'square' },
       usage: { hidden: false },
-      missing: { hidden: false },
     },
     undefined,
   );
@@ -136,7 +139,7 @@ it('removes and reorders widgets while customising', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Customise home page' }));
   screen.getByRole('button', { name: 'Move Money in / out with the arrow keys' }).focus();
   await userEvent.keyboard('{ArrowLeft}');
-  expect(setHomeWidgets.mock.lastCall[0].money).toEqual({ column: 0 });
+  expect(setHomeWidgets.mock.lastCall[0].money).toEqual({ size: 'square', column: 0 });
   await userEvent.click(screen.getByRole('button', { name: 'Remove Total balance' }));
   expect(places()).not.toContain('balance');
 });

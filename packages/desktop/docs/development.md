@@ -9,7 +9,7 @@ How to work on the `penzo-desktop` package (`packages/desktop`). For how it is b
 src/penzo_desktop/      the Python host
 src/penzo_desktop/ui/   the front end, with its tests beside the sources
 tests/                  unit/ and integration/ tests of the host; unit/ mirrors the source folders
-scripts/                build.py and its helpers
+scripts/                build.py and its helpers, and generate_plans.py
 installer/              PyInstaller and NSIS files
 setup.py                compiles the package with Nuitka when PYD_BUILD=1
 CHANGELOG.md            what changed in each release
@@ -17,7 +17,7 @@ CHANGELOG.md            what changed in each release
 
 ## Requirements
 
-- Windows 10 or 11, to open the window
+- Windows 11, to open the window
 - [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer
 - Node.js (the version in `ui/.nvmrc`)
 
@@ -59,7 +59,7 @@ To give a control a shortcut, spread `shortcutProps(id)` on it. Pro add-ons set
 ## Plans comparison
 
 `pages/plans.json` is the one source of the Free and Pro comparison, for the desktop app and the
-website. Edit its `note` and `sections`; the `plans` pre-commit hook fills `values` from core and
+GitHub Pages site. Edit its `note` and `sections`; the `plans` pre-commit hook fills `values` from core and
 copies the file to `ui/src/config/plans.json`. To run it by hand:
 `uv run python packages/desktop/scripts/generate_plans.py`. Don't edit `values` or the copy.
 

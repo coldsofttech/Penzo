@@ -7,6 +7,7 @@ import pytest
 from sqlalchemy import text
 
 import penzo
+from penzo.data import _helpers
 from penzo.families import (
     FamilyError,
     FamilyLoggedOutError,
@@ -129,8 +130,8 @@ def test_repeated_wrong_attempts_lock_out_until_the_delay_passes(
             second.families.login("Smith", PASSWORD)
         assert 0 < locked.value.retry_after <= 30
 
-        later = penzo.data.utc_now() + timedelta(minutes=1)
-        monkeypatch.setattr("penzo.data.utc_now", lambda: later)
+        later = _helpers.utc_now() + timedelta(minutes=1)
+        monkeypatch.setattr("penzo.data._helpers.utc_now", lambda: later)
         second.families.login("Smith", PASSWORD).logout()
         with pytest.raises(InvalidCredentialsError):
             second.families.login("Smith", "wrong")

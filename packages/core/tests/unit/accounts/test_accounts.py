@@ -106,6 +106,7 @@ def test_accounts_are_private_and_settled_on_removal(
     with pytest.raises(AccountNotFoundError):
         session.accounts.get(theirs.id)
     assert session.accounts.count_for(ravi) == 1
+    session.profiles.archive(ravi)
     with pytest.raises(ProfileHasAccountsError):
         session.profiles.remove(ravi)
     with pytest.raises(ProfileError):
@@ -124,6 +125,7 @@ def test_removal_can_delete_accounts(c: penzo.Client, session: FamilySession) ->
         member.change_password(temporary, "ravis-own-password")
         member.accounts.create("Theirs", "cash", "GBP")
 
+    session.profiles.archive(ravi)
     session.profiles.remove(ravi, delete_accounts=True)
 
     assert session.accounts.count_for(ravi) == 0

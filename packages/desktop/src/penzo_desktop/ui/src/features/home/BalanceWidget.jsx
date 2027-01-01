@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import EmptyState from '../../shared/components/EmptyState/EmptyState.jsx';
 import ErrorBanner from '../../shared/components/ErrorBanner/ErrorBanner.jsx';
 import Skeleton from '../../shared/components/Skeleton/Skeleton.jsx';
@@ -16,14 +16,6 @@ export default function BalanceWidget({ settings, admin, onChange }) {
   const { accounts, error } = useAccounts(family);
   const [group, setGroup] = useState(null);
   const [editing, setEditing] = useState(false);
-  // Fewer rows must not shorten the page, which would make it jump.
-  const content = useRef(null);
-  const [held, setHeld] = useState(0);
-  const open = (row) => {
-    setHeld(content.current.offsetHeight);
-    setGroup(row);
-  };
-
   const summary = accounts && summarise(accounts, settings, group?.group);
   let body;
   if (error) body = <ErrorBanner message={error} />;
@@ -38,7 +30,7 @@ export default function BalanceWidget({ settings, admin, onChange }) {
           <strong>{format(total, currency)}</strong>
         </p>
         {rows.length > 0 && (
-          <BalanceRows rows={rows} money={(minor) => format(minor, currency)} onOpen={open} />
+          <BalanceRows rows={rows} money={(minor) => format(minor, currency)} onOpen={setGroup} />
         )}
       </div>
     ));
@@ -53,15 +45,15 @@ export default function BalanceWidget({ settings, admin, onChange }) {
       className={`size-${settings.size}`}
       onBack={group ? () => setGroup(null) : undefined}
       onSettings={() => setEditing(true)}
+      footer={
+        summary?.missing > 0 && (
+          <p className="muted balance-note">
+            Not included, with no opening balance: {summary.missing}
+          </p>
+        )
+      }
     >
-      <div ref={content} style={{ minHeight: held }}>
-        {body}
-      </div>
-      {summary?.missing > 0 && (
-        <p className="muted balance-note">
-          Not included, with no opening balance: {summary.missing}
-        </p>
-      )}
+      {body}
       {editing && (
         <BalanceSettings
           {...{ settings, admin }}

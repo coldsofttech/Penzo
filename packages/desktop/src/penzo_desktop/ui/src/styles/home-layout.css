@@ -1,8 +1,66 @@
+.home-board {
+  container-type: inline-size;
+}
+
+/* A row's height, worked out on the grid so that everything inside gets the same length. */
+@property --row {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 360px;
+}
+
 .page .home-grid {
+  --row: min(calc((100cqw - 28px) / 3), 360px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1px;
   row-gap: 0;
   align-items: start;
+}
+
+/* A size is the most a widget can take; with less to show it is shorter. */
+.home-grid .widget {
+  --box: calc(var(--rows) * var(--row) + (var(--rows) - 1) * 14px);
+  display: flex;
+  flex-direction: column;
+  max-height: var(--box);
+  margin: 0;
+  overflow: hidden;
+}
+
+.widget-content {
+  display: flow-root;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* A chart, an add-on's too, leaves room for the heading in the shortest box. */
+.home-grid .donut {
+  max-height: calc(var(--box) - 9rem);
+  max-width: calc(var(--box) - 9rem);
+}
+
+/* What does not fit is left out whole. */
+.widget-content [data-clipped] {
+  visibility: hidden;
+}
+
+.widget-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.widget-all {
+  width: auto;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .drop-ghost {
@@ -22,7 +80,7 @@
 }
 .size-square .donut {
   justify-self: center;
-  width: min(100%, 14rem);
+  width: min(100%, 14rem, var(--box) - 9rem);
 }
 
 .size-large .spending {
@@ -30,7 +88,7 @@
 }
 .size-large .donut {
   justify-self: center;
-  width: min(100%, 19rem);
+  width: min(100%, 19rem, var(--box) * 0.5);
 }
 
 /* One part alone takes the card: the chart centred, or the list across it. */
@@ -40,7 +98,7 @@
 }
 .spending.only-chart .donut {
   justify-self: center;
-  width: min(100%, 16rem);
+  width: min(100%, 16rem, var(--box) - 9rem);
 }
 /* In a narrow card the amount takes only what it needs, and long names wrap. */
 @container (max-width: 30rem) {
@@ -55,6 +113,7 @@
 
 @media (max-width: 60rem) {
   .page .home-grid {
+    --row: min(100cqw, 360px);
     grid-auto-rows: auto;
     row-gap: 14px;
   }
@@ -93,6 +152,11 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 0.9rem;
+}
+
+/* A notice under one of a pair has the whole row to itself. */
+.setting-pair > .pro-notice {
+  grid-column: 1 / -1;
 }
 
 .setting > span {

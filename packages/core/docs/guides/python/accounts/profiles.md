@@ -43,6 +43,7 @@ with penzo.client() as client:
         asha, ravi = profiles.list()
 
         try:
+            profiles.archive(ravi.id)
             profiles.remove(ravi.id)
         except ProfileHasAccountsError as error:
             print(error)

@@ -34,7 +34,7 @@ class _AccountCurrencies(_AccountStore):
         from sqlalchemy import select
 
         from penzo._db._vault_migrations._tables._currency_tables import _AccountCurrencyRow
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         from .._errors import AccountError, AccountLimitError, ReadOnlyAccountError
         from .._validation._rules import _check_currency

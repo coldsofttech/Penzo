@@ -71,3 +71,6 @@ test-report/
 
 # Private values for tools/pdf_redactor/pdf_redact.py
 .private.txt
+
+# Written while a package is compiled, then removed
+packages/*/src/*/_config/_data.py

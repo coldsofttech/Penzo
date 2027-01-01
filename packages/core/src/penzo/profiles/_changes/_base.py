@@ -61,7 +61,7 @@ class _ProfileStore:
     def _row(self, session: Session, profile_id: str) -> _ProfileRow:
         """Return a profile that has not been removed."""
         from penzo._db._vault_migrations._tables._profile_tables import _ProfileRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from .._errors import ProfileNotFoundError
 

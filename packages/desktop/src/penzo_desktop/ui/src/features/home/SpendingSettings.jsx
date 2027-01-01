@@ -4,8 +4,9 @@ import SelectField from '../../shared/components/SelectField/SelectField.jsx';
 import { PERIOD_OPTIONS } from '../transactions/periods.js';
 import Choice from './Choice.jsx';
 import { CurrencyField, ScopeChoice } from './settingsFields.jsx';
-import { SIZES } from './sizes.js';
 
+import SizeField from './SizeField.jsx';
+import { removeWidget } from './removeWidget.js';
 /** What the spending widget can be set to. Nothing changes until it is saved. */
 export default function SpendingSettings({ settings, currencies, admin, onChange, onClose }) {
   const [draft, setDraft] = useState(settings);
@@ -20,11 +21,11 @@ export default function SpendingSettings({ settings, currencies, admin, onChange
       icon="sliders"
       title="Widget settings"
       subtitle="Spending by category"
-      extra={{ label: 'Remove widget', onClick: () => done({ hidden: true }) }}
+      extra={removeWidget(done)}
       onCancel={onClose}
       onSave={() => done(draft)}
     >
-      <SelectField label="Size" value={draft.size} options={SIZES} onChange={set('size')} />
+      <SizeField value={draft.size} onChange={set('size')} />
       <div className="setting-pair">
         <SelectField
           label="Widget period"

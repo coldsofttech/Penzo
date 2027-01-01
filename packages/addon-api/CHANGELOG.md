@@ -4,6 +4,10 @@ All notable changes to `penzo-addon-api` are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-01
+
 ### Added
 
-- First release: the base errors, licensing questions and settings store that Penzo's licensed add-ons use, so Pro features such as more than one family on a computer can check a licence.
+- Base errors for add-ons to derive from, with a message and an optional hint for the user.
+- Licensing adapters that tell an add-on whether paid features are enabled and which licences are revoked.
+- A settings store that all add-ons share, so a bundle's licence is set once.

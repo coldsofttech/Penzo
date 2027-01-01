@@ -5,7 +5,8 @@ from uuid import UUID
 
 import pytest
 
-from penzo.data import DataError, new_id, parse_id, parse_statement_date, to_utc, utc_now
+from penzo.data import DataError
+from penzo.data._helpers import new_id, parse_id, parse_statement_date, to_utc, utc_now
 
 
 def test_new_id() -> None:

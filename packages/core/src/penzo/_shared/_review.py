@@ -79,7 +79,7 @@ class _Reviewable(_Store):
     def _waiting(self, session: Session, item_id: str) -> Any:
         """Return one row the admin may decide on."""
         from penzo.categories import CategoryNotFoundError
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         self._family.require_admin()
         wanted = parse_id(item_id)

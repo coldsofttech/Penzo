@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import EditDialog from '../../shared/components/EditDialog/EditDialog.jsx';
-import SelectField from '../../shared/components/SelectField/SelectField.jsx';
-import { SIZES } from './sizes.js';
 
+import SizeField from './SizeField.jsx';
+import { removeWidget } from './removeWidget.js';
 /** The settings of a widget that only has a size. Nothing changes until it is saved. */
 export default function SizeSettings({ title, settings, onChange, onClose }) {
   const [size, setSize] = useState(settings.size);
@@ -16,11 +16,11 @@ export default function SizeSettings({ title, settings, onChange, onClose }) {
       icon="sliders"
       title="Widget settings"
       subtitle={title}
-      extra={{ label: 'Remove widget', onClick: () => done({ hidden: true }) }}
+      extra={removeWidget(done)}
       onCancel={onClose}
       onSave={() => done({ size })}
     >
-      <SelectField label="Size" value={size} options={SIZES} onChange={setSize} />
+      <SizeField value={size} onChange={setSize} />
     </EditDialog>
   );
 }

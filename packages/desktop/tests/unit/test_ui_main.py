@@ -96,3 +96,33 @@ def test_demo_runs_in_a_temporary_folder(
     shown = capsys.readouterr().err
     assert ("Demo sign-in" in shown) is seeded
     assert data["password"] not in shown
+
+
+def test_help_exits_0() -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        ui_main.main(["--help"])
+
+    assert exit_info.value.code == 0
+
+
+@pytest.mark.parametrize(
+    "options", [["--unknown"], ["--activate-license"], ["--data-file", "sample.json"]]
+)
+def test_wrong_options_exit_2(options: list[str]) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        ui_main.main(options)
+
+    assert exit_info.value.code == 2
+
+
+def test_unusable_demo_data_exits_1(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    recorder = Recorder()
+    monkeypatch.setattr(_app, "_run_ui", recorder)
+    data_file = tmp_path / "sample.json"
+    data_file.write_text("not json")
+
+    assert ui_main.main(["--demo", "data", "--data-file", str(data_file)]) == 1
+    assert recorder.calls == []
+    assert capsys.readouterr().err.startswith("Error: ")

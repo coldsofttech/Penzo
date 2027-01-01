@@ -1,4 +1,5 @@
-import SelectField from '../../../shared/components/SelectField/SelectField.jsx';
+import ListSelect from '../../../shared/components/ListSelect/ListSelect.jsx';
+import { accountOption } from '../accountOption.js';
 import { useOwnedAccounts } from '../accounts/useBalances.js';
 import Choice from '../Choice.jsx';
 import { ScopeChoice } from '../settingsFields.jsx';
@@ -7,15 +8,14 @@ import WidgetSettings from '../WidgetSettings.jsx';
 /** Which account's transactions to list, or all of them. */
 function AccountField({ everyone, value, onChange }) {
   const { data } = useOwnedAccounts(everyone);
-  const options = (data ?? [])
-    .filter((each) => !each.closed_at)
-    .map(({ id, name, owner }) => ({ value: id, label: owner ? `${name} (${owner})` : name }));
+  const options = (data ?? []).filter((each) => !each.closed_at).map(accountOption);
   return (
-    <SelectField
+    <ListSelect
       label="Account"
       value={value}
-      options={[{ value: '', label: 'All accounts' }, ...options]}
-      onChange={onChange}
+      options={[{ value: '', label: 'All accounts', icon: 'wallet2' }, ...options]}
+      onChoose={onChange}
+      searchable
     />
   );
 }
@@ -26,26 +26,28 @@ export default function RecentSettings({ settings, admin, onChange, onClose }) {
     <WidgetSettings name="Recent transactions" {...{ settings, onChange, onClose }}>
       {(draft, set) => (
         <>
-          <Choice
-            label="How many"
-            options={[
-              [5, '5'],
-              [10, '10'],
-            ]}
-            value={draft.count}
-            onChange={set('count')}
-          />
-          {admin && (
-            <ScopeChoice
-              label="Whose transactions"
-              value={draft.scope}
-              onChange={(scope) => {
-                set('scope')(scope);
-                // The account chosen may not be among the others.
-                set('account')('');
-              }}
+          <div className="setting-pair">
+            <Choice
+              label="How many"
+              options={[
+                [5, '5'],
+                [10, '10'],
+              ]}
+              value={draft.count}
+              onChange={set('count')}
             />
-          )}
+            {admin && (
+              <ScopeChoice
+                label="Whose transactions"
+                value={draft.scope}
+                onChange={(scope) => {
+                  set('scope')(scope);
+                  // The account chosen may not be among the others.
+                  set('account')('');
+                }}
+              />
+            )}
+          </div>
           <AccountField
             everyone={admin && draft.scope === 'family'}
             value={draft.account}

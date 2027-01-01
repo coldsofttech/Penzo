@@ -47,7 +47,7 @@ class _InstitutionStore:
 
     def _row(self, session: Session, institution_id: str) -> _InstitutionRow:
         from penzo._db._vault_migrations._tables._institution_tables import _InstitutionRow
-        from penzo.data import parse_id
+        from penzo.data._helpers import parse_id
 
         from .._errors import InstitutionNotFoundError
 
@@ -97,7 +97,7 @@ class _InstitutionStore:
         name: str, kind: str, country: str | None, owner_id: str | None = None
     ) -> _InstitutionRow:
         from penzo._db._vault_migrations._tables._institution_tables import _InstitutionRow
-        from penzo.data import new_id, utc_now
+        from penzo.data._helpers import new_id, utc_now
 
         return _InstitutionRow(
             id=new_id(),

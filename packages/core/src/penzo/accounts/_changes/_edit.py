@@ -119,7 +119,7 @@ class _AccountEditing(_AccountCurrencies):
 
     def close(self, account_id: str) -> Account:
         """Close an account. Its history is kept and it stops counting against the plan."""
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         with self._write() as session:
             row = self._row(session, account_id)

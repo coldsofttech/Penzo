@@ -34,7 +34,7 @@ def _row_values(
 def _default_rows() -> list[dict[str, Any]]:
     """Return the shipped categories as rows. Ids follow the keys, so every family's match."""
     from penzo._config import _CATEGORIES_FILE, _load_array
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     now = utc_now()
     rows: list[dict[str, Any]] = []

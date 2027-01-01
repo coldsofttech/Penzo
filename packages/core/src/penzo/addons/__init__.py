@@ -2,7 +2,4 @@
 
 from __future__ import annotations
 
-from ._contracts._contract import Addon
-from ._sharing import SharedServer, SharingHost, set_sharing_host, sharing_host
-
-__all__ = ["Addon", "SharedServer", "SharingHost", "set_sharing_host", "sharing_host"]
+__all__: list[str] = []

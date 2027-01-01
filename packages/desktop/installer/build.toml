@@ -28,15 +28,17 @@ collect = [
 compile = [
     "cornea", "webview", "clr_loader", "pythonnet", "proxy_tools", "uvicorn", "fastapi",
     "starlette", "pydantic", "pydantic_core", "pydantic_settings", "anyio", "h11", "alembic",
-    "sqlalchemy", "argon2", "cryptography", "segno",
+    "sqlalchemy", "argon2", "cryptography", "segno", "pdfminer", "sqlcipher3",
+    # Only its database migrations are files: the rest is in its binary.
+    "penzo",
 ]
 
 [setup]
 # Never change the guid after the first release: Windows uses it to find the installed app.
 guid = "{42B2BABD-1CBB-442D-BAB7-FC8508F66712}"
 title = "Penzo"
-# A folder of its own inside the data folder, so program files and data never mix.
-install-dir = "ColdSoft Technologies/Penzo/UI"
+# Under Program Files, or AppData/Local/Programs for one user: apart from the data folder.
+install-dir = "ColdSoft Technologies/Penzo"
 start-menu-dir = "ColdSoft Technologies/Penzo"
 nsi = "packages/desktop/installer/windows/setup.nsi"
 licence = "LICENSE"

@@ -17,7 +17,7 @@ flowchart TB
     C --> FE[Client.feed<br/>penzo.feed]
 
     F -->|login| SE[FamilySession]
-    SE --> FT[signed-in features<br/>profiles, accounts, transactions, importers,<br/>institutions, categories, merchants,<br/>category_rules, notifications]
+    SE --> FT[signed-in features<br/>profiles, accounts, transactions, importers,<br/>statements, institutions, categories,<br/>merchants, category_rules, notifications]
 
     C -->|opens, migrates| DB[penzo._db]
     F -->|names, wrapped keys,<br/>sign-in list| IDX[(penzo.db<br/>plain SQLite index)]
@@ -57,7 +57,8 @@ database and returns a `FamilySession`. The features reach the database through 
 logging out wipes the key and closes it.
 
 Names without a leading underscore are public; internal modules, functions and constants start with
-one. `import penzo` gives `Client`, `client`, `Money`, `MoneyError` and `__version__`. The other
+one. `import penzo` gives `Client`, `client`, `Money`, `MoneyError`, `diagnostics`, `logs` and
+`__version__`. The other
 public names are imported from the subpackages without a leading underscore, such as
 `penzo.families` or `penzo.accounts`.
 Runtime dependencies are SQLAlchemy, Alembic, sqlcipher3, argon2-cffi, cryptography and pdfplumber.
@@ -79,6 +80,8 @@ packages/core/src/penzo/
   accounts/         the accounts of the signed-in profile
   transactions/     the transactions of those accounts
   importers/        importing bank statements into accounts
+  statements/       the original statement files, kept encrypted
+  exports/          the transaction view as CSV, and everything a family entered
   institutions/     who holds or lends the money in an account
   categories/       categories and subcategories
   merchants/        who money was paid to
@@ -91,6 +94,8 @@ packages/core/src/penzo/
   feed/             the signed feed of bank profiles and releases
   licensing/        licences that unlock the installed add-ons
   addons/           the add-on contract, discovery and limits
+  logs/             redacted log files and the log settings
+  diagnostics/      facts about this installation
 ```
 
 ## Who owns what
@@ -122,6 +127,8 @@ used. It holds:
 - `families/<id>.db`: one SQLCipher database per family.
 - `statements/<id>/`: each family's encrypted statement files.
 - `settings.json`: settings shared with add-ons.
+- `logs/`: the log files.
+- `log-settings.json`: what is logged and for how long.
 - `feed/`: the feed's own settings and downloaded files.
 
 Each family has a random 256-bit data key. It is stored twice, each time encrypted with AES-256-GCM:
@@ -157,14 +164,19 @@ The host object provides the settings file path (beside the database) and the li
 
 ## Errors
 
-`MoneyError`, `DataError` and `FamilyError` derive from `ValueError`. `FamilyError` has
-`DuplicateFamilyError`, `FamilyLimitError` and `ReadOnlyFamilyError` below it; core does not raise the last one yet. Database errors other
-than a duplicate name are not wrapped, so SQLAlchemy and operating system errors can reach the
-caller.
+`MoneyError`, `DataError` and `FamilyError` derive from `ValueError`, and `LicenseError` from
+`Exception`. The other family errors derive from `FamilyError`, such as `DuplicateFamilyError`,
+`FamilyLimitError`, `ReadOnlyFamilyError`, `InvalidCredentialsError`, `TooManyAttemptsError` and
+`NotAllowedError`. Database errors other than a duplicate name are not wrapped, so SQLAlchemy and
+operating system errors can reach the caller.
 
 ## Logging
 
-The package logs add-on problems to loggers under `penzo.addons` and configures no handlers.
+The package logs to loggers under `penzo`. Importing it writes no files: an application turns the
+log files on with `penzo.logs.start()`. They are in `logs/` in the data folder, one JSON object per
+line, and what is recognised as sensitive is redacted. The settings in `log-settings.json` choose the
+mode (`off`, `errors`, `normal` or `debug`), how many days are kept and the space limit. The mode
+applies to Penzo's own loggers; other libraries are heard from warnings up at most.
 
 ## Python versions
 

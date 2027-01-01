@@ -1,10 +1,16 @@
-// `columns` is how many of the home page's three a size takes.
+// A size is a fixed box: how many of the home page's three columns it takes, and how many rows.
 export const SIZES = [
-  { value: 'square', label: 'Square: summary only', columns: 1 },
-  { value: 'tall', label: 'Tall: summary above list', columns: 1 },
-  { value: 'wide', label: 'Wide: summary beside list', columns: 2 },
-  { value: 'large', label: 'Large: 2 x 2', columns: 2 },
-  { value: 'full', label: 'Full width', columns: 3 },
+  { value: 'square', icon: 'square', label: 'Square: 1 x 1', columns: 1, rows: 1 },
+  { value: 'tall', icon: 'phone', label: 'Tall: 1 x 2', columns: 1, rows: 2 },
+  { value: 'wide', icon: 'phone-landscape', label: 'Wide: 2 x 1', columns: 2, rows: 1 },
+  { value: 'large', icon: 'grid', label: 'Large: 2 x 2', columns: 2, rows: 2 },
+  {
+    value: 'full',
+    icon: 'arrows-expand-vertical',
+    label: 'Full width: 3 x 2',
+    columns: 3,
+    rows: 2,
+  },
 ];
 
 export const SPENDING_DEFAULTS = {

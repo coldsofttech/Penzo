@@ -44,7 +44,7 @@ class Notifications:
     def add_export(self, file_name: str, error: str = "") -> None:
         """Tell the profile that an export to ``file_name`` finished, or why it did not."""
         from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
-        from penzo.data import new_id, utc_now
+        from penzo.data._helpers import new_id, utc_now
 
         from ._kind_enum import NotificationKind
 
@@ -73,7 +73,7 @@ class Notifications:
             NotificationNotFoundError: If the profile has no such notification.
         """
         from penzo._db._vault_migrations._tables._notification_tables import _NotificationRow
-        from penzo.data import parse_id, utc_now
+        from penzo.data._helpers import parse_id, utc_now
 
         from ._errors import NotificationNotFoundError
 
@@ -85,7 +85,7 @@ class Notifications:
 
     def mark_all_read(self) -> None:
         """Mark every one of the profile's notifications as read."""
-        from penzo.data import utc_now
+        from penzo.data._helpers import utc_now
 
         with self._family._sessions().begin() as session:
             for row in self._rows(session):

@@ -47,6 +47,7 @@ def _open_vault(path: Path, data_key: bytearray, *, create: bool = False) -> Eng
             connection.execute("PRAGMA cipher_memory_security = ON")
             connection.execute("PRAGMA temp_store = MEMORY")
             connection.execute("PRAGMA foreign_keys = ON")
+            connection.execute("PRAGMA secure_delete = ON")
         except BaseException:
             connection.close()
             raise

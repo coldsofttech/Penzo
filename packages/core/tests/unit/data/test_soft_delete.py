@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from penzo.data import (
-    DataError,
+from penzo.data import DataError
+from penzo.data._helpers import (
     active,
     delete_cascade,
     is_deleted,

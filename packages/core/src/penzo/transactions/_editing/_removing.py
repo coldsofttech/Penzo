@@ -19,7 +19,7 @@ __all__: list[str] = []
 
 def _remove(family: FamilySession, session: Session, row: Any) -> None:
     """Soft delete a row, with its transfer and refund links."""
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     from .._refunds._refunds import _forget_refunds
     from .._transfers._transfers import _unlink
@@ -46,7 +46,7 @@ def _rows_of(session: Session, statement_id: str) -> list[tuple[Any, Any]]:
 def _retire_if_empty(session: Session, statement_id: str) -> bool:
     """Soft delete a statement and its batch once no transaction is left from it."""
     from penzo._db._vault_migrations._tables._ledger_tables import _ImportBatchRow, _StatementRow
-    from penzo.data import utc_now
+    from penzo.data._helpers import utc_now
 
     session.flush()
     if _rows_of(session, statement_id):

@@ -44,7 +44,7 @@ def filled(session: FamilySession, account: Account) -> FamilySession:
     from sqlalchemy import insert
 
     from penzo._db._vault_migrations._tables._ledger_tables import _TxnLineRow, _TxnRow
-    from penzo.data import new_id, utc_now
+    from penzo.data._helpers import new_id, utc_now
 
     now, start = utc_now(), date(2016, 1, 1)
     rows: list[dict[str, Any]] = []

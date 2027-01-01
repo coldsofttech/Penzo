@@ -2257,6 +2257,71 @@
         "title": "_GettingStarted",
         "type": "object"
       },
+      "_Guide": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/_GuideTopicOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "_Guide",
+        "type": "object"
+      },
+      "_GuidePartOut": {
+        "properties": {
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "body"
+        ],
+        "title": "_GuidePartOut",
+        "type": "object"
+      },
+      "_GuideTopicOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/_GuidePartOut"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "section",
+          "parts"
+        ],
+        "title": "_GuideTopicOut",
+        "type": "object"
+      },
       "_HiddenCurrencies": {
         "additionalProperties": false,
         "properties": {
@@ -3960,6 +4025,87 @@
           "date_of_birth"
         ],
         "title": "_ProfileCreate",
+        "type": "object"
+      },
+      "_ProfileRestored": {
+        "properties": {
+          "archived_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          },
+          "avatar": {
+            "title": "Avatar",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "date_of_birth": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Of Birth"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "read_only": {
+            "title": "Read Only",
+            "type": "boolean"
+          },
+          "tax_region": {
+            "$ref": "#/components/schemas/TaxRegion"
+          },
+          "temporary_password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Shown once. The member replaces it. Empty if the profile was not archived.",
+            "title": "Temporary Password"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ProfileType"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatar",
+          "tax_region",
+          "date_of_birth",
+          "created_at",
+          "archived_at",
+          "read_only",
+          "temporary_password"
+        ],
+        "title": "_ProfileRestored",
         "type": "object"
       },
       "_ProfileRoom": {
@@ -8103,6 +8249,65 @@
         ]
       }
     },
+    "/api/v1/exports/profile": {
+      "post": {
+        "description": "Return the same zip as the family export, holding the signed-in profile alone.",
+        "operationId": "export_profile_api_v1_exports_profile_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "file_format",
+            "required": false,
+            "schema": {
+              "default": "csv",
+              "enum": [
+                "csv",
+                "json"
+              ],
+              "title": "File Format",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_ExportFile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Export what the signed-in profile entered",
+        "tags": [
+          "exports"
+        ]
+      }
+    },
     "/api/v1/exports/transactions": {
       "post": {
         "description": "Return every transaction that matches, with the chosen columns.",
@@ -8645,6 +8850,97 @@
         "summary": "The signed-in profile's first steps",
         "tags": [
           "home"
+        ]
+      }
+    },
+    "/api/v1/guides": {
+      "get": {
+        "operationId": "list_guides_api_v1_guides_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Guide"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the topics of the user guide",
+        "tags": [
+          "guides"
+        ]
+      }
+    },
+    "/api/v1/guides/{source}/images/{name}": {
+      "get": {
+        "operationId": "get_guide_image_api_v1_guides__source__images__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 80,
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Get a picture of the user guide",
+        "tags": [
+          "guides"
         ]
       }
     },
@@ -11027,7 +11323,7 @@
     },
     "/api/v1/profiles/{profile_id}": {
       "delete": {
-        "description": "Remove a profile and log out its sessions.\n\nA profile with accounts needs one of the two choices for them.",
+        "description": "Erase an archived profile for good and log out its sessions.\n\nA profile with accounts needs one of the two choices for them.",
         "operationId": "remove_profile_api_v1_profiles__profile_id__delete",
         "parameters": [
           {
@@ -11092,7 +11388,7 @@
             "HTTPBearer": []
           }
         ],
-        "summary": "Remove a profile",
+        "summary": "Delete an archived profile permanently",
         "tags": [
           "profiles"
         ]
@@ -11332,7 +11628,7 @@
     },
     "/api/v1/profiles/{profile_id}/archive": {
       "post": {
-        "description": "An archived profile does not count against the limit and cannot sign in.",
+        "description": "An archived profile does not count against the limit and cannot sign in.\n\nThe admin may archive another profile, and an adult their own, which needs their password\nand logs them out.",
         "operationId": "archive_profile_api_v1_profiles__profile_id__archive_post",
         "parameters": [
           {
@@ -11345,6 +11641,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/_Password-Input"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
@@ -11494,7 +11807,7 @@
     },
     "/api/v1/profiles/{profile_id}/unarchive": {
       "post": {
-        "description": "Bring a profile back, when there is a free slot.",
+        "description": "Bring a profile back, when there is a free slot, with a new temporary password.",
         "operationId": "unarchive_profile_api_v1_profiles__profile_id__unarchive_post",
         "parameters": [
           {
@@ -11512,7 +11825,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/_Profile"
+                  "$ref": "#/components/schemas/_ProfileRestored"
                 }
               }
             },
@@ -11644,6 +11957,89 @@
           }
         ],
         "summary": "Allow transfers between family",
+        "tags": [
+          "session"
+        ]
+      }
+    },
+    "/api/v1/session/family/blocking-profiles": {
+      "get": {
+        "description": "Names of the other profiles, active or archived. Admin only.",
+        "operationId": "blocking_profiles_api_v1_session_family_blocking_profiles_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response Blocking Profiles Api V1 Session Family Blocking Profiles Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Profiles to delete before the family",
+        "tags": [
+          "session"
+        ]
+      }
+    },
+    "/api/v1/session/family/delete": {
+      "post": {
+        "description": "Permanently erase the family and its data, and log out. This cannot be undone.",
+        "operationId": "delete_family_api_v1_session_family_delete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_Password-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Authentication failed."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete the family (admin)",
         "tags": [
           "session"
         ]

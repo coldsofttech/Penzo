@@ -1,7 +1,7 @@
 # Licensing
 
 A licence unlocks the add-ons installed on a computer. There is one per computer, shared by every
-family on it. Penzo does not install add-ons.
+family on it. Penzo does not install add-ons; see [Add-ons](addons.md) to get them.
 
 ```python
 import penzo
