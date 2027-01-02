@@ -17,8 +17,8 @@ export default function Install() {
       </ol>
       <p className="muted">
         The window uses the Microsoft Edge WebView2 runtime, already present on current Windows.
-        Setup installs it if it is missing.
-        Developers can use the library with <code>pip install Penzo</code> (Python 3.11 or newer).
+        Setup installs it if it is missing. Developers can use the library with{' '}
+        <code>pip install Penzo</code> (Python 3.11 or newer).
       </p>
     </Section>
   );
